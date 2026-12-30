@@ -16,6 +16,14 @@ function GetBuildInfo() end
 ---@return boolean? isSet
 function GetBuildOption(name) end
 
+---Returns the game family as used by the AllowLoadGameType/ExcludeLoadGameType TOC directives, e.g. mainline or classic
+---@return string gameFamily
+function GetGameFamily() end
+
+---Returns the game type as used by the AllowLoadGameType/ExcludeLoadGameType TOC directives
+---@return string gameType
+function GetGameType() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Is64BitClient)
 ---@return boolean is64Bit
 function Is64BitClient() end

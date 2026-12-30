@@ -37,6 +37,10 @@ function FocusUnit(name) end
 ---@return boolean isTargetLoose
 function IsTargetLoose() end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param unit? UnitToken
+function SetPreferredGamepadInteractTarget(unit) end
+
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:TargetDirectionEnemy)

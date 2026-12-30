@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -232,6 +232,8 @@ function CombatTextUtil.UpdateEventRegistration(frame, registerForEvents) end
 
 ---@return any
 function CombatText_LoadUI() end
+
+function CombatText_UpdateDisplayedMessages() end
 
 -- Named frames
 

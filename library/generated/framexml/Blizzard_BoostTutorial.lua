@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -336,6 +336,8 @@ function NewPlayerExperience:GetIsActive() end
 
 function NewPlayerExperience:Initialize() end
 
+function NewPlayerExperience:OnSkipTutorial() end
+
 function NewPlayerExperience:OnTutorialsDisabled() end
 
 function NewPlayerExperience:OnTutorialsEnabled() end
@@ -344,6 +346,9 @@ function NewPlayerExperience:OnTutorialsEnabled() end
 function NewPlayerExperience:PLAYER_LEVEL_UP(newLevel) end
 
 function NewPlayerExperience:RegisterComplete() end
+
+---@return boolean
+function NewPlayerExperience:ShouldNPEShutdownOnLevelUp() end
 
 function NewPlayerExperience:Shutdown() end
 

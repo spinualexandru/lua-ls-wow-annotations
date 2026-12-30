@@ -142,6 +142,18 @@ function ScriptRegion:EnableMouseMotion(enable) end
 ---@param enable? boolean Default: `false`.
 function ScriptRegion:EnableMouseWheel(enable) end
 
+---* **Protected** — insecure code cannot call this on protected frames during combat.
+---* Fails if the object has the forbidden aspect `ScriptedInput`.
+---* Never accepts secret values as arguments.
+---@param fromMouseMotion? boolean Default: `true`.
+function ScriptRegion:FocusEnter(fromMouseMotion) end
+
+---* **Protected** — insecure code cannot call this on protected frames during combat.
+---* Fails if the object has the forbidden aspect `ScriptedInput`.
+---* Never accepts secret values as arguments.
+---@param fromMouseMotion? boolean Default: `true`.
+function ScriptRegion:FocusExit(fromMouseMotion) end
+
 ---* **Secret values** — returns secret values when the object's `Alpha` aspect is secret.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Region_GetAlpha)
@@ -373,6 +385,18 @@ function ScriptRegion:IsShown() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ScriptRegion_IsVisible)
 ---@return boolean isVisible
 function ScriptRegion:IsVisible() end
+
+---* **Protected** — insecure code cannot call this on protected frames during combat.
+---* Fails if the object has the forbidden aspect `ScriptedInput`.
+---* Never accepts secret values as arguments.
+---@param button? string Default: `"LeftButton"`.
+function ScriptRegion:MouseDown(button) end
+
+---* **Protected** — insecure code cannot call this on protected frames during combat.
+---* Fails if the object has the forbidden aspect `ScriptedInput`.
+---* Never accepts secret values as arguments.
+---@param button? string Default: `"LeftButton"`.
+function ScriptRegion:MouseUp(button) end
 
 ---* **Secret values** — passing secret values marks the object's `Alpha` aspect as secret.
 ---* Accepts secret values as arguments, even from addon code.

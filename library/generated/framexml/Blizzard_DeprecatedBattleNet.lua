@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Global functions
 
@@ -30,6 +30,11 @@ function BNSendVerifiedBattleTagInvite() end
 ---@param bnetAccountID any
 ---@param text any
 function BNSendWhisper(bnetAccountID, text) end
+
+---@deprecated
+---@param bnetAccountID any
+---@param block any
+function BNSetBlocked(bnetAccountID, block) end
 
 ---@deprecated
 ---@param text any

@@ -55,7 +55,8 @@ function C_CooldownViewer.SetLayoutData(data) end
 ---@field category Enum.CooldownViewerCategory
 
 ---@class GroupBuffItem
----@field spellID number
+---@field spellID number The persisted key for this item, shared by every rank of the spell.
+---@field displaySpellID number The spell used for name, icon and tooltip: the highest known rank, or the lowest rank if none are known.
 ---@field name string
 ---@field iconID fileID
 ---@field flags Enum.GroupBuffItemFlags

@@ -18,6 +18,9 @@ function C_EditMode.ConvertStringToLayoutInfo(layoutInfoAsString) end
 ---@return EditModeSettingInfo[] accountSettings
 function C_EditMode.GetAccountSettings() end
 
+---@return number defaultLayout
+function C_EditMode.GetEditModeDefaultLayout() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_EditMode.GetLayouts)
 ---@return EditModeLayouts layoutInfo
 function C_EditMode.GetLayouts() end
@@ -63,6 +66,7 @@ function C_EditMode.SetActiveLayout(activeLayout) end
 ---@class EditModeLayoutInfo
 ---@field layoutName string
 ---@field layoutType Enum.EditModeLayoutType
+---@field interfaceStyle? Enum.InputDeviceInterfaceType
 ---@field systems EditModeSystemInfo[]
 
 ---@class EditModeLayouts

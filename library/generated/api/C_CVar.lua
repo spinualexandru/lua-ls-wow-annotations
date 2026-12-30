@@ -58,6 +58,13 @@ function C_CVar.GetCVarInfo(name) end
 ---@param value? string
 function C_CVar.RegisterCVar(name, value) end
 
+---* **Requires** `RequiresValidAndPublicCVar`; returns nothing otherwise.
+---* **Requires** `RequiresNonReadOnlyCVar`; returns nothing otherwise.
+---* **Requires** `RequiresNonSecureCVar`; returns nothing otherwise.
+---* Never accepts secret values as arguments.
+---@param name CVar
+function C_CVar.RemoveTempCVar(name) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CVar.ResetTestCVars)
 function C_CVar.ResetTestCVars() end
 
@@ -84,6 +91,14 @@ function C_CVar.SetCVar(name, value) end
 ---@param value boolean
 ---@return boolean success
 function C_CVar.SetCVarBitfield(name, index, value) end
+
+---* **Requires** `RequiresValidAndPublicCVar`; returns nothing otherwise.
+---* **Requires** `RequiresNonReadOnlyCVar`; returns nothing otherwise.
+---* **Requires** `RequiresNonSecureCVar`; returns nothing otherwise.
+---* Never accepts secret values as arguments.
+---@param name CVar
+---@param value? string
+function C_CVar.SetTempCVar(name, value) end
 
 ---@class CVarInfo
 ---@field value string

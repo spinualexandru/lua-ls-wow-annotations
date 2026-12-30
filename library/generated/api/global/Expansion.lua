@@ -18,6 +18,9 @@ function GetAccountExpansionLevel() end
 ---@return number expansionLevel
 function GetClientDisplayExpansionLevel() end
 
+---@return CreditsDisplayInfo[] info
+function GetCreditsDisplayInfo() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetCurrentRegionName)
 ---@return string regionName
 function GetCurrentRegionName() end
@@ -102,6 +105,15 @@ function SendSubscriptionInterstitialResponse(response) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ShouldShowExpansionUpgradeBanner)
 ---@return boolean showUpgradeBanner
 function ShouldShowExpansionUpgradeBanner() end
+
+---@class CreditsDisplayInfo
+---@field isDefault boolean
+---@field creditsFileID number
+---@field keyArt string
+---@field background string
+---@field name string
+---@field logo fileID
+---@field soundKit? number
 
 ---@class ExpansionDisplayInfo
 ---@field logo fileID

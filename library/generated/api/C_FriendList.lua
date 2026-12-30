@@ -113,6 +113,10 @@ function C_FriendList.GetSelectedIgnore() end
 function C_FriendList.GetWhoInfo(index) end
 
 ---* **Requires** `RequiresFriendList`; returns nothing otherwise.
+---@return WhoFilter[] filters
+function C_FriendList.GetWhoRaceFilters() end
+
+---* **Requires** `RequiresFriendList`; returns nothing otherwise.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_FriendList.IsFriend)
 ---@param guid WOWGUID
@@ -166,7 +170,8 @@ function C_FriendList.RemoveFriendByIndex(index) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_FriendList.SendWho)
 ---@param filter string
 ---@param origin? number
-function C_FriendList.SendWho(filter, origin) end
+---@param filters? SendWhoFilters
+function C_FriendList.SendWho(filter, origin, filters) end
 
 ---* **Requires** `RequiresFriendList`; returns nothing otherwise.
 ---
@@ -210,7 +215,8 @@ function C_FriendList.ShowFriends() end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_FriendList.SortWho)
 ---@param sorting string
-function C_FriendList.SortWho(sorting) end
+---@param ascending? boolean
+function C_FriendList.SortWho(sorting, ascending) end
 
 ---@class FriendInfo
 ---@field connected boolean
@@ -223,6 +229,15 @@ function C_FriendList.SortWho(sorting) end
 ---@field dnd boolean
 ---@field afk boolean
 ---@field rafLinkType Enum.RafLinkType
+
+---@class SendWhoFilters
+---@field classIDs number[]
+---@field raceIDs number[]
+---@field uiMapIDs number[]
+
+---@class WhoFilter
+---@field name string
+---@field ID number
 
 ---@class WhoInfo
 ---@field fullName string

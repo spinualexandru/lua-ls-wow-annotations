@@ -12,6 +12,11 @@ function C_Bank.AreAnyBankTypesViewable() end
 ---@param bankType Enum.BankType
 function C_Bank.AutoDepositItemsIntoBank(bankType) end
 
+---@param bankType Enum.BankType
+---@param slotIndex luaIndex
+---@return number? slot
+function C_Bank.BankBagTypeAndIDToInvSlot(bankType, slotIndex) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Bank.CanDepositMoney)
 ---@param bankType Enum.BankType
 ---@return boolean canDepositMoney
@@ -65,6 +70,10 @@ function C_Bank.FetchBankLockedReason(bankType) end
 ---@return WOWMONEY amount
 function C_Bank.FetchDepositedMoney(bankType) end
 
+---@param bankType Enum.BankType
+---@return number numPurchasedBankTabs
+function C_Bank.FetchMaxNumBankTabs(bankType) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Bank.FetchNextPurchasableBankTabData)
 ---@param bankType Enum.BankType
 ---@return PurchasableBankTabData? nextPurchasableTabData
@@ -105,6 +114,9 @@ function C_Bank.IsItemAllowedInBankType(bankType, itemLocation) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Bank.PurchaseBankTab)
 ---@param bankType Enum.BankType
 function C_Bank.PurchaseBankTab(bankType) end
+
+---@return boolean shouldUsePlayerBagsInBank
+function C_Bank.ShouldUsePlayerBagsInBank() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Bank.UpdateBankTabSettings)
 ---@param bankType Enum.BankType

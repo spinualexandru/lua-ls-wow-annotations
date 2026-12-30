@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -204,6 +204,9 @@ SpellSearchBoxMixin = {}
 function SpellSearchBoxMixin:EvaluateSearchText() end
 
 ---@param self any
+function SpellSearchBoxMixin:FocusGamepad() end
+
+---@param self any
 ---@return any ...
 function SpellSearchBoxMixin:GetSearchFrame() end
 
@@ -236,6 +239,9 @@ function SpellSearchBoxMixin:OnTextChanged() end
 ---@param self any
 ---@param searchText any
 function SpellSearchBoxMixin:SetSearchText(searchText) end
+
+---@param self any
+function SpellSearchBoxMixin:UnfocusGamepad() end
 
 ---@param self any
 ---@param searchText any
@@ -390,8 +396,18 @@ function SpellSearchPreviewContainerMixin:CycleHighlightedResultDown() end
 function SpellSearchPreviewContainerMixin:CycleHighlightedResultUp() end
 
 ---@param self any
+function SpellSearchPreviewContainerMixin:FocusGamepad() end
+
+---@param self any
+---@return boolean
+function SpellSearchPreviewContainerMixin:HasGamepadFocus() end
+
+---@param self any
 ---@param index any
 function SpellSearchPreviewContainerMixin:HighlightPreviewResult(index) end
+
+---@param self any
+function SpellSearchPreviewContainerMixin:OnHide() end
 
 ---@param self any
 function SpellSearchPreviewContainerMixin:OnLoad() end
@@ -418,6 +434,9 @@ function SpellSearchPreviewContainerMixin:SelectPreviewResult(resultInfo) end
 ---@param self any
 ---@param previewResults any
 function SpellSearchPreviewContainerMixin:SetPreviewResults(previewResults) end
+
+---@param self any
+function SpellSearchPreviewContainerMixin:UnfocusGamepad() end
 
 ---@param self any
 function SpellSearchPreviewContainerMixin:UpdateResultsDisplay() end
@@ -552,17 +571,17 @@ function SpellSearchUtil.DoesStringContain(parentString, substring) end
 
 ---@param talentNodeInfo any
 ---@param spellID any
----@return integer
+---@return any
 function SpellSearchUtil.GetActionBarStatusForTraitNode(talentNodeInfo, spellID) end
 
 ---@param talentEntryID any
 ---@param talentNodeInfo any
 ---@param spellID any
----@return integer
+---@return any
 function SpellSearchUtil.GetActionBarStatusForTraitNodeEntry(talentEntryID, talentNodeInfo, spellID) end
 
 ---@param spellID any
----@return integer
+---@return any
 function SpellSearchUtil.GetActionbarStatusForSpell(spellID) end
 
 ---@param slotIndex any
@@ -571,7 +590,7 @@ function SpellSearchUtil.GetActionbarStatusForSpell(spellID) end
 function SpellSearchUtil.GetActionbarStatusForSpellBookItem(slotIndex, spellBank) end
 
 ---@param spellBookItemInfo any
----@return integer
+---@return any
 function SpellSearchUtil.GetActionbarStatusForSpellBookItemInfo(spellBookItemInfo) end
 
 ---@param actionBarStatus any

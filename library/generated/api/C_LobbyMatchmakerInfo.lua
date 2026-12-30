@@ -31,6 +31,8 @@ function C_LobbyMatchmakerInfo.GetQueueStartTime() end
 ---@return boolean isInQueue
 function C_LobbyMatchmakerInfo.IsInQueue() end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_LobbyMatchmakerInfo.RespondToQueuePop)
 ---@param acceptQueue boolean
 function C_LobbyMatchmakerInfo.RespondToQueuePop(acceptQueue) end

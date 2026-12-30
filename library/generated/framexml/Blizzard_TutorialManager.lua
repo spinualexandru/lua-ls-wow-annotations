@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -397,6 +397,15 @@ function TutorialManager:AddTutorial(tutorialInstance, optionalOverrideKey, args
 function TutorialManager:AddWatcher(tutorialInstance, autoStart, optionalOverrideKey, args) end
 
 function TutorialManager:Begin() end
+
+---@return any ...
+function TutorialManager:CanBootstrapNPE() end
+
+---@return boolean
+function TutorialManager:CanShowSupertrackTutorial() end
+
+---@return any
+function TutorialManager:CanShutdownTutorial() end
 
 ---@param tutorial any
 ---@param callback any

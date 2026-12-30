@@ -8,6 +8,12 @@ C_BattleNet = {}
 ---@return boolean areFriendTagsEnabled
 function C_BattleNet.AreFriendTagsEnabled() end
 
+---@return boolean installed
+function C_BattleNet.AreHighResTexturesInstalled() end
+
+---@return boolean areRealIDFriendsEnabled
+function C_BattleNet.AreRealIDFriendsEnabled() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_BattleNet.AreTitleFriendCustomNamesEnabled)
 ---@return boolean areTitleFriendCustomNamesEnabled
 function C_BattleNet.AreTitleFriendCustomNamesEnabled() end
@@ -44,6 +50,10 @@ function C_BattleNet.GetAccountInfoByID(id, wowAccountGUID) end
 ---@return string? customName
 function C_BattleNet.GetCustomTitleFriendName(id) end
 
+---@param id number
+---@return string? whisperTarget
+function C_BattleNet.GetDefaultTitleWhisperTarget(id) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_BattleNet.GetFriendAccountInfo)
 ---@param friendIndex luaIndex
 ---@param wowAccountGUID? WOWGUID
@@ -60,6 +70,10 @@ function C_BattleNet.GetFriendGameAccountInfo(friendIndex, accountIndex) end
 ---@param inviteIndex luaIndex
 ---@return BNetFriendInviteInfo? inviteInfo
 function C_BattleNet.GetFriendInviteInfo(inviteIndex) end
+
+---@param inviteText string
+---@return Enum.BattleNetFriendLevel friendLevel
+function C_BattleNet.GetFriendLevelFromInviteText(inviteText) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_BattleNet.GetFriendNumGameAccounts)
 ---@param friendIndex luaIndex
@@ -92,6 +106,18 @@ function C_BattleNet.IsBattleNetFriendsListEnabled() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_BattleNet.IsBattleNetFriendsListSupported)
 ---@return boolean isBattleNetFriendsListSupported
 function C_BattleNet.IsBattleNetFriendsListSupported() end
+
+---@param friendTag Enum.BattleNetFriendTag
+---@return boolean isFriendTagSupportedForCurrentGameType
+function C_BattleNet.IsFriendTagSupportedForCurrentGameType(friendTag) end
+
+---@param id number
+---@return boolean isOnSameRealm
+function C_BattleNet.IsGameAccountOnSameRealm(id) end
+
+---@param bnetAccountID number
+---@return boolean isSelf
+function C_BattleNet.IsSelf(bnetAccountID) end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
@@ -136,6 +162,11 @@ function C_BattleNet.SetAFK(isAFK) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_BattleNet.SetAppearOffline)
 ---@param isAppearOffline? boolean Default: `true`.
 function C_BattleNet.SetAppearOffline(isAppearOffline) end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param bnetAccountID number
+---@param block boolean
+function C_BattleNet.SetBlocked(bnetAccountID, block) end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
@@ -207,6 +238,7 @@ function C_BattleNet.SetFriendTags(id, friendTags) end
 ---@field realmName? string
 ---@field realmDisplayName? string
 ---@field realmID? number
+---@field hasRealmInfo boolean
 ---@field factionName? string
 ---@field raceName? string
 ---@field classID? number
@@ -221,3 +253,4 @@ function C_BattleNet.SetFriendTags(id, friendTags) end
 ---@field regionID number
 ---@field isInCurrentRegion boolean
 ---@field timerunningSeasonID? number
+---@field subIcon? string

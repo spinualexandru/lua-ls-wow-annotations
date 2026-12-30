@@ -98,7 +98,7 @@ function C_DamageMeter.ResetAllCombatSessions() end
 ---@field sourceCreatureID? number
 ---@field name string (may be secret)
 ---@field classFilename string
----@field specIconID fileID
+---@field specIconID fileID (always secret)
 ---@field totalAmount number
 ---@field amountPerSecond number
 ---@field isLocalPlayer boolean
@@ -127,4 +127,4 @@ function C_DamageMeter.ResetAllCombatSessions() end
 ---@field isPet boolean
 ---@field isMob boolean
 ---@field amount number
----@field specIconID fileID
+---@field specIconID fileID (always secret)

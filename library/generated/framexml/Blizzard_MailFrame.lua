@@ -1,7 +1,108 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
+
+---@class InboxMixin
+---@field gamepadFooter any
+---@field maxShownMails any
+---@field overflowMails any
+---@field shownMails any
+InboxMixin = {}
+
+---@param self any
+function InboxMixin:FocusGamepad() end
+
+---@param self any
+function InboxMixin:GetMoreMail() end
+
+---@param self any
+function InboxMixin:InitializeGamepad() end
+
+---@param self any
+function InboxMixin:OnLoad() end
+
+---@param self any
+function InboxMixin:RefreshFooter() end
+
+---@param self any
+function InboxMixin:RegisterForTransitions() end
+
+---@param self any
+function InboxMixin:SetupGamepad() end
+
+---@param self any
+function InboxMixin:UnfocusGamepad() end
+
+---@param self any
+function InboxMixin:UninitializeGamepad() end
+
+---@param self any
+function InboxMixin:Update() end
+
+---@class InboxNextPageMixin
+InboxNextPageMixin = {}
+
+---@param self any
+function InboxNextPageMixin:NextPage() end
+
+---@param self any
+function InboxNextPageMixin:OnClick() end
+
+---@class InboxPrevPageMixin
+InboxPrevPageMixin = {}
+
+---@param self any
+function InboxPrevPageMixin:OnClick() end
+
+---@param self any
+function InboxPrevPageMixin:PrevPage() end
+
+---@class MailMixin
+---@field activeSubFrame any
+---@field inboxBeingChecked any
+---@field maxTabWidth any
+---@field refreshQueued any
+MailMixin = {}
+
+---@param self any
+function MailMixin:FocusGamepad() end
+
+---@param self any
+function MailMixin:InitializeGamepad() end
+
+---@param self any
+---@param event any
+---@param ... any
+function MailMixin:OnEvent(event, ...) end
+
+---@param self any
+function MailMixin:OnHide() end
+
+---@param self any
+function MailMixin:OnLoad() end
+
+---@param self any
+---@param value any
+function MailMixin:OnMouseWheel(value) end
+
+---@param self any
+function MailMixin:RefreshInbox() end
+
+---@param self any
+function MailMixin:RegisterForTransitions() end
+
+---@param self any
+function MailMixin:SetupGamepad() end
+
+---@param self any
+function MailMixin:UnfocusGamepad() end
+
+---@param self any
+function MailMixin:UninitializeGamepad() end
+
+---@param self any
+function MailMixin:UpdateTrialState() end
 
 ---@class OpenAllMailMixin
 ---@field attachmentIndex any
@@ -69,6 +170,144 @@ function OpenAllMailMixin:StartOpening() end
 ---@param self any
 function OpenAllMailMixin:StopOpening() end
 
+---@class OpenMailDeleteMixin
+OpenMailDeleteMixin = {}
+
+---@param self any
+function OpenMailDeleteMixin:Delete() end
+
+---@param self any
+function OpenMailDeleteMixin:OnClick() end
+
+---@class OpenMailMixin
+---@field gamepadFooter any
+OpenMailMixin = {}
+
+---@param self any
+function OpenMailMixin:FocusGamepad() end
+
+---@param self any
+---@param letterIsTakeable any
+---@param textCreated any
+---@param money any
+---@return number
+---@return number
+function OpenMailMixin:GetItemCounts(letterIsTakeable, textCreated, money) end
+
+---@param self any
+function OpenMailMixin:InitializeGamepad() end
+
+---@param self any
+---@return any
+function OpenMailMixin:IsValidMailID() end
+
+---@param self any
+function OpenMailMixin:OnHide() end
+
+---@param self any
+function OpenMailMixin:OnLoad() end
+
+---@param self any
+function OpenMailMixin:RefreshFooter() end
+
+---@param self any
+function OpenMailMixin:RegisterForTransitions() end
+
+---@param self any
+function OpenMailMixin:SetupGamepad() end
+
+---@param self any
+function OpenMailMixin:ShowOptions() end
+
+---@param self any
+function OpenMailMixin:UnfocusGamepad() end
+
+---@param self any
+function OpenMailMixin:UninitializeGamepad() end
+
+---@param self any
+function OpenMailMixin:Update() end
+
+---@param self any
+---@param letterIsTakeable any
+---@param textCreated any
+---@param stationeryIcon any
+---@param money any
+function OpenMailMixin:UpdateButtonPositions(letterIsTakeable, textCreated, stationeryIcon, money) end
+
+---@class OpenMailReplyMixin
+OpenMailReplyMixin = {}
+
+---@param self any
+function OpenMailReplyMixin:OnClick() end
+
+---@param self any
+function OpenMailReplyMixin:Reply() end
+
+---@class OpenMailReportSpamMixin
+OpenMailReportSpamMixin = {}
+
+---@param self any
+function OpenMailReportSpamMixin:OnClick() end
+
+---@param self any
+function OpenMailReportSpamMixin:ReportSpam() end
+
+---@class SendMailButtonMixin
+SendMailButtonMixin = {}
+
+---@param self any
+function SendMailButtonMixin:OnClick() end
+
+---@class SendMailCODButtonMixin
+SendMailCODButtonMixin = {}
+
+---@param self any
+function SendMailCODButtonMixin:OnEnter() end
+
+---@param self any
+function SendMailCODButtonMixin:OnLeave() end
+
+---@class SendMailMixin
+---@field gamepadFooter any
+SendMailMixin = {}
+
+---@param self any
+function SendMailMixin:FocusGamepad() end
+
+---@param self any
+function SendMailMixin:InitializeGamepad() end
+
+---@param self any
+function SendMailMixin:OnLoad() end
+
+---@param self any
+function SendMailMixin:RefreshFooter() end
+
+---@param self any
+function SendMailMixin:RegisterForTransitions() end
+
+---@param self any
+function SendMailMixin:SetupGamepad() end
+
+---@param self any
+function SendMailMixin:UnfocusGamepad() end
+
+---@param self any
+function SendMailMixin:UninitializeGamepad() end
+
+---@class SendMailScrollChildMixin
+SendMailScrollChildMixin = {}
+
+---@param self any
+function SendMailScrollChildMixin:OnMouseUp() end
+
+---@class SendMailScrollFrameGamepadFocusAreaMixin
+SendMailScrollFrameGamepadFocusAreaMixin = {}
+
+---@param self any
+function SendMailScrollFrameGamepadFocusAreaMixin:OnMouseUp() end
+
 -- Global functions
 
 ---@param self any
@@ -82,39 +321,13 @@ function InboxFrame_OnClick(self, index) end
 ---@param index any
 function InboxFrame_OnModifiedClick(self, index) end
 
-function InboxFrame_Update() end
-
-function InboxGetMoreMail() end
-
-function InboxNextPage() end
-
-function InboxPrevPage() end
-
 ---@param self any
 ---@param tabID any
 function MailFrameTab_OnClick(self, tabID) end
 
 function MailFrame_Hide() end
 
----@param self any
----@param event any
----@param ... any
-function MailFrame_OnEvent(self, event, ...) end
-
----@param self any
-function MailFrame_OnLoad(self) end
-
----@param self any
----@param value any
-function MailFrame_OnMouseWheel(self, value) end
-
----@param self any
-function MailFrame_RefreshInbox(self) end
-
 function MailFrame_Show() end
-
----@param self any
-function MailFrame_UpdateTrialState(self) end
 
 ---@param self any
 ---@param index any
@@ -123,32 +336,6 @@ function OpenMailAttachment_OnClick(self, index) end
 ---@param self any
 ---@param index any
 function OpenMailAttachment_OnEnter(self, index) end
-
----@return any
-function OpenMailFrame_IsValidMailID() end
-
-function OpenMailFrame_OnHide() end
-
----@param letterIsTakeable any
----@param textCreated any
----@param stationeryIcon any
----@param money any
-function OpenMailFrame_UpdateButtonPositions(letterIsTakeable, textCreated, stationeryIcon, money) end
-
-function OpenMail_Delete() end
-
----@param letterIsTakeable any
----@param textCreated any
----@param money any
----@return number
----@return number
-function OpenMail_GetItemCounts(letterIsTakeable, textCreated, money) end
-
-function OpenMail_Reply() end
-
-function OpenMail_ReportSpam() end
-
-function OpenMail_Update() end
 
 ---@param self any
 ---@param button any
@@ -168,9 +355,6 @@ function SendMailFrame_Reset() end
 function SendMailFrame_SendMail() end
 
 function SendMailFrame_Update() end
-
----@param self any
-function SendMailMailButton_OnClick(self) end
 
 function SendMailMoneyButton_OnClick() end
 
@@ -212,6 +396,9 @@ SEND_MAIL_TAB_LIST = {}
 ---@field IconBorder Texture
 ---@field IconOverlay Texture
 ---@field IconOverlay2 Texture
+
+---@class MailItemTemplate.ExpireTime: Button
+---@field smartNavigationIgnored boolean
 
 ---@class OpenMailAttachment: ItemButton
 
@@ -257,17 +444,20 @@ ConsortiumMailFrame = {}
 ---@type FontString
 InboxCurrentPage = nil
 
----@type Frame
-InboxFrame = nil
+---@class InboxFrame: Frame, InboxMixin
+---@field NextPageButton InboxFrame.NextPageButton
+---@field OpenAllMail OpenAllMail
+---@field PageTurnIndicatorLeft GamepadPrevPageButtonTemplate
+---@field PageTurnIndicatorRight GamepadNextPageButtonTemplate
+---@field PrevPageButton InboxFrame.PrevPageButton
+InboxFrame = {}
+
+---@class InboxFrame.NextPageButton: Button, InboxNextPageMixin
+
+---@class InboxFrame.PrevPageButton: Button, InboxPrevPageMixin
 
 ---@type Texture
 InboxFrameBg = nil
-
----@type Button
-InboxNextPageButton = nil
-
----@type Button
-InboxPrevPageButton = nil
 
 ---@type Frame
 InboxTooMuchMail = nil
@@ -275,7 +465,10 @@ InboxTooMuchMail = nil
 ---@type FontString
 InboxTooMuchMailText = nil
 
----@class MailFrame: Frame, ButtonFrameTemplate
+---@class MailFrame: Frame, MailMixin, ButtonFrameTemplate
+---@field InboxFrame InboxFrame
+---@field SendMail SendMailFrame
+---@field TabIndicators GamepadTabIndicatorsTemplate
 ---@field trialError FontString
 MailFrame = {}
 
@@ -327,7 +520,7 @@ MailItem1ButtonIconBorder = nil
 ---@type Texture
 MailItem1ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem1ExpireTime = nil
 
 ---@type FontString
@@ -360,7 +553,7 @@ MailItem2ButtonIconBorder = nil
 ---@type Texture
 MailItem2ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem2ExpireTime = nil
 
 ---@type FontString
@@ -393,7 +586,7 @@ MailItem3ButtonIconBorder = nil
 ---@type Texture
 MailItem3ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem3ExpireTime = nil
 
 ---@type FontString
@@ -426,7 +619,7 @@ MailItem4ButtonIconBorder = nil
 ---@type Texture
 MailItem4ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem4ExpireTime = nil
 
 ---@type FontString
@@ -459,7 +652,7 @@ MailItem5ButtonIconBorder = nil
 ---@type Texture
 MailItem5ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem5ExpireTime = nil
 
 ---@type FontString
@@ -492,7 +685,7 @@ MailItem6ButtonIconBorder = nil
 ---@type Texture
 MailItem6ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem6ExpireTime = nil
 
 ---@type FontString
@@ -525,7 +718,7 @@ MailItem7ButtonIconBorder = nil
 ---@type Texture
 MailItem7ButtonSlot = nil
 
----@type Button
+---@type MailItemTemplate.ExpireTime
 MailItem7ExpireTime = nil
 
 ---@type FontString
@@ -603,8 +796,8 @@ OpenMailCancelButton = nil
 ---@type FontString
 OpenMailCancelButtonText = nil
 
----@type UIPanelButtonTemplate
-OpenMailDeleteButton = nil
+---@class OpenMailDeleteButton: Button, OpenMailDeleteMixin, UIPanelButtonTemplate
+OpenMailDeleteButton = {}
 
 ---@type FontString
 OpenMailDeleteButtonText = nil
@@ -633,8 +826,13 @@ OpenMailDepositMoneyFrameSilverButtonText = nil
 ---@type Texture
 OpenMailDepositMoneyFrameTrialErrorButton = nil
 
----@type ButtonFrameTemplate
-OpenMailFrame = nil
+---@class OpenMailFrame: Frame, OpenMailMixin, ButtonFrameTemplate
+---@field CancelButton UIPanelButtonTemplate
+---@field DeleteButton OpenMailDeleteButton
+---@field ReplyButton OpenMailReplyButton
+---@field ReportSpamButton OpenMailReportSpamButton
+---@field ScrollFrame OpenMailScrollFrame
+OpenMailFrame = {}
 
 ---@type Texture
 OpenMailFrameBg = nil
@@ -711,14 +909,14 @@ OpenMailLetterButton = nil
 ---@type ItemButton
 OpenMailMoneyButton = nil
 
----@type UIPanelButtonTemplate
-OpenMailReplyButton = nil
+---@class OpenMailReplyButton: Button, OpenMailReplyMixin, UIPanelButtonTemplate
+OpenMailReplyButton = {}
 
 ---@type FontString
 OpenMailReplyButtonText = nil
 
----@type UIPanelButtonTemplate
-OpenMailReportSpamButton = nil
+---@class OpenMailReportSpamButton: Button, OpenMailReportSpamMixin, UIPanelButtonTemplate
+OpenMailReportSpamButton = {}
 
 ---@type FontString
 OpenMailReportSpamButtonText = nil
@@ -899,8 +1097,8 @@ SendMailAttachment9Count = nil
 ---@type EditBox
 SendMailBodyEditBox = nil
 
----@type SendMailRadioButtonTemplate
-SendMailCODButton = nil
+---@class SendMailCODButton: CheckButton, SendMailCODButtonMixin, SendMailRadioButtonTemplate
+SendMailCODButton = {}
 
 ---@type FontString
 SendMailCODButtonText = nil
@@ -941,8 +1139,14 @@ SendMailErrorCoin = nil
 ---@type FontString
 SendMailErrorText = nil
 
----@type Frame
-SendMailFrame = nil
+---@class SendMailFrame: Frame, SendMailMixin
+---@field CancelButton UIPanelButtonTemplate
+---@field NameEditBox AutoCompleteEditBoxTemplate
+---@field ScrollFrame SendMailScrollFrame
+---@field SendButton SendMailMailButton
+---@field SubjectEditBox EditBox
+---@field smartNavigationIgnoredDontPropagate boolean
+SendMailFrame = {}
 
 ---@type Frame
 SendMailFrameLockSendMail = nil
@@ -956,8 +1160,8 @@ SendMailHorizontalBarLeft = nil
 ---@type Texture
 SendMailHorizontalBarLeft2 = nil
 
----@type UIPanelButtonTemplate
-SendMailMailButton = nil
+---@class SendMailMailButton: Button, SendMailButtonMixin, UIPanelButtonTemplate
+SendMailMailButton = {}
 
 ---@type FontString
 SendMailMailButtonText = nil
@@ -1058,14 +1262,19 @@ SendMailNameEditBoxMiddle = nil
 ---@type Texture
 SendMailNameEditBoxRight = nil
 
----@type Frame
-SendMailScrollChildFrame = nil
+---@class SendMailScrollChildFrame: Frame, SendMailScrollChildMixin
+---@field smartNavigationIgnored boolean
+SendMailScrollChildFrame = {}
 
 ---@class SendMailScrollFrame: ScrollFrame, ScrollFrameTemplate
+---@field GamepadFocusArea SendMailScrollFrame.GamepadFocusArea
 ---@field scrollBarBottomY number
 ---@field scrollBarTopY number
 ---@field scrollBarX number
 SendMailScrollFrame = {}
+
+---@class SendMailScrollFrame.GamepadFocusArea: Frame, SendMailScrollFrameGamepadFocusAreaMixin
+---@field smartNavigationCanFocus boolean
 
 ---@type SendMailRadioButtonTemplate
 SendMailSendMoneyButton = nil

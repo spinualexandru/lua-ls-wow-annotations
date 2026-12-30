@@ -9,6 +9,10 @@ C_TradeSkillUI = {}
 ---@return boolean canStore
 function C_TradeSkillUI.CanStoreEnchantInItem(itemGUID) end
 
+---@param tradeSkillSpellID number
+---@return boolean canShow
+function C_TradeSkillUI.CanTradeSkillShowCraftingUI(tradeSkillSpellID) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TradeSkillUI.CancelProfessionRespec)
 function C_TradeSkillUI.CancelProfessionRespec() end
 
@@ -347,6 +351,10 @@ function C_TradeSkillUI.GetTradeSkillDisplayName(skillLineID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TradeSkillUI.HasFavoriteOrderRecipes)
 ---@return boolean hasFavorites
 function C_TradeSkillUI.HasFavoriteOrderRecipes() end
+
+---@param recipeID number
+---@return boolean hasNoReagentCost
+function C_TradeSkillUI.HasNoReagentCost(recipeID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TradeSkillUI.IsEnchantTargetValid)
 ---@param recipeID number

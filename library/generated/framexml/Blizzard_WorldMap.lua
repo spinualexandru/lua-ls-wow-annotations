@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -96,6 +96,10 @@ function QuestLogOwnerMixin:ShouldBeMinimized() end
 ---@return any
 function QuestLogOwnerMixin:ShouldShowQuestLogPanel() end
 
+---@class WorldMapConstants
+---@field NAVBAR_X_OFFSET integer
+WorldMapConstants = {}
+
 ---@class WorldMapCoordsPanelMixin
 ---@field coordsByTenths any
 ---@field neighbors any
@@ -143,16 +147,35 @@ function WorldMapFloorNavigationFrameMixin:RefreshMenu(mapID) end
 function WorldMapFloorNavigationFrameMixin:ShouldShowTrackingIconOnFloor(encountersOnFloor) end
 
 ---@class WorldMapMixin
+---@field CloseButton any
+---@field GamepadMapDropShadow any
+---@field GamepadMapTrimTexture any
 ---@field NavBar any
 ---@field QuestLog any
 ---@field SidePanelToggle any
+---@field SmartNavigationOnSelect any
+---@field WorldMapTrackingOptionsButton any
+---@field WorldMapTrackingPinButton any
+---@field currentFocus any
+---@field currentNavBarIndex any
 ---@field isMaximized any
 ---@field minimizedHeight any
 ---@field minimizedWidth any
+---@field navBarBindings any
 ---@field needUpdateDisplayState any
 ---@field overlayFrames any
+---@field questDetailCursorBindings any
+---@field questDetailsFooter any
+---@field questLogFooter any
+---@field questLogTooltipBindings any
 ---@field questLogWidth any
+---@field rewardCursorActive any
+---@field worldMapCursorBindings any
+---@field worldMapFooter any
 WorldMapMixin = {}
+
+---@param self any
+function WorldMapMixin:ActivateRewardsCursor() end
 
 ---@param self any
 ---@param templateName any
@@ -172,6 +195,9 @@ function WorldMapMixin:AddOverlayFrames() end
 function WorldMapMixin:AddStandardDataProviders() end
 
 ---@param self any
+function WorldMapMixin:AdjustOverlayFrames() end
+
+---@param self any
 function WorldMapMixin:AttachQuestLog() end
 
 ---@param self any
@@ -181,10 +207,101 @@ function WorldMapMixin:CheckAndHideTutorialHelpInfo() end
 function WorldMapMixin:CheckAndShowTutorialTooltip() end
 
 ---@param self any
+function WorldMapMixin:ClearBindings() end
+
+---@param self any
 function WorldMapMixin:ClearFocusedQuestID() end
 
 ---@param self any
 function WorldMapMixin:ClearHighlightedQuestID() end
+
+---@param self any
+function WorldMapMixin:CloseQuestDetails() end
+
+---@param self any
+function WorldMapMixin:DeactivateRewardsCursor() end
+
+---@param self any
+function WorldMapMixin:FocusDetails() end
+
+---@param self any
+function WorldMapMixin:FocusGamepad() end
+
+---@param self any
+function WorldMapMixin:FocusMap() end
+
+---@param self any
+function WorldMapMixin:FocusQuestLog() end
+
+---@param self any
+function WorldMapMixin:FocusQuestLogFromMap() end
+
+---@param self any
+function WorldMapMixin:FocusQuests() end
+
+---@param self any
+function WorldMapMixin:FocusSearchBox() end
+
+---@param self any
+function WorldMapMixin:FocusSelectedQuest() end
+
+---@param self any
+function WorldMapMixin:GamepadBack() end
+
+---@param self any
+function WorldMapMixin:GamepadMapClick() end
+
+---@param self any
+function WorldMapMixin:GamepadMapUp() end
+
+---@param self any
+---@param x any
+---@param y any
+function WorldMapMixin:GamepadPanSpeed(x, y) end
+
+---@param self any
+function WorldMapMixin:GamepadTryPlaceWaypoint() end
+
+---@param self any
+---@param x any
+---@param y any
+function WorldMapMixin:GamepadZoom(x, y) end
+
+---@param self any
+---@param magnitude any
+---@return number
+function WorldMapMixin:GetZoomVelocityFromMagnitude(magnitude) end
+
+---@param self any
+function WorldMapMixin:HandleMainMenu() end
+
+---@param self any
+function WorldMapMixin:HandleUnfocus() end
+
+---@param self any
+function WorldMapMixin:HideQuests() end
+
+---@param self any
+function WorldMapMixin:HideStateChangeIndicators() end
+
+---@param self any
+function WorldMapMixin:InitializeGamepad() end
+
+---@param self any
+---@return boolean
+function WorldMapMixin:IsCanvasGamepadFocus() end
+
+---@param self any
+---@return any
+function WorldMapMixin:IsCanvasMouseFocus() end
+
+---@param self any
+---@return any
+function WorldMapMixin:IsCurrentAreaDropdownContextValid() end
+
+---@param self any
+---@return boolean
+function WorldMapMixin:IsMapFocused() end
 
 ---@param self any
 ---@return boolean
@@ -195,10 +312,39 @@ function WorldMapMixin:IsMaximized() end
 function WorldMapMixin:IsMinimized() end
 
 ---@param self any
+---@return boolean
+function WorldMapMixin:IsQuestDetailsFocused() end
+
+---@param self any
+---@return boolean
+function WorldMapMixin:IsQuestFocused() end
+
+---@param self any
+---@return boolean
+function WorldMapMixin:IsQuestLogEmpty() end
+
+---@param self any
+---@return boolean
+function WorldMapMixin:IsTrackFocusContextActionValid() end
+
+---@param self any
 function WorldMapMixin:Maximize() end
 
 ---@param self any
 function WorldMapMixin:Minimize() end
+
+---@param self any
+function WorldMapMixin:OnAreaDropdownClosed() end
+
+---@param self any
+---@param inButton any
+function WorldMapMixin:OnButtonSelected(inButton) end
+
+---@param self any
+function WorldMapMixin:OnCanvasScaleChanged() end
+
+---@param self any
+function WorldMapMixin:OnCloseQuestDetails() end
 
 ---@param self any
 ---@param event any
@@ -209,16 +355,56 @@ function WorldMapMixin:OnEvent(event, ...) end
 function WorldMapMixin:OnHide() end
 
 ---@param self any
+function WorldMapMixin:OnHitLeftEdge() end
+
+---@param self any
 function WorldMapMixin:OnLoad() end
 
 ---@param self any
 function WorldMapMixin:OnMapChanged() end
 
 ---@param self any
+function WorldMapMixin:OnOpenQuestDetails() end
+
+---@param self any
 function WorldMapMixin:OnShow() end
 
 ---@param self any
+---@param index any
+function WorldMapMixin:OpenAreaDropdownList(index) end
+
+---@param self any
+function WorldMapMixin:OpenCurrentAreaDropdownList() end
+
+---@param self any
+function WorldMapMixin:OpenNextDropdownList() end
+
+---@param self any
+function WorldMapMixin:OpenPreviousDropdownList() end
+
+---@param self any
+function WorldMapMixin:OpenQuestOptions() end
+
+---@param self any
+function WorldMapMixin:QuestLogHandleBack() end
+
+---@param self any
 function WorldMapMixin:RefreshOverlayFrames() end
+
+---@param self any
+function WorldMapMixin:RegisterForTransitions() end
+
+---@param self any
+function WorldMapMixin:ResetMapFilters() end
+
+---@param self any
+function WorldMapMixin:SelectArea() end
+
+---@param self any
+function WorldMapMixin:SelectFilters() end
+
+---@param self any
+function WorldMapMixin:SelectQuestButton() end
 
 ---@param self any
 ---@param questID any
@@ -238,19 +424,54 @@ function WorldMapMixin:SetOverlayFrameLocation(frame, location) end
 function WorldMapMixin:SetTutorialButtonShown(shown) end
 
 ---@param self any
+function WorldMapMixin:SetupGamepad() end
+
+---@param self any
 function WorldMapMixin:SetupMinimizeMaximizeButton() end
 
 ---@param self any
 function WorldMapMixin:SetupTitle() end
 
 ---@param self any
+---@return boolean
+function WorldMapMixin:ShouldCombineMapAndQuestMenu() end
+
+---@param self any
+function WorldMapMixin:ShowQuests() end
+
+---@param self any
 function WorldMapMixin:SynchronizeDisplayState() end
+
+---@param self any
+function WorldMapMixin:ToggleFullMap() end
+
+---@param self any
+function WorldMapMixin:TrackSelectedQuest() end
+
+---@param self any
+---@return boolean?
+function WorldMapMixin:TryOpenFilter() end
+
+---@param self any
+function WorldMapMixin:UnfocusGamepad() end
+
+---@param self any
+function WorldMapMixin:UninitializeGamepad() end
 
 ---@param self any
 function WorldMapMixin:UpdateMaximizedSize() end
 
 ---@param self any
+function WorldMapMixin:UpdateNavBarGamepadIconAnchors() end
+
+---@param self any
+function WorldMapMixin:UpdateNavBarGamepadIconState() end
+
+---@param self any
 function WorldMapMixin:UpdateSpacerFrameAnchoring() end
+
+---@param self any
+function WorldMapMixin:UpdateStateChangeIndicators() end
 
 ---@class WorldMapNavBarButtonMixin
 WorldMapNavBarButtonMixin = {}
@@ -264,6 +485,10 @@ function WorldMapNavBarButtonMixin:OnClick() end
 
 ---@class WorldMapNavBarMixin
 WorldMapNavBarMixin = {}
+
+---@param self any
+---@return integer
+function WorldMapNavBarMixin:GetTopMostUIMapType() end
 
 ---@param self any
 ---@param mapID any
@@ -331,6 +556,18 @@ WorldMapTrackingOptionsButtonMixin = {}
 
 ---@param self any
 function WorldMapTrackingOptionsButtonMixin:BuildFilterTable() end
+
+---@param self any
+---@param addFilter any
+function WorldMapTrackingOptionsButtonMixin:BuildGameSpecificFilterTable(addFilter) end
+
+---@param self any
+---@return boolean
+function WorldMapTrackingOptionsButtonMixin:CanShowDungeonEntrancesOnMapFilterOption() end
+
+---@param self any
+---@return boolean
+function WorldMapTrackingOptionsButtonMixin:CanShowRefreshAccountCompletedQuestFilterTutorial() end
 
 ---@param self any
 ---@return table
@@ -635,8 +872,14 @@ WorldMap_DebugPortLocPinMixin = nil
 -- XML templates
 
 ---@class WorldMapCoordsPanelTemplate: Frame, WorldMapCoordsPanelMixin, VerticalLayoutFrame
+---@field CrosshairCoords WorldMapCoordsPanelTemplate.CrosshairCoords
 ---@field CursorCoords WorldMapCoordsPanelTemplate.CursorCoords
 ---@field PlayerCoords WorldMapCoordsPanelTemplate.PlayerCoords
+---@field bottomPadding number
+
+---@class WorldMapCoordsPanelTemplate.CrosshairCoords: Frame
+---@field Label FontString
+---@field layoutIndex number
 
 ---@class WorldMapCoordsPanelTemplate.CursorCoords: Frame
 ---@field Label FontString
@@ -649,17 +892,35 @@ WorldMap_DebugPortLocPinMixin = nil
 ---@class WorldMapFloorNavigationFrameTemplate: DropdownButton, WorldMapFloorNavigationFrameMixin, WowStyle1DropdownTemplate
 
 ---@class WorldMapFrameTemplate: Frame, QuestLogOwnerMixin, WorldMapMixin, MapCanvasFrameTemplate
+---@field OverscrollBG WorldMapFrameTemplate.OverscrollBG
 ---@field ScrollContainer MapCanvasFrameScrollContainerTemplate
 ---@field TitleCanvasSpacerFrame Frame
+
+---@class WorldMapFrameTemplate.OverscrollBG: Frame
+---@field BottomLeftVignette Texture
+---@field BottomRightVignette Texture
+---@field Texture Texture
+---@field TopLeftVignette Texture
+---@field TopRightVignette Texture
 
 ---@class WorldMapInvasionOverlayPinTemplate: Frame, WorldMap_EventOverlayPinMixin
 
 ---@class WorldMapNavBarTemplate: Frame, WorldMapNavBarMixin, NavBarTemplate
+---@field GamepadNextAreaIcon WorldMapNavBarTemplate.GamepadNextAreaIcon
+---@field GamepadPreviousAreaIcon WorldMapNavBarTemplate.GamepadPreviousAreaIcon
 ---@field InsetBorderBottom _UI_Frame_InnerBotTile
 ---@field InsetBorderBottomLeft UI_Frame_InnerBotLeftCorner
 ---@field InsetBorderBottomRight UI_Frame_InnerBotRight
 ---@field InsetBorderLeft _UI_Frame_InnerLeftTile
 ---@field InsetBorderRight _UI_Frame_InnerRightTile
+
+---@class WorldMapNavBarTemplate.GamepadNextAreaIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class WorldMapNavBarTemplate.GamepadPreviousAreaIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class WorldMapSidePanelToggleTemplate: Frame, WorldMapSidePanelToggleMixin
 ---@field CloseButton Button
@@ -684,6 +945,10 @@ WorldMap_DebugPortLocPinMixin = nil
 ---@field FilterCounterBanner Texture
 ---@field Icon Texture
 ---@field ResetButton UIResetButtonTemplate
+---@field buttonContext string
+---@field customSmartNavOffsetX number
+---@field mouseDownAtlas string
+---@field mouseUpAtlas string
 
 ---@class WorldMapTrackingOptionsButtonTemplate.FilterCounter: Frame, WorldMapTrackingOptionsFilterCounterMixin
 ---@field Count FontString
@@ -707,9 +972,10 @@ WorldMap_DebugPortLocPinMixin = nil
 
 -- Named frames
 
----@class WorldMapFrame: Frame, WorldMapFrameTemplate
+---@class WorldMapFrame: Frame, FocusFramesInterfaceMixin, WorldMapFrameTemplate
 ---@field BlackoutFrame WorldMapFrame.BlackoutFrame
 ---@field BorderFrame WorldMapFrame.BorderFrame
+---@field FocusFrameParent string
 WorldMapFrame = {}
 
 ---@class WorldMapFrame.BlackoutFrame: Frame

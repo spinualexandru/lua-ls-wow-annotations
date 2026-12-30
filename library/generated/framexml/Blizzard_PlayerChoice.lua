@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -256,6 +256,12 @@ function PlayerChoiceBaseOptionTemplateMixin:OnHide() end
 
 ---@param self any
 function PlayerChoiceBaseOptionTemplateMixin:OnLoad() end
+
+---@param self any
+function PlayerChoiceBaseOptionTemplateMixin:OnOptionEnter() end
+
+---@param self any
+function PlayerChoiceBaseOptionTemplateMixin:OnOptionLeave() end
 
 ---@param self any
 function PlayerChoiceBaseOptionTemplateMixin:OnSelected() end
@@ -660,6 +666,34 @@ function PlayerChoiceRerollButtonMixin:OnShow() end
 ---@param numRerolls any
 function PlayerChoiceRerollButtonMixin:SetNumRerolls(numRerolls) end
 
+---@class PlayerChoiceTaleboundOptionButtonMixin: PlayerChoiceBaseOptionButtonTemplateMixin
+---@field pushed any
+PlayerChoiceTaleboundOptionButtonMixin = {}
+
+---@param self any
+---@param pushed any
+function PlayerChoiceTaleboundOptionButtonMixin:SetPushed(pushed) end
+
+---@class PlayerChoiceTaleboundOptionTemplateMixin
+---@field selectedEffects any
+PlayerChoiceTaleboundOptionTemplateMixin = {}
+
+---@param self any
+---@return table
+function PlayerChoiceTaleboundOptionTemplateMixin:GetTextureKitRegionTable() end
+
+---@param self any
+function PlayerChoiceTaleboundOptionTemplateMixin:OnHide() end
+
+---@param self any
+function PlayerChoiceTaleboundOptionTemplateMixin:OnLoad() end
+
+---@param self any
+function PlayerChoiceTaleboundOptionTemplateMixin:OnShow() end
+
+---@param self any
+function PlayerChoiceTaleboundOptionTemplateMixin:SetupOptionText() end
+
 ---@class PlayerChoiceTimeRemainingMixin
 PlayerChoiceTimeRemainingMixin = {}
 
@@ -728,6 +762,29 @@ PlayerChoiceWidgetContainerMixin = {}
 ---@param self any
 ---@return boolean
 function PlayerChoiceWidgetContainerMixin:IsLayoutFrame() end
+
+---@class TaleboundPlayerChoiceToggleButtonMixin
+TaleboundPlayerChoiceToggleButtonMixin = {}
+
+---@param self any
+---@param ... any
+function TaleboundPlayerChoiceToggleButtonMixin:OnClick(...) end
+
+---@param self any
+function TaleboundPlayerChoiceToggleButtonMixin:OnLoad() end
+
+---@param self any
+function TaleboundPlayerChoiceToggleButtonMixin:OnScribeFrameVisibilityChanged() end
+
+---@param self any
+function TaleboundPlayerChoiceToggleButtonMixin:OnShow() end
+
+---@param self any
+---@return boolean
+function TaleboundPlayerChoiceToggleButtonMixin:ShouldShow() end
+
+---@param self any
+function TaleboundPlayerChoiceToggleButtonMixin:UpdateButtonState() end
 
 ---@class TorghastPlayerChoiceToggleButtonMixin
 ---@field hiddenModeButtonInfo any
@@ -981,9 +1038,54 @@ function ShowPendingPlayerChoiceResponseUI() end
 ---@class PlayerChoiceSmallerOptionButtonFrameTemplate: Frame, PlayerChoiceBaseOptionButtonFrameTemplate
 ---@field buttonTemplate string
 
+---@class PlayerChoiceTaleboundOptionButtonFrameTemplate: Frame, PlayerChoiceBaseOptionButtonFrameTemplate
+---@field buttonTemplate string
+
+---@class PlayerChoiceTaleboundOptionButtonTemplate: Button, PlayerChoiceTaleboundOptionButtonMixin, SharedButtonTemplate
+---@field Text FontString
+---@field defaultWidth number
+---@field layoutIndex number
+
+---@class PlayerChoiceTaleboundOptionTemplate: Frame, PlayerChoiceTaleboundOptionTemplateMixin, PlayerChoicePowerChoiceTemplate
+---@field BackgroundContainer PlayerChoiceTaleboundOptionTemplate.BackgroundContainer
+---@field GlowBG Texture
+---@field Header PlayerChoiceTaleboundOptionTemplate.Header
+---@field Runes1 PlayerChoiceTaleboundOptionTemplate.Runes1
+---@field Runes2 PlayerChoiceTaleboundOptionTemplate.Runes2
+---@field SwirlAndGlowAnimations AnimationGroup
+---@field TypeIcon PlayerChoiceTaleboundOptionTemplate.TypeIcon
+---@field TypeIconCircleMask MaskTexture
+---@field choiceSelectedSound integer
+---@field minOptionHeight number
+---@field PassiveAnimations AnimationGroup[]
+
+---@class PlayerChoiceTaleboundOptionTemplate.BackgroundContainer: Frame
+---@field Background Texture
+---@field BackgroundBorder Texture
+---@field BackgroundGlow Texture
+---@field IconParticles Texture
+---@field ignoreInLayout string
+
+---@class PlayerChoiceTaleboundOptionTemplate.Header: Frame, PlayerChoiceBaseCenteredFrame, ResizeLayoutFrame
+---@field Text FontString
+---@field layoutIndex number
+
+---@class PlayerChoiceTaleboundOptionTemplate.Runes1: Frame
+---@field RuneGlow Texture
+---@field Runes01 MaskTexture
+
+---@class PlayerChoiceTaleboundOptionTemplate.Runes2: Frame
+---@field RuneGlow Texture
+---@field Runes02 MaskTexture
+
+---@class PlayerChoiceTaleboundOptionTemplate.TypeIcon: Texture, PlayerChoiceBaseCenteredFrame
+---@field layoutIndex number
+---@field topPadding number
+
 ---@class PlayerChoiceToggleButtonTemplate: Button, PlayerChoiceToggleButtonMixin
 ---@field FadeIn AnimationGroup
 ---@field Text FontString
+---@field skipTextureKitFormatting boolean
 
 ---@class PlayerChoiceTorghastOptionTemplate: Frame, PlayerChoiceTorghastOptionTemplateMixin, PlayerChoicePowerChoiceTemplate
 ---@field Background Texture
@@ -1077,6 +1179,13 @@ PlayerChoiceFrame = {}
 ---@field BGShadow Texture
 ---@field TimerText FontString
 PlayerChoiceTimeRemaining = {}
+
+---@class TaleboundPlayerChoiceToggleButton: Button, TaleboundPlayerChoiceToggleButtonMixin, PlayerChoiceToggleButtonTemplate, SharedButtonTemplate
+---@field hidePowersSound integer
+---@field showPowersSound integer
+---@field skipTextureKitFormatting boolean
+---@field textureKit string
+TaleboundPlayerChoiceToggleButton = {}
 
 ---@class TorghastPlayerChoiceToggleButton: Button, TorghastPlayerChoiceToggleButtonMixin, PlayerChoiceToggleButtonTemplate
 ---@field RerollButton TorghastPlayerChoiceToggleButton.RerollButton

@@ -325,6 +325,8 @@ function Frame:GetFlattensRenderLayers() end
 ---@return number frameLevel
 function Frame:GetFrameLevel() end
 
+---* **Secret values** — returns secret values when the object's `FrameStrata` aspect is secret.
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Frame_GetFrameStrata)
 ---@return FrameStrata strata
 function Frame:GetFrameStrata() end
@@ -632,7 +634,7 @@ function Frame:SetFlattensRenderLayers(flatten) end
 function Frame:SetFrameLevel(frameLevel) end
 
 ---* **Protected** — insecure code cannot call this on protected frames during combat.
----* Never accepts secret values as arguments.
+---* **Secret values** — passing secret values marks the object's `FrameStrata` aspect as secret.
 ---* Wiki restriction tags: `secureframe`
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Frame_SetFrameStrata)

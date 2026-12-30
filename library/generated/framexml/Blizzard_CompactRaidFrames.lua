@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -128,6 +128,7 @@ function CRFRaidMarkersMixin:SetTab(frame) end
 ---@field frameUpdateList any
 ---@field groupFilterFunc any
 ---@field groupMode any
+---@field pendingSizeRefresh any
 ---@field pvpDisplayPets any
 ---@field showBorder any
 ---@field unitFrameUnusedFunc any
@@ -168,6 +169,13 @@ function CompactRaidFrameContainerMixin:ApplyMultipleToFrames(...) end
 function CompactRaidFrameContainerMixin:ApplyToFrames(updateSpecifier, func, ...) end
 
 ---@param self any
+---@return number
+---@return number
+---@return number
+---@return number
+function CompactRaidFrameContainerMixin:GetBounds() end
+
+---@param self any
 ---@return any
 function CompactRaidFrameContainerMixin:GetGroupMode() end
 
@@ -186,7 +194,13 @@ function CompactRaidFrameContainerMixin:LayoutFrames() end
 function CompactRaidFrameContainerMixin:OnEvent(event, ...) end
 
 ---@param self any
+function CompactRaidFrameContainerMixin:OnHide() end
+
+---@param self any
 function CompactRaidFrameContainerMixin:OnLoad() end
+
+---@param self any
+function CompactRaidFrameContainerMixin:OnShow() end
 
 ---@param self any
 function CompactRaidFrameContainerMixin:OnSizeChanged() end
@@ -194,6 +208,9 @@ function CompactRaidFrameContainerMixin:OnSizeChanged() end
 ---@param self any
 ---@return boolean
 function CompactRaidFrameContainerMixin:ReadyToUpdate() end
+
+---@param self any
+function CompactRaidFrameContainerMixin:RefreshSize() end
 
 ---@param self any
 function CompactRaidFrameContainerMixin:ReleaseAllReservedFrames() end
@@ -449,6 +466,9 @@ function CompactRaidFrameManager_GetSetting(settingName) end
 function CompactRaidFrameManager_GetSettingBeforeLoad(settingName) end
 
 ---@param self any
+function CompactRaidFrameManager_InitializeGamepad(self) end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function CompactRaidFrameManager_OnEvent(self, event, ...) end
@@ -456,9 +476,32 @@ function CompactRaidFrameManager_OnEvent(self, event, ...) end
 ---@param self any
 function CompactRaidFrameManager_OnLoad(self) end
 
+---@param self any
+function CompactRaidFrameManager_RefreshGroundTargetingBinding(self) end
+
+---@param self any
+function CompactRaidFrameManager_RefreshOpenBinding(self) end
+
+function CompactRaidFrameManager_RefreshSmartNavJumps() end
+
+---@param self any
+function CompactRaidFrameManager_RegisterForTransitions(self) end
+
 ---@param settingName any
 ---@param value any
 function CompactRaidFrameManager_SetSetting(settingName, value) end
+
+---@param self any
+function CompactRaidFrameManager_SetupExpandBinding(self) end
+
+---@param self any
+function CompactRaidFrameManager_SetupFrameFooter(self) end
+
+---@param self any
+function CompactRaidFrameManager_SetupGamepad(self) end
+
+---@param self any
+function CompactRaidFrameManager_SetupGroundTargetingBinding(self) end
 
 function CompactRaidFrameManager_Toggle() end
 
@@ -603,13 +646,23 @@ CompactRaidFrameContainerBorderFrameBorderTopLeft = nil
 ---@type Texture
 CompactRaidFrameContainerBorderFrameBorderTopRight = nil
 
----@class CompactRaidFrameManager: Frame
+---@class CompactRaidFrameManager: Frame, FocusFramesInterfaceMixin
 ---@field Background Texture
 ---@field BottomButtons Frame
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field GamepadInputIcon CompactRaidFrameManager.GamepadInputIcon
+---@field LeftJumpHint FrameLeftJumpHintTemplate
+---@field RightJumpHint FrameRightJumpHintTemplate
 ---@field displayFrame CompactRaidFrameManagerDisplayFrame
+---@field layoutType string
 ---@field toggleButtonBack CompactRaidFrameManagerToggleButtonBack
 ---@field toggleButtonForward CompactRaidFrameManagerToggleButtonForward
 CompactRaidFrameManager = {}
+
+---@class CompactRaidFrameManager.GamepadInputIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class CompactRaidFrameManagerDisplayFrame: Frame
 ---@field ModeControlDropdown WowStyle1DropdownTemplate

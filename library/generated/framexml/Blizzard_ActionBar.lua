@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -55,6 +55,7 @@ function ActionBarActionButtonDerivedMixin:ActionBarActionButtonDerivedMixin_OnS
 ---@field UpdateTooltip any
 ---@field action any
 ---@field actionButtonCastType any
+---@field actionCombatIndicationEnabled any
 ---@field bindingAction any
 ---@field eventsRegistered any
 ---@field feedback_action any
@@ -65,6 +66,10 @@ function ActionBarActionButtonDerivedMixin:ActionBarActionButtonDerivedMixin_OnS
 ---@field needsUpdate any
 ---@field stateDirty any
 ActionBarActionButtonMixin = {}
+
+---@param self any
+---@return boolean
+function ActionBarActionButtonMixin:AddOverrideTooltipInfo() end
 
 ---@param self any
 function ActionBarActionButtonMixin:CheckNeedsUpdate() end
@@ -101,13 +106,16 @@ function ActionBarActionButtonMixin:EvaluateTutorials(spellType, id) end
 function ActionBarActionButtonMixin:GetActionButtonInfo() end
 
 ---@param self any
----@param atlas any
 ---@return any
-function ActionBarActionButtonMixin:GetOrCreateTypeOverlay(atlas) end
+function ActionBarActionButtonMixin:GetOrCreateTypeOverlay() end
 
 ---@param self any
 ---@return any
 function ActionBarActionButtonMixin:GetPagedID() end
+
+---@param self any
+---@param down any
+function ActionBarActionButtonMixin:HandleInsufficientResourceFlash(down) end
 
 ---@param self any
 ---@return any ...
@@ -167,7 +175,8 @@ function ActionBarActionButtonMixin:OnUpdate(elapsed) end
 
 ---@param self any
 ---@param actionButtonCastType any
-function ActionBarActionButtonMixin:PlaySpellCastAnim(actionButtonCastType) end
+---@param progressToCurrentElapsed any
+function ActionBarActionButtonMixin:PlaySpellCastAnim(actionButtonCastType, progressToCurrentElapsed) end
 
 ---@param self any
 function ActionBarActionButtonMixin:PlaySpellInterruptedAnim() end
@@ -205,6 +214,11 @@ function ActionBarActionButtonMixin:StopSpellCastAnim(forceStop, actionButtonCas
 function ActionBarActionButtonMixin:StopTargettingReticleAnim() end
 
 ---@param self any
+---@param button any
+---@param down any
+function ActionBarActionButtonMixin:TriggerSecureClick(button, down) end
+
+---@param self any
 ---@param action any
 function ActionBarActionButtonMixin:UnregisterActionBarButtonCheckFrames(action) end
 
@@ -216,8 +230,16 @@ function ActionBarActionButtonMixin:Update() end
 function ActionBarActionButtonMixin:UpdateAction(force) end
 
 ---@param self any
+---@param checksRange any
+---@param inRange any
+function ActionBarActionButtonMixin:UpdateActionCombatRangeIndication(checksRange, inRange) end
+
+---@param self any
 ---@return any
 function ActionBarActionButtonMixin:UpdateAssistedCombatRotationFrame() end
+
+---@param self any
+function ActionBarActionButtonMixin:UpdateCastingAnimation() end
 
 ---@param self any
 function ActionBarActionButtonMixin:UpdateCount() end
@@ -258,7 +280,8 @@ function ActionBarActionButtonMixin:UpdateTypeOverlay() end
 ---@param action any
 ---@param isUsable any
 ---@param notEnoughMana any
-function ActionBarActionButtonMixin:UpdateUsable(action, isUsable, notEnoughMana) end
+---@param isLevelLinkLocked any
+function ActionBarActionButtonMixin:UpdateUsable(action, isUsable, notEnoughMana, isLevelLinkLocked) end
 
 ---@class ActionBarActionEventsFrameMixin
 ---@field frames any
@@ -284,6 +307,13 @@ function ActionBarActionEventsFrameMixin:RegisterFrame(frame) end
 ---@param self any
 ---@param frame any
 function ActionBarActionEventsFrameMixin:UnregisterFrame(frame) end
+
+---@class ActionBarButtonActionCombatRangeCheckFrameMixin: ActionBarButtonRangeCheckBaseMixin
+---@field enableActionRangeCheckCB any
+ActionBarButtonActionCombatRangeCheckFrameMixin = {}
+
+---@param self any
+function ActionBarButtonActionCombatRangeCheckFrameMixin:OnLoad() end
 
 ---@class ActionBarButtonAssistedCombatRotationFrameMixin
 ---@field updateTimeLeft any
@@ -356,27 +386,34 @@ function ActionBarButtonMixin:ActionBarButtonMixin_OnLeave() end
 ---@param self any
 function ActionBarButtonMixin:ActionBarButtonMixin_OnLoad() end
 
----@class ActionBarButtonRangeCheckFrameMixin
+---@class ActionBarButtonRangeCheckBaseMixin
 ---@field actions any
-ActionBarButtonRangeCheckFrameMixin = {}
+ActionBarButtonRangeCheckBaseMixin = {}
 
 ---@param self any
 ---@param event any
 ---@param ... any
-function ActionBarButtonRangeCheckFrameMixin:OnEvent(event, ...) end
+function ActionBarButtonRangeCheckBaseMixin:OnEvent(event, ...) end
+
+---@param self any
+function ActionBarButtonRangeCheckBaseMixin:OnLoad() end
+
+---@param self any
+---@param action any
+---@param frame any
+function ActionBarButtonRangeCheckBaseMixin:RegisterFrame(action, frame) end
+
+---@param self any
+---@param action any
+---@param frame any
+function ActionBarButtonRangeCheckBaseMixin:UnregisterFrame(action, frame) end
+
+---@class ActionBarButtonRangeCheckFrameMixin: ActionBarButtonRangeCheckBaseMixin
+---@field enableActionRangeCheckCB any
+ActionBarButtonRangeCheckFrameMixin = {}
 
 ---@param self any
 function ActionBarButtonRangeCheckFrameMixin:OnLoad() end
-
----@param self any
----@param action any
----@param frame any
-function ActionBarButtonRangeCheckFrameMixin:RegisterFrame(action, frame) end
-
----@param self any
----@param action any
----@param frame any
-function ActionBarButtonRangeCheckFrameMixin:UnregisterFrame(action, frame) end
 
 ---@class ActionBarButtonUpdateFrameMixin
 ---@field frames any
@@ -497,11 +534,20 @@ ActionButtonCastingAnimFrameMixin = {}
 function ActionButtonCastingAnimFrameMixin:FinishAnimAndPlayBurst() end
 
 ---@param self any
+---@return number
+function ActionButtonCastingAnimFrameMixin:GetCooldownFrameAlpha() end
+
+---@param self any
 function ActionButtonCastingAnimFrameMixin:OnHide() end
 
 ---@param self any
 ---@param actionButtonCastType any
-function ActionButtonCastingAnimFrameMixin:Setup(actionButtonCastType) end
+---@param progressToCurrentElapsed any
+function ActionButtonCastingAnimFrameMixin:Setup(actionButtonCastType, progressToCurrentElapsed) end
+
+---@param self any
+---@param isChannelCast any
+function ActionButtonCastingAnimFrameMixin:SetupAnimAtlases(isChannelCast) end
 
 ---@class ActionButtonCastingAnimationFillMixin
 ActionButtonCastingAnimationFillMixin = {}
@@ -600,39 +646,53 @@ function ActionButtonUtil.AddPlayerActionBarsContainingSlots(slots, bars, exclud
 ---@return integer
 function ActionButtonUtil.GetActionBarStatusForFlyout(flyoutActionID) end
 
+---@param flyoutActionID any
+---@return integer
+function ActionButtonUtil.GetActionBarStatusForFlyoutFromGamepadBars(flyoutActionID) end
+
 ---@param petActionID any
 ---@return integer
 function ActionButtonUtil.GetActionBarStatusForPetAction(petActionID) end
 
+---@param petActionID any
+---@return integer
+function ActionButtonUtil.GetActionBarStatusForPetActionFromGamepadBars(petActionID) end
+
 ---@param spellID any
 ---@param excludeNonPlayerBars any
 ---@param excludeSpecialPlayerBars any
----@return integer
+---@return any
 function ActionButtonUtil.GetActionBarStatusForSpell(spellID, excludeNonPlayerBars, excludeSpecialPlayerBars) end
+
+---@param spellID any
+---@param excludeSpecialPlayerBars any
+---@param gamepadButtonsWithSpell any
+---@return integer
+function ActionButtonUtil.GetActionBarStatusForSpellFromGamepadBars(spellID, excludeSpecialPlayerBars, gamepadButtonsWithSpell) end
 
 ---@param barsWithAction any
 ---@return integer
-function ActionButtonUtil.GetActionBarStatusFromBars(barsWithAction) end
-
----@param actionID any
----@return any
-function ActionButtonUtil.GetActionBarsForFlyout(actionID) end
-
----@param actionID any
----@return any
-function ActionButtonUtil.GetActionBarsForPetAction(actionID) end
-
----@param spellID any
----@param excludeNonPlayerBars any
----@param excludeSpecialPlayerBars any
----@return any
-function ActionButtonUtil.GetActionBarsForSpell(spellID, excludeNonPlayerBars, excludeSpecialPlayerBars) end
+function ActionButtonUtil.GetActionBarStatusFromMkbBars(barsWithAction) end
 
 ---@param spellID any
 ---@param excludeNonPlayerBars any
 ---@param excludeSpecialPlayerBars any
 ---@return any
 function ActionButtonUtil.GetActionButtonBySpellID(spellID, excludeNonPlayerBars, excludeSpecialPlayerBars) end
+
+---@param actionID any
+---@return any
+function ActionButtonUtil.GetMkbActionBarsForFlyout(actionID) end
+
+---@param actionID any
+---@return any
+function ActionButtonUtil.GetMkbActionBarsForPetAction(actionID) end
+
+---@param spellID any
+---@param excludeNonPlayerBars any
+---@param excludeSpecialPlayerBars any
+---@return any
+function ActionButtonUtil.GetMkbActionBarsForSpell(spellID, excludeNonPlayerBars, excludeSpecialPlayerBars) end
 
 ---@param slot any
 ---@return number
@@ -642,11 +702,20 @@ function ActionButtonUtil.HideAllActionButtonGrids() end
 
 function ActionButtonUtil.HideAllQuickKeybindButtonHighlights() end
 
+---@return boolean
+function ActionButtonUtil.IsExtraActionButtonDisabled() end
+
 ---@param spellID any
 ---@param excludeNonPlayerBars any
 ---@param excludeSpecialPlayerBars any
 ---@return boolean
-function ActionButtonUtil.IsSpellOnAnyActiveActionBar(spellID, excludeNonPlayerBars, excludeSpecialPlayerBars) end
+function ActionButtonUtil.IsSpellOnAnyActiveMkbActionBar(spellID, excludeNonPlayerBars, excludeSpecialPlayerBars) end
+
+---@param status any
+---@param spellID any
+---@param barsWithSpell any
+---@return any
+function ActionButtonUtil.OverrideStatusForUnplacedSpell(status, spellID, barsWithSpell) end
 
 ---@param show any
 function ActionButtonUtil.SetAllQuickKeybindButtonHighlights(show) end
@@ -673,58 +742,6 @@ ActionButtonUtil.ActionBarActionStatus = {}
 ---@field TempShapeshiftBar integer
 ---@field VehicleBar integer
 ActionButtonUtil.ActionBarType = {}
-
----@class ArtifactBarMixin
----@field numPointsAvailableToSpend any
----@field totalXP any
----@field xp any
----@field xpForNextPoint any
-ArtifactBarMixin = {}
-
----@param self any
-function ArtifactBarMixin:AnimatedValueChangedCallback() end
-
----@param self any
----@return any
-function ArtifactBarMixin:IsArtifactMaxed() end
-
----@param self any
-function ArtifactBarMixin:OnEnter() end
-
----@param self any
----@param event any
----@param ... any
-function ArtifactBarMixin:OnEvent(event, ...) end
-
----@param self any
-function ArtifactBarMixin:OnLeave() end
-
----@param self any
-function ArtifactBarMixin:OnLoad() end
-
----@param self any
-function ArtifactBarMixin:OnShow() end
-
----@param self any
-function ArtifactBarMixin:Update() end
-
----@param self any
-function ArtifactBarMixin:UpdateOverlayFrameText() end
-
----@param self any
-function ArtifactBarMixin:UpdateTick() end
-
----@class ArtifactTickMixin
-ArtifactTickMixin = {}
-
----@param self any
-function ArtifactTickMixin:OnEnter() end
-
----@param self any
-function ArtifactTickMixin:OnLeave() end
-
----@param self any
-function ArtifactTickMixin:UpdateTick() end
 
 ---@class AssistedCombatManager
 ---@field actionSpellID any
@@ -824,54 +841,6 @@ function AssistedCombatManager:UpdateAssistedHighlightCandidateActionButtonsList
 ---@param wasActive any
 function AssistedCombatManager:UpdateAssistedHighlightState(wasActive) end
 
----@class AzeriteBarMixin
----@field itemDataLoadedCancelFunc any
----@field level any
----@field xpToNextLevel any
-AzeriteBarMixin = {}
-
----@param self any
-function AzeriteBarMixin:AnimatedValueChangedCallback() end
-
----@param self any
-function AzeriteBarMixin:CancelItemLoadCallback() end
-
----@param self any
----@return any ...
-function AzeriteBarMixin:GetLevel() end
-
----@param self any
-function AzeriteBarMixin:OnEnter() end
-
----@param self any
----@param event any
----@param ... any
-function AzeriteBarMixin:OnEvent(event, ...) end
-
----@param self any
-function AzeriteBarMixin:OnHide() end
-
----@param self any
-function AzeriteBarMixin:OnLeave() end
-
----@param self any
-function AzeriteBarMixin:OnLoad() end
-
----@param self any
-function AzeriteBarMixin:OnShow() end
-
----@param self any
-function AzeriteBarMixin:SetupPointsTooltip() end
-
----@param self any
-function AzeriteBarMixin:Update() end
-
----@param self any
-function AzeriteBarMixin:UpdateOverlayFrameText() end
-
----@param self any
-function AzeriteBarMixin:UpdatePointsTooltip() end
-
 ---@class BaseActionButtonInfoMixin
 BaseActionButtonInfoMixin = {}
 
@@ -919,6 +888,10 @@ function BaseActionButtonMixin:UpdateButtonArt() end
 ---@param isButtonDownOverride any
 function BaseActionButtonMixin:UpdateFlyout(isButtonDownOverride) end
 
+---@param self any
+---@param actionType any
+function BaseActionButtonMixin:UpdateFlyoutPopup(actionType) end
+
 ---@class EditModeActionBarMixin
 ---@field Hide any
 ---@field HideBase any
@@ -964,153 +937,11 @@ function EditModeActionBarMixin:ShowOverride() end
 ---@param self any
 function EditModeActionBarMixin:UpdateVisibility() end
 
----@class EditModeStatusTrackingBarContainerMixin
-EditModeStatusTrackingBarContainerMixin = {}
-
----@param self any
-function EditModeStatusTrackingBarContainerMixin:OnLoad() end
-
----@class ExhaustionTickMixin
-ExhaustionTickMixin = {}
-
----@param self any
-function ExhaustionTickMixin:ExhaustionToolTipText() end
-
----@param self any
----@param event any
----@param ... any
-function ExhaustionTickMixin:OnEvent(event, ...) end
-
----@param self any
-function ExhaustionTickMixin:OnLoad() end
-
----@param self any
-function ExhaustionTickMixin:UpdateExhaustionColor() end
-
----@param self any
-function ExhaustionTickMixin:UpdateTickPosition() end
-
----@class ExpBarMixin
----@field currXP any
----@field maxBar any
-ExpBarMixin = {}
-
----@param self any
----@return any
----@return any
----@return any
----@return any
-function ExpBarMixin:GetLevelData() end
-
----@param self any
----@return number
-function ExpBarMixin:GetMaxLevel() end
-
----@param self any
----@return boolean
-function ExpBarMixin:IsCapped() end
-
----@param self any
-function ExpBarMixin:OnEnter() end
-
----@param self any
----@param event any
----@param ... any
-function ExpBarMixin:OnEvent(event, ...) end
-
----@param self any
-function ExpBarMixin:OnLeave() end
-
----@param self any
-function ExpBarMixin:OnLoad() end
-
----@param self any
-function ExpBarMixin:OnShow() end
-
----@param self any
-function ExpBarMixin:OnValueChanged() end
-
----@param self any
-function ExpBarMixin:Update() end
-
----@param self any
-function ExpBarMixin:UpdateCurrentText() end
-
----@param self any
----@param isRested any
-function ExpBarMixin:UpdateStatusBarTextures(isRested) end
-
----@param self any
-function ExpBarMixin:UpdateTick() end
-
 ---@class ExtraActionButtonMixin
 ExtraActionButtonMixin = {}
 
 ---@param self any
 function ExtraActionButtonMixin:ExtraActionButton_OnLoad() end
-
----@class HonorBarMixin
-HonorBarMixin = {}
-
----@param self any
-function HonorBarMixin:OnEnter() end
-
----@param self any
----@param event any
----@param ... any
-function HonorBarMixin:OnEvent(event, ...) end
-
----@param self any
-function HonorBarMixin:OnLeave() end
-
----@param self any
-function HonorBarMixin:OnLoad() end
-
----@param self any
-function HonorBarMixin:OnShow() end
-
----@param self any
-function HonorBarMixin:Update() end
-
----@param self any
-function HonorBarMixin:UpdateOverlayFrameText() end
-
----@param self any
-function HonorBarMixin:UpdateTick() end
-
----@class HouseFavorBarMixin
----@field houseLevelFavor any
----@field trackedHouseGUID any
-HouseFavorBarMixin = {}
-
----@param self any
-function HouseFavorBarMixin:AnimatedValueChangedCallback() end
-
----@param self any
-function HouseFavorBarMixin:OnEnter() end
-
----@param self any
----@param event any
----@param ... any
-function HouseFavorBarMixin:OnEvent(event, ...) end
-
----@param self any
-function HouseFavorBarMixin:OnHide() end
-
----@param self any
-function HouseFavorBarMixin:OnLeave() end
-
----@param self any
-function HouseFavorBarMixin:OnLoad() end
-
----@param self any
-function HouseFavorBarMixin:OnShow() end
-
----@param self any
-function HouseFavorBarMixin:Update() end
-
----@param self any
-function HouseFavorBarMixin:UpdateOverlayFrameText() end
 
 ---@class MainActionBarDownButtonMixin
 MainActionBarDownButtonMixin = {}
@@ -1240,6 +1071,10 @@ PetActionBarMixin = {}
 function PetActionBarMixin:ClearPetActionHighlightMarks() end
 
 ---@param self any
+---@param externalVisibility any
+function PetActionBarMixin:GamepadModeVisibilityHandler(externalVisibility) end
+
+---@param self any
 function PetActionBarMixin:LockPetActionBar() end
 
 ---@param self any
@@ -1290,6 +1125,10 @@ function PetActionBarMixin:UpdatePetActionHighlightMarks(petAction) end
 ---@field UpdateTooltip any
 ---@field flashing any
 ---@field flashtime any
+---@field isToken any
+---@field spellDataLoadedCancelFunc any
+---@field tooltipName any
+---@field tooltipSubtext any
 PetActionButtonMixin = {}
 
 ---@param self any
@@ -1345,6 +1184,9 @@ function PetActionButtonMixin:StartFlash() end
 ---@param self any
 function PetActionButtonMixin:StopFlash() end
 
+---@param self any
+function PetActionButtonMixin:UpdateButtonState() end
+
 ---@class PossessActionBarMixin
 PossessActionBarMixin = {}
 
@@ -1388,46 +1230,6 @@ function PossessButtonMixin:OnLeave() end
 ---@param self any
 function PossessButtonMixin:OnLoad() end
 
----@class ReputationStatusBarMixin
----@field factionID any
----@field friendshipID any
----@field max any
----@field name any
----@field value any
-ReputationStatusBarMixin = {}
-
----@param self any
----@return any
-function ReputationStatusBarMixin:GetMaxLevel() end
-
----@param self any
-function ReputationStatusBarMixin:OnEnter() end
-
----@param self any
----@param event any
----@param ... any
-function ReputationStatusBarMixin:OnEvent(event, ...) end
-
----@param self any
-function ReputationStatusBarMixin:OnLeave() end
-
----@param self any
-function ReputationStatusBarMixin:OnLoad() end
-
----@param self any
-function ReputationStatusBarMixin:OnShow() end
-
----@param self any
-function ReputationStatusBarMixin:Update() end
-
----@param self any
----@param reactionLevel any
----@param overrideUseBlueBar any
-function ReputationStatusBarMixin:UpdateBarTextures(reactionLevel, overrideUseBlueBar) end
-
----@param self any
-function ReputationStatusBarMixin:UpdateCurrentText() end
-
 ---@class SmallActionButtonMixin
 SmallActionButtonMixin = {}
 
@@ -1441,18 +1243,33 @@ function SmallActionButtonMixin:SmallActionButtonMixin_OnLoad() end
 function SmallActionButtonMixin:UpdateButtonArt() end
 
 ---@class SpellFlyoutMixin
+---@field buttonPool any
+---@field buttons any
+---@field didCallIntoFrameControlsManager any
 ---@field eventsRegistered any
+---@field frameFooter any
 ---@field glyphActivating any
 ---@field isActionBar any
+---@field numSlots any
 SpellFlyoutMixin = {}
+
+---@param self any
+function SpellFlyoutMixin:BindToGamepadActionBar() end
 
 ---@param self any
 function SpellFlyoutMixin:CloseIfWorldMapMaximized() end
 
 ---@param self any
+function SpellFlyoutMixin:FocusGamepad() end
+
+---@param self any
 ---@param spellID any
 ---@return any
 function SpellFlyoutMixin:GetFlyoutButtonForSpell(spellID) end
+
+---@param self any
+---@return boolean
+function SpellFlyoutMixin:IsButtonContextValid() end
 
 ---@param self any
 ---@param event any
@@ -1469,6 +1286,17 @@ function SpellFlyoutMixin:OnLoad() end
 function SpellFlyoutMixin:OnShow() end
 
 ---@param self any
+function SpellFlyoutMixin:SetUpGamepad() end
+
+---@param self any
+---@param isActionBar any
+---@return boolean
+function SpellFlyoutMixin:ShowAllRanks(isActionBar) end
+
+---@param self any
+function SpellFlyoutMixin:SmartNavigationCloseHandler() end
+
+---@param self any
 ---@param flyoutButton any
 ---@param flyoutID any
 ---@param isActionBar any
@@ -1476,6 +1304,13 @@ function SpellFlyoutMixin:OnShow() end
 ---@param showFullTooltip any
 ---@param reason any
 function SpellFlyoutMixin:Toggle(flyoutButton, flyoutID, isActionBar, specID, showFullTooltip, reason) end
+
+---@param self any
+function SpellFlyoutMixin:UnfocusGamepad() end
+
+---@param self any
+---@param flyoutButton any
+function SpellFlyoutMixin:UpdateLayout(flyoutButton) end
 
 ---@class SpellFlyoutOpenReason
 ---@field GlyphActivated integer
@@ -1593,209 +1428,6 @@ function StanceButtonMixin:StanceButtonMixin_OnLeave() end
 ---@param self any
 function StanceButtonMixin:StanceButtonMixin_OnLoad() end
 
----@class StatusTrackingBarContainerAnimationMixin
-StatusTrackingBarContainerAnimationMixin = {}
-
----@param self any
-function StatusTrackingBarContainerAnimationMixin:OnFinished() end
-
----@class StatusTrackingBarContainerFadeOutAnimationMixin: StatusTrackingBarContainerAnimationMixin
-StatusTrackingBarContainerFadeOutAnimationMixin = {}
-
----@param self any
-function StatusTrackingBarContainerFadeOutAnimationMixin:OnFinished() end
-
----@class StatusTrackingBarContainerMixin
----@field animationFinishedCallbacks any
----@field bars any
----@field pendingBarToShowIndex any
----@field shownBarIndex any
-StatusTrackingBarContainerMixin = {}
-
----@param self any
-function StatusTrackingBarContainerMixin:ApplyPendingBarToShow() end
-
----@param self any
-function StatusTrackingBarContainerMixin:CheckIfStillAnimating() end
-
----@param self any
-function StatusTrackingBarContainerMixin:FadeIn() end
-
----@param self any
-function StatusTrackingBarContainerMixin:FadeOut() end
-
----@param self any
----@return any
-function StatusTrackingBarContainerMixin:GetShownBar() end
-
----@param self any
-function StatusTrackingBarContainerMixin:HideText() end
-
----@param self any
-function StatusTrackingBarContainerMixin:InitializeBars() end
-
----@param self any
----@return any
-function StatusTrackingBarContainerMixin:IsAnimating() end
-
----@param self any
----@return any
-function StatusTrackingBarContainerMixin:IsShownBarAnimating() end
-
----@param self any
----@param Animation any
-function StatusTrackingBarContainerMixin:SetBarAnimation(Animation) end
-
----@param self any
----@param barIndex any
-function StatusTrackingBarContainerMixin:SetShownBar(barIndex) end
-
----@param self any
-function StatusTrackingBarContainerMixin:ShowText() end
-
----@param self any
-function StatusTrackingBarContainerMixin:StatusTrackingBarContainer_OnLoad() end
-
----@param self any
----@param subscribingFrame any
----@param onFinishedCallback any
-function StatusTrackingBarContainerMixin:SubscribeToOnFinishedAnimating(subscribingFrame, onFinishedCallback) end
-
----@param self any
-function StatusTrackingBarContainerMixin:SubscribeToShownBarOnFinishedAnimating() end
-
----@param self any
----@param subscribingFrame any
-function StatusTrackingBarContainerMixin:UnsubscribeFromOnFinishedAnimating(subscribingFrame) end
-
----@param self any
-function StatusTrackingBarContainerMixin:UpdateBarTextVisibility() end
-
----@param self any
-function StatusTrackingBarContainerMixin:UpdateBarTick() end
-
----@param self any
-function StatusTrackingBarContainerMixin:UpdateShownBarAll() end
-
----@param self any
-function StatusTrackingBarContainerMixin:UpdateShownState() end
-
----@class StatusTrackingBarInfo
----@field BarPriorities table<integer, integer>
-StatusTrackingBarInfo = {}
-
----@class StatusTrackingBarInfo.BarsEnum
----@field Artifact integer
----@field Azerite integer
----@field Experience integer
----@field Honor integer
----@field HouseFavor integer
----@field None integer
----@field Reputation integer
-StatusTrackingBarInfo.BarsEnum = {}
-
----@class StatusTrackingBarMixin
----@field textLocked any
-StatusTrackingBarMixin = {}
-
----@param self any
-function StatusTrackingBarMixin:HideText() end
-
----@param self any
----@param barText any
-function StatusTrackingBarMixin:SetBarText(barText) end
-
----@param self any
----@param currentValue any
----@param minBar any
----@param maxBar any
----@param level any
----@param maxLevel any
-function StatusTrackingBarMixin:SetBarValues(currentValue, minBar, maxBar, level, maxLevel) end
-
----@param self any
----@param locked any
-function StatusTrackingBarMixin:SetTextLocked(locked) end
-
----@param self any
----@return any
-function StatusTrackingBarMixin:ShouldBarTextBeDisplayed() end
-
----@param self any
-function StatusTrackingBarMixin:ShowText() end
-
----@param self any
-function StatusTrackingBarMixin:Update() end
-
----@param self any
-function StatusTrackingBarMixin:UpdateAll() end
-
----@param self any
-function StatusTrackingBarMixin:UpdateTextVisibility() end
-
----@param self any
-function StatusTrackingBarMixin:UpdateTick() end
-
----@class StatusTrackingManagerMixin
----@field shownBarIndices any
----@field textLocked any
-StatusTrackingManagerMixin = {}
-
----@param self any
----@param barIndex any
----@return any ...
-function StatusTrackingManagerMixin:CanShowBar(barIndex) end
-
----@param self any
----@param barIndex any
----@return any
-function StatusTrackingManagerMixin:GetBarPriority(barIndex) end
-
----@param self any
----@return number
-function StatusTrackingManagerMixin:GetNumBarsInDefaultPosition() end
-
----@param self any
-function StatusTrackingManagerMixin:HideVisibleBarText() end
-
----@param self any
----@return any
-function StatusTrackingManagerMixin:IsTextLocked() end
-
----@param self any
----@param event any
----@param ... any
-function StatusTrackingManagerMixin:OnEvent(event, ...) end
-
----@param self any
-function StatusTrackingManagerMixin:OnLoad() end
-
----@param self any
-function StatusTrackingManagerMixin:RegisterEvents() end
-
----@param self any
----@param Animation any
-function StatusTrackingManagerMixin:SetBarAnimation(Animation) end
-
----@param self any
----@param isLocked any
-function StatusTrackingManagerMixin:SetTextLocked(isLocked) end
-
----@param self any
-function StatusTrackingManagerMixin:ShowVisibleBarText() end
-
----@param self any
-function StatusTrackingManagerMixin:UpdateBarTextVisibility() end
-
----@param self any
-function StatusTrackingManagerMixin:UpdateBarTicks() end
-
----@param self any
-function StatusTrackingManagerMixin:UpdateBarVisuals() end
-
----@param self any
-function StatusTrackingManagerMixin:UpdateBarsShown() end
-
 -- Global functions
 
 function ActionBar_PageDown() end
@@ -1826,14 +1458,6 @@ function ActionButton_UpdateCooldownNumberHidden(actionButton) end
 ---@param checksRange any
 ---@param inRange any
 function ActionButton_UpdateRangeIndicator(self, checksRange, inRange) end
-
----@param pointsSpent any
----@param artifactXP any
----@param artifactTier any
----@return number
----@return any
----@return any
-function ArtifactBarGetNumArtifactTraitsPurchasableFromXP(pointsSpent, artifactXP, artifactTier) end
 
 ---@param normalCooldown any
 ---@param chargeCooldown any
@@ -1875,6 +1499,12 @@ function GetOnBarHighlightMark(action) end
 
 ---@return any ...
 function IsNormalActionBarState() end
+
+function MainActionBar_InitializeGamepad() end
+
+function MainActionBar_InitializeMKB() end
+
+function MainActionBar_UnInitializeMKB() end
 
 ---@param action any
 function MarkNewActionHighlight(action) end
@@ -2103,9 +1733,12 @@ VIEWABLE_ACTION_BAR_PAGES = {}
 ---@class ActionButtonInterruptTemplate.Base.AnimIn: AnimationGroup, ActionButtonInterruptAnimInMixin
 
 ---@class ActionButtonInterruptTemplate.Highlight: Frame
----@field AnimIn AnimationGroup
+---@field AnimIn ActionButtonInterruptTemplate.Highlight.AnimIn
 ---@field HighlightTexture Texture
 ---@field Mask MaskTexture
+
+---@class ActionButtonInterruptTemplate.Highlight.AnimIn: AnimationGroup
+---@field Translation Translation
 
 ---@class ActionButtonSpellAlertTemplate: Frame, ActionButtonSpellAlertMixin
 ---@field ProcAltGlow Texture
@@ -2136,6 +1769,7 @@ VIEWABLE_ACTION_BAR_PAGES = {}
 ---@field Flash Texture
 ---@field HighlightTexture Texture
 ---@field IconMask MaskTexture
+---@field InsufficientResourceFlash Texture
 ---@field LevelLinkLockIcon Texture
 ---@field Name FontString
 ---@field NewActionTexture Texture
@@ -2171,30 +1805,7 @@ VIEWABLE_ACTION_BAR_PAGES = {}
 ---@class ActionButtonTextureOverlayTemplate: Frame
 ---@field Texture Texture
 
----@class ArtifactStatusBarTemplate: Frame, ArtifactBarMixin, StatusTrackingBarTemplate
----@field Tick ArtifactStatusBarTemplate.Tick
----@field fadeOutEntireBarAtMaxLevel boolean
-
----@class ArtifactStatusBarTemplate.Tick: Button, ArtifactTickMixin
----@field Highlight Texture
----@field Normal Texture
-
----@class AzeriteBarTemplate: Frame, AzeriteBarMixin, StatusTrackingBarTemplate
----@field fadeOutEntireBarAtMaxLevel boolean
-
 ---@class EditModeActionBarTemplate: Frame, EditModeActionBarMixin, ActionBarTemplate, EditModeActionBarSystemTemplate
-
----@class ExpStatusBarTemplate: Frame, ExpBarMixin, StatusTrackingBarTemplate
----@field ExhaustionLevelFillBar Texture
----@field ExhaustionTick ExpStatusBarTemplate.ExhaustionTick
----@field fadeOutEntireBarAtMaxLevel boolean
----@field isExpBar boolean
-
----@class ExpStatusBarTemplate.ExhaustionTick: Button, ExhaustionTickMixin
----@field Highlight Texture
----@field Normal Texture
----@field hideAtBarEdge boolean
----@field yOffset number
 
 ---@class ExtraActionButtonTemplate: CheckButton, ExtraActionButtonMixin, ActionBarButtonCodeTemplate, PingableActionButtonTemplate
 ---@field Count FontString
@@ -2211,17 +1822,24 @@ VIEWABLE_ACTION_BAR_PAGES = {}
 ---@field lossOfControlCooldown CooldownFrameTemplate
 ---@field style Texture
 
----@class HonorStatusBarTemplate: Frame, HonorBarMixin, StatusTrackingBarTemplate
-
 ---@class HorizontalDividerTemplate: Frame, NineSliceCodeTemplate
 ---@field ignoreInLayout boolean
 ---@field layoutTextureKit string
 ---@field layoutType string
 
----@class HouseFavorBarTemplate: Frame, HouseFavorBarMixin, StatusTrackingBarTemplate
-
 ---@class MainBarActionBarButtonTemplate: CheckButton, ActionBarButtonTemplate
 ---@field showButtonArt boolean
+
+---@class MainMenuBarEndCaps: Frame
+---@field LeftEndCap MainMenuBarEndCaps.LeftEndCap
+---@field RightEndCap MainMenuBarEndCaps.RightEndCap
+---@field ignoreInLayout boolean
+
+---@class MainMenuBarEndCaps.LeftEndCap: Frame
+---@field Texture Texture
+
+---@class MainMenuBarEndCaps.RightEndCap: Frame
+---@field Texture Texture
 
 ---@class MultiBar1ButtonTemplate: CheckButton, ActionBarButtonTemplate
 ---@field buttonType string
@@ -2250,46 +1868,22 @@ VIEWABLE_ACTION_BAR_PAGES = {}
 
 ---@class PossessButtonTemplate: CheckButton, PossessButtonMixin, SecureFrameTemplate, SmallActionButtonTemplate
 
----@class ReputationStatusBarTemplate: Frame, ReputationStatusBarMixin, StatusTrackingBarTemplate
-
 ---@class SmallActionButtonTemplate: CheckButton, SmallActionButtonMixin, ActionButtonTemplate
 ---@field hotkeyX number
 ---@field hotkeyY number
 
----@class SpellFlyoutPopupButtonTemplate: CheckButton, SpellFlyoutPopupButtonMixin, SmallActionButtonTemplate, FlyoutPopupButtonTemplate, SecureFrameTemplate
+---@class SpellFlyoutPopupButtonBaseTemplate: CheckButton
 ---@field AbilityHighlight Texture
 ---@field AbilityHighlightAnim AnimationGroup
 ---@field GlyphActivate Texture
 ---@field GlyphActivateAnim AnimationGroup
 ---@field GlyphIcon Texture
 ---@field GlyphTranslation Texture
+---@field buttonContext string
+
+---@class SpellFlyoutPopupButtonTemplate: CheckButton, SpellFlyoutPopupButtonMixin, SmallActionButtonTemplate, FlyoutPopupButtonTemplate, SecureFrameTemplate, SpellFlyoutPopupButtonBaseTemplate
 
 ---@class StanceButtonTemplate: CheckButton, StanceButtonMixin, QuickKeybindButtonTemplate, SecureFrameTemplate, SmallActionButtonTemplate
-
----@class StatusTrackingBarContainerTemplate: Frame, StatusTrackingBarContainerMixin
----@field BarFrameTexture Texture
----@field FadeInAnimation StatusTrackingBarContainerTemplate.FadeInAnimation
----@field FadeOutAnimation StatusTrackingBarContainerTemplate.FadeOutAnimation
----@field MaxLevelFadeOutAnimation StatusTrackingBarContainerTemplate.MaxLevelFadeOutAnimation
-
----@class StatusTrackingBarContainerTemplate.FadeInAnimation: AnimationGroup, StatusTrackingBarContainerAnimationMixin
-
----@class StatusTrackingBarContainerTemplate.FadeOutAnimation: AnimationGroup, StatusTrackingBarContainerFadeOutAnimationMixin
-
----@class StatusTrackingBarContainerTemplate.MaxLevelFadeOutAnimation: AnimationGroup, StatusTrackingBarContainerFadeOutAnimationMixin
-
----@class StatusTrackingBarTemplate: Frame, StatusTrackingBarMixin
----@field OverlayFrame StatusTrackingBarTemplate.OverlayFrame
----@field StatusBar StatusTrackingBarTemplate.StatusBar
-
----@class StatusTrackingBarTemplate.OverlayFrame: Frame
----@field Text FontString
-
----@class StatusTrackingBarTemplate.StatusBar: StatusBar, TextStatusBarMixin, GradualAnimatedStatusBarTemplate
----@field Background Texture
----@field Overlay Texture
----@field Underlay Texture
----@field supportsAnimation boolean
 
 ---@class VerticalDividerTemplate: Frame, NineSliceCodeTemplate
 ---@field ignoreInLayout boolean
@@ -2300,6 +1894,9 @@ VIEWABLE_ACTION_BAR_PAGES = {}
 
 ---@class ActionBarActionEventsFrame: Frame, ActionBarActionEventsFrameMixin
 ActionBarActionEventsFrame = {}
+
+---@class ActionBarButtonActionCombatRangeCheckFrame: Frame, ActionBarButtonActionCombatRangeCheckFrameMixin
+ActionBarButtonActionCombatRangeCheckFrame = {}
 
 ---@class ActionBarButtonEventsFrame: Frame, ActionBarButtonEventsDerivedFrameMixin
 ActionBarButtonEventsFrame = {}
@@ -2341,7 +1938,7 @@ ExtraActionButton1Icon = nil
 ---@class MainActionBar: Frame, MainActionBarMixin, EditModeActionBarTemplate
 ---@field ActionBarPageNumber MainActionBar.ActionBarPageNumber
 ---@field BorderArt MainActionBar.BorderArt
----@field EndCaps MainActionBar.EndCaps
+---@field EndCaps MainMenuBarEndCaps
 ---@field QuickKeybindBottomShadow Texture
 ---@field QuickKeybindGlowLarge Texture
 ---@field QuickKeybindGlowSmall Texture
@@ -2349,11 +1946,11 @@ ExtraActionButton1Icon = nil
 ---@field addButtonsToTop boolean
 ---@field buttonTemplate string
 ---@field commandNamePrefix string
----@field dynamicEndCaps boolean
 ---@field enableDividers boolean
 ---@field hideGridEventName string
 ---@field isHorizontal boolean
 ---@field isNormalBar boolean
+---@field manageEndCaps boolean
 ---@field numButtons number
 ---@field numRows number
 ---@field showGridEventName string
@@ -2376,19 +1973,11 @@ MainActionBar = {}
 ---@class MainActionBar.BorderArt: Texture
 ---@field ignoreInLayout boolean
 
----@class MainActionBar.EndCaps: Frame
----@field LeftEndCap Texture
----@field RightEndCap Texture
----@field ignoreInLayout boolean
-
 ---@class MainMenuBarVehicleLeaveButton: Button, MainMenuBarVehicleLeaveButtonMixin, EditModeVehicleLeaveButtonSystemTemplate
 ---@field Highlight Texture
 ---@field ignoreInLayout boolean
 ---@field skipAutomaticPositioning boolean
 MainMenuBarVehicleLeaveButton = {}
-
----@class MainStatusTrackingBarContainer: Frame, EditModeStatusTrackingBarContainerMixin, StatusTrackingBarContainerTemplate, EditModeStatusTrackingBar1SystemTemplate
-MainStatusTrackingBarContainer = {}
 
 ---@class MultiBar5: Frame, EditModeActionBarTemplate
 ---@field QuickKeybindGlow Texture
@@ -2459,6 +2048,7 @@ MultiBarBottomLeft = {}
 ---@field commandNamePrefix string
 ---@field hideGridEventName string
 ---@field isHorizontal boolean
+---@field isNormalBar boolean
 ---@field numButtons number
 ---@field numRows number
 ---@field showGridEventName string
@@ -2501,6 +2091,7 @@ MultiBarRight = {}
 ---@field addButtonsToTop boolean
 ---@field buttonTemplate string
 ---@field commandNamePrefix string
+---@field customGamepadModeVisibilityHandling boolean
 ---@field defaultHideSelection boolean
 ---@field hideGridEventName string
 ---@field isHorizontal boolean
@@ -2525,10 +2116,8 @@ PetActionBar = {}
 ---@field systemNameString any
 PossessActionBar = {}
 
----@class SecondaryStatusTrackingBarContainer: Frame, EditModeStatusTrackingBarContainerMixin, StatusTrackingBarContainerTemplate, EditModeStatusTrackingBar2SystemTemplate
-SecondaryStatusTrackingBarContainer = {}
-
 ---@class SpellFlyout: Frame, SpellFlyoutMixin, SecureFrameTemplate, ResizeLayoutFrame, FlyoutPopupTemplate
+---@field buttonTemplate string
 SpellFlyout = {}
 
 ---@class StanceBar: Frame, StanceBarMixin, EditModeActionBarTemplate
@@ -2544,8 +2133,3 @@ SpellFlyout = {}
 ---@field systemIndex any
 ---@field systemNameString any
 StanceBar = {}
-
----@class StatusTrackingBarManager: Frame, StatusTrackingManagerMixin
----@field MainStatusTrackingBarContainer MainStatusTrackingBarContainer
----@field SecondaryStatusTrackingBarContainer SecondaryStatusTrackingBarContainer
-StatusTrackingBarManager = {}

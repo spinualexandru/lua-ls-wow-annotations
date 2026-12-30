@@ -145,6 +145,10 @@ function C_CurrencyInfo.GetMaxTransferableAmountFromQuantity(currencyID, request
 ---@return PlayerCurrencyCategoryInfo info
 function C_CurrencyInfo.GetPlayerCurrencyCategoryInfo(categoryID, includeAccountWide) end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@return number balance
+function C_CurrencyInfo.GetVcBalanceForTalebound() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CurrencyInfo.GetWarResourcesCurrencyID)
 ---@return number warResourceCurrencyID
 function C_CurrencyInfo.GetWarResourcesCurrencyID() end

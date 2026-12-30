@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -496,6 +496,117 @@ GameTooltipMoneyFormat = nil
 ---@field Text FontString
 
 -- Named frames
+
+---@type GameTooltipTemplate
+BuffFrameTooltip = nil
+
+---@type GameTooltipTemplate.StatusBar
+BuffFrameTooltipStatusBar = nil
+
+---@type Texture
+BuffFrameTooltipStatusBarTexture = nil
+
+---@type TooltipTextLeftTemplate
+BuffFrameTooltipTextLeft1 = nil
+
+---@type TooltipTextLeftTemplate
+BuffFrameTooltipTextLeft2 = nil
+
+---@type TooltipTextRightTemplate
+BuffFrameTooltipTextRight1 = nil
+
+---@type TooltipTextRightTemplate
+BuffFrameTooltipTextRight2 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture1 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture10 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture11 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture12 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture13 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture14 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture15 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture16 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture17 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture18 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture19 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture2 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture20 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture21 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture22 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture23 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture24 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture25 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture26 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture27 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture28 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture29 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture3 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture30 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture4 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture5 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture6 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture7 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture8 = nil
+
+---@type TooltipTextureTemplate
+BuffFrameTooltipTexture9 = nil
 
 ---@class EmbeddedItemTooltip: GameTooltip, GameTooltipTemplate
 ---@field BottomFontString FontString

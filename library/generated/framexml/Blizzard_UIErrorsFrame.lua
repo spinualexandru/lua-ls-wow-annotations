@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -70,6 +70,11 @@ function UIErrorsMixin:TryDisplayMessage(messageType, message, r, g, b) end
 ---@param message any
 ---@return boolean
 function UIErrorsMixin:TryFlashingExistingMessage(messageType, message) end
+
+-- Global variables and constants
+
+---@type table<any, boolean>
+BLACK_LISTED_MESSAGE_TYPES = {}
 
 -- Named frames
 

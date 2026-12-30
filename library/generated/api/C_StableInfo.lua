@@ -4,6 +4,8 @@
 
 C_StableInfo = {}
 
+function C_StableInfo.BuyStableSlot() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_StableInfo.ClosePetStables)
 function C_StableInfo.ClosePetStables() end
 
@@ -15,6 +17,9 @@ function C_StableInfo.GetActivePetList() end
 ---@return PetSpecInfo[] petSpecInfos
 function C_StableInfo.GetAvailablePetSpecInfos() end
 
+---@return number cost
+function C_StableInfo.GetNextStableSlotCost() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_StableInfo.GetNumActivePets)
 ---@return number numActivePets
 function C_StableInfo.GetNumActivePets() end
@@ -22,6 +27,9 @@ function C_StableInfo.GetNumActivePets() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_StableInfo.GetNumStablePets)
 ---@return number numStablePets
 function C_StableInfo.GetNumStablePets() end
+
+---@return number numSlots
+function C_StableInfo.GetNumStableSlots() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_StableInfo.GetStablePetFoodTypes)
 ---@param index luaIndex
@@ -81,6 +89,11 @@ function C_StableInfo.SetPetSlot(index, slot) end
 ---@field petNumber number
 ---@field creatureID number
 ---@field specID number
+---@field loyaltyLevel number
+---@field loyaltyName string
+---@field happinessLevel number
+---@field experience number
+---@field experienceNeeded number
 
 ---@class PetSpecInfo
 ---@field specID number

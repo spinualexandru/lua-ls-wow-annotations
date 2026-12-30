@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -73,6 +73,77 @@ AutoCommitTraitUtil = {}
 ---@param edgeVisualStyle any
 ---@return any
 function AutoCommitTraitUtil.GetEdgeTemplateType(edgeVisualStyle) end
+
+---@class ClassTalentSearchMixin
+---@field cachedSearchableNodesMap any
+---@field isInspecting any
+---@field searchController any
+ClassTalentSearchMixin = {}
+
+---@param self any
+---@param filterType any
+---@param ... any
+function ClassTalentSearchMixin:ActivateSearchFilter(filterType, ...) end
+
+---@param self any
+function ClassTalentSearchMixin:ClearActiveSearchState() end
+
+---@param self any
+function ClassTalentSearchMixin:DisplayFullSearchResults() end
+
+---@param self any
+---@return any
+function ClassTalentSearchMixin:GetAllSearchableNodeInfos() end
+
+---@param self any
+---@param nodeID any
+---@param entryID any
+---@return any ...
+function ClassTalentSearchMixin:GetSearchMatchTypeForEntry(nodeID, entryID) end
+
+---@param self any
+---@return any
+function ClassTalentSearchMixin:GetSearchPreviewContainer() end
+
+---@param self any
+function ClassTalentSearchMixin:HidePreviewResultSearch() end
+
+---@param self any
+function ClassTalentSearchMixin:InitializeSearch() end
+
+---@param self any
+---@return any
+function ClassTalentSearchMixin:IsSearchActive() end
+
+---@param self any
+---@return any
+function ClassTalentSearchMixin:IsSearchInitialized() end
+
+---@param self any
+function ClassTalentSearchMixin:OnNotOnActionBarButtonClicked() end
+
+---@param self any
+---@param resultInfo any
+function ClassTalentSearchMixin:OnPreviewSearchResultClicked(resultInfo) end
+
+---@param self any
+---@param searchText any
+function ClassTalentSearchMixin:SetFullResultSearch(searchText) end
+
+---@param self any
+---@param previewSearchText any
+function ClassTalentSearchMixin:SetPreviewResultSearch(previewSearchText) end
+
+---@param self any
+---@param previewResults any
+---@return any
+function ClassTalentSearchMixin:TransformPreviewResults(previewResults) end
+
+---@param self any
+function ClassTalentSearchMixin:UpdateEnabledSearchTypes() end
+
+---@param self any
+function ClassTalentSearchMixin:UpdateFullSearchResults() end
 
 ---@class TalentArmorSetMixin
 ---@field previousAppearanceIDs any
@@ -183,6 +254,11 @@ function TalentButtonArtMixin:ResetActiveVisuals() end
 function TalentButtonArtMixin:SetAndApplySize(width, height) end
 
 ---@param self any
+---@param atlas any
+---@param visualState any
+function TalentButtonArtMixin:SetBorderAtlas(atlas, visualState) end
+
+---@param self any
 function TalentButtonArtMixin:StopPurchaseCompleteEffect() end
 
 ---@param self any
@@ -207,6 +283,7 @@ function TalentButtonArtMixin:UpdateStateBorder(visualState) end
 
 ---@class TalentButtonBaseMixin
 ---@field attachedCard any
+---@field buttonOverlay any
 ---@field circularGlowTexture any
 ---@field entryInfo any
 ---@field frameLevelOffset any
@@ -251,6 +328,10 @@ function TalentButtonBaseMixin:FullUpdate() end
 ---@param self any
 ---@return any
 function TalentButtonBaseMixin:GetAttachedCard() end
+
+---@param self any
+---@return any
+function TalentButtonBaseMixin:GetButtonOverlay() end
 
 ---@param self any
 ---@return any
@@ -359,6 +440,10 @@ function TalentButtonBaseMixin:ResetDynamic() end
 ---@param self any
 ---@param card any
 function TalentButtonBaseMixin:SetAttachedCard(card) end
+
+---@param self any
+---@param overlay any
+function TalentButtonBaseMixin:SetButtonOverlay(overlay) end
 
 ---@param self any
 ---@param nodeID any
@@ -1433,6 +1518,7 @@ function TalentFrameBaseButtonsParentMixin:StopPanning() end
 ---@field areBaseCommitVisualsActive any
 ---@field basePanOffsetX any
 ---@field basePanOffsetY any
+---@field buttonOverlayPool any
 ---@field buttonsWithDirtyEdges any
 ---@field commitTimer any
 ---@field commitedConfigID any
@@ -1449,6 +1535,7 @@ function TalentFrameBaseButtonsParentMixin:StopPanning() end
 ---@field entryInfoCache any
 ---@field eventRegisteredNodes any
 ---@field gatePool any
+---@field getButtonOverlayTemplate any
 ---@field getCardTemplate any
 ---@field getDisplayTextFromTreeCurrency any
 ---@field nodeIDToButton any
@@ -1479,6 +1566,11 @@ TalentFrameBaseMixin = {}
 ---@param parent any
 ---@return any
 function TalentFrameBaseMixin:AcquireAnimation(animState, template, parent) end
+
+---@param self any
+---@param template any
+---@return any
+function TalentFrameBaseMixin:AcquireButtonOverlay(template) end
 
 ---@param self any
 ---@param startButton any
@@ -1512,8 +1604,9 @@ function TalentFrameBaseMixin:AcquireTalentDisplayFrame(talentType, specializedM
 ---@param tooltip any
 ---@param conditionIDs any
 ---@param shouldAddSpacer any
+---@param groupIDs any
 ---@return boolean
-function TalentFrameBaseMixin:AddConditionsToTooltip(tooltip, conditionIDs, shouldAddSpacer) end
+function TalentFrameBaseMixin:AddConditionsToTooltip(tooltip, conditionIDs, shouldAddSpacer, groupIDs) end
 
 ---@param self any
 ---@param tooltip any
@@ -1632,9 +1725,10 @@ function TalentFrameBaseMixin:ForceSubTreeInfoUpdate(subTreeID) end
 ---@param self any
 ---@param condID any
 ---@param ignoreFontColor any
+---@param traitTreeName any
 ---@return any
 ---@return boolean
-function TalentFrameBaseMixin:GetAndCacheCondInfo(condID, ignoreFontColor) end
+function TalentFrameBaseMixin:GetAndCacheCondInfo(condID, ignoreFontColor, traitTreeName) end
 
 ---@param self any
 ---@param definitionID any
@@ -1788,6 +1882,12 @@ function TalentFrameBaseMixin:GetTalentButtonByNodeID(nodeID) end
 ---@param self any
 ---@return any
 function TalentFrameBaseMixin:GetTalentTreeID() end
+
+---@param self any
+---@param talentTreeID any
+---@param groupIDs any
+---@return string
+function TalentFrameBaseMixin:GetTraitTreeName(talentTreeID, groupIDs) end
 
 ---@param self any
 ---@param traitCurrencyID any
@@ -2019,6 +2119,9 @@ function TalentFrameBaseMixin:PlaySelectSoundForButton(_button) end
 function TalentFrameBaseMixin:PurchaseRank(nodeID) end
 
 ---@param self any
+function TalentFrameBaseMixin:RefreshConditionsCache() end
+
+---@param self any
 function TalentFrameBaseMixin:RefreshGates() end
 
 ---@param self any
@@ -2057,6 +2160,10 @@ function TalentFrameBaseMixin:ReleaseAndReinstantiateTalentButtonByID(nodeID) en
 function TalentFrameBaseMixin:ReleaseAnimation(template, animation) end
 
 ---@param self any
+---@param overlay any
+function TalentFrameBaseMixin:ReleaseButtonOverlay(overlay) end
+
+---@param self any
 ---@param edgeFrame any
 function TalentFrameBaseMixin:ReleaseEdge(edgeFrame) end
 
@@ -2089,6 +2196,10 @@ function TalentFrameBaseMixin:RollbackConfig(ignoreSound) end
 ---@param basePanOffsetX any
 ---@param basePanOffsetY any
 function TalentFrameBaseMixin:SetBasePanOffset(basePanOffsetX, basePanOffsetY) end
+
+---@param self any
+---@param buttonOverlayTemplateCallback any
+function TalentFrameBaseMixin:SetButtonOverlayTemplateCallback(buttonOverlayTemplateCallback) end
 
 ---@param self any
 ---@param cardTemplateCallback any
@@ -2183,6 +2294,13 @@ function TalentFrameBaseMixin:SetZoomLevel(zoomLevel) end
 function TalentFrameBaseMixin:SetZoomLevelInternal(zoomLevel) end
 
 ---@param self any
+---@param requiresAllPrecedingTraits any
+---@param numOfEdges any
+---@param areAllPrecedingEdgesActive any
+---@return any
+function TalentFrameBaseMixin:ShouldAddEdgeRequirementsToTooltip(requiresAllPrecedingTraits, numOfEdges, areAllPrecedingEdgesActive) end
+
+---@param self any
 ---@param button any
 ---@return any ...
 function TalentFrameBaseMixin:ShouldButtonShowEdges(button) end
@@ -2208,8 +2326,16 @@ function TalentFrameBaseMixin:ShouldInstantiateInvisibleButtons() end
 function TalentFrameBaseMixin:ShouldInstantiateNode(nodeID, nodeInfo) end
 
 ---@param self any
+---@param _nodeInfo any
+---@return boolean
+function TalentFrameBaseMixin:ShouldNodeBeVisible(_nodeInfo) end
+
+---@param self any
 ---@return boolean
 function TalentFrameBaseMixin:ShouldShowConfirmation() end
+
+---@param self any
+function TalentFrameBaseMixin:ShowOrHideGlowOnChangesPending() end
 
 ---@param self any
 ---@param nodeButton any
@@ -2249,6 +2375,10 @@ function TalentFrameBaseMixin:UpdateAllTalentButtonPositions() end
 ---@param self any
 ---@param talentButton any
 function TalentFrameBaseMixin:UpdateButtonFrameLevel(talentButton) end
+
+---@param self any
+---@param talentButton any
+function TalentFrameBaseMixin:UpdateButtonOverlay(talentButton) end
 
 ---@param self any
 ---@param isColorBlindModeActive any
@@ -2928,6 +3058,7 @@ function TraitsCommitControlsContainerMixin:UpdateConfigButtonsState(treeID) end
 
 ---@class TalentButtonDelveChallengeCircleTemplate: Button, TalentButtonArtTemplate
 ---@field artSet table
+---@field hideSelectableIcon boolean
 ---@field sizingAdjustment table
 
 ---@class TalentButtonLargeCircleTemplate: Button, TalentButtonArtTemplate
@@ -3038,6 +3169,7 @@ function TraitsCommitControlsContainerMixin:UpdateConfigButtonsState(treeID) end
 ---@field BackgroundFlashAnim AnimationGroup
 
 ---@class TalentFrameBaseTemplate.ButtonsParent: Frame, TalentFrameBaseButtonsParentMixin
+---@field smartNavigationIgnoredDontPropagate boolean
 
 ---@class TalentFrameBaseTemplate.DisabledOverlay: Frame
 ---@field GrayOverlay Texture
@@ -3084,6 +3216,7 @@ function TraitsCommitControlsContainerMixin:UpdateConfigButtonsState(treeID) end
 ---@field buttonSpacing number
 ---@field centerAlign boolean
 ---@field isVertical boolean
+---@field refreshOnShow boolean
 
 ---@class TalentFrameStarGridTemplate: Frame, TalentFrameStarGridMixin, GridLayoutFrame
 ---@field alwaysUpdateLayout boolean

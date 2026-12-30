@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -23,10 +23,21 @@ function AddFriendEntryFrameInfoButtonMixin:OnLoad() end
 
 ---@class AddFriendFrameMixin
 ---@field BNconnected any
+---@field binding any
+---@field cancelIcon any
 ---@field editFocus any
 ---@field exclusive any
 ---@field hideOnEscape any
+---@field okayIcon any
+---@field sendRequestIcon any
+---@field useCustomNavigation any
 AddFriendFrameMixin = {}
+
+---@param self any
+function AddFriendFrameMixin:FocusGamepad() end
+
+---@param self any
+function AddFriendFrameMixin:InitGamepad() end
 
 ---@param self any
 function AddFriendFrameMixin:OnHide() end
@@ -38,13 +49,26 @@ function AddFriendFrameMixin:OnLoad() end
 function AddFriendFrameMixin:OnShow() end
 
 ---@param self any
+function AddFriendFrameMixin:RegisterForTransitions() end
+
+---@param self any
 function AddFriendFrameMixin:Resize() end
+
+---@param self any
+---@param shown any
+function AddFriendFrameMixin:SetErrorMessageShown(shown) end
+
+---@param self any
+function AddFriendFrameMixin:SetupGamepad() end
 
 ---@param self any
 function AddFriendFrameMixin:ShowEntry() end
 
 ---@param self any
 function AddFriendFrameMixin:ShowInfo() end
+
+---@param self any
+function AddFriendFrameMixin:UnfocusGamepad() end
 
 ---@class AddFriendIconHolderMixin
 AddFriendIconHolderMixin = {}
@@ -57,6 +81,11 @@ function AddFriendIconHolderMixin:OnLoad() end
 ---@field hideOnEscape any
 ---@field sendInviteCallback any
 BattleNetInviteFrameMixin = {}
+
+---@param self any
+---@param bnetIDAccount any
+---@param accountName any
+function BattleNetInviteFrameMixin:OnBattleTagFriendInviteByIDRequested(bnetIDAccount, accountName) end
 
 ---@param self any
 ---@param event any
@@ -125,6 +154,7 @@ function IsValidBattlenetName(text) end
 
 ---@class AddFriendEntryFrame: Frame, ResizeLayoutFrame
 ---@field EditBoxContainer AddFriendEntryFrame.EditBoxContainer
+---@field InfoIcon AddFriendEntryFrame.InfoIcon
 ---@field OptionsContainer AddFriendEntryFrame.OptionsContainer
 ---@field TitleContainer AddFriendEntryFrame.TitleContainer
 ---@field heightPadding number
@@ -135,14 +165,24 @@ AddFriendEntryFrame = {}
 ---@class AddFriendEntryFrame.EditBoxContainer: Frame, ResizeLayoutFrame
 ---@field AcceptButton AddFriendEntryFrameAcceptButton
 ---@field CancelButton AddFriendEntryFrameCancelButton
+---@field ErrorMessage AddFriendEntryFrame.EditBoxContainer.ErrorMessage
 ---@field NameEditBox AddFriendNameEditBox
 ---@field RequestInfoText AddFriendEntryFrame.EditBoxContainer.RequestInfoText
 ---@field heightPadding number
+
+---@class AddFriendEntryFrame.EditBoxContainer.ErrorMessage: FontString, UserScaledFontStringTemplate
+---@field baseWidth number
+---@field scaleWeight number
+---@field useScaleWeight boolean
 
 ---@class AddFriendEntryFrame.EditBoxContainer.RequestInfoText: FontString, UserScaledFontStringTemplate
 ---@field baseWidth number
 ---@field scaleWeight number
 ---@field useScaleWeight boolean
+
+---@class AddFriendEntryFrame.InfoIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class AddFriendEntryFrame.OptionsContainer: Frame, ResizeLayoutFrame
 ---@field LeftTextContainer AddFriendEntryFrame.OptionsContainer.LeftTextContainer
@@ -196,11 +236,12 @@ AddFriendEntryFrameInfoButton = {}
 ---@type Texture
 AddFriendEntryFrameInfoButtonTexture = nil
 
----@class AddFriendFrame: Frame, AddFriendFrameMixin, ResizeLayoutFrame
+---@class AddFriendFrame: Frame, AddFriendFrameMixin, ResizeLayoutFrame, FocusFramesInterfaceTemplate
 ---@field Border DialogBorderTemplate
 ---@field CloseButton AddFriendFrame.CloseButton
 ---@field EntryFrame AddFriendEntryFrame
 ---@field InfoFrame AddFriendInfoFrame
+---@field layoutType string
 AddFriendFrame = {}
 
 ---@class AddFriendFrame.CloseButton: Button, AddFriendCloseButtonMixin, UIPanelCloseButtonNoScripts

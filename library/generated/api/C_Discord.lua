@@ -20,13 +20,13 @@ function C_Discord.GetDiscordChannelName(serverIndex, channelIndex) end
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Discord.GetDiscordUserID)
----@return DiscordID userID
+---@return DiscordMemberOpaqueID userID
 function C_Discord.GetDiscordUserID() end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Discord.GetDiscordUserName)
----@param userID DiscordID
+---@param userID DiscordMemberOpaqueID
 ---@return string userName
 function C_Discord.GetDiscordUserName(userID) end
 
@@ -105,6 +105,9 @@ function C_Discord.IsGuildSettingSet(setting) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Discord.IsUserOAuthed)
 ---@return boolean hasOAuth
 function C_Discord.IsUserOAuthed() end
+
+---@return boolean enabled
+function C_Discord.IsVoiceEnabled() end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---

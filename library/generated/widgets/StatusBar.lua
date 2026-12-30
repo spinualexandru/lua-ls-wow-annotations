@@ -195,6 +195,8 @@ function StatusBar:GetStatusBarDesaturation() end
 ---@return Texture texture
 function StatusBar:GetStatusBarTexture() end
 
+---* Fails if the object has the forbidden aspect `QueryTimerDuration`.
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:StatusBar_GetTimerDuration)
 ---@return LuaDurationObject duration
 function StatusBar:GetTimerDuration() end

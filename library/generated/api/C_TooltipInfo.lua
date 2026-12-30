@@ -204,6 +204,11 @@ function C_TooltipInfo.GetLootItem(slot) end
 ---@return TooltipData? data
 function C_TooltipInfo.GetLootRollItem(id) end
 
+---Returns tooltip data for the player's MAW buff at the given index.
+---@param index luaIndex
+---@return TooltipData? data
+function C_TooltipInfo.GetMawBuff(index) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TooltipInfo.GetMerchantCostItem)
 ---@param slot luaIndex
 ---@param costIndex luaIndex

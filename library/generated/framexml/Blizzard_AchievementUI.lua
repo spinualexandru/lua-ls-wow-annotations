@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -7,6 +7,20 @@
 ---@field categories table
 ---@field categoryIndex integer
 ACHIEVEMENT_FUNCTIONS = {}
+
+---@class AchievementButtonCheckMixin
+AchievementButtonCheckMixin = {}
+
+---@param self any
+---@param checked any
+---@param noSound any
+function AchievementButtonCheckMixin:ApplyChecked(checked, noSound) end
+
+---@param self any
+function AchievementButtonCheckMixin:OnEnter() end
+
+---@param self any
+function AchievementButtonCheckMixin:OnLeave() end
 
 ---@class AchievementCategoryTemplateButtonMixin
 AchievementCategoryTemplateButtonMixin = {}
@@ -95,6 +109,7 @@ function AchievementStatTemplateMixin:OnLoad() end
 ---@field DateCompleted any
 ---@field accountWide any
 ---@field collapsed any
+---@field collapsedHeight any
 ---@field completed any
 ---@field id any
 ---@field index any
@@ -103,8 +118,9 @@ function AchievementStatTemplateMixin:OnLoad() end
 AchievementTemplateMixin = {}
 
 ---@param elementData any
----@return number
-function AchievementTemplateMixin.CalculateSelectedHeight(elementData) end
+---@param collapsedHeight any
+---@return any
+function AchievementTemplateMixin.CalculateSelectedHeight(elementData, collapsedHeight) end
 
 ---@param self any
 function AchievementTemplateMixin:Collapse() end
@@ -124,15 +140,33 @@ function AchievementTemplateMixin:Expand(height) end
 
 ---@param self any
 ---@return any
+function AchievementTemplateMixin:GetCollapsedHeight() end
+
+---@return integer
+function AchievementTemplateMixin.GetMaxCollapsedLines() end
+
+---@param self any
+---@return any
 function AchievementTemplateMixin:GetObjectiveFrame() end
+
+---@param self any
+function AchievementTemplateMixin:HideGuildArt() end
 
 ---@param self any
 ---@param elementData any
 function AchievementTemplateMixin:Init(elementData) end
 
 ---@param self any
+---@param rewardText any
+function AchievementTemplateMixin:InitRewards(rewardText) end
+
+---@param self any
 ---@return boolean
 function AchievementTemplateMixin:IsSelected() end
+
+---@param self any
+---@return boolean
+function AchievementTemplateMixin:LinkInChat() end
 
 ---@param self any
 ---@param o any
@@ -174,15 +208,50 @@ function AchievementTemplateMixin:Saturate() end
 function AchievementTemplateMixin:SetAsTracked(tracked, noSound) end
 
 ---@param self any
+---@param height any
+function AchievementTemplateMixin:SetCollapsedHeight(height) end
+
+---@param self any
+---@param shown any
+function AchievementTemplateMixin:SetHighlightShown(shown) end
+
+---@param self any
+---@param r any
+---@param g any
+---@param b any
+function AchievementTemplateMixin:SetRewardVertexColor(r, g, b) end
+
+---@param self any
 ---@param selected any
 function AchievementTemplateMixin:SetSelected(selected) end
+
+---@param self any
+---@return boolean
+function AchievementTemplateMixin:ShouldShowPlusMinus() end
+
+---@param self any
+function AchievementTemplateMixin:ShowGuildArt() end
 
 ---@param self any
 ---@return boolean?
 function AchievementTemplateMixin:ToggleTracking() end
 
 ---@param self any
+---@param height any
+function AchievementTemplateMixin:UpdateBackgroundForHeight(height) end
+
+---@param self any
+function AchievementTemplateMixin:UpdateHeaderArt() end
+
+---@param self any
+function AchievementTemplateMixin:UpdatePlusMinusArt() end
+
+---@param self any
 function AchievementTemplateMixin:UpdatePlusMinusTexture() end
+
+---@param self any
+---@param points any
+function AchievementTemplateMixin:UpdateShieldArt(points) end
 
 ---@class AchievementsObjectivesMixin
 ---@field criterias any
@@ -228,20 +297,6 @@ function AchievementsObjectivesMixin:OnHide() end
 
 ---@param self any
 function AchievementsObjectivesMixin:OnLoad() end
-
----@class AchivementButtonCheckMixin
-AchivementButtonCheckMixin = {}
-
----@param self any
----@param checked any
----@param noSound any
-function AchivementButtonCheckMixin:ApplyChecked(checked, noSound) end
-
----@param self any
-function AchivementButtonCheckMixin:OnEnter() end
-
----@param self any
-function AchivementButtonCheckMixin:OnLeave() end
 
 ---@class AchivementComparisonStatMixin
 ---@field id any
@@ -571,6 +626,11 @@ function AchievementFrame_GetCategoryNumAchievements_Incomplete(categoryID) end
 ---@return any
 function AchievementFrame_GetCategoryTotalNumAchievements(id, showAll) end
 
+---@param points any
+---@param achievementId any
+---@return any
+function AchievementFrame_GetOverridePoints(points, achievementId) end
+
 ---@param self any
 function AchievementFrame_HideFilterDropdown(self) end
 
@@ -605,6 +665,7 @@ function AchievementFrame_SelectAchievement(id, forceSelect) end
 
 ---@param scrollBox any
 ---@param achievementId any
+---@return any
 function AchievementFrame_SelectAndScrollToAchievementId(scrollBox, achievementId) end
 
 ---@param id any
@@ -614,6 +675,12 @@ function AchievementFrame_SelectSearchItem(id) end
 function AchievementFrame_SetComparisonMode(isComparison) end
 
 function AchievementFrame_SetComparisonTabs() end
+
+---@param frame any
+---@param day any
+---@param month any
+---@param year any
+function AchievementFrame_SetDateCompleted(frame, day, month, year) end
 
 ---@param value any
 function AchievementFrame_SetFilter(value) end
@@ -626,6 +693,15 @@ function AchievementFrame_SetRestrictedMode(self, restrictedCategoryID) end
 function AchievementFrame_SetSearchPreviewSelection(selectedIndex) end
 
 function AchievementFrame_SetTabs() end
+
+---@param completed any
+---@param wasEarnedByMe any
+---@return any
+function AchievementFrame_ShowAsComplete(completed, wasEarnedByMe) end
+
+---@param parent any
+---@param show any
+function AchievementFrame_ShowDateCompleted(parent, show) end
 
 function AchievementFrame_ShowFullSearch() end
 
@@ -714,7 +790,8 @@ function AchievementShield_SetPoints(points, pointString, normalFont, smallFont)
 function InspectAchievements(unit) end
 
 ---@param achievementID any
-function ShowAchievementFrameForAchievement(achievementID) end
+---@param closeOtherWindows any
+function ShowAchievementFrameForAchievement(achievementID, closeOtherWindows) end
 
 ---@param stats any
 function ToggleAchievementFrame(stats) end
@@ -822,7 +899,9 @@ GUILDACHIEVEMENTBUTTON_MINHEIGHT = 128
 ---@field Background Texture
 ---@field Label FontString
 
----@class AchievementCheckButtonTemplate: CheckButton, AchivementButtonCheckMixin
+---@class AchievementCheckButtonBaseTemplate: CheckButton, AchievementButtonCheckMixin
+
+---@class AchievementCheckButtonTemplate: CheckButton, AchievementCheckButtonBaseTemplate
 
 ---@class AchievementComparisonStatTemplate: Frame, AchivementComparisonStatMixin
 ---@field Background Texture
@@ -861,10 +940,16 @@ GUILDACHIEVEMENTBUTTON_MINHEIGHT = 128
 
 ---@class AchievementCriteriaTemplate: Frame
 ---@field Check Texture
----@field Name TruncatedTooltipFontStringTemplate
+---@field Name AchievementCriteriaTemplate.Name
+---@field smartNavigationIgnored boolean
+
+---@class AchievementCriteriaTemplate.Name: FontString, TruncatedTooltipFontStringTemplate
+---@field tooltipTextColor any
 
 ---@class AchievementFrameAchievementsObjectivesTemplate: Frame, AchievementsObjectivesMixin
 ---@field RepCriteria FontString
+---@field clearOnClose boolean
+---@field smartNavigationIgnoredDontPropagate boolean
 
 ---@class AchievementFrameSummaryCategoryTemplate: StatusBar
 ---@field Label FontString
@@ -909,6 +994,7 @@ GUILDACHIEVEMENTBUTTON_MINHEIGHT = 128
 
 ---@class AchievementProgressBarTemplate: StatusBar
 ---@field Text FontString
+---@field smartNavigationIgnored boolean
 
 ---@class AchievementSearchPreviewButton: Button
 ---@field Icon Texture
@@ -1113,6 +1199,7 @@ AchievementFrame = {}
 ---@field Background Texture
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
+---@field elementTemplate string
 AchievementFrameAchievements = {}
 
 ---@type FontString

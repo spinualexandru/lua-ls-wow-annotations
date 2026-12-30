@@ -4,6 +4,9 @@
 
 C_WowTokenUI = {}
 
+---@return boolean displayInAH
+function C_WowTokenUI.ShouldDisplayInAuctionHouse() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_WowTokenUI.StartTokenSell)
 ---@param tokenGUID WOWGUID
 function C_WowTokenUI.StartTokenSell(tokenGUID) end

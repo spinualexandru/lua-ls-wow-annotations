@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -130,6 +130,10 @@ function DropdownButtonMixin:HasAnyRadioDescriptions() end
 ---@param self any
 ---@return any
 function DropdownButtonMixin:HasElements() end
+
+---@param self any
+---@return boolean
+function DropdownButtonMixin:HasOnlyRadioDescriptions() end
 
 ---@param self any
 ---@return any
@@ -361,6 +365,10 @@ function Menu.GetManager() end
 ---@return any ...
 function Menu.GetOpenMenuTags() end
 
+---@param frame any
+---@return boolean
+function Menu.IsMenuProxy(frame) end
+
 ---@param tag any
 ---@param callback any
 ---@return any ...
@@ -413,6 +421,12 @@ function MenuMixin:Close(closeReason) end
 
 ---@param self any
 function MenuMixin:DiscardChildFrames() end
+
+---@param self any
+---@param columns any
+---@param rows any
+---@return boolean
+function MenuMixin:FinalizeGridLayout(columns, rows) end
 
 ---@param self any
 function MenuMixin:FlipPositionIfOffscreen() end
@@ -470,6 +484,8 @@ function MenuMixin:ToDebugString() end
 ---@class MenuProxyMixin
 ---@field ScrollBar any
 ---@field ScrollBox any
+---@field footer any
+---@field isMenuProxy any
 MenuProxyMixin = {}
 
 ---@param self any
@@ -483,6 +499,9 @@ function MenuProxyMixin:Close() end
 function MenuProxyMixin:EnumerateElementDescriptions(callback) end
 
 ---@param self any
+function MenuProxyMixin:FocusGamepad() end
+
+---@param self any
 ---@return any
 function MenuProxyMixin:GetOwnerRegion() end
 
@@ -492,7 +511,16 @@ function MenuProxyMixin:GetOwnerRegion() end
 function MenuProxyMixin:InitScrollLayout(childWidth, maxScrollExtent) end
 
 ---@param self any
+function MenuProxyMixin:OnHide() end
+
+---@param self any
 function MenuProxyMixin:OnLoad() end
+
+---@param self any
+function MenuProxyMixin:OnShow() end
+
+---@param self any
+function MenuProxyMixin:RegisterForTransitions() end
 
 ---@param self any
 ---@param descriptionProxy any
@@ -502,6 +530,12 @@ function MenuProxyMixin:SendResponse(descriptionProxy, response) end
 ---@param self any
 ---@param descriptionProxy any
 function MenuProxyMixin:SetMenuDescription(descriptionProxy) end
+
+---@param self any
+function MenuProxyMixin:SetupGamepad() end
+
+---@param self any
+function MenuProxyMixin:UnfocusGamepad() end
 
 ---@class MenuResponse
 ---@field Close integer
@@ -637,6 +671,18 @@ function MenuTemplates.CreateHighlightRadio(text, isSelected, onSelect, data, on
 ---@param data any
 ---@return any
 function MenuTemplates.CreateRadio(text, isSelected, onSelect, data) end
+
+---@param text any
+---@param callback any
+---@param data any
+---@return any
+function MenuTemplates.CreateRedHighlightButton(text, callback, data) end
+
+---@param text any
+---@param callback any
+---@param data any
+---@return any
+function MenuTemplates.CreateSearchEntry(text, callback, data) end
 
 ---@param frame any
 ---@param isSelected any
@@ -798,9 +844,21 @@ function MenuUtil.CreateRadioContextMenu(ownerRegion, isSelected, setSelected, .
 ---@return any ...
 function MenuUtil.CreateRadioMenu(dropdown, isSelected, setSelected, ...) end
 
+---@param text any
+---@param callback any
+---@param data any
+---@return any
+function MenuUtil.CreateRedHighlightButton(text, callback, data) end
+
 ---@param menuMixin any
 ---@return any
 function MenuUtil.CreateRootMenuDescription(menuMixin) end
+
+---@param text any
+---@param callback any
+---@param data any
+---@return any
+function MenuUtil.CreateSearchEntry(text, callback, data) end
 
 ---@param extent any
 ---@return any
@@ -893,6 +951,12 @@ function MenuVariants.CreateHighlight(frame) end
 ---@return any
 ---@return any
 function MenuVariants.CreateRadio(text, frame, isSelected, data) end
+
+---@param text any
+---@param frame any
+---@param data any
+---@return any
+function MenuVariants.CreateSearchEntry(text, frame, data) end
 
 ---@param frame any
 ---@return any
@@ -1105,6 +1169,7 @@ WowStyle1FilterDropdownStateOver = "common-dropdown-b-button-hover"
 -- XML templates
 
 ---@class MenuTemplateBase: Frame, MenuProxyMixin, ResizeLayoutFrame
+---@field disableFrameFocusPagingWhenFocused boolean
 ---@field ignoreAllChildren boolean
 ---@field minimumElementWidth number
 ---@field skipChildLayout boolean

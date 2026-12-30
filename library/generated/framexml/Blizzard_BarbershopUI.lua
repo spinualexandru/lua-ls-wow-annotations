@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -119,7 +119,8 @@ function BarberShopMixin:UpdateButtons() end
 
 ---@param self any
 ---@param alsoReset any
-function BarberShopMixin:UpdateCharCustomizationFrame(alsoReset) end
+---@param dontResetCamera any
+function BarberShopMixin:UpdateCharCustomizationFrame(alsoReset, dontResetCamera) end
 
 ---@param self any
 function BarberShopMixin:UpdateSex() end
@@ -127,6 +128,18 @@ function BarberShopMixin:UpdateSex() end
 ---@param self any
 ---@param zoomAmount any
 function BarberShopMixin:ZoomCamera(zoomAmount) end
+
+---@class BarberShopSDToggleMixin
+BarberShopSDToggleMixin = {}
+
+---@param self any
+function BarberShopSDToggleMixin:OnClick() end
+
+---@param self any
+function BarberShopSDToggleMixin:OnLoad() end
+
+---@param self any
+function BarberShopSDToggleMixin:OnShow() end
 
 -- Global functions
 
@@ -150,7 +163,9 @@ function ShowBarberShopFrame() end
 ---@field LeftBackgroundOverlay Texture
 ---@field ResetButton BarberShopFrame.ResetButton
 ---@field RightBackgroundOverlay Texture
+---@field SDToggleButton BarberShopFrame.SDToggleButton
 ---@field TopBackgroundOverlay Texture
+---@field disallowGamepadUnfocus boolean
 BarberShopFrame = {}
 
 ---@class BarberShopFrame.AcceptButton: Button, BarberShopButtonTemplate
@@ -164,3 +179,6 @@ BarberShopFrame = {}
 
 ---@class BarberShopFrame.ResetButton: Button, BarberShopButtonTemplate
 ---@field barberShopOnClickMethod string
+
+---@class BarberShopFrame.SDToggleButton: CheckButton, BarberShopSDToggleMixin, UICheckButtonTemplate
+---@field Text FontString

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -260,6 +260,7 @@ function AlertFrameMixin:ShouldSupressDungeonOrScenarioAlert() end
 ---@field queuedAlerts any
 ---@field queuedCoalesceData any
 ---@field setUpFunction any
+---@field shouldIgnoreAlertsFunc any
 AlertFrameQueueMixin = {}
 
 ---@param self any
@@ -340,6 +341,10 @@ function AlertFrameQueueMixin:SetAlwaysReplace(alwaysReplace) end
 ---@param self any
 ---@param canShowMoreConditionFunc any
 function AlertFrameQueueMixin:SetCanShowMoreConditionFunc(canShowMoreConditionFunc) end
+
+---@param self any
+---@param func any
+function AlertFrameQueueMixin:SetShouldIgnoreAlertsFunction(func) end
 
 ---@param self any
 ---@return any
@@ -683,6 +688,15 @@ function AzeriteItemLevelUpToastMixin:SetupModelScene(forceUpdate) end
 ---@param self any
 function AzeriteItemLevelUpToastMixin:StopBanner() end
 
+---@class CinematicFrameCloseDialogMixin
+CinematicFrameCloseDialogMixin = {}
+
+---@param self any
+function CinematicFrameCloseDialogMixin:OnHide() end
+
+---@param self any
+function CinematicFrameCloseDialogMixin:OnShow() end
+
 ---@class CombatFeedbackText
 ---@field ABSORB any
 ---@field BLOCK any
@@ -907,6 +921,10 @@ function CustomBindingManager:GetBindingText(customBindingType) end
 function CustomBindingManager:GetPendingBind(customBindingType) end
 
 ---@param customBindingType any
+---@return any
+function CustomBindingManager:IsLocked(customBindingType) end
+
+---@param customBindingType any
 ---@param value any
 ---@return any ...
 function CustomBindingManager:MutateValue(customBindingType, value) end
@@ -929,6 +947,9 @@ function CustomBindingManager:OnDismissed(customBindingType, shouldApply) end
 function CustomBindingManager:QueryAccessor(customBindingType) end
 
 ---@param customBindingType any
+function CustomBindingManager:RefreshButtons(customBindingType) end
+
+---@param customBindingType any
 ---@param handler any
 ---@param button any
 function CustomBindingManager:RegisterHandler(customBindingType, handler, button) end
@@ -942,6 +963,10 @@ function CustomBindingManager:RegisterHandlerAndCreateButton(handler, template, 
 ---@param button any
 ---@param registered any
 function CustomBindingManager:SetHandlerRegistered(button, registered) end
+
+---@param customBindingType any
+---@param isLocked any
+function CustomBindingManager:SetLockedPredicate(customBindingType, isLocked) end
 
 ---@param customBindingType any
 ---@param keys any
@@ -1008,6 +1033,9 @@ function DEFAULT_PET_BATTLE_ABILITY_INFO:GetWeatherState(stateID) end
 function DEFAULT_PET_BATTLE_ABILITY_INFO:HasAura(auraID, target) end
 
 function DEFAULT_PET_BATTLE_ABILITY_INFO:IsInBattle() end
+
+---@class EquipmentFlyoutMixin
+EquipmentFlyoutMixin = {}
 
 ---@class EquipmentManager: Frame
 EquipmentManager = {}
@@ -1616,6 +1644,15 @@ function InstanceDifficultyMixin:DeferredUpdate() end
 function InstanceDifficultyMixin:GetDifficultyTexture(difficultyTextureFrame, displayChallengeMode, displayMythic, displayHeroic, hasWorldTier) end
 
 ---@param self any
+---@param maxPlayers any
+---@param instanceGroupSize any
+---@param difficultyName any
+---@param isLFR any
+---@param lfgID any
+---@param difficulty any
+function InstanceDifficultyMixin:GetDifficultyTooltip(maxPlayers, instanceGroupSize, difficultyName, isLFR, lfgID, difficulty) end
+
+---@param self any
 ---@return any
 function InstanceDifficultyMixin:IsGuildGroup() end
 
@@ -1640,6 +1677,11 @@ function InstanceDifficultyMixin:OnLoad() end
 ---@param self any
 ---@param flipped any
 function InstanceDifficultyMixin:SetFlipped(flipped) end
+
+---@param self any
+---@param instanceFrame any
+---@param instanceGroupSize any
+function InstanceDifficultyMixin:SetInstanceFrameText(instanceFrame, instanceGroupSize) end
 
 ---@param self any
 ---@param isGuildGroup any
@@ -1691,7 +1733,7 @@ function LootHistoryElementAnimationMixin:StopPerfectRollAnim() end
 ---@class LootHistoryElementMixin
 ---@field dropInfo any
 ---@field encounterID any
----@field lootListID any
+---@field lootListKey any
 LootHistoryElementMixin = {}
 
 ---@param self any
@@ -1720,28 +1762,34 @@ function LootHistoryElementMixin:OnShow() end
 
 ---@param self any
 ---@param encounterID any
----@param lootListID any
-function LootHistoryElementMixin:SetDrop(encounterID, lootListID) end
+---@param lootListKey any
+function LootHistoryElementMixin:SetDrop(encounterID, lootListKey) end
 
 ---@param self any
 function LootHistoryElementMixin:SetTooltip() end
 
 ---@class LootHistoryFrameMixin
+---@field SmartNavigationCloseHandler any
 ---@field encounterInfo any
+---@field lootHistoryFooter any
 ---@field perfectRollItemQueue any
 ---@field selectedEncounterID any
+---@field skipGamepadAutoFocus any
 LootHistoryFrameMixin = {}
 
 ---@param self any
 ---@param encounterID any
----@param lootListID any
-function LootHistoryFrameMixin:AddPerfectAnimToQueue(encounterID, lootListID) end
+---@param lootListKey any
+function LootHistoryFrameMixin:AddPerfectAnimToQueue(encounterID, lootListKey) end
 
 ---@param self any
 function LootHistoryFrameMixin:CleanUpPerfectRollAnim() end
 
 ---@param self any
 function LootHistoryFrameMixin:DoFullRefresh() end
+
+---@param self any
+function LootHistoryFrameMixin:FocusGamepad() end
 
 ---@param self any
 ---@return any
@@ -1752,6 +1800,9 @@ function LootHistoryFrameMixin:InitRegions() end
 
 ---@param self any
 function LootHistoryFrameMixin:InitScrollBox() end
+
+---@param self any
+function LootHistoryFrameMixin:InitializeGamepad() end
 
 ---@param self any
 function LootHistoryFrameMixin:OnDragStart() end
@@ -1785,6 +1836,9 @@ function LootHistoryFrameMixin:OpenToEncounter(encounterID) end
 function LootHistoryFrameMixin:OpenToEncounterInternal(encounterID) end
 
 ---@param self any
+function LootHistoryFrameMixin:RegisterForTransitions() end
+
+---@param self any
 function LootHistoryFrameMixin:RemoveItemFromQueue() end
 
 ---@param self any
@@ -1793,6 +1847,19 @@ function LootHistoryFrameMixin:SetInfoShown(shown) end
 
 ---@param self any
 function LootHistoryFrameMixin:SetupEncounterDropdown() end
+
+---@param self any
+function LootHistoryFrameMixin:SetupGamepad() end
+
+---@param self any
+---@return boolean
+function LootHistoryFrameMixin:ShouldAutoOpen() end
+
+---@param self any
+function LootHistoryFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function LootHistoryFrameMixin:UninitializeGamepad() end
 
 ---@param self any
 ---@param itemData any
@@ -2093,6 +2160,10 @@ function NewCosmeticAlertFrameMixin:SetUp(itemModifiedAppearanceID) end
 NewMountAlertFrameMixin = {}
 
 ---@param self any
+---@return integer
+function NewMountAlertFrameMixin:GetMountItemQuality() end
+
+---@param self any
 ---@param button any
 ---@param down any
 function NewMountAlertFrameMixin:OnClick(button, down) end
@@ -2348,6 +2419,36 @@ PVPRatedTierMixin = {}
 ---@param tierInfo any
 ---@param ranking any
 function PVPRatedTierMixin:Setup(tierInfo, ranking) end
+
+---@class PetHappinessIndicatorMixin
+---@field tooltipData any
+PetHappinessIndicatorMixin = {}
+
+---@param self any
+---@return any ...
+function PetHappinessIndicatorMixin:GetHappinessStats() end
+
+---@param self any
+function PetHappinessIndicatorMixin:OnEnter() end
+
+---@param self any
+---@param event any
+---@param ... any
+function PetHappinessIndicatorMixin:OnEvent(event, ...) end
+
+---@param self any
+function PetHappinessIndicatorMixin:OnLeave() end
+
+---@param self any
+function PetHappinessIndicatorMixin:OnLoad() end
+
+---@param self any
+---@param happiness any
+---@return boolean
+function PetHappinessIndicatorMixin:ShouldShow(happiness) end
+
+---@param self any
+function PetHappinessIndicatorMixin:UpdateHappiness() end
 
 ---@class PvpTalentSlotMixin
 ---@field isPendingRemoval any
@@ -2847,6 +2948,51 @@ function QuestSessionStartDialogMixin:OnTimeout() end
 ---@param accept any
 function QuestSessionStartDialogMixin:SendSessionResponse(accept) end
 
+---@class ReadyCheckListenerFrameMixin
+---@field binding any
+---@field noIcon any
+---@field skipGamepadAutoFocus any
+---@field useCustomNavigation any
+---@field yesIcon any
+ReadyCheckListenerFrameMixin = {}
+
+---@param self any
+function ReadyCheckListenerFrameMixin:ActivateBinding() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:DeactivateBinding() end
+
+---@param self any
+---@param initiator any
+function ReadyCheckListenerFrameMixin:Display(initiator) end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:FocusGamepad() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:InitGamepad() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:OnHide() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:OnLoad() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:OnShow() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:SetupGamepad() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function ReadyCheckListenerFrameMixin:UninitGamepad() end
+
 ---@class RenownLevelMixin
 ---@field info any
 ---@field init any
@@ -2862,6 +3008,9 @@ function RenownLevelMixin:GetLevel() end
 
 ---@param self any
 function RenownLevelMixin:OnEnter() end
+
+---@param self any
+function RenownLevelMixin:OnLeave() end
 
 ---@param self any
 function RenownLevelMixin:OnMouseUp() end
@@ -2911,6 +3060,7 @@ function RewardTrackButtonMixin:OnMouseUp() end
 ---@field calculationWidth any
 ---@field centerIndex any
 ---@field direction any
+---@field disableCentering any
 ---@field elementPool any
 ---@field elementSpacing integer
 ---@field elementWidth integer
@@ -2983,6 +3133,10 @@ function RewardTrackFrameMixin:RefreshView(forceRefresh) end
 
 ---@param self any
 function RewardTrackFrameMixin:RequestStop() end
+
+---@param self any
+---@param enabled any
+function RewardTrackFrameMixin:SetCenteringEnabled(enabled) end
 
 ---@param self any
 ---@param index any
@@ -3111,17 +3265,25 @@ function SpellActivationOverlayTextureMixin:OnShow() end
 
 ---@class StackSplitMixin
 ---@field down any
+---@field footer any
 ---@field isMultiStack any
 ---@field maxStack any
 ---@field minSplit any
 ---@field owner any
 ---@field split any
+---@field splitBindings any
 ---@field typing any
 StackSplitMixin = {}
 
 ---@param self any
 ---@param splitAmount any
 function StackSplitMixin:ChooseFrameType(splitAmount) end
+
+---@param self any
+function StackSplitMixin:FocusGamepad() end
+
+---@param self any
+function StackSplitMixin:InitializeGamepad() end
 
 ---@param self any
 ---@param text any
@@ -3139,12 +3301,30 @@ function StackSplitMixin:OnKeyDown(key) end
 function StackSplitMixin:OnKeyUp(key) end
 
 ---@param self any
+function StackSplitMixin:OnLoad() end
+
+---@param self any
+function StackSplitMixin:OnShow() end
+
+---@param self any
 ---@param maxStack any
 ---@param parent any
 ---@param anchor any
 ---@param anchorTo any
 ---@param stackCount any
 function StackSplitMixin:OpenStackSplitFrame(maxStack, parent, anchor, anchorTo, stackCount) end
+
+---@param self any
+function StackSplitMixin:RegisterForTransitions() end
+
+---@param self any
+function StackSplitMixin:SetupGamepad() end
+
+---@param self any
+function StackSplitMixin:StartFocus() end
+
+---@param self any
+function StackSplitMixin:UnfocusGamepad() end
 
 ---@param self any
 ---@param maxStack any
@@ -3564,6 +3744,11 @@ function CinematicFrame_CancelCinematic() end
 function CinematicFrame_OnEvent(self, event, ...) end
 
 ---@param self any
+---@param button any
+---@return boolean?
+function CinematicFrame_OnGamePadButtonDown(self, button) end
+
+---@param self any
 function CinematicFrame_OnHide(self) end
 
 ---@param self any
@@ -3572,6 +3757,12 @@ function CinematicFrame_OnKeyDown(self, key) end
 
 ---@param self any
 function CinematicFrame_OnLoad(self) end
+
+---@param self any
+function CinematicFrame_RegisterForTransition(self) end
+
+---@param self any
+function CinematicFrame_SetupGamepad(self) end
 
 ---@param self any
 function CinematicFrame_UpdateLettboxForAspectRatio(self) end
@@ -3932,7 +4123,23 @@ function GuildInviteFrame_OnEnter() end
 ---@param ... any
 function GuildInviteFrame_OnEvent(self, event, ...) end
 
+---@param self any
+function GuildInviteFrame_OnHide(self) end
+
 function GuildInviteFrame_OnLeave() end
+
+---@param self any
+function GuildInviteFrame_OnLoad(self) end
+
+---@param self any
+---@param elapsed any
+function GuildInviteFrame_OnUpdate(self, elapsed) end
+
+---@param self any
+function GuildInviteFrame_RegisterForTransitions(self) end
+
+---@param self any
+function GuildInviteFrame_SetupGamepad(self) end
 
 ---@param button any
 ---@param icon_type any
@@ -4088,6 +4295,15 @@ function NavBar_CheckLength(self) end
 ---@param freeList any
 ---@param button any
 function NavBar_ClearTrailingButtons(list, freeList, button) end
+
+---@param self any
+---@param index any
+---@return any
+function NavBar_GetButton(self, index) end
+
+---@param self any
+---@return integer
+function NavBar_GetNumButtons(self) end
 
 ---@param self any
 ---@param template any
@@ -4280,7 +4496,11 @@ function RolePollPopupRoleButtonCheckButton_OnClick(self, button) end
 function RolePollPopupRoleButton_Disable(button) end
 
 ---@param button any
-function RolePollPopupRoleButton_Enable(button) end
+---@param isRecommended any
+function RolePollPopupRoleButton_Enable(button, isRecommended) end
+
+---@param self any
+function RolePollPopup_InitializeGamepad(self) end
 
 ---@param self any
 ---@param event any
@@ -4288,7 +4508,16 @@ function RolePollPopupRoleButton_Enable(button) end
 function RolePollPopup_OnEvent(self, event, ...) end
 
 ---@param self any
+function RolePollPopup_OnHide(self) end
+
+---@param self any
 function RolePollPopup_OnLoad(self) end
+
+---@param self any
+function RolePollPopup_RegisterForTransitions(self) end
+
+---@param self any
+function RolePollPopup_SetupGamepad(self) end
 
 ---@param self any
 function RolePollPopup_Show(self) end
@@ -4790,6 +5019,10 @@ LootUpgradeAlertSystem = nil
 MAX_TALENT_GROUPS = 2
 
 MAX_TALENT_TABS = 4
+
+MULTIBAR5INDEX = 13
+
+MULTIBAR6INDEX = 14
 
 MULTIBOTTOMLEFTINDEX = 6
 
@@ -5759,7 +5992,7 @@ ZonePVPType = nil
 ---@class LootHistoryElementTemplate: Frame, LootHistoryElementMixin
 ---@field AllPassedInfo LootHistoryElementTemplate.AllPassedInfo
 ---@field BackgroundArtFrame LootHistoryElementTemplate.BackgroundArtFrame
----@field Item ItemButton
+---@field Item LootHistoryElementTemplate.Item
 ---@field ItemName FontString
 ---@field PendingRollInfo LootHistoryElementTemplate.PendingRollInfo
 ---@field PlayerRoll LootHistoryElementTemplate.PlayerRoll
@@ -5772,6 +6005,9 @@ ZonePVPType = nil
 ---@class LootHistoryElementTemplate.BackgroundArtFrame: Frame
 ---@field BorderFrame Texture
 ---@field NameFrame Texture
+
+---@class LootHistoryElementTemplate.Item: ItemButton
+---@field smartNavigationIgnored boolean
 
 ---@class LootHistoryElementTemplate.PendingRollInfo: Frame
 ---@field CurrentWinnerText FontString
@@ -5927,6 +6163,7 @@ ZonePVPType = nil
 ---@field Art Texture
 ---@field NormalTexture Texture
 ---@field PushedTexture Texture
+---@field smartNavigationIgnored boolean
 
 ---@class NewCosmeticAlertFrameTemplate: ContainedAlertFrame, NewCosmeticAlertFrameMixin, ItemAlertFrameTemplate
 ---@field Background Texture
@@ -6077,6 +6314,9 @@ ZonePVPType = nil
 ---@field Icon Texture
 ---@field Ranking FontString
 ---@field RankingShadow Texture
+
+---@class PetFrameHappinessTemplate: Frame, PetHappinessIndicatorMixin
+---@field Texture Texture
 
 ---@class PowerSwirlAnimationTemplate: Frame
 ---@field BigWhirls Texture
@@ -6274,6 +6514,7 @@ ZonePVPType = nil
 ---@field CheckedTexture Texture
 ---@field HighlightTexture Texture
 ---@field NormalTexture Texture
+---@field smartNavigationIgnored boolean
 
 ---@class ScenarioAlertFrameTemplate: ContainedAlertFrame, AlertFrameTemplate
 ---@field BonusStar Texture
@@ -6576,6 +6817,7 @@ BossBanner = {}
 ---@field LowerBlackBar Texture
 ---@field UpperBlackBar Texture
 ---@field closeDialog CinematicFrameCloseDialog
+---@field useCustomNavigation boolean
 CinematicFrame = {}
 
 ---@class CinematicFrame.BossEmoteFrame: Frame, RaidWarningFrameTemplate
@@ -6583,8 +6825,9 @@ CinematicFrame = {}
 ---@field maxTotalLines number
 ---@field messageTypes table
 
----@class CinematicFrameCloseDialog: Frame
+---@class CinematicFrameCloseDialog: Frame, CinematicFrameCloseDialogMixin
 ---@field Border DialogBorderTemplate
+---@field useCustomNavigation boolean
 CinematicFrameCloseDialog = {}
 
 ---@type CinematicDialogButtonTemplate
@@ -6678,16 +6921,19 @@ DestinyFrameRightOrnament = nil
 ---@type DestinyButtonTemplate
 DestinyHordeButton = nil
 
----@class EquipmentFlyoutFrame: Frame
+---@class EquipmentFlyoutFrame: Frame, EquipmentFlyoutMixin
 ---@field Highlight Texture
 ---@field NavigationFrame EquipmentFlyoutFrame.NavigationFrame
 ---@field buttonFrame EquipmentFlyoutFrameButtons
+---@field disableFrameFocusPagingWhenFocused boolean
 EquipmentFlyoutFrame = {}
 
 ---@class EquipmentFlyoutFrame.NavigationFrame: Frame
 ---@field BottomBackground EquipmentFlyoutTexture
 ---@field NextButton Button
+---@field NextPageText FontString
 ---@field PrevButton Button
+---@field PreviousPageText FontString
 
 ---@class EquipmentFlyoutFrameButtons: Frame
 ---@field bg1 EquipmentFlyoutTexture
@@ -6821,7 +7067,7 @@ GhostFrameRight = nil
 
 ---@class GroupLootHistoryFrame: Frame, LootHistoryFrameMixin, DefaultPanelFlatTemplate
 ---@field ClosePanelButton UIPanelCloseButtonDefaultAnchors
----@field EncounterDropdown WowStyle1DropdownTemplate
+---@field EncounterDropdown GroupLootHistoryFrame.EncounterDropdown
 ---@field NoInfoString FontString
 ---@field PerfectAnimFrame GroupLootHistoryFrame.PerfectAnimFrame
 ---@field ResizeButton Button
@@ -6830,8 +7076,11 @@ GhostFrameRight = nil
 ---@field Timer GroupLootHistoryFrame.Timer
 ---@field panelMaxHeight number
 ---@field panelWidth number
----@field uncommittedRegions WowStyle1DropdownTemplate[]
+---@field uncommittedRegions GroupLootHistoryFrame.EncounterDropdown[]
 GroupLootHistoryFrame = {}
+
+---@class GroupLootHistoryFrame.EncounterDropdown: DropdownButton, WowStyle1DropdownTemplate
+---@field smartNavigationIgnored boolean
 
 ---@class GroupLootHistoryFrame.PerfectAnimFrame: Frame, LootHistoryElementAnimationMixin, LootHistoryElementTemplate
 ---@field PerfectRollFrame GroupLootHistoryFrame.PerfectAnimFrame.PerfectRollFrame
@@ -6865,8 +7114,13 @@ GroupLootHistoryFrameBg = nil
 ---@type FontString
 GroupLootHistoryFrameTitleText = nil
 
----@class GuildInviteFrame: Frame, TranslucentFrameTemplate
+---@class GuildInviteFrame: Frame, FocusFramesInterfaceMixin, TranslucentFrameTemplate
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
 ---@field Points GuildInviteFrame.Points
+---@field RightJumpHint FrameRightJumpHintTemplate
+---@field layoutType string
 GuildInviteFrame = {}
 
 ---@class GuildInviteFrame.Points: Frame
@@ -7083,6 +7337,117 @@ InstanceAbandonPopupMoneyInputFrameSilverRight = nil
 ---@type StaticPopupTemplate.Text
 InstanceAbandonPopupText = nil
 
+---@type GameTooltipTemplate
+LootHistoryExtraTooltip = nil
+
+---@type GameTooltipTemplate.StatusBar
+LootHistoryExtraTooltipStatusBar = nil
+
+---@type Texture
+LootHistoryExtraTooltipStatusBarTexture = nil
+
+---@type TooltipTextLeftTemplate
+LootHistoryExtraTooltipTextLeft1 = nil
+
+---@type TooltipTextLeftTemplate
+LootHistoryExtraTooltipTextLeft2 = nil
+
+---@type TooltipTextRightTemplate
+LootHistoryExtraTooltipTextRight1 = nil
+
+---@type TooltipTextRightTemplate
+LootHistoryExtraTooltipTextRight2 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture1 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture10 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture11 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture12 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture13 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture14 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture15 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture16 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture17 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture18 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture19 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture2 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture20 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture21 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture22 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture23 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture24 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture25 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture26 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture27 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture28 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture29 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture3 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture30 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture4 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture5 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture6 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture7 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture8 = nil
+
+---@type TooltipTextureTemplate
+LootHistoryExtraTooltipTexture9 = nil
+
 ---@class LossOfControlFrame: Frame, LossOfControlMixin, EditModeLossOfControlSystemTemplate
 ---@field AbilityName FontString
 ---@field Anim AnimationGroup
@@ -7281,13 +7646,23 @@ ReadyCheckFrameYesButton = nil
 ---@type FontString
 ReadyCheckFrameYesButtonText = nil
 
----@class ReadyCheckListenerFrame: Frame
+---@class ReadyCheckListenerFrame: Frame, ReadyCheckListenerFrameMixin, FocusFramesInterfaceMixin
 ---@field Bg Texture
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
 ---@field NineSlice NineSlicePanelTemplate
----@field PortraitContainer Frame
+---@field NoButton UIPanelButtonTemplate
+---@field PortraitContainer ReadyCheckListenerFrame.PortraitContainer
+---@field RightJumpHint FrameRightJumpHintTemplate
+---@field Text FontString
 ---@field TitleContainer ReadyCheckListenerFrame.TitleContainer
+---@field YesButton UIPanelButtonTemplate
 ---@field layoutType string
 ReadyCheckListenerFrame = {}
+
+---@class ReadyCheckListenerFrame.PortraitContainer: Frame
+---@field Portrait Texture
 
 ---@class ReadyCheckListenerFrame.TitleContainer: Frame
 ---@field TitleText FontString
@@ -7298,9 +7673,15 @@ ReadyCheckPortrait = nil
 ---@type Frame
 RoleChangedFrame = nil
 
----@class RolePollPopup: Frame
+---@class RolePollPopup: Frame, FocusFramesInterfaceMixin
 ---@field Border DialogBorderTemplate
+---@field CloseButton UIPanelCloseButtonNoScripts
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
+---@field RightJumpHint FrameRightJumpHintTemplate
 ---@field acceptButton UIPanelButtonTemplate
+---@field layoutType string
 RolePollPopup = {}
 
 ---@type UIPanelButtonTemplate
@@ -7481,7 +7862,7 @@ TutorialFrameCallOut = {}
 ---@type Alpha
 TutorialFrameCallOutPulser = nil
 
----@type UIPanelCloseButtonDefaultAnchors
+---@type UIPanelCloseButton
 TutorialFrameCloseButton = nil
 
 ---@type Texture

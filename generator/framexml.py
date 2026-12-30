@@ -193,6 +193,7 @@ CONTAINER_TAGS = frozenset({"Frames", "Layers", "Layer", "Animations", "ScrollCh
 MAINLINE_TYPES = frozenset({"mainline", "standard"})
 FAMILY_DIR = "Mainline"  # [Family] path token
 GAME_DIR = "Standard"  # [Game] path token
+REGIONAL_TEXT_LOCALE = "enUS"  # [RegionalTextLocale] path token; matches the runtime strings dump
 
 #: Roots that are always provided by other parts of the library.
 EXTERNAL_ROOTS = frozenset({"Enum", "Constants"})
@@ -398,7 +399,11 @@ def discover_addons(addons_dir: Path, index: FileIndex, log: list[tuple[str, str
         )
         seen: set[Path] = set()
         for entry in entries:
-            text = entry.replace("[Family]", FAMILY_DIR).replace("[Game]", GAME_DIR)
+            text = (
+                entry.replace("[Family]", FAMILY_DIR)
+                .replace("[Game]", GAME_DIR)
+                .replace("[RegionalTextLocale]", REGIONAL_TEXT_LOCALE)
+            )
             ok, env = _conditions_allow(_COND_RE.findall(text))
             if not ok:
                 continue

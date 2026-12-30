@@ -4,6 +4,8 @@
 
 C_Navigation = {}
 
+---* **Requires** Guarded APIs return no values if access to the player's position on the current map is restricted (`RequiresPlayerPositionAccess`).
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Navigation.GetDistance)
 ---@return number distance
 function C_Navigation.GetDistance() end

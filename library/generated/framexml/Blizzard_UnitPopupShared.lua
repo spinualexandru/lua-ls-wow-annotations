@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -230,7 +230,7 @@ UnitPopupBnetBlockButtonMixin = {}
 
 ---@param self any
 ---@param contextData any
----@return any
+---@return boolean
 function UnitPopupBnetBlockButtonMixin:CanShow(contextData) end
 
 ---@param self any
@@ -540,6 +540,11 @@ function UnitPopupClearCommunityNotificationButtonMixin:OnClick(contextData) end
 
 ---@class UnitPopupClearFocusButtonMixin: UnitPopupButtonBaseMixin
 UnitPopupClearFocusButtonMixin = {}
+
+---@param self any
+---@param contextData any
+---@return any
+function UnitPopupClearFocusButtonMixin:CanShow(contextData) end
 
 ---@param self any
 ---@param contextData any
@@ -1022,6 +1027,28 @@ UnitPopupFriendsButtonMixin = {}
 ---@return boolean
 function UnitPopupFriendsButtonMixin:CanShow(contextData) end
 
+---@class UnitPopupGamepadInteractButtonMixin: UnitPopupButtonBaseMixin
+UnitPopupGamepadInteractButtonMixin = {}
+
+---@param self any
+---@param contextData any
+---@return boolean
+function UnitPopupGamepadInteractButtonMixin:CanShow(contextData) end
+
+---@param self any
+---@param contextData any
+---@return any
+function UnitPopupGamepadInteractButtonMixin:GetText(contextData) end
+
+---@param self any
+---@param contextData any
+---@return any ...
+function UnitPopupGamepadInteractButtonMixin:IsEnabled(contextData) end
+
+---@param self any
+---@param contextData any
+function UnitPopupGamepadInteractButtonMixin:OnClick(contextData) end
+
 ---@class UnitPopupGarrisonVisitButtonMixin: UnitPopupButtonBaseMixin
 UnitPopupGarrisonVisitButtonMixin = {}
 
@@ -1167,12 +1194,34 @@ function UnitPopupInspectButtonMixin:GetText(contextData) end
 
 ---@param self any
 ---@param contextData any
----@return boolean
+---@return any
 function UnitPopupInspectButtonMixin:IsEnabled(contextData) end
 
 ---@param self any
 ---@param contextData any
 function UnitPopupInspectButtonMixin:OnClick(contextData) end
+
+---@class UnitPopupInspectTalentsButtonMixin: UnitPopupButtonBaseMixin
+UnitPopupInspectTalentsButtonMixin = {}
+
+---@param self any
+---@param contextData any
+---@return any
+function UnitPopupInspectTalentsButtonMixin:CanShow(contextData) end
+
+---@param self any
+---@param contextData any
+---@return any
+function UnitPopupInspectTalentsButtonMixin:GetText(contextData) end
+
+---@param self any
+---@param contextData any
+---@return any
+function UnitPopupInspectTalentsButtonMixin:IsEnabled(contextData) end
+
+---@param self any
+---@param contextData any
+function UnitPopupInspectTalentsButtonMixin:OnClick(contextData) end
 
 ---@class UnitPopupInstanceSubsectionTitle: UnitPopupSubsectionTitleMixin
 UnitPopupInstanceSubsectionTitle = {}
@@ -1401,6 +1450,29 @@ UnitPopupLootSubsectionTitle = {}
 ---@return any
 function UnitPopupLootSubsectionTitle:GetText(contextData) end
 
+---@class UnitPopupLootThresholdButtonMixin: UnitPopupButtonBaseMixin
+UnitPopupLootThresholdButtonMixin = {}
+
+---@param self any
+---@param contextData any
+---@return boolean
+function UnitPopupLootThresholdButtonMixin:CanShow(contextData) end
+
+---@param self any
+---@return any
+---@return any
+---@return any
+function UnitPopupLootThresholdButtonMixin:GetColor() end
+
+---@param self any
+---@return table?
+function UnitPopupLootThresholdButtonMixin:GetEntries() end
+
+---@param self any
+---@param contextData any
+---@return any
+function UnitPopupLootThresholdButtonMixin:GetText(contextData) end
+
 ---@class UnitPopupManager
 UnitPopupManager = {}
 
@@ -1410,6 +1482,7 @@ function UnitPopupManager:GetMenu(which) end
 
 ---@param which any
 ---@param contextData any
+---@return any
 function UnitPopupManager:OpenMenu(which, contextData) end
 
 ---@param which any
@@ -1711,6 +1784,10 @@ function UnitPopupOptOutLootEnableMixin:OnClick(contextData) end
 
 ---@class UnitPopupOptOutLootTitleMixin: UnitPopupButtonBaseMixin
 UnitPopupOptOutLootTitleMixin = {}
+
+---@param self any
+---@return boolean
+function UnitPopupOptOutLootTitleMixin:CanShow() end
 
 ---@param self any
 ---@return table
@@ -2839,6 +2916,11 @@ UnitPopupSetFocusButtonMixin = {}
 
 ---@param self any
 ---@param contextData any
+---@return boolean
+function UnitPopupSetFocusButtonMixin:CanShow(contextData) end
+
+---@param self any
+---@param contextData any
 ---@return any
 function UnitPopupSetFocusButtonMixin:GetText(contextData) end
 
@@ -3458,6 +3540,7 @@ function DisplayUnitPopupTooltip(button, tooltipParams) end
 
 ---@param which any
 ---@param contextData any
+---@return any
 function UnitPopup_OpenMenu(which, contextData) end
 
 -- Global variables and constants

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -214,6 +214,7 @@ function CustomizationDropdownMixin:OnMouseDown() end
 function CustomizationDropdownMixin:OnMouseUp() end
 
 ---@class CustomizationDropdownWithSteppersAndLabelMixin: CustomizationOptionFrameBaseMixin, CustomizationFrameWithTooltipMixin
+---@field customizationDropdownWithSteppersAndLabelFooter PromptedBindingFooterMixin
 CustomizationDropdownWithSteppersAndLabelMixin = {}
 
 ---@param self any
@@ -239,6 +240,12 @@ function CustomizationDropdownWithSteppersAndLabelMixin:NarrationGetIndexInfo() 
 
 ---@param self any
 function CustomizationDropdownWithSteppersAndLabelMixin:OnLoad() end
+
+---@param self any
+function CustomizationDropdownWithSteppersAndLabelMixin:OnSmartNavDeselect() end
+
+---@param self any
+function CustomizationDropdownWithSteppersAndLabelMixin:OnSmartNavSelect() end
 
 ---@param self any
 ---@param externallyEnabled any
@@ -353,6 +360,8 @@ function CustomizationElementMixin:OnLoad() end
 ---@class CustomizationFrameBaseMixin
 ---@field categories any
 ---@field dropdownPool any
+---@field maxAxisRotateSpeed any
+---@field maxAxisZoomSpeed any
 ---@field missingOptions any
 ---@field numSubcategories any
 ---@field parentFrame any
@@ -396,9 +405,22 @@ function CustomizationFrameBaseMixin:GetCategories() end
 function CustomizationFrameBaseMixin:GetCategory(categoryIndex) end
 
 ---@param self any
+---@return any
+---@return any
+function CustomizationFrameBaseMixin:GetCategoryFramesAdjacentToSelectedFrame() end
+
+---@param self any
 ---@param categoryData any
 ---@return any ...
 function CustomizationFrameBaseMixin:GetCategoryPool(categoryData) end
+
+---@param self any
+---@return any ...
+function CustomizationFrameBaseMixin:GetDisplayedOptions() end
+
+---@param self any
+---@return any
+function CustomizationFrameBaseMixin:GetFirstDisplayedOption() end
 
 ---@param self any
 ---@return any
@@ -450,6 +472,11 @@ function CustomizationFrameBaseMixin:HasSelectedSubcategory() end
 function CustomizationFrameBaseMixin:HighlightNextMissingOption() end
 
 ---@param self any
+---@param inFrame any
+---@return any
+function CustomizationFrameBaseMixin:IsActiveOptionFrame(inFrame) end
+
+---@param self any
 ---@param categoryData any
 ---@return boolean
 function CustomizationFrameBaseMixin:IsSelectedCategory(categoryData) end
@@ -489,6 +516,9 @@ function CustomizationFrameBaseMixin:OnHide() end
 ---@param self any
 ---@param delta any
 function CustomizationFrameBaseMixin:OnMouseWheel(delta) end
+
+---@param self any
+function CustomizationFrameBaseMixin:OnOptionButtonsUpdated() end
 
 ---@param self any
 function CustomizationFrameBaseMixin:OnUpdate() end
@@ -542,7 +572,18 @@ function CustomizationFrameBaseMixin:ResetSubjectRotation() end
 function CustomizationFrameBaseMixin:RotateSubject(rotationAmount) end
 
 ---@param self any
+---@param inX any
+---@param inY any
+function CustomizationFrameBaseMixin:RotateSubjectOrZoomCameraUsingAxes(inX, inY) end
+
+---@param self any
 function CustomizationFrameBaseMixin:SaveSeenChoices() end
+
+---@param self any
+function CustomizationFrameBaseMixin:SelectNextCategoryFrame() end
+
+---@param self any
+function CustomizationFrameBaseMixin:SelectPrevCategoryFrame() end
 
 ---@param self any
 ---@param optionID any
@@ -551,7 +592,8 @@ function CustomizationFrameBaseMixin:SetCustomizationChoice(optionID, choiceID) 
 
 ---@param self any
 ---@param categories any
-function CustomizationFrameBaseMixin:SetCustomizations(categories) end
+---@param dontResetCamera any
+function CustomizationFrameBaseMixin:SetCustomizations(categories, dontResetCamera) end
 
 ---@param self any
 ---@param enabled any
@@ -565,12 +607,14 @@ function CustomizationFrameBaseMixin:SetOptionsSpacingConfiguration(topFrame, bo
 ---@param self any
 ---@param categoryData any
 ---@param keepState any
-function CustomizationFrameBaseMixin:SetSelectedCategory(categoryData, keepState) end
+---@param dontResetCamera any
+function CustomizationFrameBaseMixin:SetSelectedCategory(categoryData, keepState, dontResetCamera) end
 
 ---@param self any
 ---@param categoryData any
 ---@param keepState any
-function CustomizationFrameBaseMixin:SetSelectedSubcategory(categoryData, keepState) end
+---@param dontResetCamera any
+function CustomizationFrameBaseMixin:SetSelectedSubcategory(categoryData, keepState, dontResetCamera) end
 
 ---@param self any
 function CustomizationFrameBaseMixin:ToggleTooltipsExpanded() end
@@ -584,6 +628,9 @@ function CustomizationFrameBaseMixin:UpdateCameraMode(keepCustomZoom) end
 
 ---@param self any
 function CustomizationFrameBaseMixin:UpdateCategoriesContainer() end
+
+---@param self any
+function CustomizationFrameBaseMixin:UpdateDifferentOptionTypeSmartNavCustomJumps() end
 
 ---@param self any
 ---@param forceReset any
@@ -646,6 +693,7 @@ function CustomizationNoHeaderTooltipMixin:OnLoad() end
 
 ---@class CustomizationOptionCheckButtonMixin: CustomizationOptionFrameBaseMixin, CustomizationFrameWithTooltipMixin
 ---@field checked any
+---@field customizationOptionCheckButtonFooter PromptedBindingFooterMixin
 CustomizationOptionCheckButtonMixin = {}
 
 ---@param self any
@@ -657,6 +705,12 @@ function CustomizationOptionCheckButtonMixin:NarrationGetContext() end
 
 ---@param self any
 function CustomizationOptionCheckButtonMixin:OnCheckButtonClick() end
+
+---@param self any
+function CustomizationOptionCheckButtonMixin:OnSmartNavDeselect() end
+
+---@param self any
+function CustomizationOptionCheckButtonMixin:OnSmartNavSelect() end
 
 ---@param self any
 ---@param optionData any
@@ -916,19 +970,19 @@ function CustomizationZoomButtonMixin:NarrationGetName() end
 
 ---@class CustomizationDropdownElementTemplate: Button, CustomizationDropdownElementMixin, CustomizationElementTemplate
 
----@class CustomizationDropdownWithSteppersAndLabelTemplate: Frame, CustomizationDropdownWithSteppersAndLabelMixin, DropdownWithSteppersAndLabelTemplate, CustomizationFrameWithTooltipTemplate
----@field Dropdown CustomizationDropdownWithSteppersAndLabelTemplate.Dropdown
----@field New NewFeatureLabelNoAnimateTemplate
----@field tooltipMinWidth any
----@field tooltipXOffset number
-
----@class CustomizationDropdownWithSteppersAndLabelTemplate.Dropdown: DropdownButton, CustomizationDropdownMixin, WowStyle2DropdownTemplate
----@field SelectionDetails CustomizationDropdownWithSteppersAndLabelTemplate.Dropdown.SelectionDetails
+---@class CustomizationDropdownTemplate: DropdownButton, CustomizationDropdownMixin, WowStyle2DropdownTemplate
+---@field SelectionDetails CustomizationDropdownTemplate.SelectionDetails
 ---@field menuPoint string
 ---@field menuRelativePoint string
 
----@class CustomizationDropdownWithSteppersAndLabelTemplate.Dropdown.SelectionDetails: Frame, CustomizationElementDetailsTemplate, ResizeLayoutFrame
+---@class CustomizationDropdownTemplate.SelectionDetails: Frame, CustomizationElementDetailsTemplate, ResizeLayoutFrame
 ---@field selectable boolean
+
+---@class CustomizationDropdownWithSteppersAndLabelTemplate: Frame, CustomizationDropdownWithSteppersAndLabelMixin, DropdownWithSteppersAndLabelTemplate, CustomizationFrameWithTooltipTemplate
+---@field Dropdown CustomizationDropdownTemplate
+---@field New NewFeatureLabelNoAnimateTemplate
+---@field tooltipMinWidth any
+---@field tooltipXOffset number
 
 ---@class CustomizationElementDetailsTemplate: Frame, CustomizationElementDetailsMixin
 ---@field ColorSelected Texture

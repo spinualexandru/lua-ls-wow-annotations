@@ -73,6 +73,8 @@ function C_ModelInfo.GetModelSceneInfoByID(modelSceneID) end
 ---@field useCenterForOriginX boolean
 ---@field useCenterForOriginY boolean
 ---@field useCenterForOriginZ boolean
+---@field addDropShadowAtM2Feet boolean
+---@field showFloatingProjectedTextures boolean
 ---@field modelActorDisplayID? number
 
 ---@class UIModelSceneCameraInfo

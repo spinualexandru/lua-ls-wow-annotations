@@ -1,7 +1,89 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
+
+---@class InspectFrameMixin
+---@field unit any
+InspectFrameMixin = {}
+
+---@param self any
+---@param event any
+---@param ... any
+function InspectFrameMixin:OnEvent(event, ...) end
+
+---@param self any
+function InspectFrameMixin:OnHide() end
+
+---@param self any
+function InspectFrameMixin:OnLoad() end
+
+---@param self any
+function InspectFrameMixin:OnShow() end
+
+---@param self any
+function InspectFrameMixin:OnUpdate() end
+
+---@param self any
+function InspectFrameMixin:UnitChanged() end
+
+---@param self any
+function InspectFrameMixin:UpdateTabs() end
+
+---@class InspectPaperDollFrameMixin
+---@field frameFooter any
+---@field paperDollBindings any
+---@field rotationSpeed any
+---@field stickUpdateFrame any
+---@field zoomSpeed any
+InspectPaperDollFrameMixin = {}
+
+---@param self any
+function InspectPaperDollFrameMixin:FocusGamepad() end
+
+---@param self any
+function InspectPaperDollFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@param event any
+---@param unit UnitToken
+function InspectPaperDollFrameMixin:OnEvent(event, unit) end
+
+---@param self any
+function InspectPaperDollFrameMixin:OnLoad() end
+
+---@param self any
+function InspectPaperDollFrameMixin:OnShow() end
+
+---@param self any
+function InspectPaperDollFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function InspectPaperDollFrameMixin:ResetCharacter() end
+
+---@param self any
+---@param inX any
+---@param inY any
+function InspectPaperDollFrameMixin:RotateAndZoomCharacter(inX, inY) end
+
+---@param self any
+function InspectPaperDollFrameMixin:SetLevel() end
+
+---@param self any
+function InspectPaperDollFrameMixin:SetupGamepad() end
+
+---@param self any
+function InspectPaperDollFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function InspectPaperDollFrameMixin:UninitializeGamepad() end
+
+---@param self any
+function InspectPaperDollFrameMixin:UpdateButtons() end
+
+---@param self any
+---@param delta any
+function InspectPaperDollFrameMixin:UpdateForSticks(delta) end
 
 ---@class InspectPaperDollFrameTalentsButtonMixin
 InspectPaperDollFrameTalentsButtonMixin = {}
@@ -48,30 +130,8 @@ function InspectFrameTab_OnClick(self) end
 ---@return any
 function InspectFrame_LoadUI() end
 
----@param self any
----@param event any
----@param ... any
-function InspectFrame_OnEvent(self, event, ...) end
-
----@param self any
-function InspectFrame_OnHide(self) end
-
----@param self any
-function InspectFrame_OnLoad(self) end
-
----@param self any
-function InspectFrame_OnShow(self) end
-
----@param self any
-function InspectFrame_OnUpdate(self) end
-
 ---@param unit UnitToken
 function InspectFrame_Show(unit) end
-
----@param self any
-function InspectFrame_UnitChanged(self) end
-
-function InspectFrame_UpdateTabs() end
 
 ---@param self any
 ---@param event any
@@ -97,20 +157,6 @@ function InspectPVPFrame_OnLoad(self) end
 function InspectPVPFrame_OnShow() end
 
 function InspectPVPFrame_Update() end
-
----@param self any
----@param event any
----@param unit UnitToken
-function InspectPaperDollFrame_OnEvent(self, event, unit) end
-
----@param self any
-function InspectPaperDollFrame_OnLoad(self) end
-
-function InspectPaperDollFrame_OnShow() end
-
-function InspectPaperDollFrame_SetLevel() end
-
-function InspectPaperDollFrame_UpdateButtons() end
 
 ---@param self any
 ---@param button any
@@ -155,6 +201,9 @@ INSPECTED_UNIT = nil
 
 ---@type string[]
 INSPECTFRAME_SUBFRAMES = {}
+
+---@type string[]
+INSPECTPAPERDOLLFRAME_SLOTS = {}
 
 -- XML templates
 
@@ -214,8 +263,8 @@ InspectFinger1Slot = nil
 ---@type Char_RightSlot
 InspectFinger1SlotFrame = nil
 
----@type ButtonFrameTemplate
-InspectFrame = nil
+---@class InspectFrame: Frame, InspectFrameMixin, ButtonFrameTemplate
+InspectFrame = {}
 
 ---@type Texture
 InspectFrameBg = nil
@@ -450,7 +499,7 @@ InspectNeckSlotFrame = nil
 ---@field Slots InspectPvpTalentSlotTemplate[]
 InspectPVPFrame = {}
 
----@class InspectPaperDollFrame: Frame
+---@class InspectPaperDollFrame: Frame, InspectPaperDollFrameMixin
 ---@field LevelTextWrapper InspectPaperDollFrame.LevelTextWrapper
 ---@field ViewButton UIPanelButtonTemplate
 InspectPaperDollFrame = {}

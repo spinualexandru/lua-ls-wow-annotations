@@ -128,6 +128,9 @@ function C_TransmogSets.GetValidClassForSet(transmogSetID) end
 ---@return TransmogSetInfo[]? sets
 function C_TransmogSets.GetVariantSets(transmogSetID) end
 
+---@return boolean hasAnyValidSets
+function C_TransmogSets.HasAnyValidSets() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogSets.HasAvailableSets)
 ---@return boolean hasAvailableSets
 function C_TransmogSets.HasAvailableSets() end

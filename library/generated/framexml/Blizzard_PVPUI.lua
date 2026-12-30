@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -800,15 +800,6 @@ function PVPUIFrame_UpdateSelectedRoles() end
 ---@return any
 function PVPUI_LoadUI() end
 
-function PvPObjectiveBannerFrame_OnAnimFinished() end
-
----@param self any
----@param data any
-function PvPObjectiveBannerFrame_PlayBanner(self, data) end
-
----@param self any
-function PvPObjectiveBannerFrame_StopBanner(self) end
-
 function TogglePVPUI() end
 
 -- Global variables and constants
@@ -1246,24 +1237,6 @@ PVPUIFrame = nil
 PlunderstormFrame = {}
 
 ---@class PlunderstormFrame.StartQueue: Button, StartPlunderstormQueueButtonMixin, MagicButtonTemplate
-
----@class PvPObjectiveBannerFrame: Frame
----@field Anim PvPObjectiveBannerFrame.Anim
----@field BG1 Texture
----@field BG2 Texture
----@field BonusLabel FontString
----@field Icon Texture
----@field Icon2 Texture
----@field Icon3 Texture
----@field Title FontString
----@field TitleFlash FontString
-PvPObjectiveBannerFrame = {}
-
----@class PvPObjectiveBannerFrame.Anim: AnimationGroup
----@field BG1Translation Translation
----@field BonusLabelTranslation Translation
----@field IconTranslation Translation
----@field TitleTranslation Translation
 
 ---@class TrainingGroundsFrame: Frame, TrainingGroundsFrameMixin, CallbackRegistrantTemplate
 ---@field BonusTrainingGroundList TrainingGroundsFrame.BonusTrainingGroundList

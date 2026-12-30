@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -248,77 +248,6 @@ function PVEFrameMixin:OnShow() end
 ---@return boolean
 function PVEFrameMixin:ScenariosEnabled() end
 
----@class PVPReadyDialogEnterButtonMixin
-PVPReadyDialogEnterButtonMixin = {}
-
----@param self any
-function PVPReadyDialogEnterButtonMixin:OnClick() end
-
----@class PVPReadyDialogLeaveButtonMixin
-PVPReadyDialogLeaveButtonMixin = {}
-
----@param self any
-function PVPReadyDialogLeaveButtonMixin:OnClick() end
-
----@class PVPReadyPopupMixin
----@field RolePool any
----@field lastRole any
----@field myExpirationTime any
----@field startHide any
-PVPReadyPopupMixin = {}
-
----@param self any
----@param roles any
----@return number
-function PVPReadyPopupMixin:GetCenterOffsetBasedOffNumRoles(roles) end
-
----@param self any
----@param event any
----@param ... any
-function PVPReadyPopupMixin:OnEvent(event, ...) end
-
----@param self any
-function PVPReadyPopupMixin:OnLoad() end
-
----@param self any
----@param elapsed any
-function PVPReadyPopupMixin:OnUpdate(elapsed) end
-
----@param self any
-function PVPReadyPopupMixin:Reset() end
-
----@param self any
----@param readyCheckInfo any
-function PVPReadyPopupMixin:Setup(readyCheckInfo) end
-
----@param self any
----@param roleInfo any
----@param centerOffset any
----@return any
-function PVPReadyPopupMixin:SetupRole(roleInfo, centerOffset) end
-
----@param self any
----@param roles any
-function PVPReadyPopupMixin:SetupRoleButtons(roles) end
-
----@param self any
----@param readyCheckInfo any
-function PVPReadyPopupMixin:SetupRolelessButton(readyCheckInfo) end
-
----@class PlunderstormQueuePopupMixin
-PlunderstormQueuePopupMixin = {}
-
----@param self any
----@param event any
----@param ... any
-function PlunderstormQueuePopupMixin:OnEvent(event, ...) end
-
----@param self any
-function PlunderstormQueuePopupMixin:OnLoad() end
-
----@param self any
-function PlunderstormQueuePopupMixin:ShowPopup() end
-
 ---@class PlunderstormQueueTutorialMixin
 PlunderstormQueueTutorialMixin = {}
 
@@ -330,23 +259,6 @@ function PlunderstormQueueTutorialMixin:OnShow() end
 
 ---@param self any
 function PlunderstormQueueTutorialMixin:UpdateTutorialState() end
-
----@class PvpRoleButtonWithCountMixin
-PvpRoleButtonWithCountMixin = {}
-
----@param self any
----@param roleInfo any
-function PvpRoleButtonWithCountMixin:Setup(roleInfo) end
-
----@class PvpRolelessButtonMixin
-PvpRolelessButtonMixin = {}
-
----@param self any
-function PvpRolelessButtonMixin:OnLoad() end
-
----@param self any
----@param readyCheckInfo any
-function PvpRolelessButtonMixin:Setup(readyCheckInfo) end
 
 ---@class QueueUpdater: Frame
 QueueUpdater = {}
@@ -708,30 +620,6 @@ function LFGEventFrame_OnEvent(self, event, ...) end
 ---@param self any
 function LFGEventFrame_OnLoad(self) end
 
----@param self any
-function LFGFrameRoleCheckButton_OnEnter(self) end
-
-function LFGInvitePopupAccept_OnClick() end
-
----@param checkButton any
-function LFGInvitePopupCheckButton_OnClick(checkButton) end
-
-function LFGInvitePopupDecline_OnClick() end
-
----@param self any
----@param elapsed any
-function LFGInvitePopup_OnUpdate(self, elapsed) end
-
----@param inviter any
----@param roleTankAvailable any
----@param roleHealerAvailable any
----@param roleDamagerAvailable any
----@param allowMultipleRoles any
----@param isQuestSessionActive any
-function LFGInvitePopup_Update(inviter, roleTankAvailable, roleHealerAvailable, roleDamagerAvailable, allowMultipleRoles, isQuestSessionActive) end
-
-function LFGInvitePopup_UpdateAcceptButton() end
-
 ---@param id any
 ---@return boolean
 function LFGIsIDHeader(id) end
@@ -961,6 +849,10 @@ function LFGListEntryCreation_GetAutoCreateDataScenario(self) end
 function LFGListEntryCreation_GetSanitizedName(self) end
 
 ---@param self any
+---@return any
+function LFGListEntryCreation_GetVoiceMode(self) end
+
+---@param self any
 ---@return boolean
 function LFGListEntryCreation_IsAutoCreateMode(self) end
 
@@ -1035,6 +927,10 @@ function LFGListEntryCreation_SetEditMode(self, editMode) end
 
 ---@param self any
 function LFGListEntryCreation_SetTitleFromActivityInfo(self) end
+
+---@param self any
+---@param voiceMode any
+function LFGListEntryCreation_SetVoiceMode(self, voiceMode) end
 
 ---@param self any
 function LFGListEntryCreation_SetupActivityDropdown(self) end
@@ -1520,18 +1416,6 @@ function LFGRewardsFrame_SetItemButton(parentFrame, dungeonID, index, id, name, 
 ---@param background any
 function LFGRewardsFrame_UpdateFrame(parentFrame, dungeonID, background) end
 
----@param self any
-function LFGRoleButtonTemplate_OnEnter(self) end
-
----@param self any
-function LFGRoleButtonTemplate_OnLoad(self) end
-
----@param dungeonID any
----@param roleID any
----@param textTable any
----@return any
-function LFGRoleButton_LockReasonsTextTable(dungeonID, roleID, textTable) end
-
 function LFGRoleCheckPopup_UpdatePvPRoles() end
 
 ---@param button any
@@ -1539,14 +1423,6 @@ function LFGRoleCheckPopup_UpdateRoleButton(button) end
 
 ---@param self any
 function LFGRoleIconIncentive_OnEnter(self) end
-
----@param button any
----@return any ...
-function LFGRole_GetChecked(button) end
-
----@param button any
----@param checked any
-function LFGRole_SetChecked(button, checked) end
 
 ---@param button any
 ---@param isRadio any
@@ -1557,14 +1433,8 @@ function LFGSpecificChoiceEnableButton_SetIsRadio(button, isRadio) end
 ---@return table
 function LFG_BuildSelectedEntriesList(visibleEntryList, hiddenByCollapseEntryList) end
 
----@param button any
-function LFG_DisableRoleButton(button) end
-
 ---@param eventFrame any
 function LFG_DisplayGroupLeaderWarning(eventFrame) end
-
----@param button any
-function LFG_EnableRoleButton(button) end
 
 ---@param category any
 ---@param joinType any
@@ -1588,9 +1458,6 @@ function LFG_IsRandomDungeonDisplayable(id) end
 ---@param hiddenByCollapseList any
 function LFG_JoinDungeon(category, joinType, dungeonList, hiddenByCollapseList) end
 
----@param button any
-function LFG_PermanentlyDisableRoleButton(button) end
-
 ---@param category any
 ---@param queueID any
 ---@return boolean
@@ -1605,16 +1472,6 @@ function LFG_SetRoleIconIncentive(roleButton, incentiveIndex) end
 function LFG_TryGetCrossFactionQueueFailureMessage(selectedEntryIDs) end
 
 function LFG_UpdateAllRoleCheckboxes() end
-
----@param button any
----@param canBeRole any
-function LFG_UpdateAvailableRoleButton(button, canBeRole) end
-
----@param tankButton any
----@param healButton any
----@param dpsButton any
----@param leaderButton any
-function LFG_UpdateAvailableRoles(tankButton, healButton, dpsButton, leaderButton) end
 
 function LFG_UpdateFindGroupButtons() end
 
@@ -1648,114 +1505,6 @@ function PVEFrame_TabOnClick(self) end
 ---@param sidePanelName any
 ---@param selection any
 function PVEFrame_ToggleFrame(sidePanelName, selection) end
-
----@param self any
----@param event any
----@param ... any
-function PVPFramePopup_OnEvent(self, event, ...) end
-
----@param self any
-function PVPFramePopup_OnLoad(self) end
-
----@param accepted any
-function PVPFramePopup_OnResponse(accepted) end
-
----@param self any
----@param elasped any
-function PVPFramePopup_OnUpdate(self, elasped) end
-
----@param event any
----@param challengerName any
----@param bgName any
----@param timeout any
----@param tournamentRules any
-function PVPFramePopup_SetupPopUp(event, challengerName, bgName, timeout, tournamentRules) end
-
----@param self any
----@param event any
----@param ... any
-function PVPHelperFrame_OnEvent(self, event, ...) end
-
----@param self any
-function PVPHelperFrame_OnLoad(self) end
-
----@param queueType any
----@return boolean
-function PVPHelper_QueueAllowsLeaveQueueWithMatchReady(queueType) end
-
----@param queueType any
----@param isRated any
----@return boolean
-function PVPHelper_QueueNeedsRoles(queueType, isRated) end
-
----@param self any
----@param index any
----@param displayName any
----@param isRated any
----@param queueType any
----@param gameType any
----@param role any
-function PVPReadyDialog_Display(self, index, displayName, isRated, queueType, gameType, role) end
-
----@param self any
----@param event any
----@param ... any
-function PVPReadyDialog_OnEvent(self, event, ...) end
-
----@param self any
-function PVPReadyDialog_OnHide(self) end
-
----@param self any
-function PVPReadyDialog_OnLoad(self) end
-
----@param index any
----@return any
-function PVPReadyDialog_Showing(index) end
-
----@param self any
----@param index any
-function PVPReadyDialog_Update(self, index) end
-
-function PVPRoleCheckPopupAccept_OnClick() end
-
-function PVPRoleCheckPopupDecline_OnClick() end
-
----@param self any
----@param queueName any
-function PVPRoleCheckPopup_Display(self, queueName) end
-
----@param self any
----@param event any
----@param ... any
-function PVPRoleCheckPopup_OnEvent(self, event, ...) end
-
----@param self any
-function PVPRoleCheckPopup_OnLoad(self) end
-
----@param self any
-function PVPRoleCheckPopup_OnShow(self) end
-
----@param self any
-function PVPRoleCheckPopup_RoleButtonClicked(self) end
-
-function PVPRoleCheckPopup_SetRoles() end
-
----@param tankButton any
----@param healButton any
----@param dpsButton any
-function PVPRoleCheckPopup_UpdateAvailableRoles(tankButton, healButton, dpsButton) end
-
----@param self any
-function PVPRoleCheckPopup_UpdateRolesChangeable(self) end
-
----@param self any
-function PVPRoleCheckPopup_UpdateSelectedRoles(self) end
-
----@param self any
----@param elapsed any
-function PVPTimerFrame_OnUpdate(self, elapsed) end
-
-function PVP_UpdateStatus() end
 
 function RaidFinderFrameFindRaidButton_Update() end
 
@@ -1906,35 +1655,14 @@ function ToggleLFDParentFrame() end
 
 -- Global variables and constants
 
-BATTLEFIELD_TIMER_DELAY = 3
-
----@type integer[]
-BATTLEFIELD_TIMER_THRESHOLDS = {}
-
-BATTLEFIELD_TIMER_THRESHOLD_INDEX = 1
-
----@type any
-EXPANSION_LEVEL = nil
-
 GROUP_FINDER_ACTIVITY_CUSTOM_PVE = 16
 
 GROUP_FINDER_CATEGORY_ID_DUNGEONS = 2
 
 GROUP_FINDER_CUSTOM_CATEGORY = 6
 
----@type any
-LFDDungeonList = nil
-
 ---@type table<any, any>
 LFDHiddenByCollapseList = {}
-
-LFD_MAX_REWARDS = 2
-
-LFD_NUM_ROLES = 3
-
-LFD_PROPOSAL_FAILED_CLOSE_TIME = 5
-
-LFD_STATISTIC_CHANGE_TIME = 10
 
 ---@type any
 LFGCollapseList = nil
@@ -1960,8 +1688,6 @@ LFG_INSTANCE_INVALID_CODES = {}
 LFG_INSTANCE_INVALID_RAID_LOCKED = 6
 
 LFG_INSTANCE_INVALID_WRONG_FACTION = 10
-
-LFG_INVITE_POPUP_DEFAULT_HEIGHT = 180
 
 ---@type string[]
 LFG_LIST_ACTIVE_QUEUE_MESSAGE_EVENTS = {}
@@ -1999,10 +1725,6 @@ MAX_LFG_LIST_GROUP_DROPDOWN_ENTRIES = 17
 MAX_LFG_LIST_SEARCH_AUTOCOMPLETE_ENTRIES = 6
 
 MAX_RAID_FINDER_COOLDOWN_NAMES = 8
-
-NUM_LFD_CHOICE_BUTTONS = 15
-
-NUM_LFD_MEMBERS = 5
 
 ---@type any
 PLUNDERSTORM_QUEUE_FROM_MAINLINE_TUTORIAL_STATE = nil
@@ -2203,11 +1925,6 @@ ScenariosList = {}
 ---@field roleIcon2 LFGRewardsLootShortageTemplate
 ---@field shortageBorder Talent_GoldMedal_Border
 
----@class LFGRoleButtonTemplate: Button
----@field alert Frame
----@field checkButton CheckButton
----@field lockedIndicator Frame
-
 ---@class LFGRoleButtonWithBackgroundAndRewardTemplate: Button, LFGRoleButtonWithBackgroundTemplate
 ---@field incentiveIcon LFGRoleButtonWithBackgroundAndRewardTemplate.incentiveIcon
 ---@field shortageBorder Texture
@@ -2249,13 +1966,6 @@ ScenariosList = {}
 
 ---@class LfgListLeaverBadgeTemplate: Frame, LfgListLeaverBadgeMixin
 ---@field LeaverIcon Texture
-
----@class PvpRoleButtonWithCountTemplate: Frame, PvpRoleButtonWithCountMixin, PvpRoleStatusTemplate
----@field Count FontString
-
----@class PvpRoleStatusTemplate: Frame
----@field StatusIcon Texture
----@field Texture Texture
 
 ---@class RaidFinderRoleButtonTemplate: Button, LFGRoleButtonWithBackgroundAndRewardTemplate
 
@@ -2868,39 +2578,6 @@ LFGDungeonReadyStatusRolelessReadyTexture = nil
 ---@type Frame
 LFGEventFrame = nil
 
----@class LFGInvitePopup: Frame
----@field Border DialogBorderTemplate
----@field QueueWarningText FontString
----@field RoleButtons (LFGInvitePopupRoleButtonTank|LFGInvitePopupRoleButtonHealer|LFGInvitePopupRoleButtonDPS)[]
-LFGInvitePopup = {}
-
----@type UIPanelButtonTemplate
-LFGInvitePopupAcceptButton = nil
-
----@type FontString
-LFGInvitePopupAcceptButtonText = nil
-
----@type UIPanelButtonTemplate
-LFGInvitePopupDeclineButton = nil
-
----@type FontString
-LFGInvitePopupDeclineButtonText = nil
-
----@class LFGInvitePopupRoleButtonDPS: Button, LFGRoleButtonTemplate
----@field role string
-LFGInvitePopupRoleButtonDPS = {}
-
----@class LFGInvitePopupRoleButtonHealer: Button, LFGRoleButtonTemplate
----@field role string
-LFGInvitePopupRoleButtonHealer = {}
-
----@class LFGInvitePopupRoleButtonTank: Button, LFGRoleButtonTemplate
----@field role string
-LFGInvitePopupRoleButtonTank = {}
-
----@type FontString
-LFGInvitePopupText = nil
-
 ---@class LFGListApplicationDialog: Frame
 ---@field Border DialogBorderTemplate
 ---@field CancelButton UIPanelButtonTemplate
@@ -3092,13 +2769,9 @@ LFGListFrame = {}
 ---@field tabCategory string
 ---@field validateFunc function
 
----@class LFGListFrame.EntryCreation.VoiceChat: Frame, LFGListRequirementTemplate
----@field hideLockButton boolean
----@field instructions any
+---@class LFGListFrame.EntryCreation.VoiceChat: Frame, LFGListOptionCheckButtonTemplate
+---@field Dropdown WowStyle1DropdownTemplate
 ---@field label any
----@field maxLetters number
----@field secureReferenceStr string
----@field tabCategory string
 
 ---@class LFGListFrame.EntryCreation.WorkingCover: Frame
 ---@field Background Texture
@@ -3238,167 +2911,6 @@ PVEFrameTopFiligree = nil
 
 ---@type Texture
 PVEFrameTopLine = nil
-
----@class PVPFramePopup: Frame
----@field Border DialogBorderTemplate
----@field minimizeButton Button
----@field ringIcon Texture
----@field timer FontString
----@field title FontString
-PVPFramePopup = {}
-
----@type UIPanelButtonTemplate
-PVPFramePopupAcceptButton = nil
-
----@type FontString
-PVPFramePopupAcceptButtonText = nil
-
----@type Texture
-PVPFramePopupBackground = nil
-
----@type UIPanelButtonTemplate
-PVPFramePopupDeclineButton = nil
-
----@type FontString
-PVPFramePopupDeclineButtonText = nil
-
----@type Button
-PVPFramePopupMinimizeButton = nil
-
----@type Texture
-PVPFramePopupRing = nil
-
----@type Texture
-PVPFramePopupRingIcon = nil
-
----@type FontString
-PVPFramePopupTimer = nil
-
----@type FontString
-PVPFramePopupTitle = nil
-
----@type Frame
-PVPHelperFrame = nil
-
----@class PVPReadyDialog: Frame
----@field Border DialogBorderTranslucentTemplate
----@field background Texture
----@field bottomArt Texture
----@field enterButton PVPReadyDialogEnterBattleButton
----@field instanceInfo PVPReadyDialogInstanceInfoFrame
----@field label FontString
----@field leaveButton PVPReadyDialogLeaveQueueButton
----@field roleDescription FontString
----@field roleIcon PVPReadyDialogRoleIcon
----@field roleLabel FontString
-PVPReadyDialog = {}
-
----@type Texture
-PVPReadyDialogBackground = nil
-
----@type Texture
-PVPReadyDialogBottomArt = nil
-
----@type UIPanelHideButtonNoScripts
-PVPReadyDialogCloseButton = nil
-
----@class PVPReadyDialogEnterBattleButton: Button, PVPReadyDialogEnterButtonMixin, UIPanelButtonTemplate
-PVPReadyDialogEnterBattleButton = {}
-
----@type FontString
-PVPReadyDialogEnterBattleButtonText = nil
-
----@class PVPReadyDialogInstanceInfoFrame: Frame
----@field name FontString
----@field statusText FontString
----@field underline Texture
-PVPReadyDialogInstanceInfoFrame = {}
-
----@type FontString
-PVPReadyDialogInstanceInfoFrameName = nil
-
----@type FontString
-PVPReadyDialogInstanceInfoFrameStatusText = nil
-
----@type FontString
-PVPReadyDialogLabel = nil
-
----@class PVPReadyDialogLeaveQueueButton: Button, PVPReadyDialogLeaveButtonMixin, UIPanelButtonTemplate
-PVPReadyDialogLeaveQueueButton = {}
-
----@type FontString
-PVPReadyDialogLeaveQueueButtonText = nil
-
----@class PVPReadyDialogRoleIcon: Frame
----@field texture Texture
-PVPReadyDialogRoleIcon = {}
-
----@type Texture
-PVPReadyDialogRoleIconTexture = nil
-
----@type FontString
-PVPReadyDialogRoleLabel = nil
-
----@type FontString
-PVPReadyDialogYourRoleDescription = nil
-
----@class PVPReadyPopup: Frame, PVPReadyPopupMixin
----@field RolelessButton PVPReadyPopup.RolelessButton
-PVPReadyPopup = {}
-
----@class PVPReadyPopup.RolelessButton: Frame, PvpRolelessButtonMixin, PvpRoleButtonWithCountTemplate
-
----@class PVPRoleCheckPopup: Frame
----@field Border DialogBorderTemplate
----@field DPSIcon PVPRoleCheckPopupRoleButtonDPS
----@field Description PVPRoleCheckPopupDescription
----@field HealerIcon PVPRoleCheckPopupRoleButtonHealer
----@field TankIcon PVPRoleCheckPopupRoleButtonTank
-PVPRoleCheckPopup = {}
-
----@type UIPanelButtonTemplate
-PVPRoleCheckPopupAcceptButton = nil
-
----@type FontString
-PVPRoleCheckPopupAcceptButtonText = nil
-
----@type UIPanelButtonTemplate
-PVPRoleCheckPopupDeclineButton = nil
-
----@type FontString
-PVPRoleCheckPopupDeclineButtonText = nil
-
----@class PVPRoleCheckPopupDescription: Frame
----@field Text FontString
-PVPRoleCheckPopupDescription = {}
-
----@type FontString
-PVPRoleCheckPopupDescriptionText = nil
-
----@class PVPRoleCheckPopupRoleButtonDPS: Button, LFGRoleButtonTemplate
----@field role string
-PVPRoleCheckPopupRoleButtonDPS = {}
-
----@class PVPRoleCheckPopupRoleButtonHealer: Button, LFGRoleButtonTemplate
----@field role string
-PVPRoleCheckPopupRoleButtonHealer = {}
-
----@class PVPRoleCheckPopupRoleButtonTank: Button, LFGRoleButtonTemplate
----@field role string
-PVPRoleCheckPopupRoleButtonTank = {}
-
----@type Frame
-PVPTimerFrame = nil
-
----@class PlunderstormFramePopup: Frame, PlunderstormQueuePopupMixin
----@field AcceptButton UIPanelButtonTemplate
----@field Border DialogBorderDarkTemplate
----@field DeclineButton UIPanelButtonTemplate
----@field QueueTypeIcon Texture
----@field QueueTypeText FontString
----@field SubTitle FontString
----@field Title FontString
-PlunderstormFramePopup = {}
 
 ---@class PlunderstormQueueTutorialFrame: Frame, PlunderstormQueueTutorialMixin
 ---@field BadgeTexture Texture
@@ -3687,12 +3199,6 @@ RaidFinderQueueFrameSelectionDropdown = nil
 
 ---@type FontString
 RaidFinderQueueFrameSelectionDropdownName = nil
-
----@class ReadyStatus: Frame
----@field Border DialogBorderTemplate
----@field CloseButton UIPanelHideButtonNoScripts
----@field ReadyCheck FontString
-ReadyStatus = {}
 
 ---@class ScenarioFinderFrame: Frame
 ---@field Inset InsetFrameTemplate

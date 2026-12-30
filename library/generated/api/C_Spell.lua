@@ -4,6 +4,19 @@
 
 C_Spell = {}
 
+---Cancels the player's active auto repeat spell, if any
+---
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@return boolean wasCancelled
+function C_Spell.CancelAutoRepeatSpell() end
+
+---Cancel a temporary enchantment on an item
+---
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param weaponSlot Enum.WeaponSlot
+---@param enchantmentType Enum.ItemEnchantType
+function C_Spell.CancelItemTempEnchantment(weaponSlot, enchantmentType) end
+
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Spell.CancelSpellByID)
@@ -28,6 +41,7 @@ function C_Spell.EnableSpellRangeCheck(spellIdentifier, enable) end
 ---@param spellID number
 ---@return number healthChange
 ---@return PowerTypeChange[] powerTypeChanges
+---@return StatAuraChangeInfo? statAuraChanges
 function C_Spell.GetAuraStatChanges(spellID) end
 
 ---* Accepts secret values as arguments, even from addon code.
@@ -38,12 +52,24 @@ function C_Spell.GetAuraStatChanges(spellID) end
 ---@return number baseSpellID # Returns the spellID passed in if there is no override
 function C_Spell.GetBaseSpell(spellIdentifier, spec) end
 
+---Returns true if a confirmation prompt aura should be hidden when players press the escape key.
+---@param spellID number
+---@return boolean hideOnEscape
+function C_Spell.GetConfirmationPromptHideOnEscape(spellID) end
+
 ---* Accepts secret values as arguments, even from addon code.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Spell.GetDeadlyDebuffInfo)
 ---@param spellIdentifier SpellIdentifier
 ---@return DeadlyDebuffInfo? deadlyDebuffInfo
 function C_Spell.GetDeadlyDebuffInfo(spellIdentifier) end
+
+---Returns nil if the item is not found or on cooldown
+---
+---* Accepts secret values as arguments, even from addon code.
+---@param itemID number
+---@return SpellCooldownInfo? spellCooldownInfo
+function C_Spell.GetItemCooldown(itemID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Spell.GetItemModifiedAppearancesApplied)
 ---@param spellID number
@@ -304,6 +330,9 @@ function C_Spell.GetSpellTexture(spellIdentifier) end
 ---@return string? spellLink
 function C_Spell.GetSpellTradeSkillLink(spellIdentifier) end
 
+---@return number spellID
+function C_Spell.GetTargetSpellID() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Spell.GetVisibilityInfo)
 ---@param spellID number
 ---@param visibilityType Enum.SpellAuraVisibilityType
@@ -311,6 +340,16 @@ function C_Spell.GetSpellTradeSkillLink(spellIdentifier) end
 ---@return boolean? alwaysShowMine
 ---@return boolean? showForMySpec
 function C_Spell.GetVisibilityInfo(spellID, visibilityType) end
+
+---Returns true if the spell is a currently active toggled spell
+---
+---* **Secret values** — returns secret values when combat, encounter, challenge mode, or PvP match addon restrictions are in effect. Individual spells may be flagged as never or always secret, which takes priority over restrictions (`SecretWhenUnitAuraRestricted`).
+---* **Secret values** — returns secret values when the unit isn't player-controlled or in the party/raid. For compound tokens (eg. 'boss1target'), results are secret if any unit in the chain fails this (`SecretWhenUnitIdentityRestricted`).
+---* Accepts secret values as arguments, even from addon code.
+---@param spellIdentifier SpellIdentifier
+---@param targetUnit? UnitToken Optional specific target; If not supplied, the player will be used, or their pet if the spell is a pet spell
+---@return boolean isActiveSpell
+function C_Spell.IsActiveSpell(spellIdentifier, targetUnit) end
 
 ---Returns true if the spell is the player's melee Auto Attack spell
 ---
@@ -405,8 +444,6 @@ function C_Spell.IsSelfBuff(spellID) end
 
 ---Returns true if the spell causes a crowd control effect when cast on a valid target.
 ---
----* Accepts secret values as arguments, even from addon code.
----
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Spell.IsSpellCrowdControl)
 ---@param spellIdentifier SpellIdentifier
 ---@return boolean isCrowdControl
@@ -484,6 +521,9 @@ function C_Spell.IsSpellUsable(spellIdentifier) end
 ---@param spellIdentifier SpellIdentifier
 function C_Spell.PickupSpell(spellIdentifier) end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+function C_Spell.PlaceTargetingSpellAtCursor() end
+
 ---Requests data for the spell be loaded; Listen for SPELL_DATA_LOAD_RESULT to be notified when load is finished
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Spell.RequestLoadSpellData)
@@ -545,3 +585,8 @@ function C_Spell.ToggleSpellAutoCast(spellIdentifier) end
 ---@field minRange number
 ---@field maxRange number
 ---@field spellID number
+
+---@class StatAuraChangeInfo
+---@field maxStatChange number
+---@field critPercentChange number
+---@field meleeHitChanceTakenChange number

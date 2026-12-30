@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -8,6 +8,10 @@
 ---@field locked any
 ---@field petData any
 StableActivePetButtonTemplateMixin = {}
+
+---@param self any
+---@return boolean
+function StableActivePetButtonTemplateMixin:IsSlotSupported() end
 
 ---@param self any
 ---@param mouseButton any
@@ -64,6 +68,9 @@ StableActivePetListMixin = {}
 ---@param activePetSlot any
 ---@return any
 function StableActivePetListMixin:GetPet(activePetSlot) end
+
+---@param self any
+function StableActivePetListMixin:OnLoad() end
 
 ---@param self any
 function StableActivePetListMixin:Refresh() end
@@ -376,6 +383,11 @@ StableTutorialButtonMixin = {}
 ---@param self any
 function StableTutorialButtonMixin:OnClick() end
 
+---@class StableUtils
+StableUtils = {}
+
+function StableUtils.ClearPetCursor() end
+
 ---@class StabledPetListCategoryMixin
 StabledPetListCategoryMixin = {}
 
@@ -452,6 +464,7 @@ StableFrame = {}
 ---@field PetButtons StableActivePetButtonTemplate[]
 
 ---@class StableFrame.ActivePetList.BeastMasterSecondaryPetButton: Button, StableBeastMasterSecondaryPetButtonMixin, StableActivePetButtonTemplate
+---@field beastMasterPetButton boolean
 
 ---@class StableFrame.ActivePetList.Divider: Frame
 ---@field Bar Texture
@@ -500,13 +513,14 @@ StableFrame = {}
 ---@class StableFrame.StableTogglePetButton: Button, StableTogglePetButtonMixin, UIPanelButtonTemplate
 
 ---@class StableFrame.StabledPetList: Frame, StableStabledPetListMixin
----@field Backgroud Texture
+---@field Background Texture
 ---@field FilterBar StableFrame.StabledPetList.FilterBar
 ---@field Inset InsetFrameTemplate
 ---@field ListCounter StableFrame.StabledPetList.ListCounter
 ---@field ListName FontString
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
+---@field minStabledForFilter number
 
 ---@class StableFrame.StabledPetList.FilterBar: Frame
 ---@field Background Texture

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -359,6 +359,9 @@ function QuickJoinToastMixin:HasCachedQueueData() end
 function QuickJoinToastMixin:HideToast() end
 
 ---@param self any
+function QuickJoinToastMixin:InitMKB() end
+
+---@param self any
 ---@param toast any
 ---@param isOnRight any
 function QuickJoinToastMixin:ModifyToastDirection(toast, isOnRight) end
@@ -409,6 +412,9 @@ function QuickJoinToastMixin:ProcessUpdate(guid) end
 function QuickJoinToastMixin:QueueUpdate(guid) end
 
 ---@param self any
+function QuickJoinToastMixin:RegisterForInterfaceTransitions() end
+
+---@param self any
 ---@param queues any
 function QuickJoinToastMixin:SetCachedQueueData(queues) end
 
@@ -442,6 +448,9 @@ function QuickJoinToastMixin:ToastToFriendFinished() end
 
 ---@param self any
 function QuickJoinToastMixin:ToastToToastFinished() end
+
+---@param self any
+function QuickJoinToastMixin:UninitMKB() end
 
 ---@param self any
 function QuickJoinToastMixin:UpdateDisplayedFriendCount() end

@@ -1,7 +1,52 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
+
+---@class BYOBInterface
+---@field SelectionGroupChoices table<any, any>
+---@field SelectionGroupRequiredQuantities table<any, any>
+BYOBInterface = {}
+
+---@return boolean
+function BYOBInterface.AllChoicesCompleted() end
+
+---@param selectionGroupIndex any
+---@return boolean
+function BYOBInterface.ChoicesCompleted(selectionGroupIndex) end
+
+---@param selectionGroupInfo any
+---@return number
+function BYOBInterface.GetAvailableChoiceCount(selectionGroupInfo) end
+
+---@param selectionGroupIndex any
+---@return any
+function BYOBInterface.GetSelectionGroupChoiceRequiredQuantity(selectionGroupIndex) end
+
+---@param selectionGroupIndex any
+---@param productID any
+---@return any
+function BYOBInterface.IsProductChecked(selectionGroupIndex, productID) end
+
+---@param selectionGroupIndex any
+---@param productID any
+---@return any
+function BYOBInterface.IsProductChoiceEnabled(selectionGroupIndex, productID) end
+
+function BYOBInterface.ResetData() end
+
+---@param selectionGroupIndex any
+---@param productID any
+---@param isChecked any
+function BYOBInterface.SetProductChoiceChecked(selectionGroupIndex, productID, isChecked) end
+
+---@param selectionGroupIndex any
+---@param requiredQuantity any
+function BYOBInterface.SetSelectionGroupChoiceRequiredQuantity(selectionGroupIndex, requiredQuantity) end
+
+---@param selectionGroupIndex any
+---@return number
+function BYOBInterface.TotalProductsChecked(selectionGroupIndex) end
 
 ---@class CatalogShopConstants
 ---@field DefaultWoWAtlas string
@@ -20,8 +65,10 @@ CatalogShopConstants = {}
 ---@field DetailsToys string
 ---@field Header string
 ---@field HeaderPersonalized string
+---@field HeaderSectionGroupBYOB string
 ---@field Small string
 ---@field SmallAccess string
+---@field SmallBYOB string
 ---@field SmallDecor string
 ---@field SmallExteriorType string
 ---@field SmallGameTime string
@@ -114,6 +161,7 @@ CatalogShopConstants.NoResults = {}
 
 ---@class CatalogShopConstants.ProductType
 ---@field Access string
+---@field BYOB string
 ---@field Bundle string
 ---@field Decor string
 ---@field GameTime string
@@ -148,6 +196,12 @@ CatalogShopConstants.ScrollViewType = {}
 ---@field MissingLicenseCaptionText any
 CatalogShopConstants.ShopGlobalStringTag = {}
 
+---@class CatalogShopConstants.VCIcon
+---@field Default string
+---@field Hearthsteel string
+---@field Talebound string
+CatalogShopConstants.VCIcon = {}
+
 ---@class CatalogShopUtil
 ---@field INTERVAL_UPDATE_SECONDS_TIME number
 CatalogShopUtil = {}
@@ -171,6 +225,10 @@ function CatalogShopUtil.CreateDefaultProductDisplayData() end
 ---@return table
 function CatalogShopUtil.ExtractProductInfoForDisplayData(productInfo) end
 
+---@param currencyCode any
+---@return any
+function CatalogShopUtil.GetAtlasByCurrencyCode(currencyCode) end
+
 ---@param useWideCard any
 ---@param productType any
 ---@return any
@@ -179,6 +237,11 @@ function CatalogShopUtil.GetCardTemplate(useWideCard, productType) end
 ---@param productInfo any
 ---@return any
 function CatalogShopUtil.GetDescriptionText(productInfo) end
+
+---@param modelScene any
+---@param displayData any
+---@return any
+function CatalogShopUtil.GetOverrideTargetActor(modelScene, displayData) end
 
 ---@param useAlternateForm any
 ---@return any
@@ -195,6 +258,9 @@ function CatalogShopUtil.GetProductInfo(productID) end
 ---@return string?
 function CatalogShopUtil.GetSecureMoneyString(money, separateThousands, forceColorBlind) end
 
+---@return any
+function CatalogShopUtil.GetSelectedCurrencyCode() end
+
 ---@param productInfo any
 ---@param productType any
 ---@return string?
@@ -204,9 +270,21 @@ function CatalogShopUtil.GetTimeTexture(productInfo, productType) end
 ---@return any
 function CatalogShopUtil.GetTypeText(productInfo) end
 
+---@param currencyCode any
+---@return any
+function CatalogShopUtil.GetVCMarkupByCurrencyCode(currencyCode) end
+
+---@param productInfo any
+---@return any
+function CatalogShopUtil.GetVCMarkupByProductInfo(productInfo) end
+
 ---@param displayData any
 ---@return any
 function CatalogShopUtil.HasSpecialActors(displayData) end
+
+---@param currencyCode any
+---@return any
+function CatalogShopUtil.IsValidVC(currencyCode) end
 
 ---@param itemModifiedAppearanceIDs any
 ---@return boolean
@@ -333,3 +411,7 @@ function CatalogShopUtil.UpdateModelSceneCameraOnlyWithDisplayData(modelScene, d
 ---@param displayData any
 ---@param tryUseOverrideAnim any
 function CatalogShopUtil.UpdateModelSceneWithDisplayData(modelScene, displayData, tryUseOverrideAnim) end
+
+---@param currencyCode any
+---@return any
+function CatalogShopUtil.VCTopUpFrameEnabled(currencyCode) end

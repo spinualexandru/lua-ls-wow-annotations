@@ -58,6 +58,10 @@ function C_AreaPoiInfo.GetQuestHubsForMap(uiMapID) end
 ---@return boolean? hideTimerInTooltip
 function C_AreaPoiInfo.IsAreaPOITimed(areaPoiID) end
 
+---Marks the POI's current state as seen, so its unseen icon is no longer shown.
+---@param areaPoiID number
+function C_AreaPoiInfo.MarkAreaPOISeen(areaPoiID) end
+
 ---@class AreaPOIInfo
 ---@field areaPoiID number
 ---@field position Vector2DMixin
@@ -79,3 +83,4 @@ function C_AreaPoiInfo.IsAreaPOITimed(areaPoiID) end
 ---@field isCurrentEvent boolean
 ---@field isSuppressible boolean
 ---@field isLocked boolean Default: `false`.
+---@field hasUnseenGlow boolean Default: `false`.

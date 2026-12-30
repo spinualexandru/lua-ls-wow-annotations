@@ -110,6 +110,8 @@ function C_LFGInfo.IsLFGFollowerDungeon(dungeonID) end
 ---@return boolean enabled
 function C_LFGInfo.IsLFREnabled() end
 
+function C_LFGInfo.LeaveInstanceBySpell() end
+
 ---@class LFGDungeonInfo
 ---@field name string
 ---@field iconID fileID

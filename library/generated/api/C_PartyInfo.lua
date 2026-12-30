@@ -1,5 +1,5 @@
 ---@meta _
--- Source: Blizzard_APIDocumentationGenerated/PartyInfoDocumentation.lua
+-- Source: Blizzard_APIDocumentationGenerated/PartyInfoDocumentation.lua, PartyInfoSystemStatusDocumentation.lua
 -- This file is generated. Do not edit it by hand.
 
 C_PartyInfo = {}
@@ -16,6 +16,9 @@ function C_PartyInfo.CanFormCrossFactionParties() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PartyInfo.CanInvite)
 ---@return boolean allowedToInvite
 function C_PartyInfo.CanInvite() end
+
+---@return boolean success
+function C_PartyInfo.CanPromoteToLeader() end
 
 ---Returns whether it's possible to start a vote at this time
 ---
@@ -319,3 +322,9 @@ function C_PartyInfo.StartInstanceAbandonVote() end
 ---@param reason? string
 ---@param exactNameMatch? boolean
 function C_PartyInfo.UninviteUnit(name, reason, exactNameMatch) end
+
+---@return boolean isRaidListEnabled
+function C_PartyInfo.IsRaidListEnabled() end
+
+---@return boolean isRaidListSupported
+function C_PartyInfo.IsRaidListSupported() end

@@ -31,6 +31,10 @@ function C_RecentAllies.GetRecentAllyByFullName(fullCharacterName) end
 ---@return RecentAllyData? recentAllyData
 function C_RecentAllies.GetRecentAllyByGUID(characterGUID) end
 
+---@param interactionCategoryFilter Enum.RecentAlliesInteractionCategoryFilter
+---@return boolean isInteractionCategoryFilterSupportedForCurrentGameType
+function C_RecentAllies.IsInteractionCategoryFilterSupportedForCurrentGameType(interactionCategoryFilter) end
+
 ---* **Requires** `RequiresRecentAllies`; returns nothing otherwise.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_RecentAllies.IsRecentAllyByFullName)
@@ -99,7 +103,7 @@ function C_RecentAllies.TryRequestRecentAlliesData() end
 ---@field isDND boolean
 ---@field isAFK boolean
 ---@field isOffline boolean
----@field interests Enum.RecentAlliesFriendTag[]
+---@field interactionCategoryFilters Enum.RecentAlliesInteractionCategoryFilter[]
 
 ---@class RecentAllyCharacterData
 ---@field guid WOWGUID

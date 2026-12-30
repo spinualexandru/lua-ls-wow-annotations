@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -246,6 +246,9 @@ function ChatFrameEditBoxMixin:ResetChatType() end
 function ChatFrameEditBoxMixin:SecureTabPressed() end
 
 ---@param self any
+function ChatFrameEditBoxMixin:SendMessage() end
+
+---@param self any
 ---@param color any
 function ChatFrameEditBoxMixin:SetFocusRegionVertexColors(color) end
 
@@ -276,6 +279,22 @@ function ChatFrameEditBoxMixin:UpdateNewcomerEditBoxHint(excludeChannel) end
 ---@class ChatFrameMenuButtonMixin
 ChatFrameMenuButtonMixin = {}
 
+---@param button any
+---@param chatShortcut any
+function ChatFrameMenuButtonMixin.AddSlashInitializer(button, chatShortcut) end
+
+---@param description any
+---@param chatName any
+---@param chatShortcut any
+---@param chatType any
+---@param chatFrame any
+---@return any
+function ChatFrameMenuButtonMixin.CreateButtonWithShortcut(description, chatName, chatShortcut, chatType, chatFrame) end
+
+---@param language any
+---@return boolean
+function ChatFrameMenuButtonMixin.IsLanguageSelected(language) end
+
 ---@param self any
 function ChatFrameMenuButtonMixin:OnClick() end
 
@@ -293,8 +312,24 @@ function ChatFrameMenuButtonMixin:OnShow() end
 ---@param self any
 function ChatFrameMenuButtonMixin:Reinitialize() end
 
----@param self any
-function ChatFrameMenuButtonMixin:ValidateSelectedLanguage() end
+---@param chatType any
+---@param chatFrame any
+function ChatFrameMenuButtonMixin.SetChatTypeAttribute(chatType, chatFrame) end
+
+---@param languageData any
+function ChatFrameMenuButtonMixin.SetLanguageSelected(languageData) end
+
+function ChatFrameMenuButtonMixin.ValidateSelectedLanguage() end
+
+---@class ChatFrameMenuButtonMixin.CHAT_TYPES
+---@field EMOTE string
+---@field GUILD string
+---@field INSTANCE_CHAT string
+---@field PARTY string
+---@field RAID string
+---@field SAY string
+---@field YELL string
+ChatFrameMenuButtonMixin.CHAT_TYPES = {}
 
 ---@class ChatFrameMixin
 ---@field alternativeDefaultLanguage any
@@ -391,6 +426,14 @@ function ChatFrameMixin:OnLoad() end
 ---@param self any
 ---@param elapsedSec any
 function ChatFrameMixin:OnUpdate(elapsedSec) end
+
+---@param self any
+---@param ... any
+function ChatFrameMixin:PlayerLevelChanged(...) end
+
+---@param self any
+---@param ... any
+function ChatFrameMixin:PlayerLevelUp(...) end
 
 ---@param self any
 function ChatFrameMixin:ReceiveAllPrivateMessages() end
@@ -594,6 +637,10 @@ function ChatFrameUtil.GetChannelColor(chatInfo) end
 ---@return any ...
 function ChatFrameUtil.GetChannelShortcutName(index) end
 
+---@param tokenizedName any
+---@return any ...
+function ChatFrameUtil.GetCharacterWhisperTargetIfTitleFriend(tokenizedName) end
+
 ---@param chatType any
 ---@return any
 function ChatFrameUtil.GetChatCategory(chatType) end
@@ -648,6 +695,18 @@ function ChatFrameUtil.GetCommunityAndStreamName(clubId, streamId) end
 ---@return any ...
 function ChatFrameUtil.GetDecoratedSenderName(event, ...) end
 
+---@param chatFrame any
+---@param event any
+---@param ... any
+---@return any ...
+function ChatFrameUtil.GetDecoratedSenderNameForFrame(chatFrame, event, ...) end
+
+---@param chatFrame any
+---@param event any
+---@param ... any
+---@return any ...
+function ChatFrameUtil.GetDecoratedSenderNameInternal(chatFrame, event, ...) end
+
 ---@param ruleset any
 ---@param excludeChannel any
 ---@return any
@@ -667,6 +726,13 @@ function ChatFrameUtil.GetLastTellTarget() end
 ---@return any
 ---@return any
 function ChatFrameUtil.GetLastToldTarget() end
+
+---@param chatType any
+---@param message any
+---@param senderGUID any
+---@param chatFrame any
+---@return any
+function ChatFrameUtil.GetMaskedMessageDisplayText(chatType, message, senderGUID, chatFrame) end
 
 ---@param entityStatus any
 ---@param channelRuleSet any
@@ -721,6 +787,13 @@ function ChatFrameUtil.GetTabAlphas(chatTab) end
 ---@return any
 function ChatFrameUtil.GetTimestampFormat() end
 
+---@param chatType any
+---@param name any
+---@param bnetIDAccount any
+---@param chatFrame any
+---@return any
+function ChatFrameUtil.GetWhisperDisplayName(chatType, name, bnetIDAccount, chatFrame) end
+
 ---@param hyperlinkLineID any
 ---@param confirmNumber any
 function ChatFrameUtil.HandleCautionaryChatMessage(hyperlinkLineID, confirmNumber) end
@@ -739,6 +812,11 @@ function ChatFrameUtil.ImportEmoteTokensToHash() end
 ---@param text any
 ---@return boolean
 function ChatFrameUtil.InsertLink(text) end
+
+---@param cvar any
+---@param chatFrame any
+---@return boolean
+function ChatFrameUtil.IsMaskingEnabled(cvar, chatFrame) end
 
 ---@param chatTab any
 ---@return any ...
@@ -770,6 +848,11 @@ function ChatFrameUtil.ProcessMessageEventFilters(chatFrame, event, ...) end
 ---@param ... any
 ---@return any ...
 function ChatFrameUtil.ProcessSenderNameFilters(event, decoratedPlayerName, ...) end
+
+function ChatFrameUtil.RefreshMaskedChat() end
+
+---@param chatFrame any
+function ChatFrameUtil.RefreshMaskedChatFrame(chatFrame) end
 
 ---@param frame any
 function ChatFrameUtil.RegisterForStickyFocus(frame) end
@@ -909,6 +992,7 @@ function ChatFrameUtil.UpdateChatFrames() end
 ---@field BN_INLINE_TOAST_ALERT string[]
 ---@field BN_WHISPER string[]
 ---@field CHANNEL string[]
+---@field COLLECTED_APPEARANCE string[]
 ---@field COMBAT_FACTION_CHANGE string[]
 ---@field COMBAT_HONOR_GAIN string[]
 ---@field COMBAT_MISC_INFO string[]
@@ -994,6 +1078,7 @@ ChatTypeGroup = {}
 ---@field CHANNEL_LIST table
 ---@field CHANNEL_NOTICE table
 ---@field CHANNEL_NOTICE_USER table
+---@field COLLECTED_APPEARANCE table
 ---@field COMBAT_FACTION_CHANGE table
 ---@field COMBAT_HONOR_GAIN table
 ---@field COMBAT_MISC_INFO table
@@ -1059,9 +1144,82 @@ DEFAULT_CHATFRAME_COLOR = {}
 ---@field r integer
 DEFAULT_TAB_SELECTED_COLOR_TABLE = {}
 
+---@class FloatingChatFrameClickAnywhereButtonMixin
+FloatingChatFrameClickAnywhereButtonMixin = {}
+
+---@param self any
+function FloatingChatFrameClickAnywhereButtonMixin:OnClick() end
+
+---@param self any
+---@param event any
+---@param ... any
+function FloatingChatFrameClickAnywhereButtonMixin:OnEvent(event, ...) end
+
+---@param self any
+function FloatingChatFrameClickAnywhereButtonMixin:OnLoad() end
+
+---@param self any
+function FloatingChatFrameClickAnywhereButtonMixin:UpdateState() end
+
+---@class FloatingChatFrameDockMixin
+---@field DOCKED_CHAT_FRAMES any
+---@field footer any
+---@field isDirty any
+FloatingChatFrameDockMixin = {}
+
+---@param self any
+function FloatingChatFrameDockMixin:ActivateFooterBindings() end
+
+---@param self any
+function FloatingChatFrameDockMixin:DeactivateFooterBindings() end
+
+---@param self any
+function FloatingChatFrameDockMixin:OnLoad() end
+
+---@param self any
+function FloatingChatFrameDockMixin:RefreshFooterBindings() end
+
+---@param self any
+function FloatingChatFrameDockMixin:RegisterForInterfaceTransitions() end
+
+---@param self any
+function FloatingChatFrameDockMixin:SelectNextWindow() end
+
+---@param self any
+function FloatingChatFrameDockMixin:SelectPrevWindow() end
+
+---@param self any
+function FloatingChatFrameDockMixin:SetUpGamepad() end
+
 ---@class FloatingChatFrameMixin: ChatFrameMixin
+---@field footer any
+---@field isGamepadMenuOpen any
 ---@field isInitialized any
+---@field restoreGamepadFocusOnMenuClose any
 FloatingChatFrameMixin = {}
+
+---@param self any
+function FloatingChatFrameMixin:ClearGamepadFocus() end
+
+---@param self any
+function FloatingChatFrameMixin:CreateFooter() end
+
+---@param self any
+function FloatingChatFrameMixin:DontRestoreGamepadFocusOnMenuClose() end
+
+---@param self any
+function FloatingChatFrameMixin:FocusGamepad() end
+
+---@param self any
+---@return any
+function FloatingChatFrameMixin:HasGamepadFocus() end
+
+---@param self any
+function FloatingChatFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@return any
+function FloatingChatFrameMixin:IsGamepadMenuOpen() end
 
 ---@param self any
 ---@param event any
@@ -1069,7 +1227,34 @@ FloatingChatFrameMixin = {}
 function FloatingChatFrameMixin:OnEvent(event, ...) end
 
 ---@param self any
+function FloatingChatFrameMixin:OnHide() end
+
+---@param self any
 function FloatingChatFrameMixin:OnLoad() end
+
+---@param self any
+function FloatingChatFrameMixin:OpenChatChannelsMenu() end
+
+---@param self any
+function FloatingChatFrameMixin:OpenGamepadTabMenu() end
+
+---@param self any
+function FloatingChatFrameMixin:RegisterForInterfaceTransitions() end
+
+---@param self any
+function FloatingChatFrameMixin:SetGamepadFocus() end
+
+---@param self any
+function FloatingChatFrameMixin:SetupGamepad() end
+
+---@param self any
+function FloatingChatFrameMixin:SmartNavigationCloseHandler() end
+
+---@param self any
+function FloatingChatFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function FloatingChatFrameMixin:UninitializeGamepad() end
 
 ---@class GROUP_TAG_LIST
 ---@field g1 integer
@@ -1082,6 +1267,15 @@ function FloatingChatFrameMixin:OnLoad() end
 ---@field g8 integer
 ---@field [string] integer
 GROUP_TAG_LIST = {}
+
+---@class GeneralDockManagerMixin
+GeneralDockManagerMixin = {}
+
+---@param self any
+function GeneralDockManagerMixin:OnLoad() end
+
+---@param self any
+function GeneralDockManagerMixin:OnSizeChanged() end
 
 ---@class MessageFrameScrollButtonConstants
 ---@field HeldScrollDelay number
@@ -1194,6 +1388,7 @@ function PrimaryChatFrameMixin:OnLoad() end
 ---@field MAINASSISTON string
 ---@field MAINTANKOFF string
 ---@field MAINTANKON string
+---@field MAKGORA string
 ---@field MAPPIN string
 ---@field OPEN_LOOT_HISTORY string
 ---@field PET_AGGRESSIVE string
@@ -1380,17 +1575,6 @@ function DisplayInterfaceActionBlockedMessage() end
 function DoesActivePlayerHaveMentorStatus() end
 
 ---@param self any
----@param event any
----@param ... any
-function FCFClickAnywhereButton_OnEvent(self, event, ...) end
-
----@param self any
-function FCFClickAnywhereButton_OnLoad(self) end
-
----@param self any
-function FCFClickAnywhereButton_UpdateState(self) end
-
----@param self any
 ---@param button any
 function FCFDockOverflowButton_OnClick(self, button) end
 
@@ -1445,6 +1629,7 @@ function FCFDock_AddChatFrame(dock, chatFrame, position) end
 ---@param numDynFrames any
 ---@return any
 ---@return boolean
+---@return any
 function FCFDock_CalculateTabSize(dock, numDynFrames) end
 
 ---@param dock any
@@ -1481,9 +1666,6 @@ function FCFDock_HideInsertHighlight(dock) end
 ---@param event any
 ---@param ... any
 function FCFDock_OnEvent(dock, event, ...) end
-
----@param dock any
-function FCFDock_OnLoad(dock) end
 
 ---@param dock any
 function FCFDock_OnPrimarySizeChanged(dock) end
@@ -1560,6 +1742,10 @@ function FCFManager_UnregisterDedicatedFrame(chatFrame, chatType, chatTarget) en
 
 ---@param minFrame any
 function FCFMin_UpdateColors(minFrame) end
+
+---@param id any
+---@return any
+function FCFTab_GetChatTabByID(id) end
 
 ---@param self any
 ---@param button any
@@ -1817,6 +2003,7 @@ function FCF_TabCompare(chatFrame1, chatFrame2) end
 function FCF_Tab_OnClick(self, button) end
 
 ---@param self any
+---@return any
 function FCF_Tab_SetupMenu(self) end
 
 function FCF_ToggleLock() end
@@ -2610,10 +2797,18 @@ hash_EmoteTokenList = {}
 ---@class DockManagerOverflowListTemplate: Frame, TooltipBackdropTemplate
 ---@field numTabs FontString
 
----@class DockManagerTemplate: Frame
+---@class DockManagerTemplate: Frame, FloatingChatFrameDockMixin
+---@field LeftTabHint DockManagerTemplate.LeftTabHint
+---@field RightTabHint DockManagerTemplate.RightTabHint
 ---@field insertHighlight Texture
 ---@field overflowButton DockManagerTemplate.overflowButton
 ---@field scrollFrame DockManagerTemplate.scrollFrame
+
+---@class DockManagerTemplate.LeftTabHint: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+
+---@class DockManagerTemplate.RightTabHint: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
 
 ---@class DockManagerTemplate.overflowButton: Button
 ---@field list DockManagerOverflowListTemplate
@@ -2646,11 +2841,12 @@ hash_EmoteTokenList = {}
 ---@field ResizeButton Button
 ---@field ScrollToBottomButton FloatingChatFrameTemplate.ScrollToBottomButton
 ---@field buttonFrame FloatingChatFrameTemplate.buttonFrame
----@field clickAnywhereButton Button
----@field editBox ChatFrameEditBoxTemplate
+---@field clickAnywhereButton FloatingChatFrameTemplate.clickAnywhereButton
+---@field editBox FloatingChatFrameTemplate.editBox
 
 ---@class FloatingChatFrameTemplate.ScrollToBottomButton: Button
 ---@field Flash FloatingChatFrameTemplate.ScrollToBottomButton.Flash
+---@field smartNavigationIgnored boolean
 
 ---@class FloatingChatFrameTemplate.ScrollToBottomButton.Flash: Texture
 ---@field FlashAnim FloatingChatFrameTemplate.ScrollToBottomButton.Flash.FlashAnim
@@ -2661,6 +2857,11 @@ hash_EmoteTokenList = {}
 
 ---@class FloatingChatFrameTemplate.buttonFrame: Frame, FloatingBorderedFrame
 ---@field minimizeButton Button
+
+---@class FloatingChatFrameTemplate.clickAnywhereButton: Button, FloatingChatFrameClickAnywhereButtonMixin
+
+---@class FloatingChatFrameTemplate.editBox: EditBox, ChatFrameEditBoxTemplate
+---@field buttonContext string
 
 -- Named frames
 
@@ -2716,10 +2917,10 @@ ChatFrame10ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame10ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame10ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame10EditBox = nil
 
 ---@type Texture
@@ -2827,10 +3028,10 @@ ChatFrame1ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame1ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame1ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame1EditBox = nil
 
 ---@type Texture
@@ -2941,10 +3142,10 @@ ChatFrame2ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame2ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame2ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame2EditBox = nil
 
 ---@type Texture
@@ -3055,10 +3256,10 @@ ChatFrame3ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame3ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame3ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame3EditBox = nil
 
 ---@type Texture
@@ -3169,10 +3370,10 @@ ChatFrame4ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame4ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame4ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame4EditBox = nil
 
 ---@type Texture
@@ -3283,10 +3484,10 @@ ChatFrame5ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame5ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame5ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame5EditBox = nil
 
 ---@type Texture
@@ -3397,10 +3598,10 @@ ChatFrame6ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame6ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame6ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame6EditBox = nil
 
 ---@type Texture
@@ -3511,10 +3712,10 @@ ChatFrame7ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame7ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame7ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame7EditBox = nil
 
 ---@type Texture
@@ -3625,10 +3826,10 @@ ChatFrame8ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame8ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame8ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame8EditBox = nil
 
 ---@type Texture
@@ -3739,10 +3940,10 @@ ChatFrame9ButtonFrameTopRightTexture = nil
 ---@type Texture
 ChatFrame9ButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 ChatFrame9ClickAnywhereButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 ChatFrame9EditBox = nil
 
 ---@type Texture
@@ -3811,8 +4012,8 @@ ChatFrameMenuButton = {}
 ---@type Frame
 FloatingChatFrameManager = nil
 
----@type DockManagerTemplate
-GeneralDockManager = nil
+---@class GeneralDockManager: Frame, GeneralDockManagerMixin, DockManagerTemplate
+GeneralDockManager = {}
 
 ---@type Texture
 GeneralDockManagerInsertHighlight = nil

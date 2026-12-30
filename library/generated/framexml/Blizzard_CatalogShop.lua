@@ -1,5 +1,34 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
+
+-- Global functions
+
+---@param carousel any
+function CatalogShopFocusCarouselGamepad(carousel) end
+
+---@param frame any
+function CatalogShopFocusGamepad(frame) end
+
+---@param frame any
+function CatalogShopHideProductDetails(frame) end
+
+---@param frame any
+function CatalogShopRefreshGamepadPurchaseButton(frame) end
+
+---@param frame any
+function CatalogShopRefreshSmartNav(frame) end
+
+---@param frame any
+function CatalogShopSetupGamepad(frame) end
+
+---@param frame any
+function CatalogShopShowProductDetails(frame) end
+
+---@param carousel any
+function CatalogShopUnfocusCarouselGamepad(carousel) end
+
+---@param frame any
+function CatalogShopUnfocusGamepad(frame) end
 
 -- XML templates
 
@@ -7,9 +36,21 @@
 ---@field CarouselLabelContainer CarouselControlTemplate.CarouselLabelContainer
 ---@field CarouselLeftButton Button
 ---@field CarouselRightButton Button
+---@field GamepadFocusIcon CarouselControlTemplate.GamepadFocusIcon
 
 ---@class CarouselControlTemplate.CarouselLabelContainer: Frame
+---@field FrameGlow CarouselControlTemplate.CarouselLabelContainer.FrameGlow
 ---@field Label FontString
+
+---@class CarouselControlTemplate.CarouselLabelContainer.FrameGlow: Frame, FrameGlowTemplate
+---@field layoutType string
+
+---@class CarouselControlTemplate.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class CatalogShopBYOBSectionHeaderTemplate: Frame
+---@field headerText FontString
 
 ---@class CatalogShopButtonTemplate: Button, SharedButtonTemplate
 
@@ -34,9 +75,14 @@
 ---@field CatalogShopNavBar NavigationBarTemplate
 ---@field DisabledBackground Texture
 ---@field SearchBox CatalogShopHeaderFrameTemplate.SearchBox
+---@field SearchBoxIcon CatalogShopHeaderFrameTemplate.SearchBoxIcon
+---@field smartNavigationIgnored boolean
 
 ---@class CatalogShopHeaderFrameTemplate.SearchBox: EditBox, SearchBoxTemplate
 ---@field instructionText any
+
+---@class CatalogShopHeaderFrameTemplate.SearchBoxIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
 
 ---@class CatalogShopLoadingScreenTemplate: Frame
 ---@field Background CatalogShopLoadingScreenTemplate.Background
@@ -79,6 +125,18 @@
 
 ---@class CatalogShopPersistentRefundContainerFrameTemplate.RefundTextFrame: Frame
 ---@field RefundText FontString
+
+---@class CatalogShopProductBYOBContainerFrameTemplate: Frame
+---@field BYOBProductContainerFrame CatalogShopProductContainerFrameTemplate
+---@field BYOBPurchaseButton CatalogShopProductBYOBContainerFrameTemplate.BYOBPurchaseButton
+---@field BackButton CatalogShopProductBYOBContainerFrameTemplate.BackButton
+
+---@class CatalogShopProductBYOBContainerFrameTemplate.BYOBPurchaseButton: Button, CatalogShopRedGoldButtonTemplate
+---@field Spinner SpinnerTemplate
+---@field catalogShopOnClickMethod string
+
+---@class CatalogShopProductBYOBContainerFrameTemplate.BackButton: Button, CatalogShopButtonTemplate
+---@field catalogShopOnClickMethod string
 
 ---@class CatalogShopProductContainerFrameTemplate: Frame
 ---@field ProductsHeader CatalogShopProductContainerFrameTemplate.ProductsHeader
@@ -229,9 +287,6 @@
 ---@field Selected Texture
 ---@field Spinner SpinnerTemplate
 
----@class ModelSceneFrameTemplate: Frame
----@field dropShadow Texture
-
 ---@class NavigationBarButtonTemplate: Button
 ---@field HighlightTexture Texture
 ---@field Label FontString
@@ -247,9 +302,19 @@
 ---@field PushedTexture Texture
 
 ---@class NavigationBarTemplate: Frame, CallbackRegistrantTemplate
+---@field GamepadNextCategoryIcon NavigationBarTemplate.GamepadNextCategoryIcon
+---@field GamepadPreviousCategoryIcon NavigationBarTemplate.GamepadPreviousCategoryIcon
 ---@field NavButtonScrollBox WowScrollBoxList
 ---@field ScrollBackwards NavigationBarTemplate.ScrollBackwards
 ---@field ScrollForwards NavigationBarTemplate.ScrollForwards
+
+---@class NavigationBarTemplate.GamepadNextCategoryIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class NavigationBarTemplate.GamepadPreviousCategoryIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class NavigationBarTemplate.ScrollBackwards: Button, NavigationBarNavigationButtonTemplate
 ---@field OnClickNavigate string
@@ -273,6 +338,9 @@
 ---@field RefundText FontString
 
 ---@class SmallCatalogShopAccessCardTemplate: Button, SmallCatalogShopProductCardTemplate
+
+---@class SmallCatalogShopBYOBCardTemplate: Button, SmallCatalogShopProductCardTemplate
+---@field selectedForBYOB MinimalCheckboxArtTemplate
 
 ---@class SmallCatalogShopDecorCardTemplate: Button, SmallCatalogShopProductCardTemplate
 
@@ -331,6 +399,7 @@ CarouselContainer = {}
 ---@field ModelSceneContainerFrame CatalogShopFrame.ModelSceneContainerFrame
 ---@field PMTImageContainerFrame CatalogShopFrame.PMTImageContainerFrame
 ---@field PersistentRefundContainerFrame CatalogShopPersistentRefundContainerFrameTemplate
+---@field ProductBYOBContainerFrame CatalogShopProductBYOBContainerFrameTemplate
 ---@field ProductContainerFrame CatalogShopFrame.ProductContainerFrame
 ---@field ProductDetailsContainerFrame CatalogShopProductDetailsContainerFrameTemplate
 ---@field ServicesContainerFrame CatalogShopFrame.ServicesContainerFrame
@@ -349,14 +418,18 @@ CatalogShopFrame = {}
 ---@field Border CatalogShopFrame.CatalogShopDetailsFrame.Border
 ---@field BottomPadding CatalogShopFrame.CatalogShopDetailsFrame.BottomPadding
 ---@field ButtonContainer CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer
+---@field CarouselContainer CarouselContainer
 ---@field HousingWarningText CatalogShopFrame.CatalogShopDetailsFrame.HousingWarningText
 ---@field LegalDisclaimerText CatalogShopFrame.CatalogShopDetailsFrame.LegalDisclaimerText
+---@field MissingAchievementWarningText CatalogShopFrame.CatalogShopDetailsFrame.MissingAchievementWarningText
 ---@field ProductDescription CatalogShopFrame.CatalogShopDetailsFrame.ProductDescription
 ---@field ProductName CatalogShopFrame.CatalogShopDetailsFrame.ProductName
 ---@field ProductRefundContainer CatalogShopFrame.CatalogShopDetailsFrame.ProductRefundContainer
 ---@field ProductType CatalogShopFrame.CatalogShopDetailsFrame.ProductType
 ---@field QuantityOwned CatalogShopFrame.CatalogShopDetailsFrame.QuantityOwned
+---@field UsesTemporaryCharactersWarningText CatalogShopFrame.CatalogShopDetailsFrame.UsesTemporaryCharactersWarningText
 ---@field fixedWidth number
+---@field smartNavigationIgnored boolean
 
 ---@class CatalogShopFrame.CatalogShopDetailsFrame.Border: Frame, NineSlicePanelTemplate
 ---@field Border Texture
@@ -368,8 +441,10 @@ CatalogShopFrame = {}
 ---@field topPadding number
 
 ---@class CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer: Frame
+---@field BYOBButton CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.BYOBButton
 ---@field DetailsButton CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.DetailsButton
 ---@field DynamicBundleDiscountText FontString
+---@field GamepadPurchaseButton CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.GamepadPurchaseButton
 ---@field NoPriceInGlues FontString
 ---@field PendingPurchasesText FontString
 ---@field PurchaseButton CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.PurchaseButton
@@ -378,7 +453,14 @@ CatalogShopFrame = {}
 ---@field leftPadding number
 ---@field topPadding number
 
+---@class CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.BYOBButton: Button, CatalogShopButtonTemplate
+---@field catalogShopOnClickMethod string
+
 ---@class CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.DetailsButton: Button, CatalogShopButtonTemplate
+---@field catalogShopOnClickMethod string
+
+---@class CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.GamepadPurchaseButton: Button, CatalogShopRedGoldButtonTemplate
+---@field Spinner SpinnerTemplate
 ---@field catalogShopOnClickMethod string
 
 ---@class CatalogShopFrame.CatalogShopDetailsFrame.ButtonContainer.PurchaseButton: Button, CatalogShopRedGoldButtonTemplate
@@ -392,6 +474,12 @@ CatalogShopFrame = {}
 ---@field topPadding number
 
 ---@class CatalogShopFrame.CatalogShopDetailsFrame.LegalDisclaimerText: FontString
+---@field bottomPadding number
+---@field layoutIndex number
+---@field leftPadding number
+---@field topPadding number
+
+---@class CatalogShopFrame.CatalogShopDetailsFrame.MissingAchievementWarningText: FontString
 ---@field bottomPadding number
 ---@field layoutIndex number
 ---@field leftPadding number
@@ -421,6 +509,12 @@ CatalogShopFrame = {}
 ---@field topPadding number
 
 ---@class CatalogShopFrame.CatalogShopDetailsFrame.QuantityOwned: FontString
+---@field bottomPadding number
+---@field layoutIndex number
+---@field leftPadding number
+---@field topPadding number
+
+---@class CatalogShopFrame.CatalogShopDetailsFrame.UsesTemporaryCharactersWarningText: FontString
 ---@field bottomPadding number
 ---@field layoutIndex number
 ---@field leftPadding number
@@ -478,8 +572,8 @@ CatalogShopFrame = {}
 ---@field tooltipYOffset number
 
 ---@class CatalogShopFrame.ModelSceneContainerFrame.MainModelScene: ModelScene, NoZoomModelSceneMixinTemplate
----@field ModelFrame ModelSceneFrameTemplate
 ---@field allowOverlappedModels boolean
+---@field smartNavigationIgnored boolean
 
 ---@class CatalogShopFrame.ModelSceneContainerFrame.NormalFormButton: CheckButton, RingedMaskedButtonTemplate
 ---@field checkedTextureSize number

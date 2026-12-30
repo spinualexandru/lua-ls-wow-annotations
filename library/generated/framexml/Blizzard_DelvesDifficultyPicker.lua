@@ -1,9 +1,10 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
 ---@class DelveChallengesContainerFrameMixin
+---@field entranceType any
 DelveChallengesContainerFrameMixin = {}
 
 ---@param self any
@@ -22,12 +23,11 @@ function DelveChallengesContainerFrameMixin:CheckPartyLeader() end
 ---@return any
 function DelveChallengesContainerFrameMixin:GetConfigCommitErrorString() end
 
----@param self any
 ---@param _nodeInfo any
 ---@param _talentType any
 ---@param _useLarge any
 ---@return string
-function DelveChallengesContainerFrameMixin:GetTemplateForTalentType(_nodeInfo, _talentType, _useLarge) end
+function DelveChallengesContainerFrameMixin.GetTemplateForTalentType(_nodeInfo, _talentType, _useLarge) end
 
 ---@param self any
 function DelveChallengesContainerFrameMixin:OnLoad() end
@@ -38,6 +38,14 @@ function DelveChallengesContainerFrameMixin:OnShow() end
 ---@param self any
 ---@param _shown any
 function DelveChallengesContainerFrameMixin:SetDisabledOverlayShown(_shown) end
+
+---@param self any
+function DelveChallengesContainerFrameMixin:UpdateAllTalentButtonPositions() end
+
+---@param self any
+---@param numButtons any
+---@param stride any
+function DelveChallengesContainerFrameMixin:UpdateBlockingFrameSize(numButtons, stride) end
 
 ---@class DelveRewardsButtonMixin
 ---@field itemCancelFunc any
@@ -94,6 +102,7 @@ function DelvesDifficultyPickerEnterDelveButtonMixin:OnLeave() end
 ---@field longestDropdownString any
 ---@field newTiers any
 ---@field partyTierEligibility any
+---@field prevTraitTreeID any
 ---@field previousSelectedTierInfo any
 ---@field selectedTierInfo any
 ---@field textureKit any
@@ -101,12 +110,16 @@ function DelvesDifficultyPickerEnterDelveButtonMixin:OnLeave() end
 DelvesDifficultyPickerFrameMixin = {}
 
 ---@param self any
----@return boolean
----@return any
+---@return any ...
 function DelvesDifficultyPickerFrameMixin:CanEnterDelve() end
 
 ---@param self any
 function DelvesDifficultyPickerFrameMixin:CheckAndSetDisplayMode() end
+
+---@param self any
+---@param displayMode any
+---@param traitTreeID any
+function DelvesDifficultyPickerFrameMixin:CheckAndSetDisplayModeInternal(displayMode, traitTreeID) end
 
 ---@param self any
 function DelvesDifficultyPickerFrameMixin:CheckForActiveDelveAndUpdate() end
@@ -158,6 +171,10 @@ function DelvesDifficultyPickerFrameMixin:OnLoad() end
 function DelvesDifficultyPickerFrameMixin:OnPartyEligibilityChanged(playerName, maxEligibleLevel) end
 
 ---@param self any
+---@param success any
+function DelvesDifficultyPickerFrameMixin:OnRunClearResult(success) end
+
+---@param self any
 function DelvesDifficultyPickerFrameMixin:OnShow() end
 
 ---@param self any
@@ -197,6 +214,9 @@ function DelvesDifficultyPickerFrameMixin:TryShowHelpTip() end
 function DelvesDifficultyPickerFrameMixin:UpdateBountifulWidgetVisualization() end
 
 ---@param self any
+function DelvesDifficultyPickerFrameMixin:UpdateChallengesVisibility() end
+
+---@param self any
 ---@param enabled any
 function DelvesDifficultyPickerFrameMixin:UpdateDropdownState(enabled) end
 
@@ -204,7 +224,22 @@ function DelvesDifficultyPickerFrameMixin:UpdateDropdownState(enabled) end
 function DelvesDifficultyPickerFrameMixin:UpdatePortalButtonState() end
 
 ---@param self any
+function DelvesDifficultyPickerFrameMixin:UpdateTaleChallengesVisibility() end
+
+---@param self any
 function DelvesDifficultyPickerFrameMixin:UpdateWidgets() end
+
+---@class DelvesDifficultyPickerStartNewRunButtonMixin
+DelvesDifficultyPickerStartNewRunButtonMixin = {}
+
+---@param self any
+function DelvesDifficultyPickerStartNewRunButtonMixin:CheckPartyLeader() end
+
+---@param self any
+function DelvesDifficultyPickerStartNewRunButtonMixin:OnClick() end
+
+---@param self any
+function DelvesDifficultyPickerStartNewRunButtonMixin:OnShow() end
 
 ---@class TieredEntranceViewRewardsMixin: ButtonStateBehaviorMixin
 TieredEntranceViewRewardsMixin = {}
@@ -245,6 +280,7 @@ BountifulWidgetAnimationFrame = {}
 ---@field EnterDelveButton DelvesDifficultyPickerFrame.EnterDelveButton
 ---@field EntranceErrorText TruncatedTooltipFontStringTemplate
 ---@field ScenarioLabel FontString
+---@field StartNewRunButton DelvesDifficultyPickerFrame.StartNewRunButton
 ---@field TieredEntranceViewRewardsButton DelvesDifficultyPickerFrame.TieredEntranceViewRewardsButton
 ---@field Title FontString
 DelvesDifficultyPickerFrame = {}
@@ -287,5 +323,11 @@ DelvesDifficultyPickerFrame = {}
 ---@field label any
 
 ---@class DelvesDifficultyPickerFrame.EnterDelveButton: Button, DelvesDifficultyPickerEnterDelveButtonMixin, UIPanelButtonTemplate
+
+---@class DelvesDifficultyPickerFrame.StartNewRunButton: Button, DelvesDifficultyPickerStartNewRunButtonMixin, UIPanelButtonTemplate
+---@field BlockingFrame DelvesDifficultyPickerFrame.StartNewRunButton.BlockingFrame
+
+---@class DelvesDifficultyPickerFrame.StartNewRunButton.BlockingFrame: Frame
+---@field Label FontString
 
 ---@class DelvesDifficultyPickerFrame.TieredEntranceViewRewardsButton: Button, TieredEntranceViewRewardsMixin

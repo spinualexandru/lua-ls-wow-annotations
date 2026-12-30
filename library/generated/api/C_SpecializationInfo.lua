@@ -25,6 +25,9 @@ function C_SpecializationInfo.CanPlayerUseTalentUI() end
 ---@return luaIndex groupIndex
 function C_SpecializationInfo.GetActiveSpecGroup(isInspect, isPet) end
 
+---@return number[] allClassIDs
+function C_SpecializationInfo.GetAllClassIDs() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpecializationInfo.GetAllSelectedPvpTalentIDs)
 ---@return number[] selectedPvpTalentIDs
 function C_SpecializationInfo.GetAllSelectedPvpTalentIDs() end
@@ -33,6 +36,10 @@ function C_SpecializationInfo.GetAllSelectedPvpTalentIDs() end
 ---@param specID number
 ---@return number? classID
 function C_SpecializationInfo.GetClassIDFromSpecID(specID) end
+
+---@param groupIndex luaIndex
+---@return number? configID
+function C_SpecializationInfo.GetCombatConfigIDForSpecGroup(groupIndex) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpecializationInfo.GetInspectSelectedPvpTalent)
 ---@param inspectedUnit UnitToken
@@ -126,6 +133,9 @@ function C_SpecializationInfo.GetSpellsDisplay(specializationID) end
 ---@return TalentInfoResult? result
 function C_SpecializationInfo.GetTalentInfo(query) end
 
+---@return boolean hasEarned
+function C_SpecializationInfo.HasPlayerEarnedATalentPoint() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpecializationInfo.IsInitialized)
 ---@return boolean isSpecializationDataInitialized
 function C_SpecializationInfo.IsInitialized() end
@@ -135,10 +145,17 @@ function C_SpecializationInfo.IsInitialized() end
 ---@return boolean locked
 function C_SpecializationInfo.IsPvpTalentLocked(talentID) end
 
+---@param classID number
+---@return boolean enabled
+function C_SpecializationInfo.IsSpecSelectionEnabled(classID) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpecializationInfo.MatchesCurrentSpecSet)
 ---@param specSetID number
 ---@return boolean matches
 function C_SpecializationInfo.MatchesCurrentSpecSet(specSetID) end
+
+---@param groupIndex luaIndex
+function C_SpecializationInfo.SetActiveSpecGroup(groupIndex) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpecializationInfo.SetPetSpecialization)
 ---@param specIndex luaIndex

@@ -56,6 +56,7 @@ function GetInstanceBootTimeRemaining() end
 ---@return number instanceGroupSize
 ---@return number? lfgDungeonID
 ---@return boolean hasWorldTier # Default: `false`.
+---@return number? instanceServerID
 function GetInstanceInfo() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetInstanceLockTimeRemaining)
@@ -139,3 +140,4 @@ function SetRaidDifficultyID(difficultyID, force) end
 ---@field instanceGroupSize number
 ---@field lfgDungeonID? number
 ---@field hasWorldTier boolean Default: `false`.
+---@field instanceServerID? number

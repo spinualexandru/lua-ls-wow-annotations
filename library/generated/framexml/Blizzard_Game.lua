@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -642,6 +642,10 @@ function GameEvent.HandleSettingsLoaded(_dispatcher, _event) end
 
 ---@param _dispatcher any
 ---@param _event any
+function GameEvent.HandleShardTransferEvent(_dispatcher, _event) end
+
+---@param _dispatcher any
+---@param _event any
 function GameEvent.HandleShipmentCrafterOpened(_dispatcher, _event) end
 
 ---@param _dispatcher any
@@ -808,6 +812,15 @@ function GameEvent.UnregisterInternalEvent(event) end
 -- Global functions
 
 function CloseMenus() end
+
+---@param isXRealm any
+---@param isXShard any
+---@return any
+function GetPartyInviteString(isXRealm, isXShard) end
+
+---@param sidePanelName any
+---@param selection any
+function ToggleGroupFinderFrame(sidePanelName, selection) end
 
 function ToggleGuildFrame() end
 

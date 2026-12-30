@@ -210,6 +210,9 @@ function C_QuestLog.GetQuestRewardCurrencyInfo(questID, currencyIndex, isChoice)
 ---@return QuestTagInfo? info
 function C_QuestLog.GetQuestTagInfo(questID) end
 
+---@return QuestTimerInfo[] questTimers
+function C_QuestLog.GetQuestTimers() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_QuestLog.GetQuestType)
 ---@param questID number
 ---@return number? questType
@@ -261,6 +264,9 @@ function C_QuestLog.GetTitleForLogIndex(questLogIndex) end
 ---@return string? title
 function C_QuestLog.GetTitleForQuestID(questID) end
 
+---@return number range
+function C_QuestLog.GetTrivialRange() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_QuestLog.GetZoneStoryInfo)
 ---@param uiMapID number
 ---@return number? achievementID
@@ -280,6 +286,10 @@ function C_QuestLog.IsAccountQuest(questID) end
 ---@param questID number
 ---@return boolean isComplete
 function C_QuestLog.IsComplete(questID) end
+
+---@param questID number
+---@return boolean isEliteQuest
+function C_QuestLog.IsEliteQuest(questID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_QuestLog.IsFailed)
 ---@param questID number
@@ -526,3 +536,7 @@ function C_QuestLog.UpdateCampaignHeaders() end
 ---@field signature string
 ---@field poiIcon textureAtlas
 ---@field mapPinInfo? UIMapPinInfo
+
+---@class QuestTimerInfo
+---@field questID number
+---@field questTimer number

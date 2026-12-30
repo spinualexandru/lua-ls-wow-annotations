@@ -384,6 +384,15 @@
 ---A Discord account identifier.
 ---@alias DiscordID string
 
+---An opaque numeric ID for a Discord user.
+---@alias DiscordMemberOpaqueID number
+
+---A voice chat channel or member identifier.
+---@alias VoiceChatID number
+
+---A guild preferred play settings update status; its values are undocumented.
+---@alias PreferredPlaySettingsStatus any
+
 ---A Recruit-A-Friend acceptance identifier.
 ---@alias RecruitAcceptanceID string
 

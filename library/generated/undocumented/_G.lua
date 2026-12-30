@@ -2,12 +2,6 @@
 -- Source: runtime global API dump + warcraft.wiki.gg signatures
 -- This file is generated. Do not edit it by hand.
 
----* Not described by Blizzard's API documentation; signature from the community wiki.
----
----[Documentation](https://warcraft.wiki.gg/wiki/API:AbandonSkill)
----@param skillLineID number
-function AbandonSkill(skillLineID) end
-
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---* Not described by Blizzard's API documentation; signature from the community wiki.
 ---
@@ -295,12 +289,6 @@ function BNSendFriendInvite(text, noteText) end
 ---@param noteText any
 ---@return any ...
 function BNSendFriendInviteByID(ID, noteText) end
-
----* Not described by Blizzard's API documentation; argument names from the community wiki's API list, types unknown.
----@param ID any
----@param bool any
----@return any ...
-function BNSetBlocked(ID, bool) end
 
 ---* Not described by Blizzard's API documentation; signature from the community wiki.
 ---
@@ -4063,12 +4051,6 @@ function GetPetActionsUsable(...) end
 ---@return number nextXP
 function GetPetExperience() end
 
----* Not described by Blizzard's API documentation; signature from the community wiki.
----
----[Documentation](https://warcraft.wiki.gg/wiki/API:GetPetFoodTypes)
----@return string ...
-function GetPetFoodTypes() end
-
 ---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
 ---@param ... any
 ---@return any ...
@@ -7067,11 +7049,6 @@ function SetAchievementSearchString(searchText) end
 ---@param alwaysShow? string
 function SetActionBarToggles(bar1, bar2, bar3, bar4, bar5, bar6, bar7, alwaysShow) end
 
----* Not described by Blizzard's API documentation; argument names from the community wiki's API list, types unknown.
----@param slot any
----@return any ...
-function SetBarSlotFromIntro(slot) end
-
 ---* Not described by Blizzard's API documentation; signature from the community wiki.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:SetBattlefieldScoreFaction)
@@ -8276,6 +8253,11 @@ function WithdrawGuildBankMoney(money) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:addframetext)
 ---@param text string
 function addframetext(text) end
+
+---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
+---@param ... any
+---@return any ...
+function import(...) end
 
 ---* Not described by Blizzard's API documentation; signature from the community wiki.
 ---

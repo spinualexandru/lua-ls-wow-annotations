@@ -4,6 +4,11 @@
 
 C_ActionBar = {}
 
+---Used in conjunction with ActionCombatActionRangeCheckUpdate to inform the UI when an action goes in or out of range with its current target.
+---@param actionID luaIndex
+---@param enable boolean True if changes in range for the action should dispatch ActionCombatActionRangeCheckUpdate. False if the action no longer needs the event.
+function C_ActionBar.EnableActionCombatActionRangeCheck(actionID, enable) end
+
 ---Used in conjunction with ActionRangeCheckUpdate to inform the UI when an action goes in or out of range with its current target.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.EnableActionRangeCheck)
@@ -11,21 +16,28 @@ C_ActionBar = {}
 ---@param enable boolean True if changes in range for the action should dispatch ActionRangeCheckUpdate. False if the action no longer needs the event.
 function C_ActionBar.EnableActionRangeCheck(actionID, enable) end
 
+---* **Requires** `RequiresValidActionSlot`; returns nothing otherwise.
+---@param actionID luaIndex
+function C_ActionBar.EnterActionButton(actionID) end
+
 ---Returns the list of action bar slots that contain the Assisted Combat action spell.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.FindAssistedCombatActionButtons)
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return luaIndex[]? slots
-function C_ActionBar.FindAssistedCombatActionButtons() end
+function C_ActionBar.FindAssistedCombatActionButtons(setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.FindFlyoutActionButtons)
 ---@param flyoutID number
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return luaIndex[]? slots
-function C_ActionBar.FindFlyoutActionButtons(flyoutID) end
+function C_ActionBar.FindFlyoutActionButtons(flyoutID, setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.FindPetActionButtons)
 ---@param petActionID number
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return luaIndex[]? slots
-function C_ActionBar.FindPetActionButtons(petActionID) end
+function C_ActionBar.FindPetActionButtons(petActionID, setToSearch) end
 
 ---Returns the list of action bar slots that contain a specified spell.
 ---
@@ -33,8 +45,9 @@ function C_ActionBar.FindPetActionButtons(petActionID) end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.FindSpellActionButtons)
 ---@param spellID SpellIdentifier Expects a base spell, so if a spell is overridden the base ID should be provided.
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return luaIndex[]? slots
-function C_ActionBar.FindSpellActionButtons(spellID) end
+function C_ActionBar.FindSpellActionButtons(spellID, setToSearch) end
 
 ---Force updates some internals for an action button slot.
 ---
@@ -177,8 +190,9 @@ function C_ActionBar.GetOverrideBarSkin() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.GetPetActionPetBarIndices)
 ---@param petActionID number
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return luaIndex[]? slots
-function C_ActionBar.GetPetActionPetBarIndices(petActionID) end
+function C_ActionBar.GetPetActionPetBarIndices(petActionID, setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.GetProfessionQuality)
 ---@param actionID luaIndex
@@ -195,6 +209,11 @@ function C_ActionBar.GetProfessionQualityInfo(actionID) end
 ---@return number spellID
 function C_ActionBar.GetSpell(actionID) end
 
+---* **Requires** `RequiresValidActionSlot`; returns nothing otherwise.
+---@param actionID luaIndex
+---@return Enum.ActionBarSpellTypeRestriction restrictionType
+function C_ActionBar.GetSpellTypeRestrictionForAction(actionID) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.GetTempShapeshiftBarIndex)
 ---@return luaIndex tempShapeshiftBarIndex
 function C_ActionBar.GetTempShapeshiftBarIndex() end
@@ -202,6 +221,10 @@ function C_ActionBar.GetTempShapeshiftBarIndex() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.GetVehicleBarIndex)
 ---@return luaIndex vehicleBarIndex
 function C_ActionBar.GetVehicleBarIndex() end
+
+---Returns the WoWHack ultimate progress as a percentage from 0 to 100. Returns 0 outside of WoWHack.
+---@return number percent
+function C_ActionBar.GetWoWHackUltimateProgressPercent() end
 
 ---Returns true if an actionbar slot is populated with an action.
 ---
@@ -213,8 +236,9 @@ function C_ActionBar.GetVehicleBarIndex() end
 function C_ActionBar.HasAction(actionID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasAssistedCombatActionButtons)
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return boolean hasButtons
-function C_ActionBar.HasAssistedCombatActionButtons() end
+function C_ActionBar.HasAssistedCombatActionButtons(setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasBonusActionBar)
 ---@return boolean hasBonusActionBar
@@ -226,8 +250,9 @@ function C_ActionBar.HasExtraActionBar() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasFlyoutActionButtons)
 ---@param flyoutID number
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return boolean hasFlyoutActionButtons
-function C_ActionBar.HasFlyoutActionButtons(flyoutID) end
+function C_ActionBar.HasFlyoutActionButtons(flyoutID, setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasOverrideActionBar)
 ---@return boolean hasOverrideActionBar
@@ -235,13 +260,15 @@ function C_ActionBar.HasOverrideActionBar() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasPetActionButtons)
 ---@param petActionID number
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return boolean hasPetActionButtons
-function C_ActionBar.HasPetActionButtons(petActionID) end
+function C_ActionBar.HasPetActionButtons(petActionID, setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasPetActionPetBarIndices)
 ---@param petActionID number
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return boolean hasPetActionPetBarIndices
-function C_ActionBar.HasPetActionPetBarIndices(petActionID) end
+function C_ActionBar.HasPetActionPetBarIndices(petActionID, setToSearch) end
 
 ---* **Requires** `RequiresValidActionSlot`; returns nothing otherwise.
 ---
@@ -254,8 +281,9 @@ function C_ActionBar.HasRangeRequirements(actionID) end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasSpellActionButtons)
 ---@param spellID SpellIdentifier
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return boolean hasSpellActionButtons
-function C_ActionBar.HasSpellActionButtons(spellID) end
+function C_ActionBar.HasSpellActionButtons(spellID, setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.HasTempShapeshiftActionBar)
 ---@return boolean hasTempShapeshiftActionBar
@@ -342,6 +370,10 @@ function C_ActionBar.IsHarmfulAction(actionID, useNeutral) end
 ---@return boolean isHelpful
 function C_ActionBar.IsHelpfulAction(actionID, useNeutral) end
 
+---@param spellID SpellIdentifier
+---@return boolean isHighestRank
+function C_ActionBar.IsHighestSpellRank(spellID) end
+
 ---Returns whether the given action button contains a spell that can interrupt spellcasting.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.IsInterruptAction)
@@ -367,8 +399,9 @@ function C_ActionBar.IsMacroActionWithShowTooltip(actionID) end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.IsOnBarOrSpecialBar)
 ---@param spellID SpellIdentifier
+---@param setToSearch? Enum.ActionBarSet Default: `"All"`.
 ---@return boolean isOnBarOrSpecialBar
-function C_ActionBar.IsOnBarOrSpecialBar(spellID) end
+function C_ActionBar.IsOnBarOrSpecialBar(spellID, setToSearch) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.IsPossessBarVisible)
 ---@return boolean isPossessBarVisible
@@ -388,6 +421,10 @@ function C_ActionBar.IsStackableAction(actionID) end
 ---@return boolean isUsable
 ---@return boolean isLackingResources
 function C_ActionBar.IsUsableAction(actionID) end
+
+---* **Requires** `RequiresValidActionSlot`; returns nothing otherwise.
+---@param actionID luaIndex
+function C_ActionBar.LeaveActionButton(actionID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.PutActionInSlot)
 ---@param slotID luaIndex
@@ -412,6 +449,15 @@ function C_ActionBar.ShouldOverrideBarShowHealthBar() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.ShouldOverrideBarShowManaBar)
 ---@return boolean showManaBar
 function C_ActionBar.ShouldOverrideBarShowManaBar() end
+
+---@return boolean isKeyringEnabled
+function C_ActionBar.ShouldShowKeyring() end
+
+---* **Requires** `RequiresValidActionSlot`; returns nothing otherwise.
+---@param spellID number
+---@param actionID luaIndex
+---@return boolean actionMatchesSpellTypeRestriction
+function C_ActionBar.SpellMatchesActionSpellTypeRestriction(spellID, actionID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ActionBar.ToggleAutoCastPetAction)
 ---@param slotID luaIndex

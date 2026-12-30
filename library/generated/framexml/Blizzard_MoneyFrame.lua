@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -454,6 +454,7 @@ MONEY_TEXT_VADJUST = 0
 
 ---@class MoneyFrameEditBoxTemplate: EditBox, MoneyFrameEditBoxMixin
 ---@field baseHeight number
+---@field customSmartNavOffsetX number
 ---@field label FontString
 ---@field left Texture
 ---@field right Texture
@@ -467,8 +468,10 @@ MONEY_TEXT_VADJUST = 0
 ---@field CopperButton MoneyFrameTemplate.CopperButton
 ---@field GoldButton MoneyFrameTemplate.GoldButton
 ---@field SilverButton MoneyFrameTemplate.SilverButton
+---@field smartNavigationIgnored boolean
 
 ---@class MoneyFrameTemplate.CopperButton: Button, MoneyFrameButtonTemplate
+---@field NormalTexture Texture
 ---@field Text FontString
 
 ---@class MoneyFrameTemplate.GoldButton: Button, MoneyFrameButtonTemplate
@@ -511,6 +514,7 @@ MONEY_TEXT_VADJUST = 0
 ---@field GoldButton SmallMoneyFrameTemplate.GoldButton
 ---@field SilverButton SmallMoneyFrameTemplate.SilverButton
 ---@field small number
+---@field smartNavigationIgnored boolean
 ---@field trialErrorButton Texture
 
 ---@class SmallMoneyFrameTemplate.CopperButton: Button, MoneyFrameButtonTemplate

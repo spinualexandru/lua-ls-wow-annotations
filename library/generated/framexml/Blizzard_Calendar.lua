@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Global functions
 
@@ -599,6 +599,9 @@ function GenerateDayContextMenu(owner, rootDescription, flags, dayButton, eventB
 function ToggleCalendar() end
 
 -- Global variables and constants
+
+---@type table[]
+CALENDAR_FILTER_CVARS = {}
 
 CALENDAR_FRAME_EXTRA_WIDTH = 20
 

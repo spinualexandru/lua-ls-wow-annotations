@@ -52,3 +52,6 @@ function C_DateAndTime.GetServerTimeLocal() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_DateAndTime.GetWeeklyResetStartTime)
 ---@return time_t seconds
 function C_DateAndTime.GetWeeklyResetStartTime() end
+
+---@return boolean isDayTime
+function C_DateAndTime.IsDayTime() end

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -11,6 +11,7 @@
 ---@field GUILD_BENEFITS string[]
 ---@field GUILD_FINDER string[]
 ---@field GUILD_INFO string[]
+---@field GUILD_PREFERRED_PLAY_SETTINGS string[]
 ---@field INVITATION string[]
 ---@field MINIMIZED string[]
 ---@field ROSTER string[]
@@ -774,6 +775,12 @@ function CommunitiesAvatarButtonMixin:Init(avatarIndex) end
 ---@param down any
 function CommunitiesAvatarButtonMixin:OnClick(buttonName, down) end
 
+---@param self any
+function CommunitiesAvatarButtonMixin:OnSmartNavClick() end
+
+---@param self any
+function CommunitiesAvatarButtonMixin:OnSmartNavSelect() end
+
 ---@class CommunitiesAvatarPickerDialogMixin
 ---@field avatarId any
 ---@field avatarIdList any
@@ -787,6 +794,9 @@ function CommunitiesAvatarPickerDialogMixin:GetAvatarId() end
 ---@param self any
 ---@return any
 function CommunitiesAvatarPickerDialogMixin:GetClubType() end
+
+---@param self any
+function CommunitiesAvatarPickerDialogMixin:InitGamepad() end
 
 ---@param self any
 ---@param name any
@@ -811,12 +821,26 @@ function CommunitiesAvatarPickerDialogMixin:OnShow() end
 function CommunitiesAvatarPickerDialogMixin:Refresh() end
 
 ---@param self any
+---@return any ...
+function CommunitiesAvatarPickerDialogMixin:ScrollSelectionIntoView() end
+
+---@param self any
 ---@param avatarId any
 function CommunitiesAvatarPickerDialogMixin:SetAvatarId(avatarId) end
 
 ---@param self any
 ---@param clubType any
 function CommunitiesAvatarPickerDialogMixin:SetClubType(clubType) end
+
+---@param self any
+function CommunitiesAvatarPickerDialogMixin:SetupGamepad() end
+
+---@param self any
+---@return boolean
+function CommunitiesAvatarPickerDialogMixin:SmartNavigationCloseHandler() end
+
+---@param self any
+function CommunitiesAvatarPickerDialogMixin:UninitGamepad() end
 
 ---@class CommunitiesCalendarButtonMixin
 CommunitiesCalendarButtonMixin = {}
@@ -1003,6 +1027,10 @@ function CommunitiesEditStreamDialogMixin:ShowCreateDialog(clubId) end
 function CommunitiesEditStreamDialogMixin:ShowEditDialog(clubId, stream) end
 
 ---@param self any
+---@return boolean
+function CommunitiesEditStreamDialogMixin:SmartNavigationCloseHandler() end
+
+---@param self any
 function CommunitiesEditStreamDialogMixin:UpdateAcceptButton() end
 
 ---@param self any
@@ -1037,6 +1065,7 @@ function CommunitiesFrameMemberListDropdownMixin:UpdateNotificationFlash(shouldS
 ---@field displayMode any
 ---@field focusedClubId any
 ---@field focusedStreamId any
+---@field footer any
 ---@field hasForcedNameChange any
 ---@field lastActiveDialog any
 ---@field newClubIds any
@@ -1083,6 +1112,9 @@ function CommunitiesFrameMixin:ClubFinderPostingHasActiveFlag(clubId, flag) end
 ---@param self any
 ---@param clubId any
 function CommunitiesFrameMixin:DisplayReportedAlerts(clubId) end
+
+---@param self any
+function CommunitiesFrameMixin:FocusGamepad() end
 
 ---@param self any
 ---@return any
@@ -1209,6 +1241,9 @@ function CommunitiesFrameMixin:OpenGuildMemberDetailFrame(clubId, memberInfo) en
 function CommunitiesFrameMixin:RegisterDialogShown(dialog) end
 
 ---@param self any
+function CommunitiesFrameMixin:RegisterForTransitions() end
+
+---@param self any
 function CommunitiesFrameMixin:RequestSubscribedClubFinderPostingInfo() end
 
 ---@param self any
@@ -1252,6 +1287,9 @@ function CommunitiesFrameMixin:SetNeedsGuildNameChange(needsNameChange) end
 ---@param clubId any
 ---@param privileges any
 function CommunitiesFrameMixin:SetPrivilegesForClub(clubId, privileges) end
+
+---@param self any
+function CommunitiesFrameMixin:SetupGamepad() end
 
 ---@param self any
 function CommunitiesFrameMixin:ShowClubFinderApplicantListBreadcrumbForLeader() end
@@ -1302,6 +1340,9 @@ function CommunitiesFrameMixin:TryShowClubFinderRecruitmentTutorialForLeader(isG
 function CommunitiesFrameMixin:TryShowCrossFactionCommunitiesTutorialForLeader() end
 
 ---@param self any
+function CommunitiesFrameMixin:UnfocusGamepad() end
+
+---@param self any
 function CommunitiesFrameMixin:UpdateClubSelection() end
 
 ---@param self any
@@ -1334,15 +1375,6 @@ CommunitiesFrameTabMixin = {}
 
 ---@param self any
 function CommunitiesFrameTabMixin:OnClick() end
-
----@param self any
-function CommunitiesFrameTabMixin:OnEnter() end
-
----@param self any
-function CommunitiesFrameTabMixin:OnLeave() end
-
----@param self any
-function CommunitiesFrameTabMixin:OnLoad() end
 
 ---@class CommunitiesGuildFactionBarMixin
 CommunitiesGuildFactionBarMixin = {}
@@ -1390,6 +1422,9 @@ function CommunitiesGuildMemberDetailMixin:GetClubId() end
 function CommunitiesGuildMemberDetailMixin:GetMemberInfo() end
 
 ---@param self any
+function CommunitiesGuildMemberDetailMixin:InitializeGamepad() end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function CommunitiesGuildMemberDetailMixin:OnEvent(event, ...) end
@@ -1404,7 +1439,13 @@ function CommunitiesGuildMemberDetailMixin:OnLoad() end
 function CommunitiesGuildMemberDetailMixin:OnShow() end
 
 ---@param self any
+function CommunitiesGuildMemberDetailMixin:RegisterForTransitions() end
+
+---@param self any
 function CommunitiesGuildMemberDetailMixin:SetupRankDropdown() end
+
+---@param self any
+function CommunitiesGuildMemberDetailMixin:UninitializeGamepad() end
 
 ---@class CommunitiesGuildNewsButtonMixin
 ---@field newsInfo any
@@ -1421,6 +1462,41 @@ CommunitiesGuildPerksButtonMixin = {}
 ---@param self any
 ---@param elementData any
 function CommunitiesGuildPerksButtonMixin:Init(elementData) end
+
+---@class CommunitiesGuildPreferredPlaySettingsFrameMixin
+---@field stagedDatacenterLocalityID any
+---@field stagedLocaleID any
+---@field state any
+CommunitiesGuildPreferredPlaySettingsFrameMixin = {}
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:ApplyDatacenterLocalitySelection() end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:ApplyLocaleSelection() end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:InitializeDatacenterDropdown() end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:InitializeLocaleDropdown() end
+
+---@param self any
+---@param event any
+---@param ... any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:OnEvent(event, ...) end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:OnHide() end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:OnLoad() end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:OnShow() end
+
+---@param self any
+function CommunitiesGuildPreferredPlaySettingsFrameMixin:RefreshState() end
 
 ---@class CommunitiesGuildRewardsButtonMixin
 ---@field achievementID any
@@ -2149,6 +2225,10 @@ function CommunitiesNotificationSettingsDialogMixin:SelectClub(clubId) end
 ---@param filter any
 function CommunitiesNotificationSettingsDialogMixin:SetAll(filter) end
 
+---@param self any
+---@return boolean
+function CommunitiesNotificationSettingsDialogMixin:SmartNavigationCloseHandler() end
+
 ---@class CommunitiesNotificationSettingsStreamEntryMixin
 ---@field clubId any
 ---@field filter any
@@ -2263,6 +2343,10 @@ function CommunitiesSettingsDialogMixin:SetClubId(clubId) end
 function CommunitiesSettingsDialogMixin:SetDisabledStateOnCommunityFinderOptions(shouldDisable) end
 
 ---@param self any
+---@return boolean
+function CommunitiesSettingsDialogMixin:SmartNavigationCloseHandler() end
+
+---@param self any
 function CommunitiesSettingsDialogMixin:UpdateCreateButton() end
 
 ---@param self any
@@ -2372,6 +2456,10 @@ function CommunitiesTicketManagerDialogMixin:AddTicket(ticketInfo) end
 function CommunitiesTicketManagerDialogMixin:ClearTickets() end
 
 ---@param self any
+---@return PromptedBindingFooterMixin
+function CommunitiesTicketManagerDialogMixin:CreateGamepadFooter() end
+
+---@param self any
 function CommunitiesTicketManagerDialogMixin:GenerateDefaultLink() end
 
 ---@param self any
@@ -2459,6 +2547,9 @@ function CommunitiesTicketManagerDialogMixin:SetupExpiresDropdown() end
 
 ---@param self any
 function CommunitiesTicketManagerDialogMixin:SetupUsesDropdown() end
+
+---@param self any
+function CommunitiesTicketManagerDialogMixin:SmartNavigationCloseHandler() end
 
 ---@param self any
 function CommunitiesTicketManagerDialogMixin:SortTickets() end
@@ -2652,6 +2743,9 @@ function CommunitiesCreateDialog_SetShown(shown) end
 ---@param self any
 function CommunitiesFrameMaximizeMinimizeButton_OnLoad(self) end
 
+---@return boolean
+function CommunitiesFrame_ShouldDisplayPersonalAchievements() end
+
 ---@return any
 function CommunitiesGetCurrentLocale() end
 
@@ -2759,6 +2853,24 @@ function CommunitiesGuildPerksFrame_OnShow(self) end
 
 ---@param self any
 function CommunitiesGuildPerks_Update(self) end
+
+---@param button any
+function CommunitiesGuildPreferredPlaySettingsFrame_OnDatacenterApplyButtonClick(button) end
+
+---@param button any
+function CommunitiesGuildPreferredPlaySettingsFrame_OnDatacenterApplyButtonEnter(button) end
+
+---@param button any
+function CommunitiesGuildPreferredPlaySettingsFrame_OnDatacenterApplyButtonLeave(button) end
+
+---@param button any
+function CommunitiesGuildPreferredPlaySettingsFrame_OnLocaleApplyButtonClick(button) end
+
+---@param button any
+function CommunitiesGuildPreferredPlaySettingsFrame_OnLocaleApplyButtonEnter(button) end
+
+---@param button any
+function CommunitiesGuildPreferredPlaySettingsFrame_OnLocaleApplyButtonLeave(button) end
 
 ---@param self any
 ---@param button any
@@ -3221,7 +3333,7 @@ g_clubIdToSeenApplicants = nil
 ---@class CommunitiesControlFrameTemplate.GuildControlButton: Button, UIPanelButtonTemplate, CommunitiesSubPanelButtonScriptTemplate
 ---@field frame any
 
----@class CommunitiesEditStreamDialogTemplate: Frame, CommunitiesEditStreamDialogMixin
+---@class CommunitiesEditStreamDialogTemplate: Frame, CommunitiesEditStreamDialogMixin, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field Accept UIPanelButtonTemplate
 ---@field BG DialogBorderDarkTemplate
 ---@field Cancel UIPanelButtonTemplate
@@ -3233,6 +3345,7 @@ g_clubIdToSeenApplicants = nil
 ---@field TitleLabel FontString
 ---@field TypeCheckbox UICheckButtonTemplate
 ---@field TypeLabel FontString
+---@field layoutType string
 
 ---@class CommunitiesEditStreamDialogTemplate.Description: ScrollFrame, InputScrollFrameTemplate
 ---@field hideCharCount boolean
@@ -3246,9 +3359,7 @@ g_clubIdToSeenApplicants = nil
 ---@field Flash Texture
 ---@field UnreadNotificationIcon Texture
 
----@class CommunitiesFrameTabTemplate: CheckButton, CommunitiesFrameTabMixin
----@field Icon Texture
----@field IconOverlay Texture
+---@class CommunitiesFrameTabTemplate: CheckButton, CommunitiesFrameTabMixin, RightSideTabTemplate
 
 ---@class CommunitiesGuildChallengeTemplate: Frame
 ---@field check Texture
@@ -3296,9 +3407,10 @@ g_clubIdToSeenApplicants = nil
 ---@field scrollBarTopY number
 ---@field scrollBarX number
 
----@class CommunitiesGuildMemberDetailFrameTemplate: Frame, CommunitiesGuildMemberDetailMixin
----@field Border DialogBorderDarkTemplate
+---@class CommunitiesGuildMemberDetailFrameTemplate: Frame
+---@field Border CommunitiesGuildMemberDetailFrameTemplate.Border
 ---@field CloseButton UIPanelCloseButton
+---@field FocusFrameParent string
 ---@field GroupInviteButton UIPanelButtonTemplate
 ---@field Level FontString
 ---@field Name FontString
@@ -3314,6 +3426,12 @@ g_clubIdToSeenApplicants = nil
 ---@field RemoveButton UIPanelButtonTemplate
 ---@field ZoneLabel FontString
 ---@field ZoneText FontString
+
+---@class CommunitiesGuildMemberDetailFrameTemplate.Border: Frame, DialogBorderDarkTemplate
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
+---@field RightJumpHint FrameRightJumpHintTemplate
 
 ---@class CommunitiesGuildMemberDetailFrameTemplate.NoteBackground: Frame, TooltipBackdropTemplate
 ---@field PersonalNoteText FontString
@@ -3407,6 +3525,16 @@ g_clubIdToSeenApplicants = nil
 ---@class CommunitiesGuildPerksFrameTemplate.ScrollBar: EventFrame, MinimalScrollBar
 ---@field Background Texture
 
+---@class CommunitiesGuildPreferredPlaySettingsFrameTemplate: Frame, CommunitiesGuildPreferredPlaySettingsFrameMixin
+---@field DatacenterApplyButton UIPanelButtonTemplate
+---@field DatacenterDropdown WowStyle1DropdownTemplate
+---@field DatacenterLabel FontString
+---@field LocaleApplyButton UIPanelButtonTemplate
+---@field LocaleDropdown WowStyle1DropdownTemplate
+---@field LocaleLabel FontString
+---@field NotGuildMasterNotice FontString
+---@field Title FontString
+
 ---@class CommunitiesGuildProgressBarTemplate: Frame, CommunitiesGuildFactionBarMixin
 ---@field BG Texture
 ---@field Label FontString
@@ -3470,6 +3598,7 @@ g_clubIdToSeenApplicants = nil
 ---@field NewCommunityFlash Texture
 ---@field Selection Texture
 ---@field UnreadNotificationIcon Texture
+---@field buttonContext string
 
 ---@class CommunitiesListFrameTemplate: Frame, CommunitiesListMixin
 ---@field Bg Texture
@@ -3507,6 +3636,7 @@ g_clubIdToSeenApplicants = nil
 ---@field SelfMuteButton RosterSelfMuteButtonTemplate
 ---@field VoiceChatStatusIcon Texture
 ---@field Zone FontString
+---@field buttonContext string
 
 ---@class CommunitiesMemberListEntryTemplate.CancelInvitationButton: Button, UIMenuButtonStretchTemplate
 ---@field Icon Texture
@@ -3553,12 +3683,13 @@ g_clubIdToSeenApplicants = nil
 ---@field Watermark Texture
 ---@field WatermarkCircleMask MaskTexture
 
----@class CommunitiesNotificationSettingsDialogTemplate: Frame, CommunitiesNotificationSettingsDialogMixin
+---@class CommunitiesNotificationSettingsDialogTemplate: Frame, CommunitiesNotificationSettingsDialogMixin, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field BG Texture
 ---@field CommunitiesListDropdown CommunitiesListDropdownTemplate
 ---@field ScrollFrame CommunitiesNotificationSettingsDialogTemplate.ScrollFrame
 ---@field Selector CommunitiesNotificationSettingsDialogTemplate.Selector
 ---@field TitleLabel FontString
+---@field layoutType string
 
 ---@class CommunitiesNotificationSettingsDialogTemplate.ScrollFrame: ScrollFrame, ScrollFrameTemplate
 ---@field Child CommunitiesNotificationSettingsDialogTemplate.ScrollFrame.Child
@@ -3609,6 +3740,7 @@ g_clubIdToSeenApplicants = nil
 ---@field RevokeButton CommunitiesTicketEntryTemplate.RevokeButton
 ---@field Stripe Texture
 ---@field Uses FontString
+---@field buttonContext string
 
 ---@class CommunitiesTicketEntryTemplate.CopyLinkButton: Button, UIMenuButtonStretchTemplate
 ---@field Background Texture
@@ -3721,10 +3853,11 @@ ClubFinderCommunityAndGuildFinderFrame = nil
 ---@type ClubFinderGuildAndCommunityFrameTemplate
 ClubFinderGuildFinderFrame = nil
 
----@class CommunitiesAvatarPickerDialog: Frame, CommunitiesAvatarPickerDialogMixin
+---@class CommunitiesAvatarPickerDialog: Frame, CommunitiesAvatarPickerDialogMixin, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
 ---@field Selector SelectionFrameTemplate
+---@field layoutType string
 CommunitiesAvatarPickerDialog = {}
 
 ---@class CommunitiesFrame: Frame, CommunitiesFrameMixin, ButtonFrameTemplateMinimizable
@@ -3754,6 +3887,8 @@ CommunitiesAvatarPickerDialog = {}
 ---@field GuildNameAlertFrame CommunitiesGuildNameChangeAlertFrameTemplate
 ---@field GuildNameChangeFrame GuildNameChangeFrameTemplate
 ---@field GuildPostingChangeFrame GuildPostingChangeFrameTemplate
+---@field GuildPreferredPlaySettingsFrame CommunitiesGuildPreferredPlaySettingsFrameTemplate
+---@field GuildPreferredPlaySettingsTab CommunitiesFrame.GuildPreferredPlaySettingsTab
 ---@field InvitationFrame CommunitiesInvitationFrameTemplate
 ---@field InviteButton CommunitiesInviteButtonTemplate
 ---@field MaximizeMinimizeFrame MaximizeMinimizeButtonFrameTemplate
@@ -3788,6 +3923,11 @@ CommunitiesFrame = {}
 
 ---@class CommunitiesFrame.GuildLogButton: Button, UIPanelButtonTemplate, CommunitiesSubPanelButtonScriptTemplate
 ---@field frame any
+
+---@class CommunitiesFrame.GuildPreferredPlaySettingsTab: CheckButton, CommunitiesFrameTabTemplate
+---@field displayMode table
+---@field iconTexture string
+---@field tooltip any
 
 ---@class CommunitiesFrame.PortraitOverlay: Frame
 ---@field CircleMask MaskTexture
@@ -3852,6 +3992,9 @@ CommunitiesFrameGuildDetailsFrameInfoMOTDScrollFrame = nil
 
 ---@type CommunitiesGuildNewsFrameTemplate
 CommunitiesFrameGuildDetailsFrameNews = nil
+
+---@type CommunitiesGuildPreferredPlaySettingsFrameTemplate
+CommunitiesFrameGuildPreferredPlaySettingsFrame = nil
 
 ---@type InsetFrameTemplate
 CommunitiesFrameInset = nil
@@ -4008,7 +4151,7 @@ CommunitiesGuildTextEditFrameTopLeftCorner = nil
 ---@type Dialog_BorderTopRight
 CommunitiesGuildTextEditFrameTopRightCorner = nil
 
----@class CommunitiesSettingsDialog: Frame, CommunitiesSettingsDialogMixin
+---@class CommunitiesSettingsDialog: Frame, CommunitiesSettingsDialogMixin, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field Accept UIPanelButtonTemplate
 ---@field AutoAcceptApplications CommunitiesSettingsDialog.AutoAcceptApplications
 ---@field BG DialogBorderDarkTemplate
@@ -4035,6 +4178,7 @@ CommunitiesGuildTextEditFrameTopRightCorner = nil
 ---@field ShortNameEdit InputBoxTemplate
 ---@field ShortNameLabel FontString
 ---@field ShouldListClub CommunitiesSettingsDialog.ShouldListClub
+---@field layoutType string
 CommunitiesSettingsDialog = {}
 
 ---@class CommunitiesSettingsDialog.AutoAcceptApplications: Frame
@@ -4072,7 +4216,7 @@ CommunitiesSettingsDialog = {}
 ---@field Button ClubFinderCheckboxTemplate
 ---@field Label FontString
 
----@class CommunitiesTicketManagerDialog: Frame, CommunitiesTicketManagerDialogMixin
+---@class CommunitiesTicketManagerDialog: Frame, CommunitiesTicketManagerDialogMixin, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field Background Texture
 ---@field BottomLeft Texture
 ---@field BottomRight Texture
@@ -4102,4 +4246,5 @@ CommunitiesSettingsDialog = {}
 ---@field UsesDropdownLabel FontString
 ---@field UsesLabel FontString
 ---@field UsesText FontString
+---@field layoutType string
 CommunitiesTicketManagerDialog = {}

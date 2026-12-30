@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -59,7 +59,7 @@ RaidFrameSocialGroupMixin = {}
 ---@param isDead any
 function RaidFrameSocialGroupMixin:CreatePlayer(raidFrame, i, rank, role, name, level, class, fileName, subgroup, online, isDead) end
 
----@class RaidFrameSocialMixin
+---@class RaidFrameSocialMixin: SocialUISystemMixin
 ---@field groupPool any
 ---@field groups any
 ---@field players any

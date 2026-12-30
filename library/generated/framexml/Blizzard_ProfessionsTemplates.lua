@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -181,6 +181,12 @@ function Professions.GetDefaultOrderDuration() end
 ---@return number?
 function Professions.GetDefaultOrderRecipient() end
 
+---@return boolean
+function Professions.GetDefaultShowUnlearned() end
+
+---@return any
+function Professions.GetEffectiveSkillLineID() end
+
 ---@param recipeInfo any
 ---@return any
 function Professions.GetFirstRecipe(recipeInfo) end
@@ -207,6 +213,9 @@ function Professions.GetOrderReagentsSummaryText(order) end
 ---@param professionInfo any
 ---@return any
 function Professions.GetProfessionBackgroundAtlas(professionInfo) end
+
+---@return string
+function Professions.GetProfessionBackgroundFormat() end
 
 ---@param sorted any
 ---@return table
@@ -294,11 +303,32 @@ function Professions.HasRecipeRanks(recipeInfo) end
 ---@return boolean
 function Professions.InLocalCraftingMode() end
 
+---@param rootDescription any
+function Professions.InitChildProfessionFilter(rootDescription) end
+
 ---@param dropdown any
 ---@param onUpdate any
 ---@param onDefault any
 ---@param ignoreSkillLine any
 function Professions.InitFilterMenu(dropdown, onUpdate, onDefault, ignoreSkillLine) end
+
+---@param rootDescription any
+function Professions.InitFirstCraftFilter(rootDescription) end
+
+---@param rootDescription any
+function Professions.InitLearnedFilters(rootDescription) end
+
+---@param rootDescription any
+function Professions.InitMakeableFilter(rootDescription) end
+
+---@param rootDescription any
+function Professions.InitSkillUpFilter(rootDescription) end
+
+---@param rootDescription any
+function Professions.InitSlotsFilter(rootDescription) end
+
+---@param rootDescription any
+function Professions.InitSourcesFilter(rootDescription) end
 
 ---@param recipeID any
 function Professions.InspectRecipe(recipeID) end
@@ -306,6 +336,10 @@ function Professions.InspectRecipe(recipeID) end
 ---@param recipeID any
 ---@return boolean
 function Professions.IsRecipeOnCooldown(recipeID) end
+
+---@param skillLine any
+---@return boolean
+function Professions.IsSelectedProfession(skillLine) end
 
 ---@param ignoreSkillLine any
 ---@return any
@@ -376,6 +410,10 @@ function Professions.SetRecraftingTransitionData(data) end
 ---@param shouldUse any
 ---@param forCustomer any
 function Professions.SetShouldAllocateBestQualityReagents(shouldUse, forCustomer) end
+
+---@param dropdown any
+---@param rootDescription any
+function Professions.SetupFilterMenu(dropdown, rootDescription) end
 
 ---@param slot any
 ---@param transaction any
@@ -456,8 +494,17 @@ Professions.ReagentContents = {}
 ---@field Quality integer
 Professions.ReagentInputMode = {}
 
+---@class ProfessionsBookRightTabMixin
+ProfessionsBookRightTabMixin = {}
+
+---@param self any
+function ProfessionsBookRightTabMixin:OnClick() end
+
 ---@class ProfessionsButtonMixin
 ProfessionsButtonMixin = {}
+
+---@param self any
+function ProfessionsButtonMixin:OnLoad() end
 
 ---@param self any
 ---@param reagent any
@@ -877,6 +924,12 @@ function ProfessionsFlyoutMixin:OnShow() end
 ---@param behavior any
 function ProfessionsFlyoutMixin:SetBehavior(behavior) end
 
+---@class ProfessionsFrameRightTabMixin
+ProfessionsFrameRightTabMixin = {}
+
+---@param self any
+function ProfessionsFrameRightTabMixin:OnClick() end
+
 ---@class ProfessionsQualityDialogMixin: CallbackRegistryMixin
 ---@field allocations any
 ---@field characterInventoryOnly any
@@ -994,6 +1047,48 @@ function ProfessionsQualityMeterMixin:SetOnAnimationsFinished(func) end
 ---@param quality any
 ---@param maxQuality any
 function ProfessionsQualityMeterMixin:SetQuality(quality, maxQuality) end
+
+---@class ProfessionsRankBarDropdownMixin: ButtonStateBehaviorMixin
+ProfessionsRankBarDropdownMixin = {}
+
+---@param self any
+---@return string
+function ProfessionsRankBarDropdownMixin:GetAtlas() end
+
+---@param self any
+function ProfessionsRankBarDropdownMixin:OnButtonStateChanged() end
+
+---@param self any
+function ProfessionsRankBarDropdownMixin:OnLoad() end
+
+---@class ProfessionsRankBarMixin
+---@field interpolator any
+---@field lastProfession any
+---@field ratio any
+ProfessionsRankBarMixin = {}
+
+---@param self any
+---@param progress any
+---@return any
+function ProfessionsRankBarMixin:GetMaskWidth(progress) end
+
+---@param self any
+---@param event any
+---@param ... any
+function ProfessionsRankBarMixin:OnEvent(event, ...) end
+
+---@param self any
+function ProfessionsRankBarMixin:OnHide() end
+
+---@param self any
+function ProfessionsRankBarMixin:OnLoad() end
+
+---@param self any
+function ProfessionsRankBarMixin:OnShow() end
+
+---@param self any
+---@param professionInfo any
+function ProfessionsRankBarMixin:Update(professionInfo) end
 
 ---@class ProfessionsReagentContainerMixin
 ProfessionsReagentContainerMixin = {}
@@ -1281,7 +1376,7 @@ function ProfessionsRecipeCrafterDetailsMixin:SetQualityMeterAnimSpeedMultiplier
 ---@param isGatheringRecipe any
 function ProfessionsRecipeCrafterDetailsMixin:SetStats(operationInfo, supportsQualities, isGatheringRecipe) end
 
----@class ProfessionsRecipeListCategoryMixin
+---@class ProfessionsRecipeListCategoryMixin: ListHeaderMixin
 ProfessionsRecipeListCategoryMixin = {}
 
 ---@param self any
@@ -1295,8 +1390,7 @@ function ProfessionsRecipeListCategoryMixin:OnEnter() end
 function ProfessionsRecipeListCategoryMixin:OnLeave() end
 
 ---@param self any
----@param collapsed any
-function ProfessionsRecipeListCategoryMixin:SetCollapseState(collapsed) end
+function ProfessionsRecipeListCategoryMixin:OnLoad() end
 
 ---@class ProfessionsRecipeListMixin: CallbackRegistryMixin
 ---@field previousRecipeID any
@@ -1357,6 +1451,10 @@ function ProfessionsRecipeListRecipeMixin:OnLeave() end
 function ProfessionsRecipeListRecipeMixin:OnLoad() end
 
 ---@param self any
+---@param hideCraftableCount any
+function ProfessionsRecipeListRecipeMixin:SetCraftableCount(hideCraftableCount) end
+
+---@param self any
 ---@param color any
 function ProfessionsRecipeListRecipeMixin:SetLabelFontColors(color) end
 
@@ -1393,6 +1491,14 @@ function ProfessionsRecipeSchematicFormMixin:ClearTransaction() end
 function ProfessionsRecipeSchematicFormMixin:GetCurrentRecipeLevel() end
 
 ---@param self any
+---@return integer
+function ProfessionsRecipeSchematicFormMixin:GetDescriptionWidth() end
+
+---@param self any
+---@return any
+function ProfessionsRecipeSchematicFormMixin:GetOutputItemMaxWidth() end
+
+---@param self any
 ---@return any
 function ProfessionsRecipeSchematicFormMixin:GetOutputOverrideQualityID() end
 
@@ -1403,6 +1509,12 @@ function ProfessionsRecipeSchematicFormMixin:GetRecipeInfo() end
 ---@param self any
 ---@return any ...
 function ProfessionsRecipeSchematicFormMixin:GetRecipeOperationInfo() end
+
+---@param self any
+---@param minimized any
+---@return any
+---@return any
+function ProfessionsRecipeSchematicFormMixin:GetRequiredToolsTextLayout(minimized) end
 
 ---@param self any
 ---@param recipeID any
@@ -1465,6 +1577,10 @@ function ProfessionsRecipeSchematicFormMixin:OnHyperlinkLeave() end
 function ProfessionsRecipeSchematicFormMixin:OnLoad() end
 
 ---@param self any
+---@param _slot any
+function ProfessionsRecipeSchematicFormMixin:OnReagentSlotCreated(_slot) end
+
+---@param self any
 function ProfessionsRecipeSchematicFormMixin:OnShow() end
 
 ---@param self any
@@ -1484,6 +1600,10 @@ function ProfessionsRecipeSchematicFormMixin:SetOutputSubText(text) end
 ---@param recipeID any
 ---@param recipeLevel any
 function ProfessionsRecipeSchematicFormMixin:SetSelectedRecipeLevel(recipeID, recipeLevel) end
+
+---@param self any
+---@return any
+function ProfessionsRecipeSchematicFormMixin:ShouldAllowMultiline() end
 
 ---@param self any
 function ProfessionsRecipeSchematicFormMixin:Update() end
@@ -2428,6 +2548,8 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@field Line Texture
 ---@field Text FontString
 
+---@class ProfessionsFrameRightTabTemplate: Frame, ProfessionsFrameRightTabMixin, LargeSideTabButtonTemplate
+
 ---@class ProfessionsOutputButtonTemplate: Button, CircularGiantItemButtonTemplate
 ---@field Count FontString
 ---@field CountShadow Texture
@@ -2463,6 +2585,28 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@class ProfessionsQualityMeterCapTemplate.DissolveIcon.Anim: AnimationGroup
 ---@field Flipbook FlipBook
 
+---@class ProfessionsRankBarTemplate: Frame, ProfessionsRankBarMixin
+---@field Background Texture
+---@field BarAnimation ProfessionsRankBarTemplate.BarAnimation
+---@field Border Texture
+---@field ExpansionDropdownButton ProfessionsRankBarTemplate.ExpansionDropdownButton
+---@field Fill Texture
+---@field Flare Texture
+---@field FlareFadeOut AnimationGroup
+---@field Mask MaskTexture
+---@field Rank ProfessionsRankBarTemplate.Rank
+
+---@class ProfessionsRankBarTemplate.BarAnimation: AnimationGroup
+---@field Flipbook FlipBook
+
+---@class ProfessionsRankBarTemplate.ExpansionDropdownButton: DropdownButton, ProfessionsRankBarDropdownMixin
+---@field Texture Texture
+---@field menuPoint string
+---@field menuRelativePoint string
+
+---@class ProfessionsRankBarTemplate.Rank: Frame
+---@field Text FontString
+
 ---@class ProfessionsReagentContainerTemplate: Frame, ProfessionsReagentContainerMixin, ResizeLayoutFrame
 ---@field Label FontString
 
@@ -2484,6 +2628,7 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@field HighlightTexture Texture
 ---@field InputOverlay ProfessionsReagentSlotBaseTemplate.Button.InputOverlay
 ---@field QualityOverlay Texture
+---@field buttonContext string
 
 ---@class ProfessionsReagentSlotBaseTemplate.Button.InputOverlay: Frame
 ---@field AddIcon Texture
@@ -2634,14 +2779,8 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@field Pulse AnimationGroup
 ---@field Unearned Texture
 
----@class ProfessionsRecipeListCategoryTemplate: Button, ProfessionsRecipeListCategoryMixin
----@field CenterPiece Texture
----@field CollapseIcon Texture
----@field CollapseIconAlphaAdd Texture
----@field Label FontString
----@field LeftPiece Texture
+---@class ProfessionsRecipeListCategoryTemplate: Button, ProfessionsRecipeListCategoryMixin, ListHeaderVisualTemplate
 ---@field RankBar ProfessionsStatusBarArtTemplate
----@field RightPiece Texture
 
 ---@class ProfessionsRecipeListDividerTemplate: Frame
 ---@field Label FontString
@@ -2653,6 +2792,7 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@field LockedIcon Button
 ---@field SelectedOverlay Texture
 ---@field SkillUps ProfessionsRecipeListRecipeTemplate.SkillUps
+---@field buttonContext string
 
 ---@class ProfessionsRecipeListRecipeTemplate.SkillUps: Button
 ---@field Icon Texture
@@ -2661,18 +2801,34 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@class ProfessionsRecipeListTemplate: Frame, ProfessionsRecipeListMixin
 ---@field Background Texture
 ---@field BackgroundNineSlice ProfessionsRecipeListTemplate.BackgroundNineSlice
----@field FilterDropdown WowStyle1FilterDropdownTemplate
+---@field FilterDropdown ProfessionsRecipeListTemplate.FilterDropdown
 ---@field NoResultsText FontString
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
----@field SearchBox SearchBoxTemplate
+---@field SearchBox ProfessionsRecipeListTemplate.SearchBox
 ---@field hideCraftableCount boolean
 
 ---@class ProfessionsRecipeListTemplate.BackgroundNineSlice: Frame, NineSlicePanelTemplate
 ---@field layoutType string
 
+---@class ProfessionsRecipeListTemplate.FilterDropdown: DropdownButton, WowStyle1FilterDropdownTemplate
+---@field GamepadFocusIcon ProfessionsRecipeListTemplate.FilterDropdown.GamepadFocusIcon
+---@field smartNavigationIgnored boolean
+
+---@class ProfessionsRecipeListTemplate.FilterDropdown.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class ProfessionsRecipeListTemplate.SearchBox: EditBox, SearchBoxTemplate
+---@field GamepadFocusIcon ProfessionsRecipeListTemplate.SearchBox.GamepadFocusIcon
+---@field smartNavigationIgnored boolean
+
+---@class ProfessionsRecipeListTemplate.SearchBox.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
 ---@class ProfessionsRecipeSchematicFormTemplate: Frame, ProfessionsRecipeSchematicFormMixin
----@field AllocateBestQualityCheckbox UICheckButtonTemplate
+---@field AllocateBestQualityCheckbox CheckboxWithLabelTemplate
 ---@field Concentrate ProfessionsConcentrateContainerTemplate
 ---@field Cooldown FontString
 ---@field Description FontString
@@ -2695,7 +2851,7 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@field RecraftingRequiredTools FontString
 ---@field RequiredTools FontString
 ---@field Stars ProfessionsRecipeSchematicFormTemplate.Stars
----@field TrackRecipeCheckbox UICheckButtonTemplate
+---@field TrackRecipeCheckbox CheckboxWithLabelTemplate
 ---@field canShowFavoriteButton boolean
 ---@field recraftSlot ProfessionsRecraftSlotTemplate
 ---@field showTrackRecipe boolean
@@ -2705,6 +2861,7 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@class ProfessionsRecipeSchematicFormTemplate.FavoriteButton: CheckButton, ProfessionsFavoriteButtonMixin
 ---@field HighlightTexture Texture
 ---@field NormalTexture Texture
+---@field smartNavigationIgnored boolean
 
 ---@class ProfessionsRecipeSchematicFormTemplate.FinishingReagents: Frame, ProfessionsReagentContainerTemplate
 ---@field labelText any
@@ -2728,6 +2885,7 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 ---@field labelText any
 
 ---@class ProfessionsRecipeSchematicFormTemplate.OutputIcon: Button, ProfessionsOutputButtonTemplate
+---@field buttonContext string
 ---@field noProfessionQualityOverlay boolean
 
 ---@class ProfessionsRecipeSchematicFormTemplate.Reagents: Frame, ProfessionsReagentContainerTemplate
@@ -2780,3 +2938,5 @@ PROFESSIONS_SCHEMATIC_REAGENTS_Y_OFFSET = 0
 
 ---@class ProfessionsTableCellTextTemplate: Frame, ProfessionsTableCellTextMixin
 ---@field Text FontString
+
+---@class SchematicFormCraftingTemplate: Frame, ProfessionsRecipeSchematicFormTemplate

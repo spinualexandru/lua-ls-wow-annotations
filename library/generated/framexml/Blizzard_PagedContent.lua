@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -176,6 +176,10 @@ function PagedCondensedVerticalGridContentFrameMixin:OnElementSpaceTakenFromView
 
 ---@param self any
 ---@param splitData any
+function PagedCondensedVerticalGridContentFrameMixin:OnFillerStarted(splitData) end
+
+---@param self any
+---@param splitData any
 function PagedCondensedVerticalGridContentFrameMixin:OnNewViewStarted(splitData) end
 
 ---@param self any
@@ -194,6 +198,13 @@ function PagedCondensedVerticalGridContentFrameMixin:ProcessElementFrame(element
 ---@param elementData any
 ---@param elementIndex any
 function PagedCondensedVerticalGridContentFrameMixin:ProcessSpacerFrame(spacerFrame, elementData, elementIndex) end
+
+---@param self any
+---@param viewSpaceRemaining any
+---@param totalSizeNeededForElement any
+---@param splitData any
+---@return any
+function PagedCondensedVerticalGridContentFrameMixin:ShouldContinueFiller(viewSpaceRemaining, totalSizeNeededForElement, splitData) end
 
 ---@param self any
 ---@param viewSpaceRemaining any
@@ -342,6 +353,10 @@ function PagedContentFrameBaseMixin:OnElementAddedToView(splitData, elementData,
 function PagedContentFrameBaseMixin:OnElementSpaceTakenFromView(splitData, elementData, elementTemplateInfo, spaceTaken, sizeOfNextElement) end
 
 ---@param self any
+---@param splitData any
+function PagedContentFrameBaseMixin:OnFillerStarted(splitData) end
+
+---@param self any
 ---@param delta any
 function PagedContentFrameBaseMixin:OnMouseWheel(delta) end
 
@@ -365,8 +380,9 @@ function PagedContentFrameBaseMixin:OnSpacerAddedToView(splitData, elementData) 
 ---@param elementData any
 ---@param elementIndex any
 ---@param isHeader any
+---@param isFiller any
 ---@param dataGroup any
-function PagedContentFrameBaseMixin:ProcessElement(splitData, elementData, elementIndex, isHeader, dataGroup) end
+function PagedContentFrameBaseMixin:ProcessElement(splitData, elementData, elementIndex, isHeader, isFiller, dataGroup) end
 
 ---@param self any
 ---@param elementFrame any
@@ -404,6 +420,12 @@ function PagedContentFrameBaseMixin:SetPagingControls(pagingControls) end
 ---@param viewsPerPage any
 ---@param retainCurrentPage any
 function PagedContentFrameBaseMixin:SetViewsPerPage(viewsPerPage, retainCurrentPage) end
+
+---@param self any
+---@param viewSpaceRemaining any
+---@param totalSizeNeededForElement any
+---@param splitData any
+function PagedContentFrameBaseMixin:ShouldContinueFiller(viewSpaceRemaining, totalSizeNeededForElement, splitData) end
 
 ---@param self any
 ---@param viewSpaceRemaining any

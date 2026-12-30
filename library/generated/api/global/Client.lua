@@ -23,6 +23,9 @@ function GetFramerate() end
 ---@return boolean? isCpuBound
 function IsCpuBound() end
 
+---@return boolean isHandheld
+function PlatformIsHandheld() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ReportBug)
 ---@param description string
 function ReportBug(description) end
@@ -36,6 +39,8 @@ function RestartGx() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Screenshot)
 function Screenshot() end
+
+function UIReload() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UpdateWindow)
 function UpdateWindow() end

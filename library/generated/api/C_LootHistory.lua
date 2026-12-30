@@ -24,12 +24,12 @@ function C_LootHistory.GetSortedDropsForEncounter(encounterID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_LootHistory.GetSortedInfoForDrop)
 ---@param encounterID number
----@param lootListID number
+---@param lootListKey number
 ---@return EncounterLootDropInfo? info
-function C_LootHistory.GetSortedInfoForDrop(encounterID, lootListID) end
+function C_LootHistory.GetSortedInfoForDrop(encounterID, lootListKey) end
 
 ---@class EncounterLootDropInfo
----@field lootListID number
+---@field lootListKey number
 ---@field itemHyperlink string
 ---@field playerRollState Enum.EncounterLootDropRollState
 ---@field currentLeader? EncounterLootDropRollInfo

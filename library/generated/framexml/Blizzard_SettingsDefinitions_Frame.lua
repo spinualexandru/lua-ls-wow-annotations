@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -9,9 +9,6 @@ AccessibilityOverrides = {}
 ---@param category any
 ---@param layout any
 function AccessibilityOverrides.CreateArachnophobiaSetting(category, layout) end
-
----@param category any
-function AccessibilityOverrides.CreatePhotosensitivitySetting(category) end
 
 ---@class ActionBarsOverrides
 ActionBarsOverrides = {}
@@ -58,13 +55,19 @@ ColorblindOverrides = {}
 ---@param layout any
 function ColorblindOverrides.CreateSettings(category, layout) end
 
+---@param quality any
+---@return boolean
+function ColorblindOverrides.ShouldShowItemQuality(quality) end
+
 ---@class CombatAudioAlertConstants
 ---@field ALLOW_OVERLAP_NO boolean
 ---@field ALLOW_OVERLAP_YES boolean
 ---@field COOLDOWN_VIEWER_SOUND_OFFSET integer
 ---@field CVars table
----@field HEALTH_PULSE_SAMPLE_PERCENT integer
+---@field HEALTH_PULSE_ALWAYS_PERCENT integer
+---@field HEALTH_PULSE_SAMPLE_MIN_HEALTH_PERCENT integer
 ---@field HEALTH_PULSE_SAMPLE_SECONDS integer
+---@field HEALTH_PULSE_SAMPLE_SOUND_KIT integer
 ---@field PARTY_HEALTH_UPDATE_MAX_SECONDS integer
 ---@field PARTY_HEALTH_UPDATE_MIN_SECONDS integer
 ---@field SAMPLE_SETTLE_SECONDS number
@@ -192,9 +195,8 @@ function CombatAudioAlertUtil.GetPlayerResourceFormattedString(powerTypeOrToken,
 ---@return any
 function CombatAudioAlertUtil.GetPulseHealthPercentInfo(cvarVal) end
 
----@param healthPercent any
----@return any
-function CombatAudioAlertUtil.GetPulseHealthSoundKit(healthPercent) end
+---@return integer
+function CombatAudioAlertUtil.GetPulseHealthSoundKit() end
 
 ---@param powerTypeOrToken any
 ---@return integer
@@ -263,15 +265,18 @@ function CombatAudioAlertUtil.GetWhenTargetDiesInfo(cvarVal) end
 ---@return boolean
 function CombatAudioAlertUtil.IsPlayerResource1(powerTypeOrToken) end
 
----@param percentVal any
 ---@param soundKitID any
-function CombatAudioAlertUtil.SetPulseHealthSoundKit(percentVal, soundKitID) end
+function CombatAudioAlertUtil.SetPulseHealthSoundKit(soundKitID) end
 
 ---@class CombatOverrides
 CombatOverrides = {}
 
 ---@param category any
 function CombatOverrides.AdjustCombatSettings(category) end
+
+---@param category any
+---@param layout any
+function CombatOverrides.CreateCenterReticleSetting(category, layout) end
 
 ---@param category any
 function CombatOverrides.CreateFloatingCombatTextSetting(category) end
@@ -285,6 +290,9 @@ function CombatOverrides.CreateOccludedSilhouettePlayerSetting(category) end
 ---@return any
 ---@return any
 function CombatOverrides.CreateRaidSelfHighlightSetting(category) end
+
+---@return any ...
+function CombatOverrides.HasEmpowerTapControls() end
 
 ---@param callback any
 function CombatOverrides.RunSettingsCallback(callback) end
@@ -311,8 +319,10 @@ InterfaceOverrides = {}
 function InterfaceOverrides.AdjustDisplaySettings(category) end
 
 ---@param category any
----@param layout any
-function InterfaceOverrides.CreateCoordinatesSettings(category, layout) end
+function InterfaceOverrides.AdjustInGameNavigationSettings(category) end
+
+---@return any ...
+function InterfaceOverrides.CanResetTutorials() end
 
 ---@param category any
 ---@param layout any
@@ -329,6 +339,28 @@ function InterfaceOverrides.CreateQuestSettings(category, layout) end
 ---@param category any
 ---@param layout any
 function InterfaceOverrides.CreateRaidFrameSettings(category, layout) end
+
+---@param category any
+---@param layout any
+function InterfaceOverrides.CreateToastSettings(category, layout) end
+
+---@return boolean
+function InterfaceOverrides.HasAssistedCombat() end
+
+---@return boolean
+function InterfaceOverrides.HasBossWarnings() end
+
+---@return boolean
+function InterfaceOverrides.HasCooldownViewer() end
+
+---@return boolean
+function InterfaceOverrides.HasExternalDefensives() end
+
+---@return boolean
+function InterfaceOverrides.HasSwingTimer() end
+
+---@param category any
+function InterfaceOverrides.RegisterOutlineSettings(category) end
 
 ---@param callback any
 function InterfaceOverrides.RunSettingsCallback(callback) end
@@ -366,6 +398,9 @@ function KeybindingsOverrides.AddBindingCategories(AddBindingCategory) end
 
 ---@param layout any
 function KeybindingsOverrides.CreateBindingButtonSettings(layout) end
+
+---@return boolean
+function KeybindingsOverrides.HasHousingCategory() end
 
 ---@param callback any
 function KeybindingsOverrides.RunSettingsCallback(callback) end
@@ -435,20 +470,25 @@ function NamePlatesTutorialMixin:OnLoad() end
 function NamePlatesTutorialMixin:OnShow() end
 
 ---@class NameplatesOverrides
----@field NPCNamesDefaultValue integer
 NameplatesOverrides = {}
 
 ---@param category any
 function NameplatesOverrides.AdjustNameplateSettings(category) end
 
+---@return integer
+function NameplatesOverrides.GetNPCNamesOptionDefault() end
+
+---@return any ...
+function NameplatesOverrides.GetNameplateStyleOptions() end
+
 ---@return boolean
 function NameplatesOverrides.ShowClassColorSetting() end
 
 ---@return boolean
-function NameplatesOverrides.ShowClassicStyleOption() end
+function NameplatesOverrides.ShowHighlightImportantCastsOption() end
 
 ---@return boolean
-function NameplatesOverrides.ShowHighlightImportantCastsOption() end
+function NameplatesOverrides.ShowRealmOption() end
 
 ---@class PingSystemMixin
 ---@field category any
@@ -546,6 +586,9 @@ function SocialOverrides.CreateBlockNeighborhoodInvitesSetting(category) end
 ---@param category any
 function SocialOverrides.CreateCensorMessagesSetting(category) end
 
+---@param category any
+function SocialOverrides.SetupToastWindowSetting(category) end
+
 -- Global functions
 
 ---@param setting any
@@ -565,13 +608,14 @@ function IsMouseoverCastSupported() end
 ---@param category any
 function PingSystemInitializer(category) end
 
+function UpdateFloatingCombatTextSafe() end
+
 -- Global variables and constants
 
 ---@type table<any, integer>
 CUSTOM_GAMEPLAY_SETTINGS_ORDER = {}
 
----@type table<integer, integer>
-CombatAudioAlertPulseSoundData = {}
+CombatAudioAlertPulseSoundKit = 372876
 
 -- XML templates
 

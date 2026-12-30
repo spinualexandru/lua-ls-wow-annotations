@@ -19,6 +19,9 @@ function C_Mail.GetCraftingOrderMailInfo(inboxIndex) end
 ---@return boolean inboxItemHasMoneyAttached
 function C_Mail.HasInboxMoney(inboxIndex) end
 
+---@return boolean isCODEnabled
+function C_Mail.IsCODEnabled() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Mail.IsCommandPending)
 ---@return boolean isCommandPending
 function C_Mail.IsCommandPending() end

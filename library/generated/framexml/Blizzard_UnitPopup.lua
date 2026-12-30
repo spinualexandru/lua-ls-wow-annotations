@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -109,7 +109,7 @@ function UnitPopupBnetFriendTagsButtonMixin:GetEntries() end
 
 ---@param self any
 ---@param contextData any
----@return any ...
+---@return any
 function UnitPopupBnetFriendTagsButtonMixin:GetText(contextData) end
 
 ---@class UnitPopupBnetRemoveFavoriteButtonMixin: UnitPopupButtonBaseMixin
@@ -283,29 +283,6 @@ function UnitPopupLootRoundRobinButtonMixin:GetText(contextData) end
 ---@return any
 function UnitPopupLootRoundRobinButtonMixin:GetTooltipText(contextData) end
 
----@class UnitPopupLootThresholdButtonMixin: UnitPopupButtonBaseMixin
-UnitPopupLootThresholdButtonMixin = {}
-
----@param self any
----@param contextData any
----@return boolean
-function UnitPopupLootThresholdButtonMixin:CanShow(contextData) end
-
----@param self any
----@return any
----@return any
----@return any
-function UnitPopupLootThresholdButtonMixin:GetColor() end
-
----@param self any
----@return table?
-function UnitPopupLootThresholdButtonMixin:GetEntries() end
-
----@param self any
----@param contextData any
----@return any
-function UnitPopupLootThresholdButtonMixin:GetText(contextData) end
-
 ---@class UnitPopupMasterLooterButtonMixin: UnitPopupLootFreeForAllButtonMixin
 UnitPopupMasterLooterButtonMixin = {}
 
@@ -461,7 +438,21 @@ function UnitPopupToggleUserMuteMixin:ToggleMuted() end
 ---@param self any
 function UnitPopupToggleUserMuteMixin:UnregisterEvents() end
 
+---@class UnitPopupUpgradeTitleFriendToBattleTagButtonMixin: UnitPopupAddBtagFriendButtonMixin
+UnitPopupUpgradeTitleFriendToBattleTagButtonMixin = {}
+
+---@param self any
+---@param contextData any
+---@return boolean
+function UnitPopupUpgradeTitleFriendToBattleTagButtonMixin:CanShow(contextData) end
+
+---@param self any
+---@param contextData any
+---@return integer?
+function UnitPopupUpgradeTitleFriendToBattleTagButtonMixin:OnClick(contextData) end
+
 ---@class UnitPopupVoiceLevelsMixin: UnitPopupAttachableFrameMixin
+---@field bindings any
 UnitPopupVoiceLevelsMixin = {}
 
 ---@param self any
@@ -477,10 +468,17 @@ function UnitPopupVoiceLevelsMixin:GetVoiceChannelID() end
 function UnitPopupVoiceLevelsMixin:GetVoiceMemberID() end
 
 ---@param self any
-function UnitPopupVoiceLevelsMixin:OnAttach() end
+---@param ... any
+function UnitPopupVoiceLevelsMixin:OnAttach(...) end
+
+---@param self any
+function UnitPopupVoiceLevelsMixin:OnEnter() end
 
 ---@param self any
 function UnitPopupVoiceLevelsMixin:OnHide() end
+
+---@param self any
+function UnitPopupVoiceLevelsMixin:OnLeave() end
 
 ---@param self any
 function UnitPopupVoiceLevelsMixin:OnLoad() end
@@ -569,6 +567,7 @@ RAID_TOGGLE_MAP = {}
 ---@field Slider UnitPopupVoiceMicrophoneVolumeTemplate.Slider
 ---@field Text UnitPopupVoiceTextTemplate
 ---@field Toggle UnitPopupVoiceMicrophoneVolumeTemplate.Toggle
+---@field smartNavigationIgnored boolean
 
 ---@class UnitPopupVoiceMicrophoneVolumeTemplate.Slider: Slider, UnitPopupVoiceMicrophoneVolumeSliderMixin, UnitPopupVoiceSliderTemplate
 
@@ -580,6 +579,7 @@ RAID_TOGGLE_MAP = {}
 ---@field Slider UnitPopupVoiceSpeakerVolumeTemplate.Slider
 ---@field Text UnitPopupVoiceTextTemplate
 ---@field Toggle UnitPopupVoiceSpeakerVolumeTemplate.Toggle
+---@field smartNavigationIgnored boolean
 
 ---@class UnitPopupVoiceSpeakerVolumeTemplate.Slider: Slider, UnitPopupVoiceSpeakerVolumeSliderMixin, UnitPopupVoiceSliderTemplate
 
@@ -605,6 +605,7 @@ RAID_TOGGLE_MAP = {}
 ---@field Slider UnitPopupVoiceUserVolumeTemplate.Slider
 ---@field Text UnitPopupVoiceTextTemplate
 ---@field Toggle UnitPopupVoiceUserVolumeTemplate.Toggle
+---@field smartNavigationIgnored boolean
 
 ---@class UnitPopupVoiceUserVolumeTemplate.Slider: Slider, UnitPopupVoiceUserVolumeSliderMixin, UnitPopupVoiceMemberInfoMixin, UnitPopupVoiceSliderTemplate
 

@@ -1,11 +1,17 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
----@class AddonCompartmentMixin
+---@class AddonCompartmentMixin: ButtonStateBehaviorMixin
 ---@field registeredAddons any
 AddonCompartmentMixin = {}
+
+---@param self any
+function AddonCompartmentMixin:OnButtonStateChanged() end
+
+---@param self any
+function AddonCompartmentMixin:OnEnter() end
 
 ---@param self any
 ---@param event any
@@ -13,7 +19,19 @@ AddonCompartmentMixin = {}
 function AddonCompartmentMixin:OnEvent(event, ...) end
 
 ---@param self any
+function AddonCompartmentMixin:OnLeave() end
+
+---@param self any
 function AddonCompartmentMixin:OnLoad() end
+
+---@param self any
+---@param menu any
+---@param closeReason any
+function AddonCompartmentMixin:OnMenuClosed(menu, closeReason) end
+
+---@param self any
+---@param menu any
+function AddonCompartmentMixin:OnMenuOpened(menu) end
 
 ---@param self any
 ---@param addonData any
@@ -140,6 +158,104 @@ function ExpansionLandingPageMinimapButtonMixin:UpdateIconForGarrison() end
 ---@field Garrison integer
 ExpansionLandingPageMode = {}
 
+---@class ExternalEventURLMinimapButtonMixin: ButtonStateBehaviorMixin
+ExternalEventURLMinimapButtonMixin = {}
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:ApplyBorderStyle() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:ApplyEffectStyle() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnButtonStateChanged() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnClick() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnEnter() end
+
+---@param self any
+---@param event any
+function ExternalEventURLMinimapButtonMixin:OnEvent(event) end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnHide() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnLeave() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnLoad() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:OnShow() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:Refresh() end
+
+---@param self any
+---@param shown any
+function ExternalEventURLMinimapButtonMixin:SetEffectShown(shown) end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:UpdateMinimapInset() end
+
+---@param self any
+function ExternalEventURLMinimapButtonMixin:UpdateTransform() end
+
+---@class ExternalEventURLMinimapButtonStyle
+---@field borderAtlas string
+---@field borderHeight integer
+---@field borderWidth integer
+---@field spellEffectHeight integer
+---@field spellEffectWidth integer
+ExternalEventURLMinimapButtonStyle = {}
+
+---@class GameTimeFrameMixin: ButtonStateBehaviorMixin
+---@field atlasFormat any
+---@field calendarDay any
+---@field flashTimer any
+---@field hour any
+---@field pendingCalendarInvites any
+---@field timeOfDay any
+GameTimeFrameMixin = {}
+
+---@param self any
+---@return string
+function GameTimeFrameMixin:GetStateSuffix() end
+
+---@param self any
+function GameTimeFrameMixin:OnButtonStateChanged() end
+
+---@param self any
+function GameTimeFrameMixin:OnClick() end
+
+---@param self any
+function GameTimeFrameMixin:OnEnter() end
+
+---@param self any
+---@param event any
+---@param ... any
+function GameTimeFrameMixin:OnEvent(event, ...) end
+
+---@param self any
+function GameTimeFrameMixin:OnLeave() end
+
+---@param self any
+function GameTimeFrameMixin:OnLoad() end
+
+---@param self any
+function GameTimeFrameMixin:OnShow() end
+
+---@param self any
+---@param elapsed any
+function GameTimeFrameMixin:OnUpdate(elapsed) end
+
+---@param self any
+function GameTimeFrameMixin:SetDate() end
+
 ---@class MiniMapCraftingOrderFrameMixin
 ---@field countInfos any
 MiniMapCraftingOrderFrameMixin = {}
@@ -182,8 +298,23 @@ function MiniMapMailFrameMixin:ResetMailIcon() end
 ---@param self any
 function MiniMapMailFrameMixin:TryPlayMailNotification() end
 
----@class MiniMapTrackingButtonMixin
+---@class MiniMapTrackingButtonMixin: ButtonStateBehaviorMixin
+---@field bindings any
+---@field footer any
+---@field zoomMinimapCooldown any
 MiniMapTrackingButtonMixin = {}
+
+---@param self any
+---@param x any
+---@param y any
+function MiniMapTrackingButtonMixin:GamepadHandleRStick(x, y) end
+
+---@param self any
+---@return any
+function MiniMapTrackingButtonMixin:GetTrackingButtonStateAtlas() end
+
+---@param self any
+function MiniMapTrackingButtonMixin:OnButtonStateChanged() end
 
 ---@param self any
 function MiniMapTrackingButtonMixin:OnEnter() end
@@ -200,17 +331,41 @@ function MiniMapTrackingButtonMixin:OnLeave() end
 function MiniMapTrackingButtonMixin:OnLoad() end
 
 ---@param self any
+---@param menu any
+---@param closeReason any
+function MiniMapTrackingButtonMixin:OnMenuClosed(menu, closeReason) end
+
+---@param self any
+---@param menu any
+function MiniMapTrackingButtonMixin:OnMenuOpened(menu) end
+
+---@param self any
 function MiniMapTrackingButtonMixin:RegisterSettingEntryCallbacks() end
+
+---@param self any
+function MiniMapTrackingButtonMixin:SetupGamepad() end
 
 ---@param self any
 ---@param shown any
 function MiniMapTrackingButtonMixin:Show(shown) end
 
 ---@class MinimapClusterMixin
+---@field InstanceDifficulty any
 MinimapClusterMixin = {}
 
 ---@param self any
+function MinimapClusterMixin:ApplyExternalEventURLButtonAnchor() end
+
+---@param self any
 function MinimapClusterMixin:CheckTutorials() end
+
+---@param self any
+function MinimapClusterMixin:CreateInstanceDifficultyFrame() end
+
+---@param self any
+---@param scale any
+---@return any ...
+function MinimapClusterMixin:GetEditModeScale(scale) end
 
 ---@param self any
 ---@param event any
@@ -219,6 +374,11 @@ function MinimapClusterMixin:OnEvent(event, ...) end
 
 ---@param self any
 function MinimapClusterMixin:OnLoad() end
+
+---@param self any
+---@param frame any
+---@param accountForFrameScale any
+function MinimapClusterMixin:ResetFramePoints(frame, accountForFrameScale) end
 
 ---@param self any
 ---@param scale any
@@ -239,6 +399,15 @@ function MinimapClusterMixin:SetRotateMinimap(rotateMinimap) end
 ---@param self any
 ---@param show any
 function MinimapClusterMixin:SetShowPlayerCoords(show) end
+
+---@param self any
+function MinimapClusterMixin:UpdateMinimapConfig() end
+
+---@class MinimapConstants
+---@field ALWAYS_ON_FILTERS table<integer, boolean>
+---@field CONDITIONAL_FILTERS table<integer, boolean>
+---@field OPTIONAL_FILTERS table<integer, boolean>
+MinimapConstants = {}
 
 ---@class MinimapMailAnimMixin
 MinimapMailAnimMixin = {}
@@ -304,9 +473,12 @@ function MinimapPlayerCoordsMixin:OnUpdate(elapsed) end
 ---@field RunesOfPower integer
 MinimapPulseLock = {}
 
----@class MinimapZoneTextButtonMixin
+---@class MinimapZoneTextButtonMixin: ButtonStateBehaviorMixin
 ---@field tooltipText any
 MinimapZoneTextButtonMixin = {}
+
+---@param self any
+function MinimapZoneTextButtonMixin:OnButtonStateChanged() end
 
 ---@param self any
 function MinimapZoneTextButtonMixin:OnClick() end
@@ -348,24 +520,6 @@ function MinimapZoomOutButtonMixin:OnEnter() end
 function MinimapZoomOutButtonMixin:OnLeave() end
 
 -- Global functions
-
----@param self any
-function GameTimeFrame_OnClick(self) end
-
----@param self any
-function GameTimeFrame_OnEnter(self) end
-
----@param self any
----@param event any
----@param ... any
-function GameTimeFrame_OnEvent(self, event, ...) end
-
----@param self any
-function GameTimeFrame_OnLoad(self) end
-
----@param self any
----@param elapsed any
-function GameTimeFrame_OnUpdate(self, elapsed) end
 
 function GameTimeFrame_SetDate() end
 
@@ -446,11 +600,66 @@ MINIMAP_RECORDING_INDICATOR_ON = false
 
 TOWNSFOLK_TRACKING = 2
 
+-- XML templates
+
+---@class ExternalEventURLMinimapButtonTemplate: Button, ExternalEventURLMinimapButtonMixin
+---@field Border Texture
+---@field Icon Texture
+---@field SpellEffectModelScene NonInteractableModelSceneMixinTemplate
+
+---@class GameTimeFrameTemplate: Button, GameTimeFrameMixin
+---@field StateTexture Texture
+
+---@class MiniMapMailFrameTemplate: Frame, MiniMapMailFrameMixin
+---@field MailIcon Texture
+---@field MailReminderAnim MiniMapMailFrameTemplate.MailReminderAnim
+---@field MailReminderFlipbook Texture
+---@field NewMailAnim MiniMapMailFrameTemplate.NewMailAnim
+---@field NewMailFlipbook Texture
+---@field buttonContext string
+
+---@class MiniMapMailFrameTemplate.MailReminderAnim: AnimationGroup, MinimapMailAnimMixin
+
+---@class MiniMapMailFrameTemplate.NewMailAnim: AnimationGroup, MinimapMailAnimMixin
+
+---@class MiniMapTrackingButtonTemplate: DropdownButton, MiniMapTrackingButtonMixin
+---@field StateTexture Texture
+---@field buttonContext string
+---@field menuPoint string
+---@field menuRelativePoint string
+---@field mouseoverAtlas string
+---@field normalAtlas string
+---@field pressedAtlas string
+
+---@class MinimapIndicatorFrameTemplate: Frame, HorizontalLayoutFrame
+---@field CraftingOrderFrame MinimapIndicatorFrameTemplate.CraftingOrderFrame
+---@field MailFrame MinimapIndicatorFrameTemplate.MailFrame
+---@field fixedHeight number
+---@field fixedWidth number
+
+---@class MinimapIndicatorFrameTemplate.CraftingOrderFrame: Frame, MiniMapCraftingOrderFrameMixin
+---@field layoutIndex number
+
+---@class MinimapIndicatorFrameTemplate.MailFrame: Frame, MiniMapMailFrameTemplate
+---@field layoutIndex number
+
+---@class MinimapZoneTextButtonTemplate: Button, MinimapZoneTextButtonMixin
+---@field BorderTop MinimapZoneTextButtonTemplate.BorderTop
+---@field buttonContext string
+
+---@class MinimapZoneTextButtonTemplate.BorderTop: Frame, NineSliceCodeTemplate
+---@field layoutTextureKit string
+---@field layoutType string
+
 -- Named frames
 
 ---@class AddonCompartmentFrame: DropdownButton, AddonCompartmentMixin
+---@field StateTexture Texture
 ---@field Text FontString
 ---@field menuPoint string
+---@field mouseoverAtlas string
+---@field normalAtlas string
+---@field pressedAtlas string
 AddonCompartmentFrame = {}
 
 ---@class ExpansionLandingPageMinimapButton: Button, ExpansionLandingPageMinimapButtonMixin
@@ -475,6 +684,7 @@ ExpansionLandingPageMinimapButton = {}
 ---@field ZoomHitArea Frame
 ---@field ZoomIn FrameXML.Minimap.ZoomIn
 ---@field ZoomOut FrameXML.Minimap.ZoomOut
+---@field buttonContext string
 Minimap = {}
 
 ---@class FrameXML.Minimap.ZoomIn: Button, MinimapZoomInButtonMixin
@@ -490,79 +700,40 @@ GameTimeCalendarInvitesGlow = nil
 ---@type Texture
 GameTimeCalendarInvitesTexture = nil
 
----@type Button
+---@type GameTimeFrameTemplate
 GameTimeFrame = nil
 
----@type Texture
-GameTimeTexture = nil
-
----@type Texture
-MiniMapCraftingOrderIcon = nil
-
----@type Texture
-MiniMapMailIcon = nil
-
 ---@class MinimapBackdrop: Frame
+---@field ExternalEventURLButton ExternalEventURLMinimapButtonTemplate
 ---@field StaticOverlayTexture Texture
 MinimapBackdrop = {}
 
 ---@class MinimapCluster: Frame, MinimapClusterMixin, EditModeMinimapSystemTemplate, ResizeLayoutFrame
----@field BorderTop MinimapCluster.BorderTop
----@field IndicatorFrame MinimapCluster.IndicatorFrame
----@field InstanceDifficulty MinimapCluster.InstanceDifficulty
+---@field GamepadButtons Frame
+---@field GamepadHudBackground Frame
+---@field IndicatorFrame MinimapIndicatorFrameTemplate
 ---@field MinimapContainer MinimapCluster.MinimapContainer
 ---@field Tracking MinimapCluster.Tracking
----@field ZoneTextButton MinimapCluster.ZoneTextButton
+---@field ZoneTextButton MinimapZoneTextButtonTemplate
 ---@field scaleMinimapHeader boolean
 ---@field widthPadding number
 MinimapCluster = {}
 
----@class MinimapCluster.BorderTop: Frame, NineSliceCodeTemplate
----@field layoutTextureKit string
----@field layoutType string
-
----@class MinimapCluster.IndicatorFrame: Frame, HorizontalLayoutFrame
----@field CraftingOrderFrame MinimapCluster.IndicatorFrame.CraftingOrderFrame
----@field MailFrame MinimapCluster.IndicatorFrame.MailFrame
----@field fixedHeight number
----@field fixedWidth number
-
----@class MinimapCluster.IndicatorFrame.CraftingOrderFrame: Frame, MiniMapCraftingOrderFrameMixin
----@field layoutIndex number
-
----@class MinimapCluster.IndicatorFrame.MailFrame: Frame, MiniMapMailFrameMixin
----@field MailIcon Texture
----@field MailReminderAnim MinimapCluster.IndicatorFrame.MailFrame.MailReminderAnim
----@field MailReminderFlipbook Texture
----@field NewMailAnim MinimapCluster.IndicatorFrame.MailFrame.NewMailAnim
----@field NewMailFlipbook Texture
----@field layoutIndex number
-
----@class MinimapCluster.IndicatorFrame.MailFrame.MailReminderAnim: AnimationGroup, MinimapMailAnimMixin
-
----@class MinimapCluster.IndicatorFrame.MailFrame.NewMailAnim: AnimationGroup, MinimapMailAnimMixin
-
----@class MinimapCluster.InstanceDifficulty: Frame, InstanceDifficultyMixin, InstanceDifficultyTemplate
-
 ---@class MinimapCluster.MinimapContainer: Frame
 ---@field Minimap FrameXML.Minimap
 ---@field PlayerCoords MinimapCluster.MinimapContainer.PlayerCoords
+---@field smartNavigationIgnored boolean
 
 ---@class MinimapCluster.MinimapContainer.PlayerCoords: Frame, MinimapPlayerCoordsMixin
 ---@field CoordText FontString
 
 ---@class MinimapCluster.Tracking: Frame
 ---@field Background Texture
----@field Button MinimapCluster.Tracking.Button
-
----@class MinimapCluster.Tracking.Button: DropdownButton, MiniMapTrackingButtonMixin
----@field menuPoint string
----@field menuRelativePoint string
-
----@class MinimapCluster.ZoneTextButton: Button, MinimapZoneTextButtonMixin
+---@field Button MiniMapTrackingButtonTemplate
+---@field smartNavigationIgnored boolean
 
 ---@type Texture
 MinimapCompassTexture = nil
 
----@type FontString
-MinimapZoneText = nil
+---@type Texture
+MinimapCompassTextureUnderlay = nil

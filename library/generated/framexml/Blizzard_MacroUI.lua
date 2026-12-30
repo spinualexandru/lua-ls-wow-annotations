@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -16,6 +16,7 @@ function MacroButtonMixin:OnDragStart() end
 function MacroButtonMixin:OnLoad() end
 
 ---@class MacroFrameMixin
+---@field footer any
 ---@field iconDataProvider any
 ---@field macroBase any
 ---@field macroMax any
@@ -28,6 +29,9 @@ function MacroFrameMixin:ChangeTab(tabID) end
 
 ---@param self any
 function MacroFrameMixin:DeleteMacro() end
+
+---@param self any
+function MacroFrameMixin:FocusGamepad() end
 
 ---@param self any
 ---@param index any
@@ -60,6 +64,9 @@ function MacroFrameMixin:OnShow() end
 function MacroFrameMixin:RefreshIconDataProvider() end
 
 ---@param self any
+function MacroFrameMixin:RegisterForInterfaceTransitions() end
+
+---@param self any
 function MacroFrameMixin:SaveMacro() end
 
 ---@param self any
@@ -78,7 +85,13 @@ function MacroFrameMixin:SetAccountMacros() end
 function MacroFrameMixin:SetCharacterMacros() end
 
 ---@param self any
+function MacroFrameMixin:SetUpGamepad() end
+
+---@param self any
 function MacroFrameMixin:ShowDetails() end
+
+---@param self any
+function MacroFrameMixin:UnfocusGamepad() end
 
 ---@param self any
 function MacroFrameMixin:Update() end
@@ -150,6 +163,7 @@ MACRO_TAB2_WIDTH = 150
 
 ---@class MacroButtonTemplate: Button, MacroButtonMixin, SelectorButtonTemplate
 ---@field Name FontString
+---@field buttonContext string
 
 ---@class MacroFrameScrollFrameTemplate: ScrollFrame, ScrollFrameTemplate
 ---@field scrollBarBottomY number

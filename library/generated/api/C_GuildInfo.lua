@@ -58,6 +58,18 @@ function C_GuildInfo.GetInfoText() end
 ---@return string motd
 function C_GuildInfo.GetMOTD() end
 
+---@return boolean loaded
+---@return number preferredLocaleID
+---@return number preferredDatacenterLocalityID
+---@return time_t lastPreferredLocaleChangeDate
+---@return time_t lastPreferredDatacenterLocalityChangeDate
+---@return number changeCooldownDays
+function C_GuildInfo.GetPreferredPlaySettings() end
+
+---@return boolean canChangeLocale
+---@return boolean canChangeDatacenterLocality
+function C_GuildInfo.GetPreferredPlaySettingsFeatures() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GuildInfo.GuildControlGetRankFlags)
 ---@param rankOrder luaIndex
 ---@return boolean[] permissions
@@ -139,6 +151,9 @@ function C_GuildInfo.RequestGuildRename(desiredName) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GuildInfo.RequestGuildRenameRefund)
 function C_GuildInfo.RequestGuildRenameRefund() end
 
+---@return boolean startedSuccessfully
+function C_GuildInfo.RequestPreferredPlaySettings() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GuildInfo.RequestRenameNameCheck)
 ---@param desiredName string
 function C_GuildInfo.RequestRenameNameCheck(desiredName) end
@@ -180,6 +195,11 @@ function C_GuildInfo.SetMOTD(motd) end
 ---@param note string
 ---@param isPublic boolean
 function C_GuildInfo.SetNote(guid, note, isPublic) end
+
+---@param preferredLocaleID? number Default: `0`.
+---@param preferredDatacenterLocalityID? number Default: `0`.
+---@return boolean startedSuccessfully
+function C_GuildInfo.SetPreferredPlaySettings(preferredLocaleID, preferredDatacenterLocalityID) end
 
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---

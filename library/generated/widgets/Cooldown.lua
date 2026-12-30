@@ -383,7 +383,7 @@ function Cooldown:SetRotation(rotationRadians) end
 function Cooldown:SetSwipeColor(colorR, colorG, colorB, a) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Cooldown_SetSwipeTexture)
----@param texture FileAsset
+---@param texture? FileAsset
 ---@param colorR number
 ---@param colorG number
 ---@param colorB number

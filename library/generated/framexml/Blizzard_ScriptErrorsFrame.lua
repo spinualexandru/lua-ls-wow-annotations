@@ -1,11 +1,14 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
 ---@class ScriptErrorsFrameMixin
+---@field OnSmartNavFocus any
+---@field UnfocusGamepad any
 ---@field errorData any
 ---@field index any
+---@field inputLegend any
 ---@field messageCounter any
 ---@field messageLimit any
 ---@field seen any
@@ -54,8 +57,14 @@ function ScriptErrorsFrameMixin:OnLoad() end
 function ScriptErrorsFrameMixin:OnShow() end
 
 ---@param self any
+function ScriptErrorsFrameMixin:RegisterForInterfaceTransitions() end
+
+---@param self any
 ---@param index any
 function ScriptErrorsFrameMixin:SetDisplayedIndex(index) end
+
+---@param self any
+function ScriptErrorsFrameMixin:SetupGamepad() end
 
 ---@param self any
 function ScriptErrorsFrameMixin:ShowNext() end
@@ -90,8 +99,8 @@ function SetHideErrorFramePredicate(predicate) end
 
 -- Named frames
 
----@class ScriptErrorsFrame: Frame, ScriptErrorsFrameMixin, ScriptErrorsFrameSecureMixin, UIPanelDialogTemplate
----@field Close UIPanelButtonTemplate
+---@class ScriptErrorsFrame: Frame, ScriptErrorsFrameMixin, ScriptErrorsFrameSecureMixin, UIPanelDialogTemplate, DefaultDialogPanelTemplate
+---@field CloseButton UIPanelButtonTemplate
 ---@field DragArea TitleDragAreaTemplate
 ---@field IndexLabel FontString
 ---@field NextError Button

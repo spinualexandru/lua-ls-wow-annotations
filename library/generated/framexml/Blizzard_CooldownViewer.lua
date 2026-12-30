@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -285,6 +285,8 @@ function CooldownViewerContainerReorderTargetMixin:GetBestCooldownItemTarget(cur
 ---@field allowAvailableAlert any
 ---@field allowOnCooldownAlert any
 ---@field availableAlertTriggerTime any
+---@field cachedChargeSource any
+---@field cachedSpellCastCount any
 ---@field cachedSpellChargeInfo any
 ---@field cooldownChargesCount any
 ---@field cooldownChargesShown any
@@ -310,6 +312,7 @@ function CooldownViewerContainerReorderTargetMixin:GetBestCooldownItemTarget(cur
 CooldownViewerCooldownItemMixin = {}
 
 ---@param self any
+---@return boolean
 function CooldownViewerCooldownItemMixin:CacheChargeValues() end
 
 ---@param self any
@@ -403,6 +406,9 @@ function CooldownViewerCooldownItemMixin:OnSpellActivationOverlayGlowShowEvent(s
 function CooldownViewerCooldownItemMixin:OnSpellRangeCheckUpdateEvent(spellID, inRange, checksRange) end
 
 ---@param self any
+function CooldownViewerCooldownItemMixin:OnSpellUpdateChargesEvent() end
+
+---@param self any
 function CooldownViewerCooldownItemMixin:OnSpellUpdateUsableEvent() end
 
 ---@param self any
@@ -427,6 +433,7 @@ function CooldownViewerCooldownItemMixin:RefreshIconDesaturation() end
 function CooldownViewerCooldownItemMixin:RefreshOverlayGlow(desiredShowStateFromEvent) end
 
 ---@param self any
+---@return boolean
 function CooldownViewerCooldownItemMixin:RefreshSpellChargeInfo() end
 
 ---@param self any
@@ -728,6 +735,11 @@ function CooldownViewerItemDataMixin:GetAuraSpellInstanceID() end
 function CooldownViewerItemDataMixin:GetBaseSpellID() end
 
 ---@param self any
+---@param cooldownDataType any
+---@return any
+function CooldownViewerItemDataMixin:GetCooldownDataSource(cooldownDataType) end
+
+---@param self any
 ---@return any
 function CooldownViewerItemDataMixin:GetCooldownID() end
 
@@ -811,11 +823,13 @@ function CooldownViewerItemDataMixin:GetSpellChargeInfo() end
 
 ---@param self any
 ---@return any
+---@return any
 function CooldownViewerItemDataMixin:GetSpellCooldownInfo() end
 
 ---@param self any
+---@param optDataSource any
 ---@return any
-function CooldownViewerItemDataMixin:GetSpellID() end
+function CooldownViewerItemDataMixin:GetSpellID(optDataSource) end
 
 ---@param self any
 ---@return any
@@ -1878,6 +1892,10 @@ function CooldownViewerMixin:OnCooldownDataChanged() end
 function CooldownViewerMixin:OnCooldownViewerEnabledCVarChanged() end
 
 ---@param self any
+---@param showCooldownViewer any
+function CooldownViewerMixin:OnEditModeRefreshCooldownViewer(showCooldownViewer) end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function CooldownViewerMixin:OnEvent(event, ...) end
@@ -2395,6 +2413,7 @@ function CooldownViewerSettingsItemMixin:UsesDynamicAppearance() end
 ---@field displayMode any
 ---@field eatNextGlobalMouseUp any
 ---@field filterText any
+---@field gamepadFooter any
 ---@field layoutManager any
 ---@field previousCategory any
 ---@field reorderOffset any
@@ -2479,6 +2498,9 @@ function CooldownViewerSettingsMixin:DoesCooldownMatchTextFilter(cooldownItem, t
 function CooldownViewerSettingsMixin:EndOrderChange() end
 
 ---@param self any
+function CooldownViewerSettingsMixin:FocusGamepad() end
+
+---@param self any
 ---@param action any
 ---@param status any
 ---@param ... any
@@ -2495,7 +2517,7 @@ function CooldownViewerSettingsMixin:GetCategoryTemplate(category) end
 function CooldownViewerSettingsMixin:GetDataProvider() end
 
 ---@param self any
----@return integer
+---@return number
 function CooldownViewerSettingsMixin:GetExtraPanelWidth() end
 
 ---@param self any
@@ -2581,6 +2603,9 @@ function CooldownViewerSettingsMixin:RefreshLayout() end
 function CooldownViewerSettingsMixin:RefreshVisibleCategories() end
 
 ---@param self any
+function CooldownViewerSettingsMixin:RegisterForTransitions() end
+
+---@param self any
 function CooldownViewerSettingsMixin:RemoveScrollFramePadding() end
 
 ---@param self any
@@ -2643,6 +2668,9 @@ function CooldownViewerSettingsMixin:SetupEventEditFrame() end
 function CooldownViewerSettingsMixin:SetupEventHandlers() end
 
 ---@param self any
+function CooldownViewerSettingsMixin:SetupGamepad() end
+
+---@param self any
 function CooldownViewerSettingsMixin:SetupLayoutManagerDialog() end
 
 ---@param self any
@@ -2670,6 +2698,9 @@ function CooldownViewerSettingsMixin:ShowUIPanel(fromEditMode) end
 
 ---@param self any
 function CooldownViewerSettingsMixin:TogglePanel() end
+
+---@param self any
+function CooldownViewerSettingsMixin:UnfocusGamepad() end
 
 ---@param self any
 function CooldownViewerSettingsMixin:UpdateGroupBuffsTabState() end
@@ -3189,7 +3220,8 @@ function CooldownViewerDraggedItem_SetIsLegalTarget(isLegal) end
 ---@return table
 function CooldownViewerSettingsDataProvider_GetCategories() end
 
-function CooldownViewer_MarkAuraCacheDirty() end
+---@param invalidatorGUID any
+function CooldownViewer_MarkAuraCacheDirty(invalidatorGUID) end
 
 function CooldownViewer_MarkTotemCacheDirty() end
 

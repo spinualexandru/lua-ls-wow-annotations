@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -33,7 +33,8 @@ function AsyncCallbackSystemMixin:ClearCallbacks(id) end
 
 ---@param self any
 ---@param id any
-function AsyncCallbackSystemMixin:FireCallbacks(id) end
+---@param success any
+function AsyncCallbackSystemMixin:FireCallbacks(id, success) end
 
 ---@param self any
 ---@param id any

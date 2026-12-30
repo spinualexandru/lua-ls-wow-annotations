@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -143,6 +143,14 @@ AuraFrameMixin = {}
 function AuraFrameMixin:AuraFrame_OnLoad() end
 
 ---@param self any
+---@return any
+function AuraFrameMixin:GetLastActiveAuraFrame() end
+
+---@param self any
+---@return boolean
+function AuraFrameMixin:HasActiveAura() end
+
+---@param self any
 ---@return boolean
 function AuraFrameMixin:IsExpanded() end
 
@@ -180,8 +188,15 @@ function AuraFrameMixin:UpdateSize(auraWidth, auraHeight, perRow, iconPadding, s
 BaseAuraFrameMixin = {}
 
 ---@param self any
+function BaseAuraFrameMixin:ClearGamepadFocus() end
+
+---@param self any
 ---@return integer
 function BaseAuraFrameMixin:GetIconLimitSettingEnum() end
+
+---@param self any
+---@return boolean?
+function BaseAuraFrameMixin:SetGamepadFocus() end
 
 ---@param self any
 function BaseAuraFrameMixin:UpdateAuraContainerAnchor() end
@@ -191,6 +206,9 @@ function BaseAuraFrameMixin:UpdateAuraContainerAnchor() end
 function BaseAuraFrameMixin:UpdateGridLayout(icons) end
 
 ---@class BuffFrameMixin: BaseAuraFrameMixin
+---@field auraTooltipQueue any
+---@field auraTooltipTimer any
+---@field footer any
 ---@field hiddenBuffUpdatePeriod any
 ---@field hiddenBuffUpdateTimer any
 ---@field isExpanded any
@@ -198,8 +216,33 @@ function BaseAuraFrameMixin:UpdateGridLayout(icons) end
 BuffFrameMixin = {}
 
 ---@param self any
+---@param addedAuraInstanceID any
+---@param highPriority any
+function BuffFrameMixin:AddAuraForTooltip(addedAuraInstanceID, highPriority) end
+
+---@param self any
+function BuffFrameMixin:CancelSelectedBuff() end
+
+---@param self any
+function BuffFrameMixin:ClearAuraTooltipQueue() end
+
+---@param self any
+function BuffFrameMixin:FocusGamepad() end
+
+---@param self any
+---@return any
+function BuffFrameMixin:GetNextAuraForTooltip() end
+
+---@param self any
 ---@return boolean
 function BuffFrameMixin:HasHiddenBuffs() end
+
+---@param self any
+function BuffFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@return boolean?
+function BuffFrameMixin:IsCancelSelectedBuffContextActionValid() end
 
 ---@param self any
 ---@return any
@@ -224,6 +267,13 @@ function BuffFrameMixin:OnUpdate(elapsed) end
 function BuffFrameMixin:RefreshConsolidationFrameVisibility() end
 
 ---@param self any
+function BuffFrameMixin:RegisterForTransitions() end
+
+---@param self any
+---@param removedAuraInstanceID any
+function BuffFrameMixin:RemoveAuraForTooltip(removedAuraInstanceID) end
+
+---@param self any
 function BuffFrameMixin:ResetHiddenBuffUpdateTimer() end
 
 ---@param self any
@@ -231,10 +281,30 @@ function BuffFrameMixin:ResetHiddenBuffUpdateTimer() end
 function BuffFrameMixin:SetBuffsExpandedState(expanded) end
 
 ---@param self any
+function BuffFrameMixin:SetupGamepad() end
+
+---@param self any
+---@return boolean
+function BuffFrameMixin:ShouldProcessTooltipQueue() end
+
+---@param self any
+function BuffFrameMixin:ShowNextAuraForTooltip() end
+
+---@param self any
+function BuffFrameMixin:SmartNavigationCloseHandler() end
+
+---@param self any
 function BuffFrameMixin:SyncToConsolidatedBuffs() end
 
 ---@param self any
-function BuffFrameMixin:Update() end
+function BuffFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function BuffFrameMixin:UninitializeGamepad() end
+
+---@param self any
+---@param unitAuraUpdateInfo any
+function BuffFrameMixin:Update(unitAuraUpdateInfo) end
 
 ---@param self any
 function BuffFrameMixin:UpdateAuraButtons() end
@@ -359,9 +429,13 @@ function DeadlyDebuffFrameMixin:Setup(deadlyDebuffInfo) end
 
 ---@class DebuffFrameMixin
 ---@field deadlyDebuffInfo any
+---@field footer any
 ---@field maxAuras any
 ---@field unit any
 DebuffFrameMixin = {}
+
+---@param self any
+function DebuffFrameMixin:FocusGamepad() end
 
 ---@param self any
 ---@return integer
@@ -369,6 +443,18 @@ function DebuffFrameMixin:GetIconLimitSettingEnum() end
 
 ---@param self any
 function DebuffFrameMixin:OnLoad() end
+
+---@param self any
+function DebuffFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function DebuffFrameMixin:SetupGamepad() end
+
+---@param self any
+function DebuffFrameMixin:SmartNavigationCloseHandler() end
+
+---@param self any
+function DebuffFrameMixin:UnfocusGamepad() end
 
 ---@param self any
 function DebuffFrameMixin:Update() end
@@ -406,6 +492,12 @@ function ExternalDefensivesFrameMixin:UpdateAuras() end
 
 BUFF_MAX_DISPLAY = 32
 
+BUFF_TOOLTIP_DELAY = 0.0
+
+BUFF_TOOLTIP_DISPLAY_TIME = 4.0
+
+BUFF_TOOLTIP_QUEUE_SIZE = 3
+
 BUFF_WARNING_TIME = 31
 
 DEBUFF_MAX_DISPLAY = 16
@@ -421,6 +513,7 @@ DEBUFF_MAX_DISPLAY = 16
 ---@field TempEnchantBorder Texture
 
 ---@class AuraButtonCodeTemplate: Button, AuraButtonMixin, AuraButtonArtTemplate
+---@field buttonContext string
 
 ---@class AuraButtonTemplate: Button, AuraButtonCodeTemplate
 

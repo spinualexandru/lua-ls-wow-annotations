@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Global functions
 
@@ -168,10 +168,12 @@ DiscordLinkFrame = {}
 ---@class DiscordUnlinkFrame: Frame, DiscordUnlinkedTemplate
 DiscordUnlinkFrame = {}
 
----@class GuildControlUI: Frame, TranslucentFrameTemplate
+---@class GuildControlUI: Frame, TranslucentFrameTemplate, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
+---@field CloseButton UIPanelCloseButton
 ---@field bankTabFrame GuildControlUIRankBankFrame
 ---@field discordFrame GuildControlUIRankDiscordFrame
 ---@field dropdown WowStyle1DropdownTemplate
+---@field layoutType string
 ---@field orderFrame GuildControlUIRankOrderFrame
 ---@field rankPermFrame GuildControlUIRankSettingsFrame
 GuildControlUI = {}

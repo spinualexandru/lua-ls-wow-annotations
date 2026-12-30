@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -146,10 +146,6 @@ function RecruitAFriendFrameMixin:GetSelectedRAFVersionInfo() end
 function RecruitAFriendFrameMixin:HasActivityRewardToClaim() end
 
 ---@param self any
----@param anyRecruits any
-function RecruitAFriendFrameMixin:HideShowContents(anyRecruits) end
-
----@param self any
 function RecruitAFriendFrameMixin:InitializeRewardClaimingElements() end
 
 ---@param self any
@@ -187,6 +183,10 @@ function RecruitAFriendFrameMixin:OnShow() end
 
 ---@param self any
 function RecruitAFriendFrameMixin:OnUnwrapFlashBegun() end
+
+---@param self any
+---@param anyRecruits any
+function RecruitAFriendFrameMixin:RefreshRecruitContentVisibility(anyRecruits) end
 
 ---@param self any
 ---@param dataIndex any
@@ -281,10 +281,6 @@ function RecruitAFriendFrameSocialViewMixin:GetScrollBoxPadding() end
 function RecruitAFriendFrameSocialViewMixin:HasRecruits() end
 
 ---@param self any
----@param anyRecruits any
-function RecruitAFriendFrameSocialViewMixin:HideShowContents(anyRecruits) end
-
----@param self any
 function RecruitAFriendFrameSocialViewMixin:InitializeActionButton() end
 
 ---@param self any
@@ -295,6 +291,9 @@ function RecruitAFriendFrameSocialViewMixin:InitializeNoRecruitsScrollBox() end
 
 ---@param self any
 function RecruitAFriendFrameSocialViewMixin:InitializeRecruitHeader() end
+
+---@param self any
+function RecruitAFriendFrameSocialViewMixin:InitializeSocialSystemsDisabledText() end
 
 ---@param self any
 function RecruitAFriendFrameSocialViewMixin:InitializeTopDividerAnchoring() end
@@ -310,6 +309,13 @@ function RecruitAFriendFrameSocialViewMixin:OnShow() end
 
 ---@param self any
 function RecruitAFriendFrameSocialViewMixin:OnTextScaleUpdated() end
+
+---@param self any
+function RecruitAFriendFrameSocialViewMixin:RefreshElementVisibilityForSocialRestrictions() end
+
+---@param self any
+---@param anyRecruits any
+function RecruitAFriendFrameSocialViewMixin:RefreshRecruitContentVisibility(anyRecruits) end
 
 ---@param self any
 ---@param _dataIndex any
@@ -767,9 +773,6 @@ function RewardClaimingMixin:UpdateNextReward(nextReward, claimInProgress) end
 function RewardClaimingMixin:UpdateRAFInfo(latestRAFVersionInfo) end
 
 -- Global functions
-
----@param tabData any
-function RecruitAFriendFrameSocialViewInitializeAADC(tabData) end
 
 function RecruitAFriend_TryCancelAutoClaim() end
 

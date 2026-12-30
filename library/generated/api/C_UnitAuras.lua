@@ -198,10 +198,14 @@ function C_UnitAuras.GetCooldownAuraBySpellID(spellID) end
 ---@return AuraData? aura
 function C_UnitAuras.GetDebuffDataByIndex(unit, index, filter) end
 
+---Returns the alerts passed to SetGroupBuffVisualAlerts plus an entry for every linked rank spell of those group buffs.
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_UnitAuras.GetGroupBuffVisualAlerts)
 ---@return GroupBuffVisualAlertInfo[] visualAlerts
 function C_UnitAuras.GetGroupBuffVisualAlerts() end
 
+---Returns the spell IDs passed to SetHiddenGroupBuffs plus every linked rank spell of those group buffs.
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_UnitAuras.GetHiddenGroupBuffs)
 ---@return number[] spellIDs
 function C_UnitAuras.GetHiddenGroupBuffs() end

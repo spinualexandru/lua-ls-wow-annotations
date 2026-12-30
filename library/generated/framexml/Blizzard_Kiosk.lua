@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -7,92 +7,37 @@
 GameKioskFrameMixin = {}
 
 ---@param self any
-function GameKioskFrameMixin:DisplayExpireState() end
-
----@param self any
-function GameKioskFrameMixin:DisplayLobbyState() end
-
----@param self any
----@param _isInitialLogin any
+---@param isInitialLogin any
 ---@param isUIReload any
-function GameKioskFrameMixin:HandlePlayerEnteringWorld(_isInitialLogin, isUIReload) end
+function GameKioskFrameMixin:HandlePlayerEnteringWorld(isInitialLogin, isUIReload) end
 
 ---@param self any
 ---@param event any
 ---@param ... any
 function GameKioskFrameMixin:OnEvent(event, ...) end
 
----@param self any
-function GameKioskFrameMixin:OnLoad() end
-
----@class GameKioskModeSplashEndMixin
-GameKioskModeSplashEndMixin = {}
+---@class GameKioskTimerMixin
+---@field timeLeftFormatter any
+GameKioskTimerMixin = {}
 
 ---@param self any
-function GameKioskModeSplashEndMixin:OnLoad() end
-
----@class GameKioskModeSplashMixin
-GameKioskModeSplashMixin = {}
+function GameKioskTimerMixin:OnLoad() end
 
 ---@param self any
-function GameKioskModeSplashMixin:OnLoad() end
-
----@param self any
-function GameKioskModeSplashMixin:OnResetFailed() end
-
----@param self any
-function GameKioskModeSplashMixin:OnShow() end
-
----@param self any
----@param enabled any
-function GameKioskModeSplashMixin:SetButtonEnabled(enabled) end
-
----@param self any
----@param tooltip any
-function GameKioskModeSplashMixin:ShowSpinnerTooltip(tooltip) end
-
----@class GameKioskSessionStartedDialogMixin
-GameKioskSessionStartedDialogMixin = {}
-
----@param self any
-function GameKioskSessionStartedDialogMixin:OnLoad() end
+function GameKioskTimerMixin:OnUpdate() end
 
 ---@class Kiosk
 ---@field AllowedMapIDs table<any, any>
----@field CharacterData table
+---@field CanUserReturnToSplash boolean
 ---@field ExpirationWarningSoundKit integer
 Kiosk = {}
 
 ---@class KioskFrameMixin
----@field autoEnterWorld any
----@field mode any
 KioskFrameMixin = {}
 
 ---@param self any
 ---@return table
 function KioskFrameMixin:GetAllowedMapIDs() end
-
----@param self any
----@return any
-function KioskFrameMixin:GetAutoEnterWorld() end
-
----@param self any
----@param type any
----@param selection any
----@return any ...
-function KioskFrameMixin:GetIDForSelection(type, selection) end
-
----@param self any
----@return any
-function KioskFrameMixin:GetMode() end
-
----@param self any
----@return any
-function KioskFrameMixin:GetModeData() end
-
----@param self any
----@return any
-function KioskFrameMixin:GetRaceList() end
 
 ---@param self any
 ---@return boolean
@@ -106,22 +51,40 @@ function KioskFrameMixin:OnEvent(event, ...) end
 ---@param self any
 function KioskFrameMixin:OnLoad() end
 
----@param self any
----@param value any
-function KioskFrameMixin:SetAutoEnterWorld(value) end
+---@class KioskModeSplashEndMixin
+KioskModeSplashEndMixin = {}
 
 ---@param self any
----@param mode any
-function KioskFrameMixin:SetMode(mode) end
+function KioskModeSplashEndMixin:OnLoad() end
 
 -- Global functions
 
 ---@param isInitialLogin any
 ---@param isUIReload any
-function KioskFrame_HandlePlayerEnteringWorld(isInitialLogin, isUIReload) end
+function Kiosk_HandlePlayerEnteringWorld(isInitialLogin, isUIReload) end
 
 ---@return any
 function Kiosk_LoadUI() end
+
+-- Global variables and constants
+
+---@type integer
+KIOSK_DEFAULT_SESSION_DURATION1 = nil
+
+---@type integer
+KIOSK_DEFAULT_SESSION_DURATION2 = nil
+
+KIOSK_DEFAULT_TEMPLATE_SET_ID1 = 257
+
+KIOSK_DEFAULT_TEMPLATE_SET_ID2 = 258
+
+KIOSK_SPLASH_END_BACKGROUND = "Interface/CharacterSelection/Kiosk-Mode-End-background-c60"
+
+KIOSK_SPLASH_END_BODY1_TEXT = "Thank you for playing!"
+
+KIOSK_SPLASH_END_FOOTER1_TEXT = "We'd love your thoughts! Please take our survey"
+
+KIOSK_TIME_REMAINING_FORMAT = "Time Left: %s"
 
 -- XML templates
 
@@ -129,37 +92,18 @@ function Kiosk_LoadUI() end
 
 -- Named frames
 
----@class GameKioskSessionStartedDialog: Frame, GameKioskSessionStartedDialogMixin
----@field Background Texture
----@field Body FontString
----@field CloseButton UIPanelCloseButton
----@field ContinueButton SharedButtonLargeTemplate
----@field Header FontString
----@field Line Texture
----@field Trim Texture
-GameKioskSessionStartedDialog = {}
-
 ---@class KioskFrame: Frame, GameKioskFrameMixin, KioskFrameTemplate
 KioskFrame = {}
 
----@class KioskModeSplash: Frame, GameKioskModeSplashMixin
+---@class KioskModeSplashEnd: Frame, KioskModeSplashEndMixin
 ---@field Background Texture
 ---@field BodyText1 FontString
----@field Button KioskModeSplash.Button
----@field Spinner SpinnerWithShadowTemplate
-KioskModeSplash = {}
-
----@class KioskModeSplash.Button: Button
----@field Highlight Texture
----@field Text FontString
----@field Texture Texture
-
----@class KioskModeSplashEnd: Frame, GameKioskModeSplashEndMixin
----@field Background Texture
----@field BodyText1 FontString
----@field BodyText2 FontString
 ---@field FooterText FontString
 KioskModeSplashEnd = {}
+
+---@class KioskModeTimer: Frame, GameKioskTimerMixin
+---@field Text FontString
+KioskModeTimer = {}
 
 -- Font objects
 

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -189,6 +189,7 @@ function Class_AutoPushSpellWatcher:StopWatching() end
 ---@field animationPlaying any
 ---@field data any
 ---@field destFrame any
+---@field equipCount any
 ---@field newItemPointerID any
 ---@field originFrame any
 ---@field success any
@@ -203,6 +204,9 @@ function Class_ChangeEquipment:BagOpened() end
 ---@param args any
 ---@return boolean
 function Class_ChangeEquipment:CanBegin(args) end
+
+---@return boolean
+function Class_ChangeEquipment:CanPerformChangeEquipmentTutorial() end
 
 function Class_ChangeEquipment:CharacterSheetClosed() end
 
@@ -241,6 +245,10 @@ function Class_ChangeEquipment:UpdateItemContainerAndSlotInfo() end
 function Class_ChangeEquipment:ZONE_CHANGED_NEW_AREA() end
 
 ---@class Class_Death_MapPrompt
+---@field MapID any
+---@field MapProvider any
+---@field corpseAnchor any
+---@field corpsePointerID any
 Class_Death_MapPrompt = {}
 
 function Class_Death_MapPrompt:CORPSE_IN_RANGE() end
@@ -248,18 +256,31 @@ function Class_Death_MapPrompt:CORPSE_IN_RANGE() end
 ---@return any ...
 function Class_Death_MapPrompt:CanBegin() end
 
+function Class_Death_MapPrompt:HideReturnToCorpsePointer() end
+
 function Class_Death_MapPrompt:OnBegin() end
 
 function Class_Death_MapPrompt:OnComplete() end
+
+function Class_Death_MapPrompt:OnHide() end
 
 function Class_Death_MapPrompt:OnInitialize() end
 
 ---@param interruptedBy any
 function Class_Death_MapPrompt:OnInterrupt(interruptedBy) end
 
+function Class_Death_MapPrompt:OnShow() end
+
 function Class_Death_MapPrompt:PLAYER_UNGHOST() end
 
+function Class_Death_MapPrompt:ShowCorpsePointer() end
+
+---@return boolean
+function Class_Death_MapPrompt:ShowIndicatorOnMap() end
+
 ---@class Class_Death_ReleaseCorpse
+---@field corpseAnchor any
+---@field corpsePointerID any
 Class_Death_ReleaseCorpse = {}
 
 ---@return boolean
@@ -542,6 +563,61 @@ function Class_EnhancedCombatTactics_Warrior:UNIT_SPELLCAST_SUCCEEDED(unitID, _,
 function Class_EnhancedCombatTactics_Warrior:UNIT_TARGET() end
 
 function Class_EnhancedCombatTactics_Warrior:UNIT_TARGETABLE_CHANGED() end
+
+---@class Class_EnterHostileZone
+---@field ShowCount any
+---@field chatPointerTutorialID any
+---@field isRunning any
+---@field questCreatures any
+---@field questIDs any
+---@field timeElapsed any
+Class_EnterHostileZone = {}
+
+---@param ... any
+function Class_EnterHostileZone:CHAT_MSG_CHANNEL(...) end
+
+---@param ... any
+function Class_EnterHostileZone:CHAT_MSG_SAY(...) end
+
+---@return boolean
+function Class_EnterHostileZone:CanBegin() end
+
+---@param ... any
+---@return boolean
+function Class_EnterHostileZone:IsFromPlayer(...) end
+
+---@return boolean
+function Class_EnterHostileZone:IsOnQuest() end
+
+---@param newQuestID any
+---@return boolean
+function Class_EnterHostileZone:IsQuest(newQuestID) end
+
+---@return boolean
+function Class_EnterHostileZone:IsQuestCompleted() end
+
+function Class_EnterHostileZone:MERCHANT_SHOW() end
+
+function Class_EnterHostileZone:NearCreature() end
+
+function Class_EnterHostileZone:OnBegin() end
+
+function Class_EnterHostileZone:OnComplete() end
+
+function Class_EnterHostileZone:OnInitialize() end
+
+---@param interruptedBy any
+function Class_EnterHostileZone:OnInterrupt(interruptedBy) end
+
+---@param elapsed any
+function Class_EnterHostileZone:OnUpdate(elapsed) end
+
+function Class_EnterHostileZone:PLAYER_DEAD() end
+
+---@param questID any
+function Class_EnterHostileZone:QUEST_REMOVED(questID) end
+
+function Class_EnterHostileZone:SentChatMessage() end
 
 ---@class Class_GossipFrameWatcher
 Class_GossipFrameWatcher = {}
@@ -875,6 +951,64 @@ function Class_Intro_OpenMap:OnInterrupt(interruptedBy) end
 function Class_Intro_OpenMap:OnShow() end
 
 function Class_Intro_OpenMap:PLAYER_DEAD() end
+
+---@class Class_Intro_TargetCreatureInRange
+---@field attackPointerID any
+---@field didEnterCombat any
+---@field distance any
+---@field inRange any
+---@field isRunning any
+---@field questCreatures any
+---@field questIDs any
+---@field spellID any
+---@field targetedCreature any
+Class_Intro_TargetCreatureInRange = {}
+
+function Class_Intro_TargetCreatureInRange:ACTIONBAR_SLOT_CHANGED() end
+
+---@return boolean
+function Class_Intro_TargetCreatureInRange:CanBegin() end
+
+function Class_Intro_TargetCreatureInRange:CheckFinished() end
+
+---@return boolean
+function Class_Intro_TargetCreatureInRange:IsOnQuest() end
+
+---@param newQuestID any
+---@return boolean
+function Class_Intro_TargetCreatureInRange:IsQuest(newQuestID) end
+
+---@return boolean
+function Class_Intro_TargetCreatureInRange:IsQuestCompleted() end
+
+---@return boolean
+function Class_Intro_TargetCreatureInRange:IsTargetingCreature() end
+
+function Class_Intro_TargetCreatureInRange:NearCreature() end
+
+function Class_Intro_TargetCreatureInRange:OnBegin() end
+
+function Class_Intro_TargetCreatureInRange:OnComplete() end
+
+function Class_Intro_TargetCreatureInRange:OnInitialize() end
+
+---@param interruptedBy any
+function Class_Intro_TargetCreatureInRange:OnInterrupt(interruptedBy) end
+
+function Class_Intro_TargetCreatureInRange:PLAYER_DEAD() end
+
+function Class_Intro_TargetCreatureInRange:PLAYER_ENTER_COMBAT() end
+
+---@param questID any
+function Class_Intro_TargetCreatureInRange:QUEST_REMOVED(questID) end
+
+function Class_Intro_TargetCreatureInRange:ShowAutoAttackPointer() end
+
+function Class_Intro_TargetCreatureInRange:ShowPlaceAbilityBackTutorial() end
+
+function Class_Intro_TargetCreatureInRange:ShowStartAttackingScreenTutorial() end
+
+function Class_Intro_TargetCreatureInRange:UNIT_TARGET() end
 
 ---@class Class_InventoryWatcher
 Class_InventoryWatcher = {}
@@ -1288,6 +1422,9 @@ function Class_TurnInQuestWatcher:PromptRewardChoice(areAllItemsUsable) end
 
 function Class_TurnInQuestWatcher:QUEST_COMPLETE() end
 
+---@return boolean
+function Class_TurnInQuestWatcher:ShouldShowPromptRewardChoice() end
+
 function Class_TurnInQuestWatcher:StartWatching() end
 
 function Class_TurnInQuestWatcher:StopWatching() end
@@ -1436,10 +1573,22 @@ function Class_UseVendor:BAG_NEW_ITEMS_UPDATED() end
 
 function Class_UseVendor:BAG_UPDATE_DELAYED() end
 
+function Class_UseVendor:BagNewItemsUpdated() end
+
 function Class_UseVendor:BuyBackTabHelp() end
 
 ---@return boolean
 function Class_UseVendor:CanBegin() end
+
+---@return boolean
+function Class_UseVendor:CanEndTutorial() end
+
+---@return any
+function Class_UseVendor:GetGreyItemFrame() end
+
+function Class_UseVendor:HandleMerchantShow() end
+
+function Class_UseVendor:HideGreyItemPointer() end
 
 function Class_UseVendor:ITEM_LOCKED() end
 
@@ -1449,6 +1598,8 @@ function Class_UseVendor:MERCHANT_SHOW() end
 
 function Class_UseVendor:MerchantTabHelp() end
 
+function Class_UseVendor:OnAdded() end
+
 function Class_UseVendor:OnBegin() end
 
 function Class_UseVendor:OnComplete() end
@@ -1457,6 +1608,17 @@ function Class_UseVendor:OnInitialize() end
 
 ---@param interruptedBy any
 function Class_UseVendor:OnInterrupt(interruptedBy) end
+
+function Class_UseVendor:SellAllJunkButtonClicked() end
+
+function Class_UseVendor:SetupMerchantCallbacks() end
+
+---@return boolean
+function Class_UseVendor:ShouldShowBuyBackTabHelp() end
+
+function Class_UseVendor:StartBuyItemTutorial() end
+
+function Class_UseVendor:StartGreyItemTutorial() end
 
 function Class_UseVendor:UpdateGreyItemPointer() end
 
@@ -1494,6 +1656,12 @@ TutorialKeyboardMouseFrameMixin = {}
 function TutorialKeyboardMouseFrameMixin:HideTutorial() end
 
 ---@param self any
+function TutorialKeyboardMouseFrameMixin:KeyboardMouseConfirmButton_OnClick() end
+
+---@param self any
+function TutorialKeyboardMouseFrameMixin:KeyboardMouseSkipTutorialButton_OnClick() end
+
+---@param self any
 function TutorialKeyboardMouseFrameMixin:OnLoad() end
 
 ---@param self any
@@ -1521,9 +1689,14 @@ function TutorialKeyboardMouseFrameMixin:_AnimateOut() end
 ---@field vendorQuestID any
 TutorialLogic = {}
 
+function TutorialLogic:AddTutorials() end
+
 function TutorialLogic:Begin() end
 
 function TutorialLogic:CheckFormSpells() end
+
+---@return boolean
+function TutorialLogic:IsNPEAllowed() end
 
 ---@param originalLevel any
 ---@param newLevel any
@@ -1567,6 +1740,8 @@ function TutorialWalkMixin:_SetContent(content) end
 -- Global functions
 
 function KeyboardMouseConfirmButton_OnClick() end
+
+function KeyboardMouseSkipTutorialButton_OnClick() end
 
 ---@return boolean
 function NPE_InitializeIfLoaded() end

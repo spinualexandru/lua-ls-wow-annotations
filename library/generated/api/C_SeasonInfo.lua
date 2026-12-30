@@ -11,3 +11,6 @@ function C_SeasonInfo.GetCurrentDisplaySeasonExpansion() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SeasonInfo.GetCurrentDisplaySeasonID)
 ---@return number seasonID
 function C_SeasonInfo.GetCurrentDisplaySeasonID() end
+
+---@return number timeInSeconds
+function C_SeasonInfo.GetTimeUntilCurrentPVPSeasonEnd() end

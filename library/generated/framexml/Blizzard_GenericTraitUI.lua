@@ -1,14 +1,56 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
+---@class GenericTraitEmptyNodeOverlayMixin
+---@field talentButton any
+GenericTraitEmptyNodeOverlayMixin = {}
+
+---@param self any
+---@param talentButton any
+function GenericTraitEmptyNodeOverlayMixin:Attach(talentButton) end
+
+---@param self any
+function GenericTraitEmptyNodeOverlayMixin:OnRelease() end
+
+---@param self any
+---@param talentButton any
+function GenericTraitEmptyNodeOverlayMixin:Update(talentButton) end
+
 ---@class GenericTraitFrameCurrencyFrameMixin
+---@field backgroundHeight any
+---@field backgroundPadding any
+---@field displayText any
+---@field overrideFontColor any
+---@field traitCurrencyID any
 ---@field uiWidgetSetID any
+---@field useCurrencyTooltip any
 GenericTraitFrameCurrencyFrameMixin = {}
 
 ---@param self any
+---@param atlas any
+---@param padding any
+---@param textOffset any
+---@param height any
+function GenericTraitFrameCurrencyFrameMixin:ApplyBackgroundLayout(atlas, padding, textOffset, height) end
+
+---@param self any
+---@param quantity any
+---@param displayText any
+---@return any ...
+function GenericTraitFrameCurrencyFrameMixin:FormatCurrencyText(quantity, displayText) end
+
+---@param self any
 function GenericTraitFrameCurrencyFrameMixin:OnEnter() end
+
+---@param self any
+---@param overrideFontColor any
+function GenericTraitFrameCurrencyFrameMixin:SetOverrideFontColor(overrideFontColor) end
+
+---@param self any
+---@param useCurrencyTooltip any
+function GenericTraitFrameCurrencyFrameMixin:SetTooltipOptions(useCurrencyTooltip) end
 
 ---@param self any
 ---@param currencyInfo any
@@ -16,12 +58,23 @@ function GenericTraitFrameCurrencyFrameMixin:OnEnter() end
 function GenericTraitFrameCurrencyFrameMixin:Setup(currencyInfo, displayText) end
 
 ---@param self any
+function GenericTraitFrameCurrencyFrameMixin:UpdateBackgroundWidth() end
+
+---@param self any
 function GenericTraitFrameCurrencyFrameMixin:UpdateWidgetSet() end
 
 ---@class GenericTraitFrameMixin
+---@field OnConfigCommitFailedCallback any
+---@field OnConfigCommittedCallback any
+---@field OnEnterDisplayCallback any
+---@field OnHideCallback any
+---@field OnLeaveDisplayCallback any
+---@field OnShowCallback any
 ---@field basePanOffsetX any
 ---@field basePanOffsetY any
 ---@field buttonPurchaseFXIDs any
+---@field emptyNodeAtlas any
+---@field hideUndiscoveredNodes any
 ---@field suppressSubTreeConfirmation any
 ---@field traitTreeID any
 GenericTraitFrameMixin = {}
@@ -32,7 +85,20 @@ function GenericTraitFrameMixin:ApplyLayout(layoutInfo) end
 
 ---@param self any
 ---@return any
+function GenericTraitFrameMixin:CommitConfigInternal() end
+
+---@param self any
+---@param talentButton any
+---@return string?
+function GenericTraitFrameMixin:GetButtonOverlayTemplate(talentButton) end
+
+---@param self any
+---@return any
 function GenericTraitFrameMixin:GetButtonPurchaseFXIDs() end
+
+---@param self any
+---@param nodeID any
+function GenericTraitFrameMixin:OnButtonUpdateNodeInfo(nodeID) end
 
 ---@param self any
 ---@param event any
@@ -59,6 +125,11 @@ function GenericTraitFrameMixin:SetTreeID(traitTreeID) end
 ---@param self any
 ---@return boolean
 function GenericTraitFrameMixin:ShouldInstantiateInvisibleButtons() end
+
+---@param self any
+---@param nodeInfo any
+---@return any
+function GenericTraitFrameMixin:ShouldNodeBeVisible(nodeInfo) end
 
 ---@param self any
 function GenericTraitFrameMixin:ShowGenericTraitFrameTutorial() end
@@ -92,10 +163,18 @@ function GenericTraitUtil.GetFrameTutorialInfo(treeID) end
 ---@return table
 function GenericTraitUtil.GetKnownTreeIDs() end
 
+---@param layoutInfo any
+function GenericTraitUtil.SetDefaultLayout(layoutInfo) end
+
 -- Global functions
 
 ---@return any
 function GenericTraitUI_LoadUI() end
+
+-- XML templates
+
+---@class GenericTraitEmptyNodeOverlayTemplate: Frame, GenericTraitEmptyNodeOverlayMixin
+---@field Texture Texture
 
 -- Named frames
 
@@ -104,6 +183,7 @@ function GenericTraitUI_LoadUI() end
 ---@field BorderOverlay Texture
 ---@field CloseButton UIPanelCloseButton
 ---@field Currency GenericTraitFrame.Currency
+---@field FrameTitleContainer GenericTraitFrame.FrameTitleContainer
 ---@field Header GenericTraitFrame.Header
 ---@field Inset InsetFrameTemplate
 ---@field NineSlice GenericTraitFrame.NineSlice
@@ -120,6 +200,9 @@ GenericTraitFrame = {}
 ---@class GenericTraitFrame.Currency: Button, GenericTraitFrameCurrencyFrameMixin
 ---@field CurrencyBackground Texture
 ---@field UnspentPointsCount FontString
+
+---@class GenericTraitFrame.FrameTitleContainer: Frame
+---@field FrameTitle FontString
 
 ---@class GenericTraitFrame.Header: Frame
 ---@field Title FontString

@@ -24,6 +24,7 @@
 ---| "ACTIONBAR_UPDATE_COOLDOWN" # no payload — Flags: `UniqueEvent`
 ---| "ACTIONBAR_UPDATE_STATE" # no payload — Flags: `UniqueEvent`
 ---| "ACTIONBAR_UPDATE_USABLE" # no payload — Flags: `UniqueEvent`
+---| "ACTION_COMBAT_ACTION_RANGE_CHECK_UPDATE" # `slot: luaIndex, isInRange: boolean, checksRange: boolean` — Used in conjunction with EnableActionCombatActionRangeCheck to inform the UI when an action goes in or out of action combat range with its current target.
 ---| "ACTION_RANGE_CHECK_UPDATE" # `slot: luaIndex, isInRange: boolean, checksRange: boolean` — Used in conjunction with EnableActionRangeCheck to inform the UI when an action goes in or out of range with its current target.
 ---| "ACTION_USABLE_CHANGED" # `changes: ActionUsableState[]`
 ---| "ACTION_WILL_BIND_ITEM" # no payload
@@ -75,7 +76,7 @@
 ---| "AREA_SPIRIT_HEALER_IN_RANGE" # no payload
 ---| "AREA_SPIRIT_HEALER_OUT_OF_RANGE" # no payload
 ---| "ARENA_COOLDOWNS_UPDATE" # no payload
----| "ARENA_CROWD_CONTROL_SPELL_UPDATE" # `unitTarget: UnitTokenVariant, spellID: number` — Secret values — payload values are secret if the subject unit is not the active player, unless they are an active spectator or commentator of a PvP match (`SecretWhenLossOfControlInfoRestricted`).
+---| "ARENA_CROWD_CONTROL_SPELL_UPDATE" # `unitTarget: UnitTokenVariant, spellID: number` — Secret values — payload values are secret Guarded APIs and events always produce secret values, unless the active player is an active spectator or commentator of a PvP match (`SecretWhenLossOfControlInfoRestricted`).
 ---| "ARENA_OPPONENT_UPDATE" # `unitToken: string, updateReason: string`
 ---| "ARENA_PREP_OPPONENT_SPECIALIZATIONS" # no payload
 ---| "ARENA_SEASON_WORLD_STATE" # no payload
@@ -171,6 +172,8 @@
 ---| "BATTLE_NET_FRIEND_TAG_ENABLED_STATUS_UPDATED" # no payload
 ---| "BATTLE_NET_TITLE_FRIEND_CUSTOM_NAME_ENABLED_STATUS_UPDATED" # no payload
 ---| "BATTLE_PET_CURSOR_CLEAR" # no payload
+---| "BC_26_COLD_SWAP_FEATURE_ENABLED_CHANGED" # `newEnabled: boolean, oldEnabled: boolean` — Flags: `UniqueEvent`
+---| "BC_26_EXPERIENCE_CHANGED" # `newExperience: Enum.Bc26Experience, oldExperience: Enum.Bc26Experience` — Flags: `UniqueEvent`
 ---| "BEHAVIORAL_NOTIFICATION" # `notificationType: string, dbId: NotificationDbId`
 ---| "BIDS_UPDATED" # no payload
 ---| "BID_ADDED" # `bidID: number`
@@ -300,6 +303,7 @@
 ---| "CHAT_MSG_CHANNEL_LIST" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---| "CHAT_MSG_CHANNEL_NOTICE" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---| "CHAT_MSG_CHANNEL_NOTICE_USER" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "CHAT_MSG_COLLECTED_APPEARANCE" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo`
 ---| "CHAT_MSG_COMBAT_FACTION_CHANGE" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo`
 ---| "CHAT_MSG_COMBAT_HONOR_GAIN" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo`
 ---| "CHAT_MSG_COMBAT_MISC_INFO" # `text: string, playerName: string, languageName: string, channelName: string, playerName2: string, specialFlags: string, zoneChannelID: number, channelIndex: number, channelBaseName: string, languageID: number, lineID: number, guid: WOWGUID, bnSenderID: number, isMobile: boolean, isSubtitle: boolean, hideSenderInLetterbox: boolean, suppressRaidIcons: boolean, discordInfo: DiscordChatInfo`
@@ -436,6 +440,7 @@
 ---| "COMMENTATOR_TEAMS_SWAPPED" # `swapped: boolean`
 ---| "COMMENTATOR_TEAM_NAME_UPDATE" # `teamName: string`
 ---| "COMMODITY_PRICE_UNAVAILABLE" # no payload
+---| "COMMODITY_PRICE_UNAVAILABLE_SELF_FOUND" # no payload
 ---| "COMMODITY_PRICE_UPDATED" # `updatedUnitPrice: number, updatedTotalPrice: number`
 ---| "COMMODITY_PURCHASED" # `itemID: number, quantity: number`
 ---| "COMMODITY_PURCHASE_FAILED" # no payload
@@ -527,9 +532,10 @@
 ---| "DAMAGE_METER_CURRENT_SESSION_UPDATED" # no payload — Flags: `UniqueEvent`
 ---| "DAMAGE_METER_RESET" # no payload — Flags: `UniqueEvent`
 ---| "DECLINE_NEIGHBORHOOD_INVITATION_RESPONSE" # `success: boolean`
----| "DELETE_ITEM_CONFIRM" # `itemName: string, qualityID: number, bonding: number, questWarn: number`
+---| "DELETE_ITEM_CONFIRM" # `itemName: string, qualityID: number, bonding: number, questWarn: number, itemGUID?: WOWGUID`
 ---| "DELVES_ACCOUNT_DATA_ELEMENT_CHANGED" # no payload — Signaled when player account data element(s) have changed. This drives curio ranks, and the UI should update when this is sent.
 ---| "DELVE_ASSIST_ACTION" # `data: DelveAssistActionData` — Signaled when an assist action occurs in a delve.
+---| "DIEL_CYCLE_CHANGED" # `isDayTime: boolean` — Signaled when the game time transitions between day and night.
 ---| "DISABLE_DECLINE_GUILD_INVITE" # no payload
 ---| "DISABLE_LOW_LEVEL_RAID" # no payload
 ---| "DISABLE_TAXI_BENCHMARK" # no payload
@@ -589,7 +595,8 @@
 ---| "EVENT_REALM_QUEUES_UPDATED" # `eventRealmQueues: Enum.EventRealmQueues`
 ---| "EVENT_SCHEDULER_UPDATE" # no payload
 ---| "EXPAND_BAG_BAR_CHANGED" # `expandBagBar: boolean`
----| "EXTERNAL_EVENT_LAUNCH_URL_FAILED" # no payload
+---| "EXTERNAL_EVENT_LAUNCH_URL_RESULT" # `result: boolean`
+---| "EXTERNAL_EVENT_URL_CHANGED" # no payload
 ---| "EXTRA_BROWSE_INFO_RECEIVED" # `itemID: number`
 ---| "FACTION_STANDING_CHANGED" # `factionID: number, updatedStanding: number`
 ---| "FIRST_FRAME_RENDERED" # no payload — Flags: `UniqueEvent`
@@ -603,13 +610,18 @@
 ---| "FRIENDLIST_UPDATE" # no payload
 ---| "FULLSCREEN_BROWSER_SPINNER_HIDE" # no payload
 ---| "FULLSCREEN_BROWSER_SPINNER_SHOW" # no payload
+---| "GAMEPAD_POSSESS_BAR_OVERRIDE_CHANGED" # `oldOverride: Enum.GamepadPossessBarOverride, newOverride: Enum.GamepadPossessBarOverride` — Flags: `UniqueEvent`
+---| "GAMEPAD_STANCE_BAR_OVERRIDE_CHANGED" # `oldOverride: Enum.GamepadStanceBarOverride, newOverride: Enum.GamepadStanceBarOverride` — Flags: `UniqueEvent`
 ---| "GAME_MODE_DISPLAY_INFO_UPDATED" # no payload
 ---| "GAME_MODE_DISPLAY_MODE_TOGGLE_DISABLED" # `gameModeRecordID: number, disabled: boolean`
+---| "GAME_MODE_EXP_BAR_DATA_UPDATED" # no payload
 ---| "GAME_PAD_ACTIVE_CHANGED" # `isActive: boolean`
+---| "GAME_PAD_ALLOW_HOVER_EVENTS_WITH_FREE_LOOK_CHANGED" # `enabled: boolean`
 ---| "GAME_PAD_CONFIGS_CHANGED" # no payload
 ---| "GAME_PAD_CONNECTED" # no payload
 ---| "GAME_PAD_DISCONNECTED" # no payload
 ---| "GAME_PAD_POWER_CHANGED" # `powerLevel: Enum.GamePadPowerLevel`
+---| "GAME_RULES_CHANGED" # no payload
 ---| "GARRISON_ARCHITECT_CLOSED" # no payload
 ---| "GARRISON_ARCHITECT_OPENED" # `followerTypeID: number`
 ---| "GARRISON_BUILDING_ACTIVATABLE" # `buildingName: string, garrisonType: number`
@@ -677,6 +689,8 @@
 ---| "GET_ITEM_INFO_RECEIVED" # `itemID: number, success: boolean`
 ---| "GLOBAL_MOUSE_DOWN" # `button: string`
 ---| "GLOBAL_MOUSE_UP" # `button: string`
+---| "GLOBAL_REGION_MOUSE_DOWN" # `region: ScriptRegion, button: string`
+---| "GLOBAL_REGION_MOUSE_UP" # `region: ScriptRegion, button: string`
 ---| "GLUE_SCREENSHOT_FAILED" # no payload
 ---| "GLUE_SCREENSHOT_STARTED" # no payload
 ---| "GLUE_SCREENSHOT_SUCCEEDED" # no payload
@@ -687,7 +701,7 @@
 ---| "GOSSIP_ENTER_CODE" # `gossipID: number`
 ---| "GOSSIP_OPTIONS_REFRESHED" # no payload
 ---| "GOSSIP_SHOW" # `uiTextureKit?: textureKit`
----| "GROUP_BUFF_VISUAL_ALERTS_CHANGED" # `visualAlerts: GroupBuffVisualAlertInfo[]`
+---| "GROUP_BUFF_VISUAL_ALERTS_CHANGED" # `visualAlerts: GroupBuffVisualAlertInfo[]` — The payload matches GetGroupBuffVisualAlerts, including linked rank spells.
 ---| "GROUP_FORMED" # `category: number, partyGUID: WOWGUID`
 ---| "GROUP_INVITE_CONFIRMATION" # no payload
 ---| "GROUP_JOINED" # `category: number, partyGUID: WOWGUID`
@@ -712,6 +726,7 @@
 ---| "GUILD_MOTD" # `motdText: string` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---| "GUILD_NEWS_UPDATE" # no payload — Flags: `UniqueEvent`
 ---| "GUILD_PARTY_STATE_UPDATED" # `inGuildParty: boolean`
+---| "GUILD_PREFERRED_PLAY_SETTINGS_UPDATED" # `status: PreferredPlaySettingsStatus, preferredLocaleID: number, preferredDatacenterLocalityID: number, lastPreferredLocaleChangeDate: time_t, lastPreferredDatacenterLocalityChangeDate: time_t`
 ---| "GUILD_RANKS_UPDATE" # no payload
 ---| "GUILD_RANKS_UPDATE_ACTIVE_PLAYER" # no payload
 ---| "GUILD_RECIPE_KNOWN_BY_MEMBERS" # no payload
@@ -731,7 +746,7 @@
 ---| "HEARTHSTONE_BOUND" # no payload
 ---| "HEIRLOOMS_UPDATED" # `itemID?: number, updateReason?: string, hideUntilLearned?: boolean` — Flags: `UniqueEvent`
 ---| "HEIRLOOM_UPGRADE_TARGETING_CHANGED" # `pendingHeirloomUpgradeSpellcast: boolean`
----| "HIDDEN_GROUP_BUFFS_CHANGED" # `spellIDs: number[]`
+---| "HIDDEN_GROUP_BUFFS_CHANGED" # `spellIDs: number[]` — The payload matches GetHiddenGroupBuffs, including linked rank spells.
 ---| "HIDE_HYPERLINK_TOOLTIP" # no payload
 ---| "HIDE_SUBTITLE" # no payload
 ---| "HONOR_LEVEL_UPDATE" # `isHigherLevel: boolean`
@@ -847,6 +862,7 @@
 ---| "INITIATIVE_TASKS_TRACKED_LIST_CHANGED" # `initiativeTaskID: number, added: boolean`
 ---| "INITIATIVE_TASKS_TRACKED_UPDATED" # no payload — Flags: `UniqueEvent`
 ---| "INITIATIVE_TASK_COMPLETED" # `taskName: string`
+---| "INPUT_DEVICE_INTERFACE_TRANSITION" # `newMode: Enum.InputDeviceInterfaceType, oldMode: Enum.InputDeviceInterfaceType`
 ---| "INSPECT_ACHIEVEMENT_READY" # `guid: WOWGUID`
 ---| "INSPECT_HONOR_UPDATE" # no payload
 ---| "INSPECT_READY" # `inspecteeGUID: WOWGUID`
@@ -921,9 +937,11 @@
 ---| "LFG_LIST_ENTRY_EXPIRED_TOO_MANY_PLAYERS" # no payload
 ---| "LFG_LIST_JOINED_GROUP" # `searchResultID: number, groupName: string`
 ---| "LFG_LIST_REVEALED_CENSORED_ACTIVE_ENTRY" # no payload
+---| "LFG_LIST_ROLE_UPDATE" # no payload
 ---| "LFG_LIST_SEARCH_FAILED" # `reason?: string`
 ---| "LFG_LIST_SEARCH_RESULTS_RECEIVED" # no payload
 ---| "LFG_LIST_SEARCH_RESULT_UPDATED" # `searchResultID: number`
+---| "LFG_LIST_SHOW_SEARCH" # `activityIDsFilter?: number[], showAllLevelRanges: boolean`
 ---| "LFG_LIST_UPDATE_SEARCH_RESULTS" # no payload
 ---| "LFG_LOCK_INFO_RECEIVED" # no payload
 ---| "LFG_OFFER_CONTINUE" # `name: string, lfgDungeonsID: number, typeID: number`
@@ -962,8 +980,8 @@
 ---| "LOOT_CLOSED" # no payload
 ---| "LOOT_HISTORY_CLEAR_HISTORY" # no payload
 ---| "LOOT_HISTORY_GO_TO_ENCOUNTER" # `encounterID: number` — Flags: `UniqueEvent`
----| "LOOT_HISTORY_ONE_HUNDRED_ROLL" # `encounterID: number, lootListID: number`
----| "LOOT_HISTORY_UPDATE_DROP" # `encounterID: number, lootListID: number` — Flags: `UniqueEvent`
+---| "LOOT_HISTORY_ONE_HUNDRED_ROLL" # `encounterID: number, lootListKey: number`
+---| "LOOT_HISTORY_UPDATE_DROP" # `encounterID: number, lootListKey: number` — Flags: `UniqueEvent`
 ---| "LOOT_HISTORY_UPDATE_ENCOUNTER" # `encounterID: number` — Flags: `UniqueEvent`
 ---| "LOOT_ITEM_AVAILABLE" # `itemTooltip: string, lootHandle: number`
 ---| "LOOT_ITEM_ROLL_WON" # `itemLink: string, rollQuantity: number, rollType: number, roll: number, upgraded: boolean`
@@ -985,6 +1003,7 @@
 ---| "MAIL_FAILED" # `itemID?: number`
 ---| "MAIL_INBOX_UPDATE" # no payload — Flags: `UniqueEvent`
 ---| "MAIL_LOCK_SEND_ITEMS" # `attachSlot: luaIndex, itemLink: string`
+---| "MAIL_OPEN_ALL_CANCELED" # no payload
 ---| "MAIL_SEND_INFO_UPDATE" # no payload — Flags: `UniqueEvent`
 ---| "MAIL_SEND_SUCCESS" # no payload
 ---| "MAIL_SHOW" # no payload
@@ -1069,7 +1088,7 @@
 ---| "OWNED_AUCTION_BIDDER_INFO_RECEIVED" # `auctionID: number, bidderName: string`
 ---| "PARTY_ELIGIBILITY_FOR_DELVE_TIERS_CHANGED" # `playerName: string, maxEligibleLevel: number` — Signaled when responses come in from RequestPartyEligibilityForDelveTiers.
 ---| "PARTY_INVITE_CANCEL" # no payload
----| "PARTY_INVITE_REQUEST" # `name: string, isTank: boolean, isHealer: boolean, isDamage: boolean, isNativeRealm: boolean, allowMultipleRoles: boolean, inviterGUID: WOWGUID, questSessionActive: boolean`
+---| "PARTY_INVITE_REQUEST" # `name: string, isTank: boolean, isHealer: boolean, isDamage: boolean, isNativeRealm: boolean, isCrossShard: boolean, allowMultipleRoles: boolean, inviterGUID: WOWGUID, questSessionActive: boolean`
 ---| "PARTY_KILL" # `attackerGUID: WOWGUID, targetGUID: WOWGUID` — Secret values — payload values are secret when the unit isn't player-controlled or in the party/raid. For compound tokens (eg. 'boss1target'), results are secret if any unit in the chain fails this (`SecretWhenUnitIdentityRestricted`).
 ---| "PARTY_LEADER_CHANGED" # no payload — Flags: `UniqueEvent`
 ---| "PARTY_LFG_RESTRICTED" # no payload
@@ -1144,12 +1163,13 @@
 ---| "PET_JOURNAL_PET_RESTORED" # `battlePetGUID: WOWGUID`
 ---| "PET_JOURNAL_PET_REVOKED" # `battlePetGUID: WOWGUID`
 ---| "PET_JOURNAL_TRAP_LEVEL_SET" # `trapLevel: number`
+---| "PET_ORDER_MOVE_TO_PENDING_CHANGED" # `isPetOrderMoveToPending: boolean`
 ---| "PET_SPECIALIZATION_CHANGED" # no payload
----| "PET_SPELL_POWER_UPDATE" # no payload
 ---| "PET_STABLE_CLOSED" # no payload
 ---| "PET_STABLE_FAVORITES_UPDATED" # no payload
 ---| "PET_STABLE_SHOW" # no payload
 ---| "PET_STABLE_UPDATE" # no payload
+---| "PET_STATS_UPDATE" # no payload
 ---| "PET_UI_CLOSE" # no payload
 ---| "PET_UI_UPDATE" # no payload
 ---| "PHOTO_SHARING_AUTHORIZATION_NEEDED" # no payload
@@ -1194,7 +1214,7 @@
 ---| "PLAYER_LEAVE_COMBAT" # no payload
 ---| "PLAYER_LEAVING_WORLD" # no payload
 ---| "PLAYER_LEVEL_CHANGED" # `oldLevel: number, newLevel: number, real: boolean`
----| "PLAYER_LEVEL_UP" # `level: number, healthDelta: number, powerDelta: number, numNewTalents: number, numNewPvpTalentSlots: number, strengthDelta: number, agilityDelta: number, staminaDelta: number, intellectDelta: number`
+---| "PLAYER_LEVEL_UP" # `level: number, healthDelta: number, powerDelta: number, numNewTalents: number, numNewPvpTalentSlots: number, strengthDelta: number, agilityDelta: number, staminaDelta: number, intellectDelta: number, spiritDelta: number`
 ---| "PLAYER_LOGIN" # no payload
 ---| "PLAYER_LOGOUT" # no payload
 ---| "PLAYER_LOOT_SPEC_UPDATED" # no payload
@@ -1203,6 +1223,7 @@
 ---| "PLAYER_MAX_LEVEL_UPDATE" # `unitTarget: UnitTokenVariant`
 ---| "PLAYER_MONEY" # no payload
 ---| "PLAYER_MOUNT_DISPLAY_CHANGED" # no payload
+---| "PLAYER_PVP_FLAG_CHANGED" # `isPvpFlagged: boolean`
 ---| "PLAYER_PVP_KILLS_CHANGED" # `unitTarget: UnitTokenVariant`
 ---| "PLAYER_PVP_RANK_CHANGED" # `unitTarget: UnitTokenVariant`
 ---| "PLAYER_PVP_TALENT_UPDATE" # no payload
@@ -1353,20 +1374,26 @@
 ---| "SCREENSHOT_FAILED" # no payload
 ---| "SCREENSHOT_STARTED" # no payload
 ---| "SCREENSHOT_SUCCEEDED" # no payload
+---| "SCRIBE_CLASS_CHANGED" # `classID: Enum.ScribeClassID`
 ---| "SCRIPTED_ANIMATIONS_UPDATE" # no payload
 ---| "SEARCH_DB_LOADED" # no payload
 ---| "SECURE_TRANSFER_CANCEL" # no payload
----| "SECURE_TRANSFER_CONFIRM_HOUSING_PURCHASE" # no payload
 ---| "SECURE_TRANSFER_CONFIRM_SEND_MAIL" # no payload
+---| "SECURE_TRANSFER_CONFIRM_TAKE_MAIL_MONEY" # no payload
 ---| "SECURE_TRANSFER_CONFIRM_TRADE_ACCEPT" # no payload
+---| "SECURE_TRANSFER_CONFIRM_VC_PRODUCT_PURCHASE" # no payload
 ---| "SECURE_TRANSFER_HOUSING_CURRENCY_PURCHASE_CONFIRMATION" # no payload
 ---| "SELECTED_LOADOUT_CHANGED" # no payload
 ---| "SELF_RES_SPELL_CHANGED" # no payload
 ---| "SEND_MAIL_COD_CHANGED" # no payload
 ---| "SEND_MAIL_MONEY_CHANGED" # no payload
+---| "SETTINGS_HEADER_TEXT_UPDATE" # no payload
 ---| "SETTINGS_LOADED" # no payload
 ---| "SETTINGS_PANEL_OPEN" # `openToCategoryID?: number, scrollToElementName?: string`
 ---| "SET_SEEN_PRODUCTS" # `productIds: number[]`
+---| "SHARD_TRANSFER" # no payload
+---| "SHARD_TRANSFER_CANCELLED" # no payload
+---| "SHARD_TRANSFER_IMMINENT" # no payload
 ---| "SHIPMENT_CRAFTER_CLOSED" # no payload
 ---| "SHIPMENT_CRAFTER_INFO" # `success: number, shipmentCount: number, maxShipments: number, ownedShipments: number, plotInstanceID: number`
 ---| "SHIPMENT_CRAFTER_OPENED" # `charShipmentContainerID: number`
@@ -1401,6 +1428,7 @@
 ---| "SOCIAL_QUEUE_CONFIG_UPDATED" # no payload
 ---| "SOCIAL_QUEUE_UPDATE" # `groupGUID: WOWGUID, numAddedItems?: number`
 ---| "SOCIAL_UI_FRIENDS_LIST_SYSTEM_STATUS_UPDATED" # no payload
+---| "SOCIAL_UI_RAID_LIST_SYSTEM_STATUS_UPDATED" # no payload
 ---| "SOCIAL_UI_SOCIAL_QUEUE_SYSTEM_STATUS_UPDATED" # no payload
 ---| "SOCIAL_UI_SYSTEM_STATUS_UPDATED" # no payload
 ---| "SOCKET_INFO_ACCEPT" # no payload
@@ -1439,7 +1467,7 @@
 ---| "SPELL_DATA_LOAD_RESULT" # `spellID: number, success: boolean`
 ---| "SPELL_FLYOUT_UPDATE" # `flyoutID?: number, spellID?: number, isLearned?: boolean` — Flags: `UniqueEvent`
 ---| "SPELL_POWER_CHANGED" # no payload
----| "SPELL_PUSHED_TO_ACTIONBAR" # `spellID: number, slot: number, page: number`
+---| "SPELL_PUSHED_TO_ACTIONBAR" # `spellID: number, slot: luaIndex, page: luaIndex`
 ---| "SPELL_PUSHED_TO_FLYOUT_ON_ACTIONBAR" # `spellID: number, flyoutSlot: luaIndex, flyoutPage: luaIndex`
 ---| "SPELL_RANGE_CHECK_UPDATE" # `spellIdentifier: SpellIdentifier, isInRange: boolean, checksRange: boolean` — Used in conjunction with EnableSpellRangeCheck to inform the UI when a spell goes in or out of range with the current target.
 ---| "SPELL_TEXT_UPDATE" # `spellID: number`
@@ -1468,6 +1496,7 @@
 ---| "TABARD_CANSAVE_CHANGED" # no payload
 ---| "TABARD_SAVE_PENDING" # no payload
 ---| "TALENTS_INVOLUNTARILY_RESET" # `isPetTalents: boolean`
+---| "TALE_RUN_CLEAR_RESULT" # `success: boolean` — Signaled when a request to clear (abandon) the player's active Tale run completes.
 ---| "TALKINGHEAD_CLOSE" # no payload
 ---| "TALKINGHEAD_REQUESTED" # no payload
 ---| "TASK_PROGRESS_UPDATE" # no payload
@@ -1576,6 +1605,7 @@
 ---| "UI_INFO_MESSAGE" # `errorType: luaIndex, message: string` — Flags: `UniqueEvent`
 ---| "UI_MODEL_SCENE_INFO_UPDATED" # no payload — Flags: `UniqueEvent`
 ---| "UI_SCALE_CHANGED" # no payload
+---| "ULTIMATE_PROGRESS_CHANGED" # no payload — Fires when the WoWHack ultimate progress value changes.
 ---| "UNIT_ABSORB_AMOUNT_CHANGED" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_AREA_CHANGED" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_ARENA_COOLDOWNS_UPDATE" # `unitTarget: UnitTokenVariant` — Only signaled when the active player is a commentator or spectator. — Flags: `UniqueEvent`
@@ -1603,6 +1633,7 @@
 ---| "UNIT_FLAGS" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_FORM_CHANGED" # `unitTarget: UnitTokenVariant` — Flags: `UniqueEvent`
 ---| "UNIT_GUILD_LEVEL" # `newLevel: number`
+---| "UNIT_HAPPINESS" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_HEALTH" # `unitTarget: UnitTokenVariant` — Flags: `UniqueEvent`
 ---| "UNIT_HEAL_ABSORB_AMOUNT_CHANGED" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_HEAL_PREDICTION" # `unitTarget: UnitTokenVariant`
@@ -1619,6 +1650,7 @@
 ---| "UNIT_OTHER_PARTY_CHANGED" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_PET" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_PET_EXPERIENCE" # `unitTarget: UnitTokenVariant`
+---| "UNIT_PET_TRAINING_POINTS" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_PHASE" # `unitTarget: UnitTokenVariant`
 ---| "UNIT_PING_PIN_ADDED" # `guid: WOWGUID, uiTextureKit: textureKit` — Restricted — delivery to addons is subject to restrictions.
 ---| "UNIT_PING_PIN_REMOVED" # `guid: WOWGUID` — Restricted — delivery to addons is subject to restrictions.
@@ -1711,41 +1743,43 @@
 ---| "VIEWED_TRANSMOG_OUTFIT_CHANGED" # no payload
 ---| "VIEWED_TRANSMOG_OUTFIT_SECONDARY_SLOTS_CHANGED" # no payload
 ---| "VIEWED_TRANSMOG_OUTFIT_SITUATIONS_CHANGED" # no payload
+---| "VIEWED_TRANSMOG_OUTFIT_SLOT_OPTION_CHANGED" # `slot: Enum.TransmogOutfitSlot, option: Enum.TransmogOutfitSlotOption`
 ---| "VIEWED_TRANSMOG_OUTFIT_SLOT_REFRESH" # no payload — Flags: `UniqueEvent`
 ---| "VIEWED_TRANSMOG_OUTFIT_SLOT_SAVE_SUCCESS" # `slot: Enum.TransmogOutfitSlot, type: Enum.TransmogType, option: Enum.TransmogOutfitSlotOption`
----| "VIEWED_TRANSMOG_OUTFIT_SLOT_WEAPON_OPTION_CHANGED" # `slot: Enum.TransmogOutfitSlot, weaponOption: Enum.TransmogOutfitSlotOption`
 ---| "VIEW_HOUSES_LIST_RECIEVED" # `houseInfos: HouseInfo[]`
 ---| "VIGNETTES_UPDATED" # no payload
 ---| "VIGNETTE_MINIMAP_UPDATED" # `vignetteGUID: WOWGUID, onMinimap: boolean` — Flags: `UniqueEvent`
 ---| "VOICE_CHAT_ACTIVE_INPUT_DEVICE_UPDATED" # no payload
 ---| "VOICE_CHAT_ACTIVE_OUTPUT_DEVICE_UPDATED" # no payload
+---| "VOICE_CHAT_ACTIVE_VOICE_PROVIDER_CHANGED" # `voiceProviderID: Enum.VoiceProviderID`
 ---| "VOICE_CHAT_AUDIO_CAPTURE_ENERGY" # `isSpeaking: boolean, energy: number`
 ---| "VOICE_CHAT_AUDIO_CAPTURE_STARTED" # no payload
 ---| "VOICE_CHAT_AUDIO_CAPTURE_STOPPED" # no payload
----| "VOICE_CHAT_CHANNEL_ACTIVATED" # `channelID: number`
----| "VOICE_CHAT_CHANNEL_DEACTIVATED" # `channelID: number`
----| "VOICE_CHAT_CHANNEL_DISPLAY_NAME_CHANGED" # `channelID: number, channelDisplayName: string` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_JOINED" # `status: Enum.VoiceChatStatusCode, channelID: number, channelType: Enum.ChatChannelType, clubId?: ClubId, streamId?: ClubStreamId`
----| "VOICE_CHAT_CHANNEL_MEMBER_ACTIVE_STATE_CHANGED" # `memberID: number, channelID: number, isActive: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_ADDED" # `memberID: number, channelID: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_ENERGY_CHANGED" # `memberID: number, channelID: number, speakingEnergy: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_GUID_UPDATED" # `memberID: number, channelID: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_MUTE_FOR_ALL_CHANGED" # `memberID: number, channelID: number, isMutedForAll: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_MUTE_FOR_ME_CHANGED" # `memberID: number, channelID: number, isMutedForMe: boolean`
----| "VOICE_CHAT_CHANNEL_MEMBER_REMOVED" # `memberID: number, channelID: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_SILENCED_CHANGED" # `memberID: number, channelID: number, isSilenced: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_SPEAKING_STATE_CHANGED" # `memberID: number, channelID: number, isSpeaking: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_STT_MESSAGE" # `memberID: number, channelID: number, message: string, language: string` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MEMBER_VOLUME_CHANGED" # `memberID: number, channelID: number, volume: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
----| "VOICE_CHAT_CHANNEL_MUTE_STATE_CHANGED" # `channelID: number, isMuted: boolean`
----| "VOICE_CHAT_CHANNEL_PTT_CHANGED" # `channelID: number, pushToTalkSetting: string`
----| "VOICE_CHAT_CHANNEL_REMOVED" # `channelID: number`
----| "VOICE_CHAT_CHANNEL_TRANSCRIBING_CHANGED" # `channelID: number, isTranscribing: boolean`
----| "VOICE_CHAT_CHANNEL_TRANSMIT_CHANGED" # `channelID: number, isTransmitting: boolean`
----| "VOICE_CHAT_CHANNEL_VOLUME_CHANGED" # `channelID: number, volume: number`
+---| "VOICE_CHAT_CHANNEL_ACTIVATED" # `channelID: VoiceChatID`
+---| "VOICE_CHAT_CHANNEL_DEACTIVATED" # `channelID: VoiceChatID`
+---| "VOICE_CHAT_CHANNEL_DISPLAY_NAME_CHANGED" # `channelID: VoiceChatID, channelDisplayName: string` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_JOINED" # `status: Enum.VoiceChatStatusCode, channelID: VoiceChatID, channelType: Enum.ChatChannelType, clubId?: ClubId, streamId?: ClubStreamId`
+---| "VOICE_CHAT_CHANNEL_MEMBER_ACTIVE_STATE_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, isActive: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_ADDED" # `memberID: VoiceChatID, channelID: VoiceChatID` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_ENERGY_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, speakingEnergy: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_GUID_UPDATED" # `memberID: VoiceChatID, channelID: VoiceChatID` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_MUTE_FOR_ALL_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, isMutedForAll: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_MUTE_FOR_ME_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, isMutedForMe: boolean`
+---| "VOICE_CHAT_CHANNEL_MEMBER_REMOVED" # `memberID: VoiceChatID, channelID: VoiceChatID` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_SILENCED_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, isSilenced: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_SPEAKING_STATE_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, isSpeaking: boolean` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_STT_MESSAGE" # `memberID: VoiceChatID, channelID: VoiceChatID, message: string, language: string` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MEMBER_VOLUME_CHANGED" # `memberID: VoiceChatID, channelID: VoiceChatID, volume: number` — Secret values — payload values are secret when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---| "VOICE_CHAT_CHANNEL_MUTE_STATE_CHANGED" # `channelID: VoiceChatID, isMuted: boolean`
+---| "VOICE_CHAT_CHANNEL_PTT_CHANGED" # `channelID: VoiceChatID, pushToTalkSetting: string`
+---| "VOICE_CHAT_CHANNEL_REMOVED" # `channelID: VoiceChatID`
+---| "VOICE_CHAT_CHANNEL_TRANSCRIBING_CHANGED" # `channelID: VoiceChatID, isTranscribing: boolean`
+---| "VOICE_CHAT_CHANNEL_TRANSMIT_CHANGED" # `channelID: VoiceChatID, isTransmitting: boolean`
+---| "VOICE_CHAT_CHANNEL_VOLUME_CHANGED" # `channelID: VoiceChatID, volume: number`
 ---| "VOICE_CHAT_COMMUNICATION_MODE_CHANGED" # `communicationMode: Enum.CommunicationMode`
 ---| "VOICE_CHAT_CONNECTION_SUCCESS" # no payload
 ---| "VOICE_CHAT_DEAFENED_CHANGED" # `isDeafened: boolean`
+---| "VOICE_CHAT_DISCORD_SETTINGS_UPDATED" # no payload
 ---| "VOICE_CHAT_ERROR" # `platformCode: number, statusCode: Enum.VoiceChatStatusCode`
 ---| "VOICE_CHAT_INPUT_DEVICES_UPDATED" # no payload
 ---| "VOICE_CHAT_LOGIN" # `status: Enum.VoiceChatStatusCode`
@@ -1764,6 +1798,8 @@
 ---| "VOICE_CHAT_TTS_SPEAK_TEXT_UPDATE" # `status: Enum.VoiceTtsStatusCode, utteranceID: number`
 ---| "VOICE_CHAT_TTS_VOICES_UPDATE" # no payload
 ---| "VOICE_CHAT_VAD_SETTINGS_UPDATED" # no payload
+---| "VOICE_CHAT_VOICE_PROVIDERS_AVAILABLE_CHANGED" # no payload
+---| "VOICE_CHAT_VOICE_PROVIDER_CHANGED" # `voiceProviderID: Enum.VoiceProviderID`
 ---| "VOTE_KICK_REASON_NEEDED" # `name: string, resultGUID: WOWGUID`
 ---| "WALK_IN_DATA_UPDATE" # no payload — Signaled when the player or a private party member join a new walk-in instance or when the instance is shut down.
 ---| "WARBAND_SCENE_FAVORITES_UPDATED" # no payload
@@ -1786,6 +1822,7 @@
 ---| "WORLD_QUEST_COMPLETED_BY_SPELL" # `questID: number`
 ---| "WORLD_STATE_TIMER_START" # `timerID: number`
 ---| "WORLD_STATE_TIMER_STOP" # `timerID: number`
+---| "WOW_HACK_STAT_POINTS_CHANGED" # no payload — Fires when the points on a WoWHack stat aura change. These auras are hidden from UNIT_AURA. — Flags: `UniqueEvent`
 ---| "WOW_MOUSE_NOT_FOUND" # no payload
 ---| "ZONE_CHANGED" # no payload
 ---| "ZONE_CHANGED_INDOORS" # no payload

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -348,6 +348,11 @@ function IconDataProviderMixin:FillOutExtraIconsMapWithTransmog(extraIconsMap) e
 ---@param index any
 ---@return any
 function IconDataProviderMixin:GetIconByIndex(index) end
+
+---@param self any
+---@param index any
+---@return any
+function IconDataProviderMixin:GetIconByWrappedIndex(index) end
 
 ---@param self any
 ---@param index any
@@ -836,6 +841,8 @@ ITEM_UNIQUE_EQUIPPED = -1
 
 JUSTICE_CURRENCY = 395
 
+KEYRING_CONTAINER = Enum.BagIndex.Keyring
+
 ---@type integer
 LAST_TRANSMOG_COLLECTION_WEAPON_TYPE = nil
 
@@ -933,9 +940,9 @@ MAX_OBJECTIVES = 20
 
 MAX_POWER_PER_EMBER = 10
 
-MAX_QUESTLOG_QUESTS = 25
+MAX_QUESTLOG_QUESTS = Constants.QuestLogConsts.MAXIMUM_NUM_QUESTS_LOG_CAN_ACCEPT
 
-MAX_QUESTS = 25
+MAX_QUESTS = Constants.QuestLogConsts.MAXIMUM_NUM_QUESTS_LOG_CAN_ACCEPT
 
 MAX_RAID_MEMBERS = 40
 
@@ -952,6 +959,8 @@ NO_TRANSMOG_VISUAL_ID = 0
 NUM_BAG_SLOTS = Constants.InventoryConstants.NumBagSlots
 
 NUM_CHALLENGE_MEDALS = 3
+
+NUM_CHARACTER_BANK_SLOTS = Constants.InventoryConstants.NumCharacterBankSlots
 
 NUM_EVALUATION_TREE_FLAGS = 2
 

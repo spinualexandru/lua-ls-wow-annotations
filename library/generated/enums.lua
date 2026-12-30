@@ -58,6 +58,8 @@ Enum.AccountDataUpdateStatus = {
 	Failed = 1,
 	Corrupt = 2,
 	Toobig = 3,
+	UnexpectedContentSet = 4,
+	ContentSetTooLarge = 5,
 }
 
 ---@enum Enum.AccountExportResult
@@ -150,6 +152,7 @@ Enum.AccountStateLoadedFlags = {
 	WarbandScenesLoaded = "0x0000100000000000",
 	EventRecordsLoaded = "0x0000200000000000",
 	TransmogOutfitsLoaded = "0x0000400000000000",
+	DynamicDistrictsLoaded = "0x0000800000000000",
 }
 
 ---@enum Enum.AccountStoreCategoryType
@@ -319,6 +322,22 @@ Enum.ActionBarOrientation = {
 	Vertical = 1,
 }
 
+---@enum Enum.ActionBarSet
+Enum.ActionBarSet = {
+	None = 0,
+	Mkb = 1,
+	Gamepad = 2,
+	All = 3,
+}
+
+---@enum Enum.ActionBarSpellTypeRestriction
+Enum.ActionBarSpellTypeRestriction = {
+	None = 0,
+	WoWHackOffensiveActions = 1,
+	WoWHackDefensiveActions = 2,
+	WoWHackUltimateActions = 3,
+}
+
 ---@enum Enum.ActionBarVisibleSetting
 Enum.ActionBarVisibleSetting = {
 	Always = 0,
@@ -486,6 +505,7 @@ Enum.AuctionHouseError = {
 	FavoritesMaxed = 24,
 	ItemNotAvailable = 25,
 	ItemBoundToAccountUntilEquip = 26,
+	SelfFound = 27,
 }
 
 ---@enum Enum.AuctionHouseExtraColumn
@@ -688,11 +708,18 @@ Enum.BagIndex = {
 	CharacterBankTab_4 = 9,
 	CharacterBankTab_5 = 10,
 	CharacterBankTab_6 = 11,
-	AccountBankTab_1 = 12,
-	AccountBankTab_2 = 13,
-	AccountBankTab_3 = 14,
-	AccountBankTab_4 = 15,
-	AccountBankTab_5 = 16,
+	CharacterBankTab_7 = 12,
+	CharacterBankTab_8 = 13,
+	CharacterBankTab_9 = 14,
+	AccountBankTab_1 = 15,
+	AccountBankTab_2 = 16,
+	AccountBankTab_3 = 17,
+	AccountBankTab_4 = 18,
+	AccountBankTab_5 = 19,
+	AccountBankTab_6 = 20,
+	AccountBankTab_7 = 21,
+	AccountBankTab_8 = 22,
+	AccountBankTab_9 = 23,
 }
 
 ---@enum Enum.BagSlotFlags
@@ -735,6 +762,11 @@ Enum.BankLockedReason = {
 	NoAccountInventoryLock = 1,
 	BankDisabled = 2,
 	BankConversionFailed = 3,
+}
+
+---@enum Enum.BankTabFlags
+Enum.BankTabFlags = {
+	AllowMissingBag = 1,
 }
 
 ---@enum Enum.BankType
@@ -841,6 +873,12 @@ Enum.BattlepayShopEntryFlags = {
 	None = 0,
 }
 
+---@enum Enum.Bc26Experience
+Enum.Bc26Experience = {
+	Skyborne = 0,
+	Dungeon = 1,
+}
+
 ---@enum Enum.BindingContext
 Enum.BindingContext = {
 	None = 0,
@@ -852,7 +890,7 @@ Enum.BindingContext = {
 	HousingEditorLayoutMode = 6,
 	HousingEditorBasicAndExpertDecorMode = 7,
 	HousingEditorExteriorCustomizationMode = 8,
-	ReservedFutureFeatureBinding01 = 9,
+	GamepadModeInGameCore = 9,
 }
 
 ---@enum Enum.BindingSet
@@ -887,6 +925,7 @@ Enum.BnetAccountFlag = {
 	CataLegendaryMountChecked = 0x40000,
 	CataLegendaryMountObtained = 0x80000,
 	MopQuestLogFlagsFixUp = 0x100000,
+	Unused = 0x200000,
 }
 
 ---@enum Enum.BonusStatIndex
@@ -902,7 +941,7 @@ Enum.BonusStatIndex = {
 	Energy = 8,
 	Rage = 9,
 	Focus = 10,
-	WeaponSkillRatingObsolete = 11,
+	WeaponSkillRating = 11,
 	DefenseSkillRating = 12,
 	DodgeRating = 13,
 	ParryRating = 14,
@@ -934,12 +973,12 @@ Enum.BonusStatIndex = {
 	Versatility = 40,
 	SpellHealingDone = 41,
 	SpellDamageDone = 42,
-	ManaRegenerationObsolete = 43,
-	Unused = 44,
+	ManaRegeneration = 43,
+	ArmorPenetrationRating = 44,
 	SpellPower = 45,
 	HealthRegen = 46,
 	SpellPenetration = 47,
-	BlockValueObsolete = 48,
+	BlockValue = 48,
 	MasteryRating = 49,
 	ExtraArmor = 50,
 	FireResistance = 51,
@@ -974,65 +1013,72 @@ Enum.BonusStatIndex = {
 	ProfessionCraftingSpeed = 80,
 	ProfessionMulticraft = 81,
 	ProfessionIngenuity = 82,
-	Reserved_83 = 83,
-	Reserved_84 = 84,
-	Reserved_85 = 85,
-	Reserved_86 = 86,
-	Reserved_87 = 87,
-	Reserved_88 = 88,
-	Reserved_89 = 89,
-	Reserved_90 = 90,
-	Reserved_91 = 91,
-	Reserved_92 = 92,
-	Reserved_93 = 93,
-	Reserved_94 = 94,
-	Reserved_95 = 95,
-	Reserved_96 = 96,
-	Reserved_97 = 97,
-	Reserved_98 = 98,
-	Reserved_99 = 99,
-	Reserved_100 = 100,
-	Reserved_101 = 101,
-	Reserved_102 = 102,
-	Reserved_103 = 103,
-	Reserved_104 = 104,
-	Reserved_105 = 105,
-	Reserved_106 = 106,
-	Reserved_107 = 107,
-	Reserved_108 = 108,
-	Reserved_109 = 109,
-	Reserved_110 = 110,
-	Reserved_111 = 111,
-	Reserved_112 = 112,
-	Reserved_113 = 113,
-	Reserved_114 = 114,
-	Reserved_115 = 115,
-	Reserved_116 = 116,
-	Reserved_117 = 117,
-	Reserved_118 = 118,
-	Reserved_119 = 119,
-	Reserved_120 = 120,
-	Reserved_121 = 121,
-	Reserved_122 = 122,
-	Reserved_123 = 123,
-	Reserved_124 = 124,
-	Reserved_125 = 125,
-	Reserved_126 = 126,
-	Reserved_127 = 127,
-	Reserved_128 = 128,
-	Reserved_129 = 129,
-	Reserved_130 = 130,
-	Reserved_131 = 131,
-	Reserved_132 = 132,
-	Reserved_133 = 133,
-	Reserved_134 = 134,
-	Reserved_135 = 135,
-	Reserved_136 = 136,
-	Reserved_137 = 137,
-	Reserved_138 = 138,
-	Reserved_139 = 139,
-	Reserved_140 = 140,
+	PhysicalDamageDone = 83,
+	HolyDamageDone = 84,
+	FireDamageDone = 85,
+	NatureDamageDone = 86,
+	FrostDamageDone = 87,
+	ShadowDamageDone = 88,
+	ArcaneDamageDone = 89,
+	TwohandedAxesSkill = 90,
+	TwohandedMacesSkill = 91,
+	TwohandedSwordsSkill = 92,
+	AxesSkill = 93,
+	BowsSkill = 94,
+	CrossbowsSkill = 95,
+	DaggersSkill = 96,
+	DualWieldSkill = 97,
+	FistWeaponsSkill = 98,
+	GunsSkill = 99,
+	MacesSkill = 100,
+	PolearmsSkill = 101,
+	StavesSkill = 102,
+	SwordsSkill = 103,
+	ThrownSkill = 104,
+	WandsSkill = 105,
+	AlchemySkill = 106,
+	BlacksmithingSkill = 107,
+	EnchantingSkill = 108,
+	EngineeringSkill = 109,
+	JewelcraftingSkill = 110,
+	LeatherworkingSkill = 111,
+	HerbalismSkill = 112,
+	MiningSkill = 113,
+	SkinningSkill = 114,
+	CookingSkill = 115,
+	FirstAidSkill = 116,
+	FishingSkill = 117,
+	TailoringSkill = 118,
+	FirePenetration = 119,
+	NaturePenetration = 120,
+	FrostPenetration = 121,
+	ShadowPenetration = 122,
+	ArcanePenetration = 123,
+	SpellResistanceAllSchools = 124,
+	AttackPowerVsHumanoid = 125,
+	AttackPowerVsElemental = 126,
+	AttackPowerVsDemon = 127,
+	AttackPowerVsUndead = 128,
+	AttackPowerVsDragonkin = 129,
+	AttackPowerVsGiant = 130,
+	AttackPowerVsBeast = 131,
+	AttackPowerVsMechanical = 132,
+	SpellDamageVsHumanoid = 133,
+	SpellDamageVsElemental = 134,
+	SpellDamageVsDemon = 135,
+	SpellDamageVsUndead = 136,
+	SpellDamageVsDragonkin = 137,
+	SpellDamageVsGiant = 138,
+	SpellDamageVsBeast = 139,
+	SpellDamageVsMechanical = 140,
 	Reserved_141 = 141,
+}
+
+---@enum Enum.BossFrameGrowDirection
+Enum.BossFrameGrowDirection = {
+	Left = 0,
+	Center = 1,
+	Right = 2,
 }
 
 ---@enum Enum.BrawlType
@@ -1067,6 +1113,9 @@ Enum.BulkPurchaseResult = {
 	ResultSystemDisabled = 5,
 	ResultInsufficientFunds = 6,
 	ResultPurchaseTimeout = 7,
+	ResultInvalidCurrencyType = 8,
+	ResultFailedServerValidation = 9,
+	ResultFailedServerValidationMissingAchievement = 10,
 }
 
 ---@enum Enum.BulkPurchaseStatus
@@ -1342,6 +1391,16 @@ Enum.CaptureBarWidgetFillDirectionType = {
 	LeftToRight = 1,
 }
 
+---@enum Enum.CatalogShopPurchaseEligibility
+Enum.CatalogShopPurchaseEligibility = {
+	Eligible = 0,
+	IneligibleOwned = 1,
+	IneligibleTokenOnGlues = 2,
+	IneligibleMissingRequiredAchievement = 3,
+	IneligibleOwnTooManyFromSelectionGroup = 4,
+	IneligibleUnknownProduct = 5,
+}
+
 ---@enum Enum.Causeofdeath
 Enum.Causeofdeath = {
 	None = 0,
@@ -1444,6 +1503,8 @@ Enum.ChatChannelType = {
 	PrivateParty = 2,
 	PublicParty = 3,
 	Communities = 4,
+	DiscordParty = 5,
+	DiscordSolo = 6,
 }
 
 ---@enum Enum.ChatToxityFilterOptOut
@@ -1492,6 +1553,19 @@ Enum.ChrRacesAllianceType = {
 	Alliance = 0,
 	Horde = 1,
 	NeutralOrNpc = 2,
+}
+
+---@enum Enum.ChrSpecializationFlags
+Enum.ChrSpecializationFlags = {
+	IsCaster = 1,
+	IsRanged = 2,
+	IsMelee = 4,
+	ChallengeModeSpiritAsHit = 8,
+	SheatheInvertedForDualWield = 16,
+	OverrideSpec = 32,
+	RecommendedSpec = 64,
+	DisabledForTesting = 128,
+	AllowedSpecForBoost = 256,
 }
 
 ---@enum Enum.CinematicType
@@ -1929,6 +2003,7 @@ Enum.CombatAudioAlertPulsePercentValues = {
 	Under30Percent = 7,
 	Under20Percent = 8,
 	Under10Percent = 9,
+	AlwaysOn = 10,
 }
 
 ---@enum Enum.CombatAudioAlertSayIfTargetedType
@@ -2586,6 +2661,7 @@ Enum.CraftingOrderResult = {
 	TooManyCurrencies = 46,
 	TooManyItems = 47,
 	WrongVersion = 48,
+	ClassTrial = 49,
 }
 
 ---@enum Enum.CraftingOrderSortType
@@ -2691,6 +2767,7 @@ Enum.CreateAllAccountData = {
 	WarbandScenesLoadedDone = "0x0000100000000000",
 	EventRecordsDone = "0x0000200000000000",
 	TransmogOutfitsLoadedDone = "0x0000400000000000",
+	DynamicDistrictsDone = "0x0000800000000000",
 }
 
 ---@enum Enum.CreateNeighborhoodErrorType
@@ -2843,6 +2920,12 @@ Enum.CurrencyType = {
 	Gold = 2,
 }
 
+---@enum Enum.CurrencyWeeksFromStartOption
+Enum.CurrencyWeeksFromStartOption = {
+	DebugLogging = 1,
+	IgnoreTimeBeforeStart = 2,
+}
+
 ---@enum Enum.CursorStyle
 Enum.CursorStyle = {
 	Mouse = 0,
@@ -2898,51 +2981,52 @@ Enum.Cursormode = {
 	GrabbingHandCursor = 44,
 	UIMoveCursor = 45,
 	UIResizeCursor = 46,
-	PointErrorCursor = 47,
-	CastErrorCursor = 48,
-	BuyErrorCursor = 49,
-	AttackErrorCursor = 50,
-	InteractErrorCursor = 51,
-	SpeakErrorCursor = 52,
-	InspectErrorCursor = 53,
-	PickupErrorCursor = 54,
-	TaxiErrorCursor = 55,
-	TrainerErrorCursor = 56,
-	MineErrorCursor = 57,
-	SkinErrorCursor = 58,
-	GatherErrorCursor = 59,
-	LockErrorCursor = 60,
-	MailErrorCursor = 61,
-	LootAllErrorCursor = 62,
-	RepairErrorCursor = 63,
-	RepairnpcErrorCursor = 64,
-	ItemErrorCursor = 65,
-	SkinHordeErrorCursor = 66,
-	SkinAllianceErrorCursor = 67,
-	InnkeeperErrorCursor = 68,
-	CampaignQuestErrorCursor = 69,
-	CampaignQuestTurninErrorCursor = 70,
-	QuestErrorCursor = 71,
-	QuestRepeatableErrorCursor = 72,
-	QuestTurninErrorCursor = 73,
-	QuestLegendaryErrorCursor = 74,
-	QuestLegendaryTurninErrorCursor = 75,
-	QuestImportantErrorCursor = 76,
-	QuestImportantTurninErrorCursor = 77,
-	QuestMetaErrorCursor = 78,
-	QuestMetaTurninErrorCursor = 79,
-	QuestRecurringErrorCursor = 80,
-	QuestRecurringTurninErrorCursor = 81,
-	VehicleErrorCursor = 82,
-	MapPinErrorCursor = 83,
-	PingErrorCursor = 84,
-	EnchantErrorCursor = 85,
-	StablemasterErrorCursor = 86,
-	PaletteErrorCursor = 87,
-	BroomErrorCursor = 88,
-	HoldingHandErrorCursor = 89,
-	GrabbingHandErrorCursor = 90,
-	CustomCursor = 91,
+	GamepadInteractCursor = 47,
+	PointErrorCursor = 48,
+	CastErrorCursor = 49,
+	BuyErrorCursor = 50,
+	AttackErrorCursor = 51,
+	InteractErrorCursor = 52,
+	SpeakErrorCursor = 53,
+	InspectErrorCursor = 54,
+	PickupErrorCursor = 55,
+	TaxiErrorCursor = 56,
+	TrainerErrorCursor = 57,
+	MineErrorCursor = 58,
+	SkinErrorCursor = 59,
+	GatherErrorCursor = 60,
+	LockErrorCursor = 61,
+	MailErrorCursor = 62,
+	LootAllErrorCursor = 63,
+	RepairErrorCursor = 64,
+	RepairnpcErrorCursor = 65,
+	ItemErrorCursor = 66,
+	SkinHordeErrorCursor = 67,
+	SkinAllianceErrorCursor = 68,
+	InnkeeperErrorCursor = 69,
+	CampaignQuestErrorCursor = 70,
+	CampaignQuestTurninErrorCursor = 71,
+	QuestErrorCursor = 72,
+	QuestRepeatableErrorCursor = 73,
+	QuestTurninErrorCursor = 74,
+	QuestLegendaryErrorCursor = 75,
+	QuestLegendaryTurninErrorCursor = 76,
+	QuestImportantErrorCursor = 77,
+	QuestImportantTurninErrorCursor = 78,
+	QuestMetaErrorCursor = 79,
+	QuestMetaTurninErrorCursor = 80,
+	QuestRecurringErrorCursor = 81,
+	QuestRecurringTurninErrorCursor = 82,
+	VehicleErrorCursor = 83,
+	MapPinErrorCursor = 84,
+	PingErrorCursor = 85,
+	EnchantErrorCursor = 86,
+	StablemasterErrorCursor = 87,
+	PaletteErrorCursor = 88,
+	BroomErrorCursor = 89,
+	HoldingHandErrorCursor = 90,
+	GrabbingHandErrorCursor = 91,
+	CustomCursor = 92,
 }
 
 ---@enum Enum.CustomAuraButtonDispelTypeStealableFilter
@@ -3185,6 +3269,11 @@ Enum.DiscordAccountType = {
 	Provisional = 1,
 }
 
+---@enum Enum.DiscordChannelID
+Enum.DiscordChannelID = {
+	InvalidDiscordID = "0x0000000000000000",
+}
+
 ---@enum Enum.DiscordDisplayNameType
 Enum.DiscordDisplayNameType = {
 	Default = 0,
@@ -3192,9 +3281,34 @@ Enum.DiscordDisplayNameType = {
 	GlobalName = 2,
 }
 
+---@enum Enum.DiscordGuildID
+Enum.DiscordGuildID = {
+	InvalidDiscordID = "0x0000000000000000",
+}
+
 ---@enum Enum.DiscordGuildSettings
 Enum.DiscordGuildSettings = {
 	SeparateStream = 1,
+}
+
+---@enum Enum.DiscordID
+Enum.DiscordID = {
+	InvalidDiscordID = "0x0000000000000000",
+}
+
+---@enum Enum.DiscordLobbyID
+Enum.DiscordLobbyID = {
+	InvalidDiscordID = "0x0000000000000000",
+}
+
+---@enum Enum.DiscordMemberID
+Enum.DiscordMemberID = {
+	InvalidDiscordID = "0x0000000000000000",
+}
+
+---@enum Enum.DiscordMessageID
+Enum.DiscordMessageID = {
+	InvalidDiscordID = "0x0000000000000000",
 }
 
 ---@enum Enum.DurationTextBindingProperty
@@ -3253,7 +3367,9 @@ Enum.EditModeAccountSetting = {
 	ShowExternalDefensives = 32,
 	ShowRaidWarning = 33,
 	ShowTotemActionBar = 34,
-	ShowLossOfControl = 35,
+	ShowGroupFinder = 35,
+	ShowLossOfControl = 36,
+	ShowSwingTimer = 37,
 }
 
 ---@enum Enum.EditModeActionBarSetting
@@ -3413,6 +3529,20 @@ Enum.EditModeEncounterEventsSystemIndices = {
 	NormalWarnings = 4,
 }
 
+---@enum Enum.EditModeGamepadMainActionBarSetting
+Enum.EditModeGamepadMainActionBarSetting = {
+	Compact = 0,
+	ShowEmptyBars = 1,
+	ShowButtonPrompts = 2,
+	ShowHighlight = 3,
+	ShouldExpand = 4,
+}
+
+---@enum Enum.EditModeGroupFinderSetting
+Enum.EditModeGroupFinderSetting = {
+	Size = 0,
+}
+
 ---@enum Enum.EditModeLayoutType
 Enum.EditModeLayoutType = {
 	Preset = 0,
@@ -3426,12 +3556,23 @@ Enum.EditModeLossOfControlSetting = {
 	Size = 0,
 }
 
+---@enum Enum.EditModeMainActionBarEndCapSetting
+Enum.EditModeMainActionBarEndCapSetting = {
+	Hidden = 0,
+}
+
+---@enum Enum.EditModeMainActionBarEndCapSystemIndices
+Enum.EditModeMainActionBarEndCapSystemIndices = {
+	EndCapLeft = 1,
+	EndCapRight = 2,
+}
+
 ---@enum Enum.EditModeMicroMenuSetting
 Enum.EditModeMicroMenuSetting = {
 	Orientation = 0,
 	Order = 1,
 	Size = 2,
-	EyeSize = 3,
+	DeprecatedEyeSize = 3,
 }
 
 ---@enum Enum.EditModeMinimapSetting
@@ -3466,12 +3607,14 @@ Enum.EditModePersonalResourceDisplaySetting = {
 	BarWidth = 12,
 	ShowBarText = 13,
 	HideAltPower = 14,
+	AllowMouseoverThrough = 15,
 }
 
 ---@enum Enum.EditModePresetLayouts
 Enum.EditModePresetLayouts = {
 	Modern = 0,
 	Classic = 1,
+	Gamepad = 2,
 }
 
 ---@enum Enum.EditModeRaidWarningSetting
@@ -3498,6 +3641,31 @@ Enum.EditModeStatusTrackingBarSetting = {
 Enum.EditModeStatusTrackingBarSystemIndices = {
 	StatusTrackingBar1 = 1,
 	StatusTrackingBar2 = 2,
+}
+
+---@enum Enum.EditModeSwingTimerSetting
+Enum.EditModeSwingTimerSetting = {
+	Scale = 0,
+	Opacity = 1,
+	Visibility = 2,
+	Width = 3,
+	Height = 4,
+	ShowBarTitle = 5,
+	ShowTime = 6,
+}
+
+---@enum Enum.EditModeSwingTimerSystemIndices
+Enum.EditModeSwingTimerSystemIndices = {
+	MainHand = 1,
+	OffHand = 2,
+	Ranged = 3,
+}
+
+---@enum Enum.EditModeSwingTimerVisibility
+Enum.EditModeSwingTimerVisibility = {
+	Always = 0,
+	InCombat = 1,
+	Hidden = 2,
 }
 
 ---@enum Enum.EditModeSystem
@@ -3528,7 +3696,12 @@ Enum.EditModeSystem = {
 	DamageMeter = 23,
 	RaidWarning = 24,
 	TotemActionBar = 25,
-	LossOfControl = 26,
+	MainActionBarEndCap = 26,
+	GroupFinder = 27,
+	LossOfControl = 28,
+	SwingTimer = 29,
+	GamepadMainActionBar = 30,
+	GamepadInfoHud = 31,
 }
 
 ---@enum Enum.EditModeTimerBarsSetting
@@ -3561,6 +3734,8 @@ Enum.EditModeUnitFrameSetting = {
 	Opacity = 20,
 	BigDefensiveIconSize = 21,
 	BuffIconSize = 22,
+	UseHorizontalLayout = 23,
+	GrowDirection = 24,
 }
 
 ---@enum Enum.EditModeUnitFrameSystemIndices
@@ -3829,6 +4004,17 @@ Enum.EventToastFlags = {
 	DisableRightClickDismiss = 1,
 }
 
+---@enum Enum.EvictionType
+Enum.EvictionType = {
+	Outsider = 0,
+	OutsiderParty = 1,
+	JoinParty = 2,
+	LeaveParty = 3,
+	ServerExpiryNormal = 4,
+	ServerExpiryAggressive = 5,
+	ServerExpiryParty = 6,
+}
+
 ---@enum Enum.ExcludedCensorSources
 Enum.ExcludedCensorSources = {
 	None = 0,
@@ -3939,6 +4125,14 @@ Enum.ForbiddenAspect = {
 	QueryAnimationProgress = 8192,
 	---Restricts APIs that add animations to animation groups.
 	AddAnimations = 16384,
+	---Restricts APIs that query the timer duration object of a status bar.
+	QueryTimerDuration = 32768,
+}
+
+---@enum Enum.ForeverExperiencePreset
+Enum.ForeverExperiencePreset = {
+	Classic = 0,
+	Enhanced = 1,
 }
 
 ---@enum Enum.FragmentID
@@ -3988,6 +4182,7 @@ Enum.FragmentID = {
 	FPathingDoor = 42,
 	FWorldStateListenerData = 43,
 	FMapObject = 44,
+	RemoteMirrorState = 45,
 	TagItem = 200,
 	TagContainer = 201,
 	TagAzeriteEmpoweredItem = 202,
@@ -4076,6 +4271,8 @@ Enum.FrameTutorialAccount = {
 	RunesOfPower = 49,
 	HousingPetBeds = 50,
 	Reserved1 = 51,
+	Reserved2 = 52,
+	Reserved3 = 53,
 }
 
 ---@enum Enum.GameMode
@@ -4131,7 +4328,7 @@ Enum.GameRule = {
 	LandingPageFactionID = 35,
 	CollectionsPanelDisabled = 36,
 	CharacterPanelDisabled = 37,
-	SpellbookPanelDisabled = 38,
+	ProfessionsPanelDisabled = 38,
 	TalentsPanelDisabled = 39,
 	AchievementsPanelDisabled = 40,
 	CommunitiesPanelDisabled = 41,
@@ -4182,6 +4379,8 @@ Enum.GameRule = {
 	UnitFramePvPContextualDisabled = 86,
 	ActionCombatTargetLockEnabled = 87,
 	BlockWhileSheathedAllowed = 88,
+	AeLootDisabled = 89,
+	BinarySpellPushbackResist = 90,
 	VanillaAccountMailInstant = 91,
 	ClearMailOnRealmTransfer = 92,
 	PremadeGroupFinderStyle = 93,
@@ -4198,6 +4397,7 @@ Enum.GameRule = {
 	NameplateCastBarDisabled = 107,
 	SummoningStones = 108,
 	TransmogEnabled = 109,
+	SingleTargetComboPoints = 112,
 	DisableRealmSelection = 113,
 	DisableCampsites = 114,
 	UseSimpleCharacterSelectList = 115,
@@ -4209,7 +4409,7 @@ Enum.GameRule = {
 	MailGameRule = 132,
 	ForcedMultiActionBarSetting = 133,
 	HideAllMultiActionBars = 135,
-	TimerunningAllowed = 137,
+	TimerunningSeason = 137,
 	MaxCharactersPerContentSet = 139,
 	MinUndeleteLevelRequired = 140,
 	DoesNotCountTowardAccountCharacterMax = 142,
@@ -4235,7 +4435,82 @@ Enum.GameRule = {
 	RecommendLeastPopulatedRealm = 169,
 	BagSpaceOverride = 172,
 	UnflaggedPlayersCanAttackPvPFlaggedPlayers = 173,
+	CreatureDamageMultiplierAllowedSources = 174,
+	EnableAmmoSystem = 177,
+	DisallowAbandoningLastPet = 180,
+	ThrownWeaponsUseDurability = 181,
+	AutoLearnPetSpells = 182,
 	PvPInitialRatingOverride = 190,
+	RPEDisabled = 195,
+	QuestLootRoundRobin = 197,
+	ZoneMinimapNameHiddenInInstances = 198,
+	StandardQuestXPDecayLevelOffset = 199,
+	MinimumXPDecayCoefficient = 200,
+	ActionCombatSpellHitIndicationEnabled = 204,
+	ReagentBagsFitItemsOfTheirBagFamily = 206,
+	CameraZoomMin = 207,
+	CameraZoomMax = 208,
+	FishingClassicDifficulty = 209,
+	ContentSetAccountKeyBindings = 210,
+	CraftFromBankRestricted = 211,
+	PvPRuleset = 213,
+	RPRuleset = 214,
+	IgnoreSpecLevelReq = 215,
+	DynamicDistrictAffinityAssignmentAlgorithm = 216,
+	RewardsShopFlags = 217,
+	FlashActionButtonOnInsufficientResource = 218,
+	ShowTargetFrameForOtherPlayersOnly = 219,
+	DisableBlocks = 221,
+	DisableMisses = 222,
+	DisableDodges = 223,
+	DisableArmorCalculations = 224,
+	DisableSpellBlock = 225,
+	ContentSetAccountConfig = 226,
+	EnableInstanceRunSaveMgr = 227,
+	TrackAchievementsDisabled = 228,
+	DisableMinLevelForRaid = 229,
+	AllowSimpleKeybindOption = 230,
+	RestrictAchievementNotificationsToCategoryID = 231,
+	SmallBag = 232,
+	NoCharacterBank = 233,
+	NoAccountBank = 234,
+	InstanceExitSpellEnabled = 235,
+	SecuredQuests = 236,
+	EnableDifficultyMessages = 237,
+	RestrictPartyLeaderChangeInInstances = 238,
+	AllowSpecChangeInCombat = 239,
+	EmergencySafeLocationID = 240,
+	DontAllowPartialTicks = 241,
+	EnableMaxBuffLevelDifference = 242,
+	PreventXPAndLootForExcessiveOutsideHelp = 243,
+	ManaRegenBonusStatMeansMp5 = 244,
+	DisableGlobalAurasOnPlayers = 245,
+	DisablePaidServices = 246,
+	CannotSkinCreaturesTooHighLevelForYourSkinningSkill = 247,
+	UsesTemporaryCharacters = 248,
+	RangedAttackDelay = 249,
+	AllowEmptyLoot = 251,
+	WeaponSwapIgnoresCombatSwapCd = 252,
+	PreventUnlootableItemsFromDropping = 253,
+	FocusFrameDisabled = 254,
+	RequirePvPFlagForPvPKillCredit = 255,
+	UsableCollectionsDisabled = 256,
+	IgnoreAttackPowerFromWeaponDamage = 257,
+	AIGroupLeashesTogether = 259,
+	SendToWoWLabsTelemetryTarget = 260,
+	ForceCloseQuestChestsAfterTimeout = 262,
+	DisablePartyTimeoutNewLeader = 263,
+	CharacterSelectWarbandSceneID = 264,
+	PetScalingUseCreatureStatIfNoScalingRecord = 265,
+	MaxPartySizeOverride = 266,
+	SendOverflowMailForOverworldDrops = 267,
+	CharacterSelectMusicOverrideID = 268,
+	DisableRestedXP = 270,
+	SandboxHealScalingDisabled = 271,
+	MajorFactionsToastsDisabled = 272,
+	DisableMail = 273,
+	DisableTrading = 274,
+	DisallowPossesedHunterPetsFromGivingRewards = 275,
 }
 
 ---@enum Enum.GameRuleFlags
@@ -4250,6 +4525,45 @@ Enum.GameRuleType = {
 	Int = 0,
 	Float = 1,
 	Bool = 2,
+}
+
+---@enum Enum.GamepadPossessBarOverride
+Enum.GamepadPossessBarOverride = {
+	SpecialPageTopBar = 1,
+	Page1LeftBar = 2,
+	Page1RightBar = 3,
+	Page1BottomBar = 4,
+	Page2TopBar = 5,
+	Page2LeftBar = 6,
+	Page2RightBar = 7,
+	Page2BottomBar = 8,
+	Page3TopBar = 9,
+	Page3LeftBar = 10,
+	Page3RightBar = 11,
+	Page3BottomBar = 12,
+}
+
+---@enum Enum.GamepadStanceBarOverride
+Enum.GamepadStanceBarOverride = {
+	None = 1,
+	Page1LeftBar = 2,
+	Page1RightBar = 3,
+	Page1BottomBar = 4,
+	Page2TopBar = 5,
+	Page2LeftBar = 6,
+	Page2RightBar = 7,
+	Page2BottomBar = 8,
+	Page3TopBar = 9,
+	Page3LeftBar = 10,
+	Page3RightBar = 11,
+	Page3BottomBar = 12,
+}
+
+---@enum Enum.GamepadTargetingFilters
+Enum.GamepadTargetingFilters = {
+	Hostile = 0,
+	Friendly = 1,
+	All = 2,
 }
 
 ---@enum Enum.GarrAutoBoardIndex
@@ -4518,7 +4832,10 @@ Enum.GossipNpcOption = {
 	ItemUpgrade = 64,
 	HouseFinder = 65,
 	TieredEntrance = 66,
-	RewardsShop = 67,
+	PetUntrainer = 67,
+	TransmogOptIn = 68,
+	TransmogOptOut = 69,
+	RewardsShop = 70,
 }
 
 ---@enum Enum.GossipNpcOptionDisplayFlags
@@ -4660,6 +4977,8 @@ Enum.GuildErrorType = {
 	ReservationExpired = 50,
 	HousingEvictError = 51,
 	Throttled = 52,
+	BankSelfFound = 53,
+	InviteBadSuperDistrict = 54,
 }
 
 ---@enum Enum.HolidayCalendarFlags
@@ -4677,6 +4996,7 @@ Enum.HolidayFlags = {
 	NotAvailableClientSide = 16,
 	DurationUseMinutes = 32,
 	BeginEventOnlyOnStageChange = 64,
+	StagesUseDatetimes = 128,
 }
 
 ---@enum Enum.HouseEditingContext
@@ -5363,6 +5683,12 @@ Enum.ImageSharingResult = {
 	EncryptionSecretNotSet = 14,
 }
 
+---@enum Enum.InclusionMode
+Enum.InclusionMode = {
+	Included = 1,
+	PlayerSelectable = 2,
+}
+
 ---@enum Enum.InitiativeMilestoneFlags
 Enum.InitiativeMilestoneFlags = {
 	FinalMilestone = 1,
@@ -5379,6 +5705,12 @@ Enum.InputContext = {
 	Keyboard = 1,
 	Mouse = 2,
 	GamePad = 3,
+}
+
+---@enum Enum.InputDeviceInterfaceType
+Enum.InputDeviceInterfaceType = {
+	Mkb = 0,
+	Gamepad = 1,
 }
 
 ---@enum Enum.InvalidPlotScreenshotReason
@@ -5524,6 +5856,25 @@ Enum.ItemConsumableSubclass = {
 	UtilityCurio = 10,
 	CombatCurio = 11,
 	Relic = 12,
+	Draught = 13,
+	Device = 14,
+	ItemenhancementTemporary = 15,
+}
+
+---@enum Enum.ItemContainerSubclass
+Enum.ItemContainerSubclass = {
+	Bag = 0,
+	Soul = 1,
+	Herb = 2,
+	Enchanting = 3,
+	Engineering = 4,
+	Gem = 5,
+	Mining = 6,
+	Leatherworking = 7,
+	Inscription = 8,
+	Tacklebox = 9,
+	Cooking = 10,
+	Reagent = 11,
 }
 
 ---@enum Enum.ItemConversionFlags
@@ -5725,6 +6076,29 @@ Enum.ItemCreationContext = {
 	BonusRoll_3 = 189,
 	BonusRoll_4 = 190,
 	BonusRoll_5 = 191,
+	UpdgradeAdventurer = 192,
+	BoeUncommon = 193,
+	BoeRare = 194,
+	BoeEpic = 195,
+	Placeholder_12_2 = 196,
+	Placeholder_12_2_2 = 197,
+}
+
+---@enum Enum.ItemDiscoverySource
+Enum.ItemDiscoverySource = {
+	Unknown = -1,
+	ItemCreated = 1,
+	SpellVisualKit = 2,
+	Quest = 3,
+	LootItem = 4,
+	VendorItem = 5,
+	MailItem = 6,
+	GameObjectKey = 7,
+	PlayerCollection = 8,
+	GuildReward = 9,
+	SpellLearned = 10,
+	SpellTrainer = 11,
+	Miscellaneous = 12,
 }
 
 ---@enum Enum.ItemDisplayTextDisplayStyle
@@ -5739,6 +6113,14 @@ Enum.ItemDisplayTextDisplayStyle = {
 Enum.ItemDisplayTooltipEnabledType = {
 	Enabled = 0,
 	Disabled = 1,
+}
+
+---@enum Enum.ItemEnchantType
+Enum.ItemEnchantType = {
+	None = 0,
+	Permanent = 1,
+	Temporary = 2,
+	Imbue = 3,
 }
 
 ---@enum Enum.ItemGemColor
@@ -5911,6 +6293,14 @@ Enum.ItemQuality = {
 	Artifact = 6,
 	Heirloom = 7,
 	WoWToken = 8,
+}
+
+---@enum Enum.ItemQuiverSubclass
+Enum.ItemQuiverSubclass = {
+	ObsoleteQuiver = 0,
+	ObsoleteBolts = 1,
+	Quiver = 2,
+	Ammopouch = 3,
 }
 
 ---@enum Enum.ItemReagentSubclass
@@ -6205,6 +6595,12 @@ Enum.JournalLinkTypes = {
 	Tier = 3,
 }
 
+---@enum Enum.KioskExperience
+Enum.KioskExperience = {
+	One = 0,
+	Two = 1,
+}
+
 ---@enum Enum.LFGEntryGeneralPlaystyle
 Enum.LFGEntryGeneralPlaystyle = {
 	None = 0,
@@ -6220,6 +6616,14 @@ Enum.LFGEntryPlaystyle = {
 	Standard = 1,
 	Casual = 2,
 	Hardcore = 3,
+}
+
+---@enum Enum.LFGEntryVoiceMode
+Enum.LFGEntryVoiceMode = {
+	None = 0,
+	Legacy = 1,
+	Discord = 2,
+	Custom = 3,
 }
 
 ---@enum Enum.LFGListDisplayType
@@ -6286,6 +6690,13 @@ Enum.LanguageFlag = {
 Enum.LeavePartyConfirmReason = {
 	QuestSync = 0,
 	RestrictedChallengeMode = 1,
+}
+
+---@enum Enum.LegacyRewardFlags
+Enum.LegacyRewardFlags = {
+	Milestone = 1,
+	Capstone = 2,
+	Hidden = 4,
 }
 
 ---@enum Enum.LgVendorPurchaseSettlementState
@@ -6424,6 +6835,27 @@ Enum.LootMethodStyles = {
 	Vanilla = 1,
 }
 
+---@enum Enum.LootRollDisabledReason
+Enum.LootRollDisabledReason = {
+	None = 0,
+	NotAllowed = 1,
+	UniqueRestriction = 2,
+	NotDisenchantable = 3,
+	InsufficientEnchantSkill = 4,
+	GreedOnly = 5,
+	HasBetterExactItem = 6,
+	MissingProfession = 7,
+}
+
+---@enum Enum.LootRollType
+Enum.LootRollType = {
+	Pass = 0,
+	Need = 1,
+	Greed = 2,
+	Disenchant = 3,
+	Transmog = 4,
+}
+
 ---@enum Enum.LootSlotType
 Enum.LootSlotType = {
 	None = 0,
@@ -6551,6 +6983,8 @@ Enum.MinimapTrackingFilter = {
 	VendorPoison = 0x100000,
 	AccountCompletedQuests = 0x200000,
 	AccountBanker = 0x400000,
+	TrainerClass = 0x800000,
+	VendorAmmo = 0x1000000,
 }
 
 ---@enum Enum.ModelBlendOperation
@@ -6622,6 +7056,13 @@ Enum.MountTypeFlag = {
 	IsAquaticMount = 2,
 	IsDragonRidingMount = 4,
 	IsRideAlongMount = 8,
+}
+
+---@enum Enum.NamePartType
+Enum.NamePartType = {
+	Firstname = 0,
+	Surname = 1,
+	Combined = 2,
 }
 
 ---@enum Enum.NamePlateCastBarDisplay
@@ -6714,6 +7155,12 @@ Enum.NamePlateThreatDisplay = {
 Enum.NamePlateType = {
 	Friendly = 0,
 	Enemy = 1,
+}
+
+---@enum Enum.NamegenType
+Enum.NamegenType = {
+	CharacterName = 0,
+	Surname = 1,
 }
 
 ---@enum Enum.NavigationState
@@ -6832,6 +7279,7 @@ Enum.NoRPEReason = {
 	FactionOrRaceChange = 7,
 	BNetToken = 8,
 	PlayerLocked = 9,
+	RPEDisabled = 10,
 }
 
 ---@enum Enum.NodeOpFailureReason
@@ -6998,8 +7446,16 @@ Enum.PetActionbuttonType = {
 	Slot8 = 15,
 	Slot9 = 16,
 	Slot10 = 17,
-	Max = 18,
-	VehicleAction = 19,
+	Slot11 = 18,
+	Slot12 = 19,
+	Slot13 = 20,
+	Slot14 = 21,
+	Slot15 = 22,
+	Slot16 = 23,
+	Slot17 = 24,
+	Slot18 = 25,
+	Max = 26,
+	VehicleAction = 27,
 }
 
 ---@enum Enum.PetBattleQueueStatus
@@ -7108,6 +7564,7 @@ Enum.PhaseReason = {
 	WarMode = 2,
 	ChromieTime = 3,
 	TimerunningHwt = 4,
+	RuleSet = 5,
 }
 
 ---@enum Enum.PhotoSharingStatus
@@ -7396,7 +7853,9 @@ Enum.PlayerInteractionType = {
 	OpenNeighborhoodCharterConfirmation = 77,
 	OpenHouseFinder = 78,
 	TieredEntrance = 79,
-	RewardsShop = 80,
+	PetUntrainer = 80,
+	RewardsShop = 81,
+	ReservedFuture = 82,
 }
 
 ---@enum Enum.PlayerMentorshipApplicationResult
@@ -7411,6 +7870,13 @@ Enum.PlayerMentorshipStatus = {
 	None = 0,
 	Newcomer = 1,
 	Mentor = 2,
+}
+
+---@enum Enum.PlayerSwingType
+Enum.PlayerSwingType = {
+	MainHand = 0,
+	OffHand = 1,
+	Ranged = 2,
 }
 
 ---@enum Enum.PlunderstormQueueState
@@ -7510,6 +7976,14 @@ Enum.ProceduralSpawnInteractionMode = {
 Enum.ProceduralSpawnVolumeChunkFlags = {
 	None = 0,
 	AllSubChunksSet = 1,
+}
+
+---@enum Enum.ProductPriceFilterReason
+Enum.ProductPriceFilterReason = {
+	Unfiltered = 0,
+	UnsupportedCurrency = 1,
+	NoPrice = 2,
+	RewardsCurrencyMismatch = 3,
 }
 
 ---@enum Enum.ProfTraitPerkNodeFlags
@@ -7993,6 +8467,18 @@ Enum.RaidGroupDisplayType = {
 	CombineGroupsHorizontal = 3,
 }
 
+---@enum Enum.RaidMarkerSpellids
+Enum.RaidMarkerSpellids = {
+	RaidMarker_0 = 84996,
+	RaidMarker_1 = 84997,
+	RaidMarker_2 = 84998,
+	RaidMarker_3 = 84999,
+	RaidMarker_4 = 85000,
+	RaidMarker_5 = 171555,
+	RaidMarker_6 = 171556,
+	RaidMarker_7 = 171557,
+}
+
 ---@enum Enum.RcoCloseReason
 Enum.RcoCloseReason = {
 	Fulfill = 0,
@@ -8004,8 +8490,8 @@ Enum.RcoCloseReason = {
 	Invalid = 6,
 }
 
----@enum Enum.RecentAlliesFriendTag
-Enum.RecentAlliesFriendTag = {
+---@enum Enum.RecentAlliesInteractionCategoryFilter
+Enum.RecentAlliesInteractionCategoryFilter = {
 	Professions = 0,
 	PvP = 1,
 	Raiding = 2,
@@ -8198,6 +8684,16 @@ Enum.ResidentType = {
 	Owner = 2,
 }
 
+---@enum Enum.RespecType
+Enum.RespecType = {
+	Talents = 0,
+	Glyphs = 1,
+	SetPrimarySpecialization = 2,
+	PetTalents = 3,
+	Legacy = 4,
+	Specialization = 5,
+}
+
 ---@enum Enum.RestrictPingsTo
 Enum.RestrictPingsTo = {
 	None = 0,
@@ -8219,6 +8715,12 @@ Enum.RestrictionType = {
 Enum.RetroactiveDecorRewardFlags = {
 	None = 0,
 	AllCriteriaRequired = 1,
+}
+
+---@enum Enum.RewardsShopFlags
+Enum.RewardsShopFlags = {
+	None = 0,
+	Enabled = 1,
 }
 
 ---@enum Enum.RolodexContactMigrationResult
@@ -8317,6 +8819,14 @@ Enum.ScreenshotSource = {
 	Cheat = 2,
 }
 
+---@enum Enum.ScribeClassID
+Enum.ScribeClassID = {
+	None = 1492,
+	Witch = 1496,
+	Slayer = 1497,
+	Inquisitor = 1498,
+}
+
 ---@enum Enum.ScriptBindingType
 Enum.ScriptBindingType = {
 	Precall = 0,
@@ -8382,6 +8892,22 @@ Enum.ScrubStringFlags = {
 	TruncateNewLines = 1,
 	AllowBarCodes = 2,
 	StripControlCodes = 4,
+}
+
+---@enum Enum.SdToggleUsageLocation
+Enum.SdToggleUsageLocation = {
+	BeforeLogin = 0,
+	CharacterCreation = 1,
+	BarberShop = 2,
+	OptionsMenu = 3,
+}
+
+---@enum Enum.SdToggleUsageLocationUI
+Enum.SdToggleUsageLocationUI = {
+	BeforeLogin = 0,
+	CharacterCreation = 1,
+	BarberShop = 2,
+	OptionsMenu = 3,
 }
 
 ---@enum Enum.SeasonID
@@ -8469,6 +8995,14 @@ Enum.SecretAspect = {
 	ButtonState = 0x200000,
 	ScrollOffset = 0x400000,
 	RadialProgress = 0x800000,
+	FrameStrata = 0x1000000,
+}
+
+---@enum Enum.SelectionConstraint
+Enum.SelectionConstraint = {
+	None = 0,
+	Unique = 1,
+	Repeatable = 2,
 }
 
 ---@enum Enum.SelfResurrectOptionType
@@ -8695,6 +9229,17 @@ Enum.SoulbindNodeState = {
 ---@enum Enum.SoundBusFlag
 Enum.SoundBusFlag = {
 	Disablepositionallpf = 1,
+}
+
+---@enum Enum.SpecGroup
+Enum.SpecGroup = {
+	Primary = 0,
+	Secondary = 1,
+}
+
+---@enum Enum.SpecializationSpellsFlag
+Enum.SpecializationSpellsFlag = {
+	DevOnly = 1,
 }
 
 ---@enum Enum.SpecializationSystem
@@ -8945,6 +9490,7 @@ Enum.SubscriptionInterstitialType = {
 	Standard = 0,
 	LeftNpeArea = 1,
 	MaxLevel = 2,
+	SubscriptionPeriod = 3,
 }
 
 ---@enum Enum.SummonReason
@@ -9019,7 +9565,9 @@ Enum.TieredEntranceRewardType = {
 
 ---@enum Enum.TieredEntranceTierFlag
 Enum.TieredEntranceTierFlag = {
+	None = 0,
 	IsLFG = 1,
+	DisableTraitSystem = 2,
 }
 
 ---@enum Enum.TieredEntranceType
@@ -9030,7 +9578,7 @@ Enum.TieredEntranceType = {
 	WorldTier = 3,
 	Lairs = 4,
 	Placeholder_5 = 5,
-	Placeholder_6 = 6,
+	Tale = 6,
 }
 
 ---@enum Enum.TimeEventFlag
@@ -9266,11 +9814,20 @@ Enum.TradeskillSlotDataType = {
 	Currency = 3,
 }
 
+---@enum Enum.TrainerType
+Enum.TrainerType = {
+	General = 0,
+	TalentsObsolete = 1,
+	Tradeskills = 2,
+	Pet = 3,
+}
+
 ---@enum Enum.TraitCombatConfigFlags
 Enum.TraitCombatConfigFlags = {
 	ActiveForSpec = 1,
 	StarterBuild = 2,
 	SharedActionBars = 4,
+	SecondarySpec = 8,
 }
 
 ---@enum Enum.TraitCondFlag
@@ -9278,6 +9835,7 @@ Enum.TraitCondFlag = {
 	IsGate = 1,
 	IsAlwaysMet = 2,
 	IsSufficient = 4,
+	SuppressGrantIfPurchased = 8,
 }
 
 ---@enum Enum.TraitConditionType
@@ -9304,6 +9862,7 @@ Enum.TraitConfigType = {
 	Combat = 1,
 	Profession = 2,
 	Generic = 3,
+	CamelotCombat = 4,
 }
 
 ---@enum Enum.TraitCurrencyFlag
@@ -9417,6 +9976,13 @@ Enum.TraitSystemVariationType = {
 Enum.TraitTreeFlag = {
 	CannotRefund = 1,
 	HideSingleRankNumbers = 2,
+}
+
+---@enum Enum.TraitVendorResetFailureReason
+Enum.TraitVendorResetFailureReason = {
+	None = 0,
+	DataError = 1,
+	ClassPointDeficit = 2,
 }
 
 ---@enum Enum.TransformManipulatorAxis
@@ -9631,6 +10197,10 @@ Enum.TransmogOutfitSlotOption = {
 	ArtifactSpecTwo = 9,
 	ArtifactSpecThree = 10,
 	ArtifactSpecFour = 11,
+	ArmorCloth = 12,
+	ArmorLeather = 13,
+	ArmorMail = 14,
+	ArmorPlate = 15,
 }
 
 ---@enum Enum.TransmogOutfitSlotOptionFlags
@@ -9658,6 +10228,7 @@ Enum.TransmogOutfitSlotPosition = {
 ---@enum Enum.TransmogOutfitSlotSaveFlags
 Enum.TransmogOutfitSlotSaveFlags = {
 	AppearanceIsNotValid = 1,
+	AppearanceIsOverridden = 2,
 }
 
 ---@enum Enum.TransmogOutfitSlotWarning
@@ -9665,9 +10236,11 @@ Enum.TransmogOutfitSlotWarning = {
 	Ok = 0,
 	InvalidEquippedDestinationItem = 1,
 	WrongWeaponCategoryEquipped = 2,
-	PendingWeaponChanges = 3,
-	WeaponDoesNotSupportIllusions = 4,
-	NothingEquipped = 5,
+	WrongArmorTypeEquipped = 3,
+	EquippedItemLowLevel = 4,
+	PendingWeaponChanges = 5,
+	WeaponDoesNotSupportIllusions = 6,
+	NothingEquipped = 7,
 }
 
 ---@enum Enum.TransmogOutfitTransactionFlags
@@ -9706,6 +10279,12 @@ Enum.TransmogSearchType = {
 	Items = 1,
 	BaseSets = 2,
 	UsableSets = 3,
+}
+
+---@enum Enum.TransmogSettingsUpdateType
+Enum.TransmogSettingsUpdateType = {
+	None = 0,
+	OptOut = 1,
 }
 
 ---@enum Enum.TransmogSituation
@@ -9773,6 +10352,7 @@ Enum.TransmogSituationTrigger = {
 	EventOutfit = 8,
 	Weather = 9,
 	TimeOfDay = 10,
+	SettingsUpdate = 11,
 }
 
 ---@enum Enum.TransmogSituationTriggerFlags
@@ -9807,6 +10387,7 @@ Enum.TransmogSlot = {
 	Feet = 10,
 	Mainhand = 11,
 	Offhand = 12,
+	Ranged = 13,
 }
 
 ---@enum Enum.TransmogSource
@@ -9898,7 +10479,8 @@ Enum.UIActionType = {
 Enum.UICovenantDisplayInfoFlags = {
 	DisplayCovenantAsJourney = 1,
 	UseJourneyRewardTrack = 2,
-	UseJourneyUnlockToastText = 3,
+	UseJourneyUnlockToastText = 4,
+	HideRenownLevelUpToast = 8,
 }
 
 ---@enum Enum.UICursorType
@@ -9911,7 +10493,7 @@ Enum.UICursorType = {
 	Merchant = 5,
 	ActionBar = 6,
 	Macro = 7,
-	AmmoObsolete = 8,
+	Ammo = 8,
 	Pet = 9,
 	GuildBank = 10,
 	GuildBankMoney = 11,
@@ -10008,6 +10590,8 @@ Enum.UIModelSceneActorFlag = {
 	UseCenterForOriginX = 2,
 	UseCenterForOriginY = 4,
 	UseCenterForOriginZ = 8,
+	AddDropShadowAtM2Feet = 16,
+	ShowFloatingProjectedTextures = 32,
 }
 
 ---@enum Enum.UIModelSceneContext
@@ -10301,6 +10885,8 @@ Enum.UnitMaximumHealthMode = {
 	Default = 0,
 	---Use maximum unit health with total damage absorb shields added.
 	WithAbsorbs = 1,
+	---Use the greater of maximum unit health or the sum of current health and total damage absorb shields.
+	ExpandToFitAbsorbs = 2,
 }
 
 ---@enum Enum.UnitMirrorPetFlags
@@ -10787,7 +11373,8 @@ Enum.VasTransactionPurchaseResult = {
 	ProxyCharacterHasWoWToken = 53,
 	ProxyTooBusyBackOff = 54,
 	ProxyAccountDataTooBig = 55,
-	EndProxyErrors = 56,
+	ProxyNoMixedAlliance = 56,
+	EndProxyErrors = 57,
 	BeginDbErrors = 20010,
 	DbRealmNotEligible = 20011,
 	DbCannotMoveGuildmaster = 20012,
@@ -10876,6 +11463,13 @@ Enum.VasTransactionPurchaseResult = {
 	DbBoostProcessingDisabled = 20095,
 	DbHouseOwnerRestriction = 20096,
 	EndDbErrors = 20097,
+}
+
+---@enum Enum.VcInitState
+Enum.VcInitState = {
+	VcIsReset = 0,
+	VcIsInitializing = 1,
+	VcIsInitialized = 2,
 }
 
 ---@enum Enum.ViewArenaSize
@@ -11029,6 +11623,12 @@ Enum.VoiceChatStatusCode = {
 	PlayerVoiceChatAgeVerificationRestricted = 25,
 }
 
+---@enum Enum.VoiceProviderID
+Enum.VoiceProviderID = {
+	Legacy = 0,
+	Discord = 1,
+}
+
 ---@enum Enum.VoiceTtsStatusCode
 Enum.VoiceTtsStatusCode = {
 	Success = 0,
@@ -11139,6 +11739,7 @@ Enum.WarbandScenePlacementType = {
 Enum.WeaponSlot = {
 	MainHand = 0,
 	OffHand = 1,
+	Ranged = 2,
 }
 
 ---@enum Enum.WeatherType

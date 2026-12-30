@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -128,6 +128,9 @@ function ChannelButtonBaseMixin:OnClick(button) end
 function ChannelButtonBaseMixin:OnLoad() end
 
 ---@param self any
+function ChannelButtonBaseMixin:OnSmartNavDeselect() end
+
+---@param self any
 ---@param pool any
 function ChannelButtonBaseMixin:Reset(pool) end
 
@@ -251,6 +254,9 @@ function ChannelButtonHeaderMixin:Update() end
 ChannelButtonMixin = {}
 
 ---@param self any
+function ChannelButtonMixin:HandleRightClick() end
+
+---@param self any
 ---@param button any
 function ChannelButtonMixin:OnClick(button) end
 
@@ -302,9 +308,13 @@ function ChannelButtonVoiceMixin:Setup(channelID, category) end
 ---@field DirtyFlags any
 ---@field channelStates any
 ---@field focusedClubId any
+---@field footer any
 ---@field lastError any
 ---@field pendingNewcomerChannelIndex any
 ---@field queuedVoiceChannelCommands any
+---@field shouldIgnoreNextUnfocusForChatFlow any
+---@field shouldReturnToChat any
+---@field voiceChannelJoinPending any
 ChannelFrameMixin = {}
 
 ---@param self any
@@ -327,8 +337,33 @@ function ChannelFrameMixin:CheckNewcomerChannelJoin(channelIndex) end
 function ChannelFrameMixin:CheckShowTutorial() end
 
 ---@param self any
+function ChannelFrameMixin:CheckVoiceChannelRequestCompleted() end
+
+---@param self any
 ---@param channelName any
 function ChannelFrameMixin:CreateVoiceChannel(channelName) end
+
+---@param self any
+function ChannelFrameMixin:FocusGamepad() end
+
+---@param self any
+function ChannelFrameMixin:FocusInitialElement() end
+
+---@param self any
+---@return any
+function ChannelFrameMixin:GetChannelSpeakerButton() end
+
+---@param self any
+---@return any
+function ChannelFrameMixin:GetChannelTranscriptionButton() end
+
+---@param self any
+---@return any
+function ChannelFrameMixin:GetChannelVoiceButton() end
+
+---@param self any
+---@return any ...
+function ChannelFrameMixin:GetFocusedListButton() end
 
 ---@param self any
 ---@return any
@@ -336,14 +371,44 @@ function ChannelFrameMixin:GetList() end
 
 ---@param self any
 ---@return any
+function ChannelFrameMixin:GetMoreActionsLabel() end
+
+---@param self any
+---@return any
+function ChannelFrameMixin:GetNavLeftTarget() end
+
+---@param self any
+---@return any ...
+function ChannelFrameMixin:GetNavRightTarget() end
+
+---@param self any
+---@return any
 function ChannelFrameMixin:GetRoster() end
+
+---@param self any
+---@return any
+function ChannelFrameMixin:GetTranscriptionLabel() end
 
 ---@param self any
 function ChannelFrameMixin:HideTutorial() end
 
 ---@param self any
+function ChannelFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@return any
+function ChannelFrameMixin:IsVoiceChannelRequestInProgress() end
+
+---@param self any
 ---@param maskName any
 function ChannelFrameMixin:MarkDirty(maskName) end
+
+---@param self any
+function ChannelFrameMixin:MoreActionsPressed() end
+
+---@param self any
+---@param voiceProviderID any
+function ChannelFrameMixin:OnActiveVoiceProviderChanged(voiceProviderID) end
 
 ---@param self any
 ---@param channelName any
@@ -407,10 +472,18 @@ function ChannelFrameMixin:OnGroupFormed(partyCategory, partyGUID) end
 ---@param self any
 ---@param partyCategory any
 ---@param partyGUID any
+function ChannelFrameMixin:OnGroupJoined(partyCategory, partyGUID) end
+
+---@param self any
+---@param partyCategory any
+---@param partyGUID any
 function ChannelFrameMixin:OnGroupLeft(partyCategory, partyGUID) end
 
 ---@param self any
 function ChannelFrameMixin:OnHide() end
+
+---@param self any
+function ChannelFrameMixin:OnLFGListActiveEntryUpdate() end
 
 ---@param self any
 function ChannelFrameMixin:OnLoad() end
@@ -432,6 +505,9 @@ function ChannelFrameMixin:OnMentorshipStatusChanged() end
 
 ---@param self any
 function ChannelFrameMixin:OnShow() end
+
+---@param self any
+function ChannelFrameMixin:OnTextToSpeechChanged() end
 
 ---@param self any
 function ChannelFrameMixin:OnUpdate() end
@@ -465,6 +541,11 @@ function ChannelFrameMixin:OnVoiceChannelJoined(statusCode, voiceChannelID, chan
 function ChannelFrameMixin:OnVoiceChannelRemoved(channelID) end
 
 ---@param self any
+---@param voiceChannelID any
+---@param isTranscribing any
+function ChannelFrameMixin:OnVoiceChannelTranscribingChanged(voiceChannelID, isTranscribing) end
+
+---@param self any
 function ChannelFrameMixin:OnVoiceChatConnectionSuccess() end
 
 ---@param self any
@@ -481,16 +562,31 @@ function ChannelFrameMixin:OnVoiceChatLogout() end
 
 ---@param self any
 ---@param cmd any
-function ChannelFrameMixin:QueueVoiceChannelCommand(cmd) end
+---@param channelType any
+function ChannelFrameMixin:QueueVoiceChannelCommand(cmd, channelType) end
+
+---@param self any
+function ChannelFrameMixin:RegisterForTransitions() end
 
 ---@param self any
 ---@param clubId any
 function ChannelFrameMixin:SetFocusedClub(clubId) end
 
 ---@param self any
+---@param shouldIgnoreNextUnfocusForChatFlow any
+function ChannelFrameMixin:SetIgnoreNextUnfocusForChatFlow(shouldIgnoreNextUnfocusForChatFlow) end
+
+---@param self any
+---@param shouldReturnToChat any
+function ChannelFrameMixin:SetShouldReturnToChat(shouldReturnToChat) end
+
+---@param self any
 ---@param voiceChannelID any
 ---@param isActive any
 function ChannelFrameMixin:SetVoiceChannelActiveState(voiceChannelID, isActive) end
+
+---@param self any
+function ChannelFrameMixin:SetupGamepad() end
 
 ---@param self any
 ---@return boolean
@@ -505,10 +601,17 @@ function ChannelFrameMixin:ShowChannelAnnounce(channelID) end
 function ChannelFrameMixin:ShowChannelManagementTip(channelID) end
 
 ---@param self any
+---@return boolean
+function ChannelFrameMixin:SmartNavigationCloseHandler() end
+
+---@param self any
 function ChannelFrameMixin:Toggle() end
 
 ---@param self any
 function ChannelFrameMixin:ToggleCreateChannel() end
+
+---@param self any
+function ChannelFrameMixin:ToggleTranscription() end
 
 ---@param self any
 function ChannelFrameMixin:ToggleVoiceSettings() end
@@ -525,8 +628,9 @@ function ChannelFrameMixin:TryCreateVoiceChannel(channelName) end
 
 ---@param self any
 ---@param cmd any
+---@param channelType any
 ---@return boolean
-function ChannelFrameMixin:TryExecuteCommand(cmd) end
+function ChannelFrameMixin:TryExecuteCommand(cmd, channelType) end
 
 ---@param self any
 ---@param clubId any
@@ -539,6 +643,12 @@ function ChannelFrameMixin:TryJoinCommunityStreamChannel(clubId, streamId) end
 ---@param autoActivate any
 ---@return boolean
 function ChannelFrameMixin:TryJoinVoiceChannelByType(channelType, autoActivate) end
+
+---@param self any
+function ChannelFrameMixin:TryPromptGroupVoiceChat() end
+
+---@param self any
+function ChannelFrameMixin:UnfocusGamepad() end
 
 ---@param self any
 function ChannelFrameMixin:Update() end
@@ -658,6 +768,10 @@ function ChannelListMixin:GetButtonForVoiceChannelID(channelID) end
 function ChannelListMixin:GetChannelFrame() end
 
 ---@param self any
+---@return any ...
+function ChannelListMixin:GetChannelListNavRightTarget() end
+
+---@param self any
 ---@param channelButton any
 ---@return any
 function ChannelListMixin:GetClosestNeighboringChannelButton(channelButton) end
@@ -670,6 +784,10 @@ function ChannelListMixin:GetFirstAvailableChannelButton(optionalChannelToExclud
 ---@param self any
 ---@return any
 function ChannelListMixin:GetHeightFromActiveButtons() end
+
+---@param self any
+---@return any
+function ChannelListMixin:GetScrollBar() end
 
 ---@param self any
 ---@return any
@@ -732,6 +850,9 @@ function ChannelListMixin:Update() end
 ---@param self any
 function ChannelListMixin:UpdateScrollBar() end
 
+---@param self any
+function ChannelListMixin:UpdateSmartNavJumps() end
+
 ---@class ChannelRosterButtonMixin
 ---@field isConnected any
 ---@field isModerator any
@@ -781,6 +902,9 @@ function ChannelRosterButtonMixin:GetVoiceChannelID() end
 ---@param self any
 ---@return any
 function ChannelRosterButtonMixin:GetVoiceMemberID() end
+
+---@param self any
+function ChannelRosterButtonMixin:HandleRightClick() end
 
 ---@param self any
 ---@return any
@@ -908,6 +1032,9 @@ function ChannelRosterButtonMixin:UpdateVoiceActivityNotification() end
 ChannelRosterMixin = {}
 
 ---@param self any
+function ChannelRosterMixin:ClearRoster() end
+
+---@param self any
 ---@param count any
 ---@param category any
 ---@return string
@@ -918,10 +1045,18 @@ function ChannelRosterMixin:GetChannelCountText(count, category) end
 function ChannelRosterMixin:GetChannelFrame() end
 
 ---@param self any
+---@return any ...
+function ChannelRosterMixin:GetChannelFrameNavLeftTarget() end
+
+---@param self any
 ---@param count any
 ---@param channel any
 ---@return any
 function ChannelRosterMixin:GetChannelNameText(count, channel) end
+
+---@param self any
+---@return table?
+function ChannelRosterMixin:GetGamepadSelectionData() end
 
 ---@param self any
 ---@param voiceMemberID any
@@ -962,7 +1097,15 @@ function ChannelRosterMixin:OnVoiceChannelMemberActiveStateChanged(voiceMemberID
 function ChannelRosterMixin:OnVoiceChannelMemberStateUpdate(methodName, voiceMemberID, voiceChannelID, newStateValue) end
 
 ---@param self any
+---@return any ...
+function ChannelRosterMixin:ResetScrollAndGetTopEntry() end
+
+---@param self any
 function ChannelRosterMixin:ResetScrollPosition() end
+
+---@param self any
+---@param previousSelectionData any
+function ChannelRosterMixin:RestorePreviousSelectionData(previousSelectionData) end
 
 ---@param self any
 ---@param shown any
@@ -989,15 +1132,25 @@ function ChannelRosterMixin:UpdateFromTextChannelID(channelID) end
 ---@param channelID any
 function ChannelRosterMixin:UpdateFromVoiceChannelID(channelID) end
 
+---@param self any
+function ChannelRosterMixin:UpdateSmartNavJumps() end
+
 ---@class CreateChannelPopupMixin
 ---@field callbackFunction any
 ---@field contextObject any
+---@field footer any
 ---@field tabGroup any
 CreateChannelPopupMixin = {}
 
 ---@param self any
 ---@param ... any
 function CreateChannelPopupMixin:DoCallback(...) end
+
+---@param self any
+function CreateChannelPopupMixin:FocusGamepad() end
+
+---@param self any
+function CreateChannelPopupMixin:InitializeGamepad() end
 
 ---@param self any
 function CreateChannelPopupMixin:OnCancelClicked() end
@@ -1012,12 +1165,24 @@ function CreateChannelPopupMixin:OnLoad() end
 function CreateChannelPopupMixin:OnOKClicked() end
 
 ---@param self any
+function CreateChannelPopupMixin:OnShow() end
+
+---@param self any
 function CreateChannelPopupMixin:OnTabPressed() end
+
+---@param self any
+function CreateChannelPopupMixin:RegisterForTransitions() end
 
 ---@param self any
 ---@param contextObject any
 ---@param callbackFunction any
 function CreateChannelPopupMixin:SetCallback(contextObject, callbackFunction) end
+
+---@param self any
+function CreateChannelPopupMixin:SetupGamepad() end
+
+---@param self any
+function CreateChannelPopupMixin:UnfocusGamepad() end
 
 ---@class VoiceActivityManagerMixin
 ---@field alertNotificationList any
@@ -1418,6 +1583,10 @@ function Voice_GetChannelActivatePrompt(channel) end
 ---@return any ...
 function Voice_GetChannelActivatedNotification(channel) end
 
+---@param channelType any
+---@return any
+function Voice_GetChatChannelType(channelType) end
+
 ---@param channel any
 ---@return any
 function Voice_GetChatInfoForChannelType(channel) end
@@ -1561,15 +1730,20 @@ ChannelFramePortrait = nil
 ---@type FontString
 ChannelFrameTitleText = nil
 
----@class CreateChannelPopup: Frame, CreateChannelPopupMixin
+---@class CreateChannelPopup: Frame, CreateChannelPopupMixin, FocusFramesInterfaceMixin
 ---@field BG DialogBorderTemplate
 ---@field CancelButton CreateChannelPopupButtonTemplate
 ---@field CloseButton UIPanelCloseButton
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
 ---@field Header CreateChannelPopup.Header
+---@field LeftJumpHint FrameLeftJumpHintTemplate
 ---@field Name CreateChannelPopup.Name
 ---@field OKButton CreateChannelPopupButtonTemplate
 ---@field Password CreateChannelPopup.Password
+---@field RightJumpHint FrameRightJumpHintTemplate
 ---@field UseVoiceChat UICheckButtonTemplate
+---@field layoutType string
 CreateChannelPopup = {}
 
 ---@class CreateChannelPopup.Header: Frame, DialogHeaderTemplate

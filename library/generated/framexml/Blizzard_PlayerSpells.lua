@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -58,6 +58,10 @@ function BaseSpellBookCategoryMixin:GetCategoryEnum() end
 ---@param spellGroup any
 ---@return table?
 function BaseSpellBookCategoryMixin:GetElementDataForItem(slotIndex, spellBank, spellGroup) end
+
+---@param self any
+---@return any
+function BaseSpellBookCategoryMixin:GetIcon() end
 
 ---@param self any
 ---@return any
@@ -764,72 +768,6 @@ function ClassTalentLoadoutImportDialogNameControlMixin:OnEscapePressed() end
 ---@param self any
 function ClassTalentLoadoutImportDialogNameControlMixin:OnTextChanged() end
 
----@class ClassTalentSearchMixin
----@field cachedSearchableNodesMap any
----@field isInspecting any
----@field searchController any
-ClassTalentSearchMixin = {}
-
----@param self any
----@param filterType any
----@param ... any
-function ClassTalentSearchMixin:ActivateSearchFilter(filterType, ...) end
-
----@param self any
-function ClassTalentSearchMixin:ClearActiveSearchState() end
-
----@param self any
-function ClassTalentSearchMixin:DisplayFullSearchResults() end
-
----@param self any
----@return any
-function ClassTalentSearchMixin:GetAllSearchableNodeInfos() end
-
----@param self any
----@param nodeID any
----@param entryID any
----@return any ...
-function ClassTalentSearchMixin:GetSearchMatchTypeForEntry(nodeID, entryID) end
-
----@param self any
----@return any
-function ClassTalentSearchMixin:GetSearchPreviewContainer() end
-
----@param self any
-function ClassTalentSearchMixin:HidePreviewResultSearch() end
-
----@param self any
-function ClassTalentSearchMixin:InitializeSearch() end
-
----@param self any
----@return any
-function ClassTalentSearchMixin:IsSearchActive() end
-
----@param self any
----@return any
-function ClassTalentSearchMixin:IsSearchInitialized() end
-
----@param self any
-function ClassTalentSearchMixin:OnNotOnActionBarButtonClicked() end
-
----@param self any
----@param resultInfo any
-function ClassTalentSearchMixin:OnPreviewSearchResultClicked(resultInfo) end
-
----@param self any
----@param searchText any
-function ClassTalentSearchMixin:SetFullResultSearch(searchText) end
-
----@param self any
----@param previewSearchText any
-function ClassTalentSearchMixin:SetPreviewResultSearch(previewSearchText) end
-
----@param self any
-function ClassTalentSearchMixin:UpdateEnabledSearchTypes() end
-
----@param self any
-function ClassTalentSearchMixin:UpdateFullSearchResults() end
-
 ---@class ClassTalentSelectionChoiceMixin: TalentSelectionChoiceArtMixin
 ---@field actionBarStatus any
 ---@field tooltipBackdropStyle any
@@ -879,6 +817,10 @@ function ClassTalentUtil.GetSpecializedChoiceMixin(entryInfo, talentType) end
 ---@param talentType any
 ---@return any
 function ClassTalentUtil.GetSpecializedMixin(nodeInfo, talentType) end
+
+---@param entryType any
+---@return any
+function ClassTalentUtil.GetSpendSoundKitID(entryType) end
 
 ---@param nodeInfo any
 ---@param talentType any
@@ -996,8 +938,25 @@ function ClassTalentsFrameMixin:CommitConfigInternal() end
 function ClassTalentsFrameMixin:CopyInspectLoadout() end
 
 ---@param self any
+---@param current any
+---@param direction any
+---@return any
+function ClassTalentsFrameMixin:GamepadGetStartingButtonForTree(current, direction) end
+
+---@param self any
+---@param direction any
+function ClassTalentsFrameMixin:GamepadNavigateHorizontalSection(direction) end
+
+---@param self any
+function ClassTalentsFrameMixin:GamepadNavigateVerticalSection() end
+
+---@param self any
 ---@return any
 function ClassTalentsFrameMixin:GenerateChatLink() end
+
+---@param self any
+---@return any ...
+function ClassTalentsFrameMixin:GetAssociatedMicroButtons() end
 
 ---@param self any
 ---@return any ...
@@ -1022,6 +981,10 @@ function ClassTalentsFrameMixin:GetConfigCommitErrorString() end
 ---@return any
 ---@return boolean?
 function ClassTalentsFrameMixin:GetDefinitionInfoForEntry(entryID) end
+
+---@param self any
+---@return nil
+function ClassTalentsFrameMixin:GetFallbackConfigID() end
 
 ---@param self any
 ---@param nodeInfo any
@@ -1069,6 +1032,13 @@ function ClassTalentsFrameMixin:GetSubTreeInfoForEntry(entryID) end
 
 ---@param self any
 ---@return any
+function ClassTalentsFrameMixin:GetTreeSectionIndexOfCurrentButton() end
+
+---@param self any
+function ClassTalentsFrameMixin:HandlePlayerTalentUpdate() end
+
+---@param self any
+---@return any
 function ClassTalentsFrameMixin:HasAnyConfigChanges() end
 
 ---@param self any
@@ -1085,10 +1055,20 @@ function ClassTalentsFrameMixin:HasAnyRefundInvalidNodes() end
 
 ---@param self any
 ---@return boolean
+function ClassTalentsFrameMixin:HasCopyButton() end
+
+---@param self any
+---@return boolean
 function ClassTalentsFrameMixin:HasValidConfig() end
 
 ---@param self any
 function ClassTalentsFrameMixin:InitializeLoadSystem() end
+
+---@param self any
+function ClassTalentsFrameMixin:InitializeOther() end
+
+---@param self any
+function ClassTalentsFrameMixin:InitializeTreeHeaders() end
 
 ---@param self any
 ---@return boolean
@@ -1128,6 +1108,11 @@ function ClassTalentsFrameMixin:IsSpecActivationInProgress() end
 function ClassTalentsFrameMixin:IsStarterBuildConfig(configID) end
 
 ---@param self any
+---@param element any
+---@return any
+function ClassTalentsFrameMixin:IsTalentButton(element) end
+
+---@param self any
 ---@param index any
 function ClassTalentsFrameMixin:LoadConfigByIndex(index) end
 
@@ -1157,6 +1142,10 @@ function ClassTalentsFrameMixin:LoadTalentTreeInternal() end
 function ClassTalentsFrameMixin:OnActionBarsChanged() end
 
 ---@param self any
+---@param configID any
+function ClassTalentsFrameMixin:OnConfigChanged(configID) end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function ClassTalentsFrameMixin:OnEvent(event, ...) end
@@ -1177,14 +1166,24 @@ function ClassTalentsFrameMixin:OnHeroSpecSelectionOpened() end
 function ClassTalentsFrameMixin:OnHide() end
 
 ---@param self any
+function ClassTalentsFrameMixin:OnHideBase() end
+
+---@param self any
 function ClassTalentsFrameMixin:OnLoad() end
 
 ---@param self any
 function ClassTalentsFrameMixin:OnShow() end
 
 ---@param self any
+function ClassTalentsFrameMixin:OnShowBase() end
+
+---@param self any
 ---@param configID any
 function ClassTalentsFrameMixin:OnTraitConfigCreateFinished(configID) end
+
+---@param self any
+---@param configID any
+function ClassTalentsFrameMixin:OnTraitConfigCreateFinishedBase(configID) end
 
 ---@param self any
 ---@param newConfigHasPurchasedRanks any
@@ -1212,10 +1211,16 @@ function ClassTalentsFrameMixin:PlayPurchaseEffectOnNodes(nodes, playMethodName,
 function ClassTalentsFrameMixin:PurchaseRank(nodeID) end
 
 ---@param self any
+function ClassTalentsFrameMixin:RefreshClassCurrencyDisplay() end
+
+---@param self any
 function ClassTalentsFrameMixin:RefreshConfigID() end
 
 ---@param self any
 function ClassTalentsFrameMixin:RefreshCurrencyDisplay() end
+
+---@param self any
+function ClassTalentsFrameMixin:RefreshGamepadFooter() end
 
 ---@param self any
 function ClassTalentsFrameMixin:RefreshGates() end
@@ -1224,11 +1229,20 @@ function ClassTalentsFrameMixin:RefreshGates() end
 function ClassTalentsFrameMixin:RefreshLoadoutOptions() end
 
 ---@param self any
+function ClassTalentsFrameMixin:RefreshTreeCurrencyDisplay() end
+
+---@param self any
+function ClassTalentsFrameMixin:RefreshTreeHeaders() end
+
+---@param self any
 ---@param nodeID any
 function ClassTalentsFrameMixin:RefundRank(nodeID) end
 
 ---@param self any
 function ClassTalentsFrameMixin:ResetClassTalents() end
+
+---@param self any
+function ClassTalentsFrameMixin:ResetGamepadCursorLocation() end
 
 ---@param self any
 function ClassTalentsFrameMixin:ResetSpecTalents() end
@@ -1273,6 +1287,13 @@ function ClassTalentsFrameMixin:SetCommitVisualsActive(active, reason, skipSpinn
 function ClassTalentsFrameMixin:SetConfigID(configID, forceUpdate) end
 
 ---@param self any
+---@param frame any
+function ClassTalentsFrameMixin:SetPvPTalentFrames(frame) end
+
+---@param self any
+function ClassTalentsFrameMixin:SetSearchBoxDefaultPosition() end
+
+---@param self any
 ---@param configID any
 ---@param autoApply any
 ---@param skipLoad any
@@ -1289,11 +1310,6 @@ function ClassTalentsFrameMixin:SetSelection(nodeID, entryID, oldEntryID) end
 ---@param isActive any
 ---@return any ...
 function ClassTalentsFrameMixin:SetStarterBuildActive(isActive) end
-
----@param self any
----@param talentTreeID any
----@param forceUpdate any
-function ClassTalentsFrameMixin:SetTalentTreeID(talentTreeID, forceUpdate) end
 
 ---@param self any
 ---@param firstButton any
@@ -1333,6 +1349,10 @@ function ClassTalentsFrameMixin:UpdateConfigButtonsState() end
 function ClassTalentsFrameMixin:UpdateInspecting() end
 
 ---@param self any
+---@param isInspecting any
+function ClassTalentsFrameMixin:UpdateInspectingPvPSlots(isInspecting) end
+
+---@param self any
 ---@param isAnythingPending any
 function ClassTalentsFrameMixin:UpdatePendingChangeState(isAnythingPending) end
 
@@ -1356,6 +1376,10 @@ function ClassTalentsFrameMixin:UpdateTalentVisualStatesByCondition(condition) e
 ---@param self any
 ---@param skipButtonUpdates any
 function ClassTalentsFrameMixin:UpdateTreeCurrencyInfo(skipButtonUpdates) end
+
+---@param self any
+---@param skipButtonUpdates any
+function ClassTalentsFrameMixin:UpdateTreeInfo(skipButtonUpdates) end
 
 ---@param self any
 ---@param selectedNodeID any
@@ -1789,6 +1813,7 @@ function HeroTalentsUnlockedAnimFrameMixin:OnHide() end
 function HeroTalentsUnlockedAnimFrameMixin:PlayAnim(classID) end
 
 ---@class PlayerSpellsFrameMixin
+---@field classTalentsFrameFooter any
 ---@field frameTabsToTabID any
 ---@field inspectString any
 ---@field inspectStringClassID any
@@ -1799,11 +1824,24 @@ function HeroTalentsUnlockedAnimFrameMixin:PlayAnim(classID) end
 ---@field lockInspect any
 ---@field manualMinimizeEnabled any
 ---@field minimizedOnNextShow any
+---@field navigateSpellBookSection any
+---@field navigateTalentSection any
 ---@field openToSpecTab any
 ---@field specTabID any
 ---@field spellBookTabID any
+---@field spellsFrameFooter any
+---@field tabIDToFrameTab any
 ---@field talentTabID any
+---@field waitingForStickReset any
 PlayerSpellsFrameMixin = {}
+
+---@param self any
+---@param frameTab any
+---@return string
+function PlayerSpellsFrameMixin:AreaAttributeForTab(frameTab) end
+
+---@param self any
+function PlayerSpellsFrameMixin:BindToGamepadActionBar() end
 
 ---@param self any
 ---@param callback any
@@ -1822,6 +1860,14 @@ function PlayerSpellsFrameMixin:DoesTabSupportMinimizedMode(tabID) end
 function PlayerSpellsFrameMixin:ForceMaximize() end
 
 ---@param self any
+---@return table
+function PlayerSpellsFrameMixin:GetAssociatedMicroButtons() end
+
+---@param self any
+---@return any
+function PlayerSpellsFrameMixin:GetCastPromptLabel() end
+
+---@param self any
 ---@return any ...
 function PlayerSpellsFrameMixin:GetClassID() end
 
@@ -1830,8 +1876,36 @@ function PlayerSpellsFrameMixin:GetClassID() end
 function PlayerSpellsFrameMixin:GetClassName() end
 
 ---@param self any
+---@return integer
+function PlayerSpellsFrameMixin:GetCloseSoundKit() end
+
+---@param self any
+---@return any
+function PlayerSpellsFrameMixin:GetCurrentFrameTab() end
+
+---@param self any
 ---@return any
 function PlayerSpellsFrameMixin:GetDefaultMinimizableTab() end
+
+---@param self any
+---@param tabID any
+---@return any
+function PlayerSpellsFrameMixin:GetDesiredMaximizedHeight(tabID) end
+
+---@param self any
+---@param tabID any
+---@return any
+function PlayerSpellsFrameMixin:GetDesiredMaximizedWidth(tabID) end
+
+---@param self any
+---@param tabID any
+---@return any
+function PlayerSpellsFrameMixin:GetDesiredMinimizedHeight(tabID) end
+
+---@param self any
+---@param tabID any
+---@return any
+function PlayerSpellsFrameMixin:GetDesiredMinimizedWidth(tabID) end
 
 ---@param self any
 ---@return any
@@ -1842,6 +1916,14 @@ function PlayerSpellsFrameMixin:GetInspectString() end
 ---@param self any
 ---@return any
 function PlayerSpellsFrameMixin:GetInspectUnit() end
+
+---@param self any
+---@return integer
+function PlayerSpellsFrameMixin:GetOpenSoundKit() end
+
+---@param self any
+---@return any
+function PlayerSpellsFrameMixin:GetSmartNavSpellBookItemInfo() end
 
 ---@param self any
 ---@return any ...
@@ -1858,6 +1940,21 @@ function PlayerSpellsFrameMixin:GetTalentsTabButton() end
 ---@param self any
 ---@return any ...
 function PlayerSpellsFrameMixin:GetUnitSex() end
+
+---@param self any
+function PlayerSpellsFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@return boolean
+function PlayerSpellsFrameMixin:IsAutoCastDropdownContextActionValid() end
+
+---@param self any
+---@return any ...
+function PlayerSpellsFrameMixin:IsCurrentButtonBindable() end
+
+---@param self any
+---@return any ...
+function PlayerSpellsFrameMixin:IsCurrentButtonUsable() end
 
 ---@param self any
 ---@param frameTab any
@@ -1877,9 +1974,41 @@ function PlayerSpellsFrameMixin:IsMinimized() end
 function PlayerSpellsFrameMixin:IsMinimizingEnabled() end
 
 ---@param self any
+---@param button any
+---@return any
+function PlayerSpellsFrameMixin:IsOutfitButton(button) end
+
+---@param self any
+---@param button any
+---@return any
+function PlayerSpellsFrameMixin:IsSpellButton(button) end
+
+---@param self any
+---@return boolean
+function PlayerSpellsFrameMixin:IsSpellButtonButtonContextBindable() end
+
+---@param self any
+---@return any
+function PlayerSpellsFrameMixin:IsSpellButtonButtonContextUsable() end
+
+---@param self any
 ---@param tabID any
 ---@return any
 function PlayerSpellsFrameMixin:IsTabAvailable(tabID) end
+
+---@param self any
+---@return boolean
+function PlayerSpellsFrameMixin:IsTabSystemAvailable() end
+
+---@param self any
+---@return any ...
+function PlayerSpellsFrameMixin:IsTransmogButtonButtonContextValid() end
+
+---@param self any
+---@param x any
+---@param y any
+---@param directionHandlers any
+function PlayerSpellsFrameMixin:NavigateSection(x, y, directionHandlers) end
 
 ---@param self any
 ---@param event any
@@ -1899,6 +2028,19 @@ function PlayerSpellsFrameMixin:OnManualMinimizeClicked() end
 
 ---@param self any
 function PlayerSpellsFrameMixin:OnShow() end
+
+---@param self any
+function PlayerSpellsFrameMixin:OpenSpellBookSettings() end
+
+---@param self any
+function PlayerSpellsFrameMixin:OpenTalentSettings() end
+
+---@param self any
+function PlayerSpellsFrameMixin:RegisterForTransitions() end
+
+---@param self any
+---@param forward any
+function PlayerSpellsFrameMixin:SelectNextSpellBookCategory(forward) end
 
 ---@param self any
 ---@param inspectString any
@@ -1945,6 +2087,19 @@ function PlayerSpellsFrameMixin:SetTabMinimized(tabID, shouldBeMinimized) end
 function PlayerSpellsFrameMixin:SetToDefaultAvailableTab() end
 
 ---@param self any
+function PlayerSpellsFrameMixin:SetUpClassTalentsGamepad() end
+
+---@param self any
+function PlayerSpellsFrameMixin:SetUpGamepad() end
+
+---@param self any
+---@param frame any
+function PlayerSpellsFrameMixin:SetUpSearchGamepad(frame) end
+
+---@param self any
+function PlayerSpellsFrameMixin:SetUpSpellBookGamepad() end
+
+---@param self any
 ---@return any
 function PlayerSpellsFrameMixin:ShouldAutoMinimize() end
 
@@ -1958,9 +2113,16 @@ function PlayerSpellsFrameMixin:ShouldManuallyMinimize(tabID) end
 function PlayerSpellsFrameMixin:ShouldOpenToSpecTab() end
 
 ---@param self any
+---@param toggleAutoCast any
+function PlayerSpellsFrameMixin:ToggleAutoCastOrCastSpell(toggleAutoCast) end
+
+---@param self any
 ---@param frameTab any
 ---@return any
 function PlayerSpellsFrameMixin:TrySetTab(frameTab) end
+
+---@param self any
+function PlayerSpellsFrameMixin:UninitializeGamepad() end
 
 ---@param self any
 function PlayerSpellsFrameMixin:UpdateFrameTitle() end
@@ -1969,7 +2131,14 @@ function PlayerSpellsFrameMixin:UpdateFrameTitle() end
 function PlayerSpellsFrameMixin:UpdatePortrait() end
 
 ---@param self any
+function PlayerSpellsFrameMixin:UpdateSize() end
+
+---@param self any
 function PlayerSpellsFrameMixin:UpdateTabs() end
+
+---@param self any
+---@param frameTab any
+function PlayerSpellsFrameMixin:UpdateUIPanelMinimizeAttributes(frameTab) end
 
 ---@class PvPTalentListButtonMixin
 ---@field disallowNormalClicks any
@@ -2210,12 +2379,33 @@ function SpellBookClassCategoryMixin:UpdateSpellGroups() end
 SpellBookFrameMixin = {}
 
 ---@param self any
+function SpellBookFrameMixin:CreateCategoryMixins() end
+
+---@param self any
 ---@param func any
 function SpellBookFrameMixin:ForEachDisplayedSpell(func) end
 
 ---@param self any
+function SpellBookFrameMixin:GamepadNavigateViewLeft() end
+
+---@param self any
+function SpellBookFrameMixin:GamepadNavigateViewRight() end
+
+---@param self any
+function SpellBookFrameMixin:GamepadSpellBookNextPage() end
+
+---@param self any
+---@param preserveRelativePosition any
+function SpellBookFrameMixin:GamepadSpellBookPreviousPage(preserveRelativePosition) end
+
+---@param self any
 ---@return any
 function SpellBookFrameMixin:GetActiveCategoryMixin() end
+
+---@param self any
+---@param forward any
+---@return any
+function SpellBookFrameMixin:GetNextCategoryMixin(forward) end
 
 ---@param self any
 ---@return any ...
@@ -2229,6 +2419,11 @@ function SpellBookFrameMixin:GetSpellBookItemFilterInstance() end
 ---@return any
 ---@return any
 function SpellBookFrameMixin:GetSpellFrame(spellID, knownSpellsOnly, toggleFlyout, flyoutReason) end
+
+---@param self any
+---@param button any
+---@return any
+function SpellBookFrameMixin:GetViewIndexOfButton(button) end
 
 ---@param self any
 ---@param spellID any
@@ -2245,9 +2440,20 @@ function SpellBookFrameMixin:GoToSpell(spellID, knownSpellsOnly, toggleFlyout, f
 function SpellBookFrameMixin:GoToSpellForGlyph(spellID, isGlyphActivation) end
 
 ---@param self any
+function SpellBookFrameMixin:HandleSpellsChanged() end
+
+---@param self any
 ---@param categoryEnum any
 ---@return any
 function SpellBookFrameMixin:IsCategoryActive(categoryEnum) end
+
+---@param self any
+---@return any
+function SpellBookFrameMixin:IsHidingFlyouts() end
+
+---@param self any
+---@return boolean
+function SpellBookFrameMixin:IsHidingLowRank() end
 
 ---@param self any
 ---@return any
@@ -2286,10 +2492,37 @@ function SpellBookFrameMixin:OnPagingButtonLeave() end
 function SpellBookFrameMixin:OnShow() end
 
 ---@param self any
+function SpellBookFrameMixin:OnShowBase() end
+
+---@param self any
+function SpellBookFrameMixin:ResetGamepadCursorLocation() end
+
+---@param self any
 function SpellBookFrameMixin:ResetToFirstAvailableTab() end
 
 ---@param self any
 function SpellBookFrameMixin:ResizeSearchBox() end
+
+---@param self any
+---@param prevX any
+---@param prevY any
+function SpellBookFrameMixin:RestoreCursorPositionOnNextPage(prevX, prevY) end
+
+---@param self any
+---@param prevX any
+---@param prevY any
+---@param preferRightmost any
+function SpellBookFrameMixin:RestoreCursorPositionOnPage(prevX, prevY, preferRightmost) end
+
+---@param self any
+---@param prevX any
+---@param prevY any
+---@param preserveRelativePosition any
+function SpellBookFrameMixin:RestoreCursorPositionOnPreviousPage(prevX, prevY, preserveRelativePosition) end
+
+---@param self any
+---@param forward any
+function SpellBookFrameMixin:SelectNextTab(forward) end
 
 ---@param self any
 ---@param shouldBeMinimized any
@@ -2300,15 +2533,29 @@ function SpellBookFrameMixin:SetMinimized(shouldBeMinimized) end
 function SpellBookFrameMixin:SetTab(tabID) end
 
 ---@param self any
+---@param rootDescription any
+function SpellBookFrameMixin:SetupAllRanksCheckbox(rootDescription) end
+
+---@param self any
+---@param rootDescription any
+function SpellBookFrameMixin:SetupHidePassivesCheckbox(rootDescription) end
+
+---@param self any
 function SpellBookFrameMixin:SetupSettingsDropdown() end
+
+---@param self any
+---@param rootDescription any
+function SpellBookFrameMixin:SetupUseFlyoutsCheckbox(rootDescription) end
 
 ---@param self any
 ---@param isKioskEnabled any
 ---@param isHidingPassives any
+---@param isHidingLowRank any
+---@param isHidingFlyouts any
 ---@param slotIndex any
 ---@param spellBank any
 ---@return boolean
-function SpellBookFrameMixin:ShouldDisplaySpellBookItem(isKioskEnabled, isHidingPassives, slotIndex, spellBank) end
+function SpellBookFrameMixin:ShouldDisplaySpellBookItem(isKioskEnabled, isHidingPassives, isHidingLowRank, isHidingFlyouts, slotIndex, spellBank) end
 
 ---@param self any
 ---@param categoryEnum any
@@ -2434,6 +2681,7 @@ function SpellBookItemButtonMixin:OnMouseUp() end
 ---@field cancelSpellLoadCallback any
 ---@field elementData any
 ---@field inClickBindMode any
+---@field isFiller any
 ---@field isOffSpec any
 ---@field isTrainable any
 ---@field isUnlearned any
@@ -2445,7 +2693,23 @@ function SpellBookItemButtonMixin:OnMouseUp() end
 SpellBookItemMixin = {}
 
 ---@param self any
+---@param borderAtlas any
+---@param borderAnchors any
+function SpellBookItemMixin:ApplyBorderArt(borderAtlas, borderAnchors) end
+
+---@param self any
+function SpellBookItemMixin:ApplyBorderSheenMaskArt() end
+
+---@param self any
+---@return boolean
+function SpellBookItemMixin:CanPickupSpellBookItem() end
+
+---@param self any
 function SpellBookItemMixin:ClearSpellData() end
+
+---@param self any
+---@param tooltip any
+function SpellBookItemMixin:GamepadAdjustTooltipAnchor(tooltip) end
 
 ---@param self any
 ---@return any
@@ -2479,6 +2743,9 @@ function SpellBookItemMixin:IsFlyout() end
 ---@param event any
 ---@param ... any
 function SpellBookItemMixin:OnEvent(event, ...) end
+
+---@param self any
+function SpellBookItemMixin:OnFillerEnter() end
 
 ---@param self any
 function SpellBookItemMixin:OnGlyphActivateAnimFinished() end
@@ -2520,7 +2787,13 @@ function SpellBookItemMixin:OnShow() end
 function SpellBookItemMixin.Reset(framePool, self) end
 
 ---@param self any
+function SpellBookItemMixin:SetupFiller() end
+
+---@param self any
 function SpellBookItemMixin:ShowGlyphActivation() end
+
+---@param self any
+function SpellBookItemMixin:ShowSpellBookTooltip() end
 
 ---@param self any
 ---@param reason any
@@ -2578,6 +2851,58 @@ function SpellBookItemMixin:UpdateTrainableFX() end
 
 ---@param self any
 function SpellBookItemMixin:UpdateVisuals() end
+
+---@class SpellBookOutfitItemMixin: SpellBookItemMixin
+---@field artSet any
+---@field elementData any
+SpellBookOutfitItemMixin = {}
+
+---@param self any
+---@return any
+function SpellBookOutfitItemMixin:GetOutfitID() end
+
+---@param self any
+---@return boolean
+function SpellBookOutfitItemMixin:HasValidData() end
+
+---@param self any
+---@param elementData any
+function SpellBookOutfitItemMixin:Init(elementData) end
+
+---@param self any
+---@param event any
+---@param ... any
+function SpellBookOutfitItemMixin:OnEvent(event, ...) end
+
+---@param self any
+function SpellBookOutfitItemMixin:OnHide() end
+
+---@param self any
+---@param button any
+function SpellBookOutfitItemMixin:OnIconClick(button) end
+
+---@param self any
+function SpellBookOutfitItemMixin:OnIconDragStart() end
+
+---@param self any
+function SpellBookOutfitItemMixin:OnIconEnter() end
+
+---@param self any
+---@param _button any
+function SpellBookOutfitItemMixin:OnModifiedIconClick(_button) end
+
+---@param self any
+function SpellBookOutfitItemMixin:OnShow() end
+
+---@param self any
+function SpellBookOutfitItemMixin:UpdateCooldown() end
+
+---@param self any
+---@param _forceUpdate any
+function SpellBookOutfitItemMixin:UpdateSpellData(_forceUpdate) end
+
+---@param self any
+function SpellBookOutfitItemMixin:UpdateVisuals() end
 
 ---@class SpellBookPetCategoryMixin: BaseSpellBookCategoryMixin
 ---@field categoryEnum any
@@ -2671,6 +2996,70 @@ function SpellBookSearchMixin:SetPreviewResultSearch(previewSearchText) end
 ---@param self any
 function SpellBookSearchMixin:UpdateFullSearchResults() end
 
+---@class SpellBookSingleSkillLineCategoryMixin: BaseSpellBookCategoryMixin
+---@field categoryEnum any
+---@field displayIcon any
+---@field skillLineIndex any
+---@field spellBank any
+---@field spellGroups any
+SpellBookSingleSkillLineCategoryMixin = {}
+
+---@param self any
+---@param skillLineIndex any
+---@return boolean
+function SpellBookSingleSkillLineCategoryMixin:ContainsSkillLine(skillLineIndex) end
+
+---@param self any
+---@param spellBookFrame any
+---@param skillLineIndex any
+function SpellBookSingleSkillLineCategoryMixin:Init(spellBookFrame, skillLineIndex) end
+
+---@param self any
+---@return boolean
+function SpellBookSingleSkillLineCategoryMixin:IsAvailable() end
+
+---@param self any
+---@return boolean
+function SpellBookSingleSkillLineCategoryMixin:UpdateSpellGroups() end
+
+---@class SpellBookTransmogCategoryMixin: BaseSpellBookCategoryMixin
+---@field categoryEnum any
+---@field clearOutfitInfo any
+---@field displayName any
+---@field spellBank any
+---@field spellGroups any
+SpellBookTransmogCategoryMixin = {}
+
+---@param self any
+---@param skillLineIndex any
+---@return boolean
+function SpellBookTransmogCategoryMixin:ContainsSkillLine(skillLineIndex) end
+
+---@param self any
+---@param slotIndex any
+---@return table?
+function SpellBookTransmogCategoryMixin:GetElementDataForItem(slotIndex) end
+
+---@param self any
+---@param outfitInfo any
+---@return table?
+function SpellBookTransmogCategoryMixin:GetElementDataForOutfit(outfitInfo) end
+
+---@param self any
+---@param spellBookFrame any
+function SpellBookTransmogCategoryMixin:Init(spellBookFrame) end
+
+---@param self any
+---@return any
+function SpellBookTransmogCategoryMixin:IsAvailable() end
+
+---@param self any
+function SpellBookTransmogCategoryMixin:PopulateSpellGroupsIndiciesByRange() end
+
+---@param self any
+---@return boolean
+function SpellBookTransmogCategoryMixin:UpdateSpellGroups() end
+
 ---@class UseSharedActionBarsMixin
 UseSharedActionBarsMixin = {}
 
@@ -2757,10 +3146,19 @@ function PlayerSpellsFrame_LoadUI() end
 
 ClassTalentBorderSheenSyncKey = "ClassTalentBorderSheen"
 
+---@type table<integer, table>
+ClassVisuals = {}
+
 ---@type table<any, any>
 SPEC_STAT_STRINGS = {}
 
+---@type table<integer, table>
+SpecializationVisuals = {}
+
 -- XML templates
+
+---@class CategoryTabSystemTemplate: Frame, TabSystemTemplate
+---@field minTabWidth number
 
 ---@class ClassSpecContentFrameTemplate: Frame, ClassSpecContentFrameMixin
 ---@field ActivateButton MagicButtonTemplate
@@ -2842,6 +3240,7 @@ SPEC_STAT_STRINGS = {}
 ---@class ClassTalentButtonArtTemplate: Frame, ClassTalentButtonArtMixin
 ---@field BorderSheen ClassTalentButtonArtTemplate.BorderSheen
 ---@field BorderSheenMask MaskTexture
+---@field buttonContext string
 ---@field sheenMaskAtlas string
 
 ---@class ClassTalentButtonArtTemplate.BorderSheen: Texture
@@ -2961,6 +3360,7 @@ SPEC_STAT_STRINGS = {}
 ---@field heroSpecSelectionDialog any
 ---@field leftPadding number
 ---@field maximumCommitTime number
+---@field missingFromActionBarSuggested boolean
 ---@field refreshOnShow boolean
 ---@field rightPadding number
 ---@field topPadding number
@@ -3154,6 +3554,12 @@ SPEC_STAT_STRINGS = {}
 
 ---@class HeroTalentsTreeNodesContainerTemplate: Frame
 
+---@class PagedSpellsTemplate: Frame, PagedCondensedVerticalGridContentFrameTemplate
+
+---@class PagedSpellsView1Template: Frame, StaticGridLayoutFrame
+
+---@class PagedSpellsView2Template: Frame, StaticGridLayoutFrame
+
 ---@class PvPTalentListButtonTemplate: Button, PvPTalentListButtonMixin
 ---@field Border Texture
 ---@field Icon Texture
@@ -3187,26 +3593,38 @@ SPEC_STAT_STRINGS = {}
 ---@field Glow Texture
 ---@field Text FontString
 
+---@class SpellBookBGHalvedTemplate: Texture
+
+---@class SpellBookBGLeftTemplate: Texture
+
+---@class SpellBookBGRightTemplate: Texture
+
+---@class SpellBookBookmarkTemplate: Texture
+
 ---@class SpellBookCategoryTabTemplate: Button, TabSystemButtonTemplate
 ---@field isTabOnTop boolean
 
 ---@class SpellBookFrameTemplate: Frame, SpellBookFrameMixin, TabSystemOwnerTemplate
 ---@field AssistedCombatRotationSpellFrame SpellBookFrameTemplate.AssistedCombatRotationSpellFrame
----@field BookBGHalved Texture
----@field BookBGLeft Texture
----@field BookBGRight Texture
+---@field BookBGHalved SpellBookBGHalvedTemplate
+---@field BookBGLeft SpellBookBGLeftTemplate
+---@field BookBGRight SpellBookBGRightTemplate
 ---@field BookCornerFlipbook SpellBookFrameTemplate.BookCornerFlipbook
----@field Bookmark Texture
+---@field Bookmark SpellBookBookmarkTemplate
 ---@field CategoryTabSystem SpellBookFrameTemplate.CategoryTabSystem
 ---@field HelpPlateButton MainHelpPlateButton
+---@field NextCategoryIcon SpellBookFrameTemplate.NextCategoryIcon
 ---@field PagedSpellsFrame SpellBookFrameTemplate.PagedSpellsFrame
+---@field PreviousCategoryIcon SpellBookFrameTemplate.PreviousCategoryIcon
 ---@field SearchBox SpellBookFrameTemplate.SearchBox
+---@field SearchBoxIcon SpellBookFrameTemplate.SearchBoxIcon
 ---@field SearchPreviewContainer SpellSearchPreviewContainerTemplate
----@field SettingsDropdown UIPanelIconDropdownButtonTemplate
----@field TopBar Texture
+---@field SettingsDropdown SpellBookFrameTemplate.SettingsDropdown
+---@field SettingsTopFaceIcon SpellBookFrameTemplate.SettingsTopFaceIcon
+---@field TopBar SpellBookTopBarTemplate
 ---@field topBarFullWidth number
----@field maximizedArt Texture[]
----@field minimizedArt Texture[]
+---@field maximizedArt (SpellBookBGLeftTemplate|SpellBookBGRightTemplate|SpellBookBookmarkTemplate)[]
+---@field minimizedArt SpellBookBGHalvedTemplate[]
 
 ---@class SpellBookFrameTemplate.AssistedCombatRotationSpellFrame: Frame, AssistedCombatRotationSpellFrameMixin, UIPanelSpellButtonFrameTemplate
 ---@field buttonBorderAtlas string
@@ -3220,16 +3638,20 @@ SPEC_STAT_STRINGS = {}
 ---@class SpellBookFrameTemplate.BookCornerFlipbook: Texture
 ---@field Anim AnimationGroup
 
----@class SpellBookFrameTemplate.CategoryTabSystem: Frame, TabSystemTemplate
+---@class SpellBookFrameTemplate.CategoryTabSystem: Frame, SpellbookCategoryTabSystemTemplate
 ---@field maxTabWidth number
----@field minTabWidth number
+---@field smartNavigationIgnored boolean
 ---@field tabSelectSound integer
 ---@field tabTemplate string
 
----@class SpellBookFrameTemplate.PagedSpellsFrame: Frame, PagedCondensedVerticalGridContentFrameTemplate
+---@class SpellBookFrameTemplate.NextCategoryIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class SpellBookFrameTemplate.PagedSpellsFrame: Frame, PagedSpellsTemplate
 ---@field PagingControls SpellBookFrameTemplate.PagedSpellsFrame.PagingControls
----@field View1 StaticGridLayoutFrame
----@field View2 StaticGridLayoutFrame
+---@field View1 PagedSpellsView1Template
+---@field View2 PagedSpellsView2Template
 ---@field autoExpandElements boolean
 ---@field autoExpandHeaders boolean
 ---@field columnsPerRow number
@@ -3237,7 +3659,7 @@ SPEC_STAT_STRINGS = {}
 ---@field viewsPerPage number
 ---@field xPadding number
 ---@field yPadding number
----@field ViewFrames StaticGridLayoutFrame[]
+---@field ViewFrames (PagedSpellsView1Template|PagedSpellsView2Template)[]
 
 ---@class SpellBookFrameTemplate.PagedSpellsFrame.PagingControls: Frame, PagingControlsHorizontalTemplate
 ---@field fontColor any
@@ -3246,10 +3668,27 @@ SPEC_STAT_STRINGS = {}
 ---@field prevPageSound integer
 ---@field spacing number
 
----@class SpellBookFrameTemplate.SearchBox: EditBox, SpellSearchBoxTemplate
+---@class SpellBookFrameTemplate.PreviousCategoryIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class SpellBookFrameTemplate.SearchBox: EditBox, SpellBookSearchBoxTemplate
 ---@field instructionText any
 
----@class SpellBookHeaderTemplate: Frame, SpellBookHeaderMixin
+---@class SpellBookFrameTemplate.SearchBoxIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class SpellBookFrameTemplate.SettingsDropdown: DropdownButton, SpellBookSettingsDropdownTemplate
+---@field smartNavigationIgnored boolean
+
+---@class SpellBookFrameTemplate.SettingsTopFaceIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class SpellBookHeaderSizeTemplate: Frame
+
+---@class SpellBookHeaderTemplate: Frame, SpellBookHeaderMixin, SpellBookHeaderSizeTemplate
 ---@field Backplate Texture
 ---@field Border Texture
 ---@field Text FontString
@@ -3299,6 +3738,7 @@ SPEC_STAT_STRINGS = {}
 ---@field LevelLinkLock Texture
 ---@field TrainableBackplate Texture
 ---@field TrainableShadow Texture
+---@field buttonContext string
 ---@field closedArrowOffset number
 ---@field openArrowOffset number
 ---@field popupCrossAxisSize number
@@ -3321,6 +3761,17 @@ SPEC_STAT_STRINGS = {}
 ---@field Name FontString
 ---@field RequiredLevel FontString
 ---@field SubName FontString
+
+---@class SpellBookOutfitItemTemplate: Frame, SpellBookOutfitItemMixin, SpellBookItemTemplate
+
+---@class SpellBookSearchBoxTemplate: EditBox, SpellSearchBoxTemplate
+
+---@class SpellBookSettingsDropdownTemplate: DropdownButton, UIPanelIconDropdownButtonTemplate
+---@field yOffset number
+
+---@class SpellBookTopBarTemplate: Texture
+
+---@class SpellbookCategoryTabSystemTemplate: Frame, CategoryTabSystemTemplate
 
 ---@class WarmodeButtonTemplate: Button, WarmodeButtonMixin
 ---@field FireModelScene NonInteractableModelSceneMixinTemplate
@@ -3416,8 +3867,10 @@ HeroTalentsSelectionDialogTopTileStreaks = nil
 ---@field SpellBookFrame PlayerSpellsFrame.SpellBookFrame
 ---@field TabSystem PlayerSpellsFrame.TabSystem
 ---@field TalentsFrame ClassTalentsFrameTemplate
+---@field desiredHeight string
 ---@field maximizedWidth string
 ---@field minimizedWidth string
+---@field uiPanelYOffset number
 PlayerSpellsFrame = {}
 
 ---@class PlayerSpellsFrame.SpecFrame: Frame, ClassSpecFrameTemplate

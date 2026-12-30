@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -121,6 +121,9 @@ function MainHelpPlateButtonMixin:OnMouseDown() end
 function MainHelpPlateButtonMixin:OnMouseUp() end
 
 ---@param self any
+function MainHelpPlateButtonMixin:OnShow() end
+
+---@param self any
 function MainHelpPlateButtonMixin:ShowTooltip() end
 
 -- XML templates
@@ -219,6 +222,7 @@ function MainHelpPlateButtonMixin:ShowTooltip() end
 ---@field Ring Texture
 ---@field RingPulse Texture
 ---@field mainHelpPlateButtonTooltipText any
+---@field smartNavigationIgnored boolean
 
 ---@class MainHelpPlateButton.Pulse: AnimationGroup
 ---@field BigIPulse Alpha

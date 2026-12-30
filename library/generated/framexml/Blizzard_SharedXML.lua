@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -1142,6 +1142,7 @@ function ContentFrameMixin:SetContent(content) end
 ---@field cancelBindingModeOnRelease any
 ---@field customBindingType any
 ---@field handler any
+---@field isBindingEnabled any
 ---@field isBindingModeActive any
 ---@field keys any
 ---@field receivedNonMetaKeyInput any
@@ -1206,6 +1207,10 @@ function CustomBindingButtonMixin:OnLoad() end
 function CustomBindingButtonMixin:OnMouseWheel(delta) end
 
 ---@param self any
+---@param enabled any
+function CustomBindingButtonMixin:SetBindingEnabled(enabled) end
+
+---@param self any
 ---@param isActive any
 ---@param preventBindingManagerUpdate any
 function CustomBindingButtonMixin:SetBindingModeActive(isActive, preventBindingManagerUpdate) end
@@ -1217,6 +1222,9 @@ function CustomBindingButtonMixin:SetCustomBindingHandler(handler) end
 ---@param self any
 ---@param customBindingType any
 function CustomBindingButtonMixin:SetCustomBindingType(customBindingType) end
+
+---@param self any
+function CustomBindingButtonMixin:UpdateEnabledState() end
 
 ---@class DataProviderMixin: CallbackRegistryMixin
 ---@field collection any
@@ -1747,6 +1755,9 @@ function DropdownLoadSystemMixin:UpdateSelectionOptions() end
 
 ---@class DropdownWithSteppersAndLabelMixin: DropdownWithSteppersMixin
 DropdownWithSteppersAndLabelMixin = {}
+
+---@param self any
+function DropdownWithSteppersAndLabelMixin:OnLoad() end
 
 ---@param self any
 ---@param text any
@@ -2295,7 +2306,7 @@ function GameRulesUtil.EJShouldShowSuggestedContent() end
 ---@return any ...
 function GameRulesUtil.EJShouldShowTravelersLog() end
 
----@return any ...
+---@return any
 function GameRulesUtil.EJShouldShowTutorials() end
 
 ---@return boolean
@@ -2322,6 +2333,16 @@ function GameRulesUtil.GetQueueStatusInfo(key) end
 function GameRulesUtil.GetQueueStatusModeInfo() end
 
 ---@return boolean
+function GameRulesUtil.IsAnyChatControlledByEditMode() end
+
+---@return boolean
+function GameRulesUtil.IsCharacterFrameEnabled() end
+
+---@param chatFrame any
+---@return boolean
+function GameRulesUtil.IsChatFrameControlledByEditMode(chatFrame) end
+
+---@return boolean
 function GameRulesUtil.IsPlayerAtEffectiveMaxLevel() end
 
 ---@return any
@@ -2334,6 +2355,15 @@ function GameRulesUtil.RegisterSystemCallback(systemCallback) end
 
 ---@return boolean
 function GameRulesUtil.ScenariosEnabled() end
+
+---@return boolean
+function GameRulesUtil.ScribeMicroButtonDisabled() end
+
+---@return any ...
+function GameRulesUtil.SeparateSpellBookAndTalentFrame() end
+
+---@return any
+function GameRulesUtil.SharedSpellAndTalentMicroButtonDisabled() end
 
 ---@return boolean
 function GameRulesUtil.ShouldOrderHallBeActive() end
@@ -2362,9 +2392,22 @@ function GameRulesUtil.ShouldShowSplashScreen() end
 ---@return any
 function GameRulesUtil.ShouldShowTargetCastBar() end
 
+---@return boolean
+function GameRulesUtil.ShouldShowZoneTextAboveMiniMap() end
+
+---@return any ...
+function GameRulesUtil.ShowGameModeExperienceBar() end
+
+---@return boolean
+function GameRulesUtil.SpellBookMicroButtonDisabled() end
+
+---@return any
+function GameRulesUtil.TalentMicroButtonDisabled() end
+
 ---@class GameRulesUtil.ActionButtonTypeOverlayStrategy
 ---@field HighlightMana integer
 ---@field ManaAndEnergy integer
+---@field ManaPipsAndEnergy integer
 ---@field None integer
 GameRulesUtil.ActionButtonTypeOverlayStrategy = {}
 
@@ -3194,10 +3237,21 @@ IconSelectorPopupFrameModes = {}
 
 ---@class IconSelectorPopupFrameTemplateMixin
 ---@field iconFilter any
+---@field iconSelectorFooter any
+---@field oldButton any
 IconSelectorPopupFrameTemplateMixin = {}
 
 ---@param self any
 function IconSelectorPopupFrameTemplateMixin:CancelButton_OnClick() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:ConfirmIcon() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:ExitIconSelector() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:FocusGamepad() end
 
 ---@param self any
 ---@param index any
@@ -3222,6 +3276,14 @@ function IconSelectorPopupFrameTemplateMixin:GetNumIcons() end
 function IconSelectorPopupFrameTemplateMixin:GetSelectedIndex() end
 
 ---@param self any
+---@param _optionalFocusGroupOwnerFrame any
+---@param optionalReturnButton any
+function IconSelectorPopupFrameTemplateMixin:GiveGamepadFocus(_optionalFocusGroupOwnerFrame, optionalReturnButton) end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:InitializeGamepad() end
+
+---@param self any
 function IconSelectorPopupFrameTemplateMixin:OkayButton_OnClick() end
 
 ---@param self any
@@ -3242,6 +3304,12 @@ function IconSelectorPopupFrameTemplateMixin:OnShow() end
 function IconSelectorPopupFrameTemplateMixin:ReevaluateSelectedIcon() end
 
 ---@param self any
+function IconSelectorPopupFrameTemplateMixin:RegisterForTransitions() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:SelectCurrentIconForGamepad() end
+
+---@param self any
 ---@param iconFilter any
 function IconSelectorPopupFrameTemplateMixin:SetIconFilter(iconFilter) end
 
@@ -3254,6 +3322,15 @@ function IconSelectorPopupFrameTemplateMixin:SetIconFromMouse() end
 
 ---@param self any
 function IconSelectorPopupFrameTemplateMixin:SetSelectedIconText() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:SetupGamepad() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:UnfocusGamepad() end
+
+---@param self any
+function IconSelectorPopupFrameTemplateMixin:UninitializeGamepad() end
 
 ---@param self any
 function IconSelectorPopupFrameTemplateMixin:Update() end
@@ -3316,6 +3393,140 @@ function IndexRangeDataProviderMixin:IsVirtual() end
 ---@param size any
 function IndexRangeDataProviderMixin:SetSize(size) end
 
+---@class InputDeviceIconSetManager: Frame, CallbackRegistryMixin
+---@field activeInputDeviceIconSet any
+InputDeviceIconSetManager = {}
+
+---@return any
+function InputDeviceIconSetManager:GetActiveGamepadDeviceIconSet() end
+
+---@return any
+function InputDeviceIconSetManager:GetActiveInputDeviceIconSet() end
+
+function InputDeviceIconSetManager:Init() end
+
+function InputDeviceIconSetManager:OnGamepadDeviceConnected() end
+
+---@param callback any
+---@param owner any
+---@param ... any
+function InputDeviceIconSetManager:RegisterActiveInputDeviceIconSetUpdatedCallback(callback, owner, ...) end
+
+---@param interfaceMode any
+function InputDeviceIconSetManager:UpdateActiveInputDeviceIconSet(interfaceMode) end
+
+---@class InputDeviceIconVariant
+---@field NoShadow integer
+---@field Standard integer
+InputDeviceIconVariant = {}
+
+---@class InputIconTextureMixin
+---@field isHoldAction boolean
+---@field mappedButtonKey string
+---@field textureState any
+---@field textureStateTextures any
+---@field usableState any
+---@field useDropShadow boolean
+InputIconTextureMixin = {}
+
+---@param self any
+---@param texture any
+---@param atlasKey any
+function InputIconTextureMixin:ApplyTextureLayout(texture, atlasKey) end
+
+---@param self any
+---@param duration any
+function InputIconTextureMixin:BeginHold(duration) end
+
+---@param self any
+---@param textureState any
+---@return boolean
+function InputIconTextureMixin:CanEnterTextureState(textureState) end
+
+---@param self any
+function InputIconTextureMixin:DisableDropShadow() end
+
+---@param self any
+function InputIconTextureMixin:EnableDropShadow() end
+
+---@param self any
+function InputIconTextureMixin:EndHold() end
+
+---@param self any
+function InputIconTextureMixin:OnHoldAnimFinished() end
+
+---@param self any
+function InputIconTextureMixin:OnHoldAnimStopped() end
+
+---@param self any
+function InputIconTextureMixin:OnLoad() end
+
+---@param self any
+function InputIconTextureMixin:RefreshIconTextures() end
+
+---@param self any
+function InputIconTextureMixin:SetDisabled() end
+
+---@param self any
+---@param enabled any
+function InputIconTextureMixin:SetEnabled(enabled) end
+
+---@param self any
+function InputIconTextureMixin:SetFocused() end
+
+---@param self any
+---@param holding any
+function InputIconTextureMixin:SetHoldState(holding) end
+
+---@param self any
+---@param buttonKey any
+function InputIconTextureMixin:SetInputKey(buttonKey) end
+
+---@param self any
+---@param isHoldAction any
+function InputIconTextureMixin:SetIsHoldAction(isHoldAction) end
+
+---@param self any
+function InputIconTextureMixin:SetPressable() end
+
+---@param self any
+---@param height any
+function InputIconTextureMixin:SetTextureHeight(height) end
+
+---@param self any
+---@param newTextureState any
+function InputIconTextureMixin:SetTextureState(newTextureState) end
+
+---@param self any
+---@param width any
+function InputIconTextureMixin:SetTextureWidth(width) end
+
+---@param self any
+---@param newUsableState any
+function InputIconTextureMixin:SetUsableState(newUsableState) end
+
+---@param self any
+---@param iconAtlasKey any
+---@return any
+function InputIconTextureMixin:ShouldUseAdjustedTextureBounds(iconAtlasKey) end
+
+---@class InputIconTextureSetUtility
+InputIconTextureSetUtility = {}
+
+---@param buttonKey any
+---@param variant any
+---@return any
+function InputIconTextureSetUtility.GetActiveInputIconButtonTextures(buttonKey, variant) end
+
+---@param bindingKey any
+---@return table
+function InputIconTextureSetUtility.GetInputIconNameFromBindingKey(bindingKey) end
+
+---@param buttonKey any
+---@param variant any
+---@return any
+function InputIconTextureSetUtility.GetNormalActiveInputIconButtonTexture(buttonKey, variant) end
+
 ---@class InputUtil
 InputUtil = {}
 
@@ -3329,6 +3540,13 @@ function InputUtil.CursorOnUpdate(region) end
 ---@param region any
 function InputUtil.CursorUpdate(region) end
 
+---@return any
+---@return number
+function InputUtil.GetAnchorPositionAtCursor() end
+
+---@return any ...
+function InputUtil.GetCurrentInterfaceStyle() end
+
 ---@param parent any
 ---@return any
 ---@return any
@@ -3339,6 +3557,15 @@ function InputUtil.GetCursorDelta(parent) end
 ---@return any
 function InputUtil.GetCursorPosition(parent) end
 
+---@return boolean
+function InputUtil.IsGamepadUIEnabled() end
+
+---@return boolean
+function InputUtil.IsGamepadUISupported() end
+
+---@return boolean
+function InputUtil.IsMKBUIEnabled() end
+
 ---@param region any
 ---@param topOffset any
 ---@param bottomOffset any
@@ -3347,7 +3574,50 @@ function InputUtil.GetCursorPosition(parent) end
 ---@return any ...
 function InputUtil.IsMouseOver(region, topOffset, bottomOffset, leftOffset, rightOffset) end
 
+---@param subscriber any
+---@param defaultCallbackHandler any
+function InputUtil.RegisterForHighPrioInterfaceTransitions(subscriber, defaultCallbackHandler) end
+
+---@param subscriber any
+---@param defaultCallbackHandler any
+function InputUtil.RegisterForInterfaceTransitions(subscriber, defaultCallbackHandler) end
+
+---@param callback any
+function InputUtil.RegisterGamepadDeviceConnectedCallback(callback) end
+
+---@param subscriber any
+---@param callback any
+function InputUtil.RegisterGamepadInit(subscriber, callback) end
+
+---@param subscriber any
+---@param callback any
+function InputUtil.RegisterGamepadSetup(subscriber, callback) end
+
+---@param subscriber any
+---@param callback any
+function InputUtil.RegisterGamepadUninit(subscriber, callback) end
+
+---@param callback any
+function InputUtil.RegisterInterfaceTransitionCallback(callback) end
+
+---@param subscriber any
+---@param callback any
+function InputUtil.RegisterMKBInit(subscriber, callback) end
+
+---@param subscriber any
+---@param callback any
+function InputUtil.RegisterMKBSetup(subscriber, callback) end
+
+---@param subscriber any
+---@param callback any
+function InputUtil.RegisterMKBUninit(subscriber, callback) end
+
 function InputUtil.ShowInspectCursor() end
+
+---@param transitionScheme any
+---@param newInterfaceType any
+---@param oldInterfaceType any
+function InputUtil:Transition(transitionScheme, newInterfaceType, oldInterfaceType) end
 
 ---@class InterfaceUtil
 InterfaceUtil = {}
@@ -3643,6 +3913,10 @@ function LinkUtil.ExtractNydusLink(text) end
 ---@return string
 function LinkUtil.FormatLink(linkType, linkDisplayText, ...) end
 
+---@param link any
+---@return boolean
+function LinkUtil.IsDressUpLink(link) end
+
 ---@param linkType any
 ---@return boolean
 function LinkUtil.IsLinkHandlerRegistered(linkType) end
@@ -3843,6 +4117,7 @@ function MainMenuFrameMixin:AddButton(text, callback, isDisabled, disabledText) 
 ---@param self any
 ---@param customText any
 ---@param customSpacing any
+---@return any
 function MainMenuFrameMixin:AddCloseButton(customText, customSpacing) end
 
 ---@param self any
@@ -4075,6 +4350,9 @@ function MaximizeMinimizeButtonFrameMixin:Maximize(isAutomaticAction, skipCallba
 ---@param isAutomaticAction any
 ---@param skipCallback any
 function MaximizeMinimizeButtonFrameMixin:Minimize(isAutomaticAction, skipCallback) end
+
+---@param self any
+function MaximizeMinimizeButtonFrameMixin:OnLoad() end
 
 ---@param self any
 function MaximizeMinimizeButtonFrameMixin:OnShow() end
@@ -4349,7 +4627,8 @@ ModelFrameMixin = {}
 
 ---@param self any
 ---@param rotation any
-function ModelFrameMixin:ApplyRotation(rotation) end
+---@param animate any
+function ModelFrameMixin:ApplyRotation(rotation, animate) end
 
 ---@param self any
 function ModelFrameMixin:Init() end
@@ -4427,6 +4706,8 @@ function ModelPanningFrameMixin:OnLoad() end
 function ModelPanningFrameMixin:OnUpdate() end
 
 ---@class ModelSceneActorMixin
+---@field dropShadowAlpha any
+---@field dropShadowEnabled any
 ---@field normalizedScaleAggressiveness any
 ---@field onModelLoadedCallback any
 ---@field onSizeChangedCallback any
@@ -4445,6 +4726,22 @@ function ModelSceneActorMixin:CalculateNormalizedScale(normalizedScaleAggressive
 
 ---@param self any
 ---@return any
+function ModelSceneActorMixin:GetDropShadowAlpha() end
+
+---@param self any
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+function ModelSceneActorMixin:GetDropShadowFootprint() end
+
+---@param self any
+---@return any
 function ModelSceneActorMixin:GetNormalizedScaleAggressiveness() end
 
 ---@param self any
@@ -4460,6 +4757,10 @@ function ModelSceneActorMixin:GetOnSizeChangedCallback() end
 function ModelSceneActorMixin:GetRequestedScale() end
 
 ---@param self any
+---@return boolean
+function ModelSceneActorMixin:IsDropShadowEnabled() end
+
+---@param self any
 function ModelSceneActorMixin:MarkScaleDirty() end
 
 ---@param self any
@@ -4473,6 +4774,14 @@ function ModelSceneActorMixin:OnReleased() end
 
 ---@param self any
 function ModelSceneActorMixin:OnUpdate() end
+
+---@param self any
+---@param alpha any
+function ModelSceneActorMixin:SetDropShadowAlpha(alpha) end
+
+---@param self any
+---@param enabled any
+function ModelSceneActorMixin:SetDropShadowEnabled(enabled) end
 
 ---@param self any
 ---@param normalizedScaleAggressiveness any
@@ -4569,13 +4878,19 @@ function ModelSceneControlFrameMixin:UpdateLayout() end
 
 ---@class ModelSceneMixin
 ---@field activeCamera any
+---@field actorDropShadows any
 ---@field actorPool any
 ---@field actorTemplate any
 ---@field cameraModificationType any
 ---@field cameraTransitionType any
 ---@field cameras any
+---@field dropShadowFrame any
 ---@field dropShadowPool any
+---@field dropShadowProjection any
+---@field dropShadowUpdateID any
 ---@field forceEvenIfSame any
+---@field gamepadRotSpeed any
+---@field gamepadZoomSpeed any
 ---@field increment any
 ---@field isLeftButtonDown any
 ---@field isRightButtonDown any
@@ -4601,9 +4916,9 @@ function ModelSceneMixin:AcquireAndInitializeActor(actorInfo) end
 function ModelSceneMixin:AddCamera(camera) end
 
 ---@param self any
----@param actor any
----@param baseShadowScale any
-function ModelSceneMixin:AddOrUpdateDropShadow(actor, baseShadowScale) end
+---@param rotationSpeed any
+---@param zoomSpeed any
+function ModelSceneMixin:AdjustCameraGamepad(rotationSpeed, zoomSpeed) end
 
 ---@param self any
 ---@param direction any
@@ -4731,6 +5046,14 @@ function ModelSceneMixin:OnMouseWheel(delta) end
 function ModelSceneMixin:OnUpdate(elapsed) end
 
 ---@param self any
+---@param x any
+---@param y any
+---@param z any
+---@return number?
+---@return number?
+function ModelSceneMixin:ProjectPointToFrame(x, y, z) end
+
+---@param self any
 ---@param actor any
 ---@return any ...
 function ModelSceneMixin:ReleaseActor(actor) end
@@ -4740,6 +5063,13 @@ function ModelSceneMixin:ReleaseAllActors() end
 
 ---@param self any
 function ModelSceneMixin:ReleaseAllCameras() end
+
+---@param self any
+function ModelSceneMixin:ReleaseAllDropShadows() end
+
+---@param self any
+---@param actor any
+function ModelSceneMixin:ReleaseDropShadow(actor) end
 
 ---@param self any
 function ModelSceneMixin:Reset() end
@@ -4782,6 +5112,9 @@ function ModelSceneMixin:Transform3DPointTo2D(x, y, z) end
 ---@param cameraModificationType any
 ---@param forceEvenIfSame any
 function ModelSceneMixin:TransitionToModelSceneID(modelSceneID, cameraTransitionType, cameraModificationType, forceEvenIfSame) end
+
+---@param self any
+function ModelSceneMixin:UpdateDropShadows() end
 
 ---@class ModelSceneResetButtonMixin: ModelSceneControlButtonMixin
 ModelSceneResetButtonMixin = {}
@@ -4828,6 +5161,12 @@ function ModelScenelRotateButtonMixin:OnMouseDown() end
 
 ---@param self any
 function ModelScenelRotateButtonMixin:OnMouseUp() end
+
+---@param self any
+function ModelScenelRotateButtonMixin:OnSmartNavClick() end
+
+---@param self any
+function ModelScenelRotateButtonMixin:RotateStep() end
 
 ---@param self any
 ---@param rotation any
@@ -5041,6 +5380,22 @@ MoneyFormatterZeroDisplayMode = {}
 ---@field ShowZeroAsLowerDenomination boolean
 MoneyStringConstants = {}
 
+---@class NameMaskingUtil
+NameMaskingUtil = {}
+
+---@param friendLevel any
+---@param isSelf any
+---@return string?
+function NameMaskingUtil.GetNameMaskingCVar(friendLevel, isSelf) end
+
+---@param cvar any
+---@return boolean
+function NameMaskingUtil.IsMaskingEnabled(cvar) end
+
+---@param name any
+---@return string
+function NameMaskingUtil.MaskName(name) end
+
 ---@class NarratableTooltipMixin
 NarratableTooltipMixin = {}
 
@@ -5236,6 +5591,10 @@ function NineSliceUtil.GetLayout(layoutName) end
 ---@param show any
 function NineSliceUtil.SetLayoutShown(container, show) end
 
+---@param container any
+---@param frameHeight any
+function NineSliceUtil.UpdateCornerCropping(container, frameHeight) end
+
 ---@class NoCameraControlModelSceneMixin: ModelSceneMixin
 ---@field isLeftButtonDown any
 ---@field isRightButtonDown any
@@ -5305,6 +5664,14 @@ function NumericInputSpinnerMixin:EndDecrement() end
 
 ---@param self any
 function NumericInputSpinnerMixin:EndIncrement() end
+
+---@param self any
+---@return any
+function NumericInputSpinnerMixin:GetMaxValue() end
+
+---@param self any
+---@return any
+function NumericInputSpinnerMixin:GetMinValue() end
 
 ---@param self any
 ---@return any
@@ -6670,6 +7037,7 @@ function RadialWheelCooldownOutroAnimMixin:OnFinished() end
 ---@field lastX any
 ---@field lastY any
 ---@field numWedges any
+---@field processStickInputStarted any
 ---@field radialParent any
 ---@field radialWheelWedgeButtons any
 ---@field radialWheelWedgePool any
@@ -6693,6 +7061,21 @@ function RadialWheelFrameMixin:OnLoad() end
 
 ---@param self any
 function RadialWheelFrameMixin:OnUpdate() end
+
+---@param self any
+---@param button any
+---@return boolean
+function RadialWheelFrameMixin:ProcessGamepadButtonDown(button) end
+
+---@param self any
+---@param stick any
+---@param x any
+---@param y any
+---@return boolean?
+function RadialWheelFrameMixin:ProcessGamepadStickInput(stick, x, y) end
+
+---@param self any
+function RadialWheelFrameMixin:RegisterForTransitions() end
 
 ---@param self any
 ---@return any
@@ -6923,6 +7306,21 @@ function ResizeLayoutMixin:SetMaximumWidth(maximumWidth) end
 ---@param minimumWidth any
 function ResizeLayoutMixin:SetMinimumWidth(minimumWidth) end
 
+---@class RightSideTabMixin
+RightSideTabMixin = {}
+
+---@param self any
+function RightSideTabMixin:OnClick() end
+
+---@param self any
+function RightSideTabMixin:OnEnter() end
+
+---@param self any
+function RightSideTabMixin:OnLeave() end
+
+---@param self any
+function RightSideTabMixin:OnLoad() end
+
 ---@class RingedFrameWithTooltipMixin
 ---@field tooltipLines any
 RingedFrameWithTooltipMixin = {}
@@ -6945,6 +7343,9 @@ function RingedFrameWithTooltipMixin:ClearTooltipLines() end
 function RingedFrameWithTooltipMixin:GetAppropriateTooltip() end
 
 ---@param self any
+function RingedFrameWithTooltipMixin:HideTooltip() end
+
+---@param self any
 function RingedFrameWithTooltipMixin:OnEnter() end
 
 ---@param self any
@@ -6957,8 +7358,13 @@ function RingedFrameWithTooltipMixin:OnLoad() end
 ---@param tooltip any
 function RingedFrameWithTooltipMixin:SetupAnchors(tooltip) end
 
+---@param self any
+function RingedFrameWithTooltipMixin:ShowTooltip() end
+
 ---@class RingedMaskedButtonMixin: RingedFrameWithTooltipMixin
 ---@field FlashTimer any
+---@field checkedAtlas any
+---@field highlightAtlas any
 RingedMaskedButtonMixin = {}
 
 ---@param self any
@@ -7037,6 +7443,7 @@ function RingedMaskedButtonMixin:UpdateHighlightTexture() end
 ---@field AMB_GLUESCREEN_ORC integer
 ---@field AMB_GLUESCREEN_PANDAREN integer
 ---@field AMB_GLUESCREEN_SHADOWLANDS integer
+---@field AMB_GLUESCREEN_SKYBORNE integer
 ---@field AMB_GLUESCREEN_TAUREN integer
 ---@field AMB_GLUESCREEN_TROLL integer
 ---@field AMB_GLUESCREEN_UNDEAD integer
@@ -7084,6 +7491,12 @@ function RingedMaskedButtonMixin:UpdateHighlightTexture() end
 ---@field ENCHANTMENT_ENCHANT_ANIMATION_START integer
 ---@field ENCHANTMENT_SELECTED integer
 ---@field FISHING_REEL_IN integer
+---@field GAMEPAD_RADIAL_MENU_CLOSE integer
+---@field GAMEPAD_RADIAL_MENU_EMOTES_OPEN integer
+---@field GAMEPAD_RADIAL_MENU_FOCUS integer
+---@field GAMEPAD_RADIAL_MENU_HIGHLIGHT integer
+---@field GAMEPAD_RADIAL_MENU_OPEN integer
+---@field GAMEPAD_RADIAL_MENU_TAB_OVER integer
 ---@field GLUESCREEN_INTRO integer
 ---@field GM_CHAT_WARNING integer
 ---@field GS_CATACLYSM integer
@@ -7108,6 +7521,7 @@ function RingedMaskedButtonMixin:UpdateHighlightTexture() end
 ---@field GUILD_BANK_OPEN_BAG integer
 ---@field GUILD_VAULT_CLOSE integer
 ---@field GUILD_VAULT_OPEN integer
+---@field HARDCORE_DUEL integer
 ---@field HOUSING_ADD_ROOM_HOVER integer
 ---@field HOUSING_BLUEPRINTS_BUTTONS integer
 ---@field HOUSING_BLUEPRINTS_CONTENTLIST_CLOSE integer
@@ -7357,6 +7771,7 @@ function RingedMaskedButtonMixin:UpdateHighlightTexture() end
 ---@field IG_QUEST_LOG_OPEN integer
 ---@field IG_SPELLBOOK_CLOSE integer
 ---@field IG_SPELLBOOK_OPEN integer
+---@field IG_WRITE_QUEST integer
 ---@field INTERFACE_SOUND_LOST_TARGET_UNIT integer
 ---@field ITEM_REPAIR integer
 ---@field JEWEL_CRAFTING_FINALIZE integer
@@ -7430,6 +7845,8 @@ function RingedMaskedButtonMixin:UpdateHighlightTexture() end
 ---@field SOULBINDS_OPEN_UI integer
 ---@field SOULBINDS_RESET_CONDUITS integer
 ---@field SOULBINDS_SOULBIND_SELECTED integer
+---@field TALENT_SCREEN_CLOSE integer
+---@field TALENT_SCREEN_OPEN integer
 ---@field TELL_MESSAGE integer
 ---@field TIERED_ENTRANCE_CHALLENGE_DESELECT integer
 ---@field TIERED_ENTRANCE_CHALLENGE_SELECT integer
@@ -7635,6 +8052,8 @@ function RingedMaskedButtonMixin:UpdateHighlightTexture() end
 ---@field UI_EVENT_SCHEDULER_EVENT_ACTIVE integer
 ---@field UI_EXPANSION_LANDING_PAGE_CLOSE integer
 ---@field UI_EXPANSION_LANDING_PAGE_OPEN integer
+---@field UI_EXPERIENCE_PRESET_OPTION_CLICK integer
+---@field UI_EXPERIENCE_PRESET_SELECT_CLICK integer
 ---@field UI_GARRISON_9_0_CLOSE_LANDING_PAGE integer
 ---@field UI_GARRISON_9_0_OPEN_LANDING_PAGE integer
 ---@field UI_GARRISON_ARCHITECT_TABLE_BUILDING_PLACEMENT integer
@@ -10046,6 +10465,9 @@ function ScrollBoxListViewMixin:RebuildTemplateInfoCache() end
 function ScrollBoxListViewMixin:RecalculateExtent(scrollBox) end
 
 ---@param self any
+function ScrollBoxListViewMixin:RefreshSmartNav() end
+
+---@param self any
 function ScrollBoxListViewMixin:ReinitializeFrames() end
 
 ---@param self any
@@ -11524,6 +11946,13 @@ function ScrollingMessageFrameSecureMixin:SetTimeVisible(timeVisibleSecs) end
 ---@param transformFunction any
 function ScrollingMessageFrameSecureMixin:TransformMessages(predicate, transformFunction) end
 
+---@class SearchBoxGamepadMixin
+SearchBoxGamepadMixin = {}
+
+---@param self any
+---@return PromptedBindingMixin
+function SearchBoxGamepadMixin:SetupGamepadSearch() end
+
 ---@class SearchBoxListElementMixin
 SearchBoxListElementMixin = {}
 
@@ -12153,7 +12582,16 @@ function SharedCollectionUtil.ShowWarbandSceneEntryTooltip(tooltip, warbandScene
 SharedEditBoxMixin = {}
 
 ---@param self any
+function SharedEditBoxMixin:OnEnter() end
+
+---@param self any
+function SharedEditBoxMixin:OnLeave() end
+
+---@param self any
 function SharedEditBoxMixin:OnLoad() end
+
+---@param self any
+function SharedEditBoxMixin:OnTextChanged() end
 
 ---@class ShrinkUntilTruncateFontStringMixin
 ---@field fontObjectsToTry any
@@ -12177,11 +12615,38 @@ function ShrinkUntilTruncateFontStringMixin:SetText(text) end
 
 ---@class SidePanelTabButtonMixin
 ---@field customMouseUpHandler any
+---@field fillToInterior any
+---@field interiorExtent any
 SidePanelTabButtonMixin = {}
+
+---@return any
+---@return number
+function SidePanelTabButtonMixin.CalculateTabSizeBasedOnTabArt() end
+
+---@param self any
+---@return integer
+---@return integer
+function SidePanelTabButtonMixin:GetFinalIconAnchorOffsets() end
+
+---@param self any
+---@return integer
+---@return integer
+function SidePanelTabButtonMixin:GetIconAnchorOffsetsForTabArt() end
+
+---@param self any
+---@return integer
+---@return integer
+function SidePanelTabButtonMixin:GetPressedIconAnchorOffsets() end
 
 ---@param self any
 ---@return nil
 function SidePanelTabButtonMixin:GetTooltipTextSetupFunction() end
+
+---@param self any
+function SidePanelTabButtonMixin:InitializeIconAnchoring() end
+
+---@param self any
+function SidePanelTabButtonMixin:InitializeSizeForTabArt() end
 
 ---@param self any
 ---@return any ...
@@ -12192,6 +12657,9 @@ function SidePanelTabButtonMixin:OnEnter() end
 
 ---@param self any
 function SidePanelTabButtonMixin:OnLeave() end
+
+---@param self any
+function SidePanelTabButtonMixin:OnLoad() end
 
 ---@param self any
 ---@param button any
@@ -12211,8 +12679,16 @@ function SidePanelTabButtonMixin:SetChecked(checked) end
 function SidePanelTabButtonMixin:SetCustomOnMouseUpHandler(handler) end
 
 ---@param self any
+---@param fillToInterior any
+---@param extent any
+function SidePanelTabButtonMixin:SetFillToInterior(fillToInterior, extent) end
+
+---@param self any
 ---@param playing any
 function SidePanelTabButtonMixin:SetTabGlowAnimationPlaying(playing) end
+
+---@param self any
+function SidePanelTabButtonMixin:UpdateIconInterior() end
 
 ---@class SimpleTooltipConstants
 ---@field DoNotWrapText boolean
@@ -12595,7 +13071,13 @@ function TabGroupMixin:WrapFocusIndex(focusIndex) end
 
 ---@class TabSystemButtonArtMixin
 ---@field isSelected any
+---@field squareMode any
 TabSystemButtonArtMixin = {}
+
+---@param self any
+---@param isSelected any
+---@return integer
+function TabSystemButtonArtMixin:GetIconYOffset(isSelected) end
 
 ---@param self any
 ---@param isSelected any
@@ -12611,6 +13093,10 @@ function TabSystemButtonArtMixin:HandleRotation() end
 function TabSystemButtonArtMixin:IsForceDisabled() end
 
 ---@param self any
+---@param enabled any
+function TabSystemButtonArtMixin:SetSquareMode(enabled) end
+
+---@param self any
 ---@param isSelected any
 function TabSystemButtonArtMixin:SetTabSelected(isSelected) end
 
@@ -12623,6 +13109,7 @@ function TabSystemButtonArtMixin:SetTabWidth(width) end
 ---@field forceDisabled any
 ---@field notificationFrame any
 ---@field tabID any
+---@field tabIcon any
 ---@field tabText any
 ---@field tooltipText any
 TabSystemButtonMixin = {}
@@ -12641,12 +13128,17 @@ function TabSystemButtonMixin:GetTabSystem() end
 
 ---@param self any
 ---@return any
+function TabSystemButtonMixin:GetTabText() end
+
+---@param self any
+---@return any
 function TabSystemButtonMixin:GetTooltipText() end
 
 ---@param self any
 ---@param tabID any
 ---@param tabText any
-function TabSystemButtonMixin:Init(tabID, tabText) end
+---@param tabIcon any
+function TabSystemButtonMixin:Init(tabID, tabText, tabIcon) end
 
 ---@param self any
 ---@return any
@@ -12680,6 +13172,9 @@ function TabSystemButtonMixin:SetTabNotification(showNotification) end
 function TabSystemButtonMixin:SetTooltipText(tooltipText) end
 
 ---@param self any
+function TabSystemButtonMixin:UpdateTabText() end
+
+---@param self any
 function TabSystemButtonMixin:UpdateTabWidth() end
 
 ---@class TabSystemMixin
@@ -12690,9 +13185,16 @@ function TabSystemButtonMixin:UpdateTabWidth() end
 TabSystemMixin = {}
 
 ---@param self any
----@param tabText any
+---@param icon any
+---@param tooltipText any
 ---@return integer
-function TabSystemMixin:AddTab(tabText) end
+function TabSystemMixin:AddIconTab(icon, tooltipText) end
+
+---@param self any
+---@param tabText any
+---@param tabIcon any
+---@return integer
+function TabSystemMixin:AddTab(tabText, tabIcon) end
 
 ---@param self any
 ---@param tabID any
@@ -12719,6 +13221,9 @@ function TabSystemMixin:OnLoad() end
 
 ---@param self any
 function TabSystemMixin:PlayTabSelectSound() end
+
+---@param self any
+function TabSystemMixin:RemoveAllTabs() end
 
 ---@param self any
 ---@param tabID any
@@ -12755,6 +13260,12 @@ function TabSystemMixin:SetTabVisuallySelected(tabID) end
 TabSystemOwnerMixin = {}
 
 ---@param self any
+---@param tabIcon any
+---@param ... any
+---@return any
+function TabSystemOwnerMixin:AddIconTab(tabIcon, ...) end
+
+---@param self any
 ---@param tabName any
 ---@param ... any
 ---@return any
@@ -12780,6 +13291,9 @@ function TabSystemOwnerMixin:GetTabSet() end
 
 ---@param self any
 function TabSystemOwnerMixin:OnLoad() end
+
+---@param self any
+function TabSystemOwnerMixin:RemoveAllTabs() end
 
 ---@param self any
 ---@param tabID any
@@ -13834,6 +14348,12 @@ function UIPanelButtonNoTooltipResizeToFitMixin:OnLoad() end
 ---@param text any
 function UIPanelButtonNoTooltipResizeToFitMixin:SetText(text) end
 
+---@class UIPanelCloseButtonDefaultAnchorsMixin
+UIPanelCloseButtonDefaultAnchorsMixin = {}
+
+---@param self any
+function UIPanelCloseButtonDefaultAnchorsMixin:OnLoad() end
+
 ---@class UIPanelCloseButtonNarrationMixin
 UIPanelCloseButtonNarrationMixin = {}
 
@@ -14211,585 +14731,3 @@ function WrappedAndUnwrappedModelSceneMixin:PrepareForFanfare(needsFanFare) end
 ---@param self any
 ---@param OnFinishedCallback any
 function WrappedAndUnwrappedModelSceneMixin:StartUnwrapAnimation(OnFinishedCallback) end
-
----@class WrappedModelSceneMixin
----@field isUnwrapping any
----@field needsFanFare any
-WrappedModelSceneMixin = {}
-
----@param self any
----@return any
-function WrappedModelSceneMixin:IsUnwrapAnimating() end
-
----@param self any
----@return any
-function WrappedModelSceneMixin:NeedsFanfare() end
-
----@param self any
-function WrappedModelSceneMixin:OnMouseEnter() end
-
----@param self any
-function WrappedModelSceneMixin:OnMouseLeave() end
-
----@param self any
-function WrappedModelSceneMixin:OnShow() end
-
----@param self any
----@param needsFanFare any
-function WrappedModelSceneMixin:PrepareForFanfare(needsFanFare) end
-
----@param self any
----@param OnFinishedCallback any
-function WrappedModelSceneMixin:StartUnwrapAnimation(OnFinishedCallback) end
-
--- Global functions
-
----@param left any
----@param right any
----@return any ...
-function AreColorsEqual(left, right) end
-
----@param left any
----@param right any
----@return any ...
-function AreVector2DEqual(left, right) end
-
----@param left any
----@param right any
----@return any ...
-function AreVector3DEqual(left, right) end
-
----@param left any
----@param right any
----@return any ...
-function AreVector4DEqual(left, right) end
-
----@param accountInfo any
----@return any
-function BNet_GetBNetAccountName(accountInfo) end
-
----@param name any
----@return any ...
-function BNet_GetBNetIDAccount(name) end
-
----@param name any
----@return any
-function BNet_GetBNetIDAccountFromCharacterName(name) end
-
----@param battleTag any
----@return table?
-function BNet_GetBattleTagComponents(battleTag) end
-
----@return any
-function BNet_GetBattleTagSelf() end
-
----@return any
-function BNet_GetBroadcastTextSelf() end
-
----@param friendLevel any
----@return any
-function BNet_GetFriendLevelRank(friendLevel) end
-
----@param battleTag any
----@return any
-function BNet_GetTruncatedBattleTag(battleTag) end
-
----@param characterName any
----@param battleTag any
----@param client any
----@param clientTextureSize any
----@return any
-function BNet_GetValidatedCharacterName(characterName, battleTag, client, clientTextureSize) end
-
----@param characterName any
----@param battleTag any
----@param client any
----@param texWidth any
----@param texHeight any
----@param texXOffset any
----@param texYOffset any
----@return string
-function BNet_GetValidatedCharacterNameWithClientEmbeddedAtlas(characterName, battleTag, client, texWidth, texHeight, texXOffset, texYOffset) end
-
----@param characterName any
----@param battleTag any
----@param texture any
----@param fileWidth any
----@param fileHeight any
----@param texWidth any
----@param texHeight any
----@param texXOffset any
----@param texYOffset any
----@return string
-function BNet_GetValidatedCharacterNameWithClientEmbeddedTexture(characterName, battleTag, texture, fileWidth, fileHeight, texWidth, texHeight, texXOffset, texYOffset) end
-
----@param friendLevel any
----@param comparisonLevel any
----@return boolean
-function BNet_IsFriendLevelEqualOrHigher(friendLevel, comparisonLevel) end
-
----@param self any
-function BaseExpandableDialogMixin_OnCloseClick(self) end
-
----@param self any
-function BaseNineSliceDialog_OnCloseClick(self) end
-
----@param keyBindingButton any
----@return any
-function BindingButtonTemplate_IsSelected(keyBindingButton) end
-
----@param keyBindingButton any
----@param isSelected any
----@return any
-function BindingButtonTemplate_SetSelected(keyBindingButton, isSelected) end
-
----@param binding any
----@param button any
----@return any
-function BindingButtonTemplate_SetupBindingButton(binding, button) end
-
----@param keyBindingButton any
----@return any
-function BindingButtonTemplate_ToggleSelected(keyBindingButton) end
-
----@param self any
-function ButtonFrameTemplateMinimizable_HidePortrait(self) end
-
----@param self any
-function ButtonFrameTemplateMinimizable_ShowPortrait(self) end
-
----@param self any
-function ButtonFrameTemplate_HideAttic(self) end
-
----@param self any
-function ButtonFrameTemplate_HideButtonBar(self) end
-
----@param self any
-function ButtonFrameTemplate_HidePortrait(self) end
-
----@param self any
-function ButtonFrameTemplate_ShowAttic(self) end
-
----@param self any
-function ButtonFrameTemplate_ShowButtonBar(self) end
-
----@param self any
-function ButtonFrameTemplate_ShowPortrait(self) end
-
----@param self any
-function CarouselLeftButton_OnClick(self) end
-
----@param self any
-function CarouselRightButton_OnClick(self) end
-
----@param t any
----@param p1x any
----@param p1y any
----@param p2x any
----@param p2y any
----@param p3x any
----@param p3y any
----@param p4x any
----@param p4y any
----@return number
----@return number
-function CatmullRom_Calculate2DPointOnCurve(t, p1x, p1y, p2x, p2y, p3x, p3y, p4x, p4y) end
-
----@param t any
----@param p1x any
----@param p1y any
----@param p1z any
----@param p2x any
----@param p2y any
----@param p2z any
----@param p3x any
----@param p3y any
----@param p3z any
----@param p4x any
----@param p4y any
----@param p4z any
----@return number
----@return number
----@return number
-function CatmullRom_Calculate3DPointOnCurve(t, p1x, p1y, p1z, p2x, p2y, p2z, p3x, p3y, p3z, p4x, p4y, p4z) end
-
----@param t any
----@param p1x any
----@param p1y any
----@param p1z any
----@param p1w any
----@param p2x any
----@param p2y any
----@param p2z any
----@param p2w any
----@param p3x any
----@param p3y any
----@param p3z any
----@param p3w any
----@param p4x any
----@param p4y any
----@param p4z any
----@param p4w any
----@return number
----@return number
----@return number
----@return number
-function CatmullRom_Calculate4DPointOnCurve(t, p1x, p1y, p1z, p1w, p2x, p2y, p2z, p2w, p3x, p3y, p3z, p3w, p4x, p4y, p4z, p4w) end
-
----@param t any
----@param p1 any
----@param p2 any
----@param p3 any
----@param p4 any
----@return number
-function CatmullRom_CalculatePointOnCurve(t, p1, p2, p3, p4) end
-
----@param level any
-function CloseDropDownMenus(level) end
-
----@param self any
-function ColumnDisplayButton_OnClick(self) end
-
----@param unitGUID any
----@return string
-function ConcatinateServerNameToPlayerName(unitGUID) end
-
----@param editBox any
----@param expectedText any
----@return boolean
-function ConfirmationEditBoxMatches(editBox, expectedText) end
-
----@param userInput any
----@param expectedText any
----@return boolean
-function ConfirmationStringMatches(userInput, expectedText) end
-
----@param pixels any
----@param frameScale any
----@return number
-function ConvertPixelsToUI(pixels, frameScale) end
-
----@param timestamp any
----@return table
-function ConvertSecondsToUnits(timestamp) end
-
----@return ButtonGroupMixin
-function CreateButtonGroup() end
-
----@param numDimensions any
----@return CatmullRomSplineMixin
-function CreateCatmullRomSpline(numDimensions) end
-
----@param maxElements any
----@return any
-function CreateCircularBuffer(maxElements) end
-
----@param hexColor any
----@return ColorMixin?
-function CreateColorFromBestRGBHexString(hexColor) end
-
----@param r any
----@param g any
----@param b any
----@param a any
----@return ColorMixin
-function CreateColorFromBytes(r, g, b, a) end
-
----@param hexColor any
----@return ColorMixin?
-function CreateColorFromHexString(hexColor) end
-
----@param hexColor any
----@return ColorMixin?
-function CreateColorFromRGBAHexString(hexColor) end
-
----@param hexColor any
----@return ColorMixin?
-function CreateColorFromRGBHexString(hexColor) end
-
----@param tbl any
----@return DataProviderMixin
-function CreateDataProvider(tbl) end
-
----@param indexCount any
----@return DataProviderMixin
-function CreateDataProviderByIndexCount(indexCount) end
-
----@param tbl any
----@param key any
----@return DataProviderMixin
-function CreateDataProviderWithAssignedKey(tbl, key) end
-
----@return DeselectableRadioButtonGroupMixin
-function CreateDeselectableRadioButtonGroup() end
-
----@param size any
----@return IndexRangeDataProviderMixin
-function CreateIndexRangeDataProvider(size) end
-
----@param interpolateFunc any
----@return InterpolatorMixin
-function CreateInterpolator(interpolateFunc) end
-
----@param key any
----@param ... any
----@return string
-function CreateKeyChordString(key, ...) end
-
----@param keys any
----@param preventSort any
----@return string
-function CreateKeyChordStringFromTable(keys, preventSort) end
-
----@param key any
----@return string
-function CreateKeyChordStringUsingMetaKeyState(key) end
-
----@param startingSound any
----@param loopingSound any
----@param endingSound any
----@param loopStartDelay any
----@param loopEndDelay any
----@param loopFadeTime any
----@return LoopingSoundEffectMixin
-function CreateLoopingSoundEffectEmitter(startingSound, loopingSound, endingSound, loopStartDelay, loopEndDelay, loopFadeTime) end
-
----@param labelType any
----@param value any
----@return any
-function CreateMinimalSliderFormatter(labelType, value) end
-
----@param wrapTable any
----@return PredictedSettingMixin
-function CreatePredictedSetting(wrapTable) end
-
----@param wrapTable any
----@return PredictedToggleMixin
-function CreatePredictedToggle(wrapTable) end
-
----@return RadioButtonGroupMixin
-function CreateRadioButtonGroup() end
-
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param horizontalSpacing any
----@param verticalSpacing any
----@return any
-function CreateScrollBoxBiaxalPadding(top, bottom, left, right, horizontalSpacing, verticalSpacing) end
-
----@param scrollBox any
----@return ScrollBoxDragBehavior
-function CreateScrollBoxDragBehavior(scrollBox) end
-
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param spacing any
----@return ScrollBoxLinearViewMixin
-function CreateScrollBoxLinearView(top, bottom, left, right, spacing) end
-
----@param stride any
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param horizontalSpacing any
----@param verticalSpacing any
----@return ScrollBoxListGridViewMixin
-function CreateScrollBoxListGridView(stride, top, bottom, left, right, horizontalSpacing, verticalSpacing) end
-
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param spacing any
----@return ScrollBoxListLinearViewMixin
-function CreateScrollBoxListLinearView(top, bottom, left, right, spacing) end
-
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param horizontalSpacing any
----@param verticalSpacing any
----@return ScrollBoxListSequenceViewMixin
-function CreateScrollBoxListSequenceView(top, bottom, left, right, horizontalSpacing, verticalSpacing) end
-
----@param indent any
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param spacing any
----@return ScrollBoxListTreeListViewMixin
-function CreateScrollBoxListTreeListView(indent, top, bottom, left, right, spacing) end
-
----@param top any
----@param bottom any
----@param left any
----@param right any
----@param spacing any
----@return any
-function CreateScrollBoxPadding(top, bottom, left, right, spacing) end
-
----@return SequencerMixin
-function CreateSequencer() end
-
----@param ... any
----@return TabGroupMixin
-function CreateTabGroup(...) end
-
----@param rows any
----@param ... any
----@return TableBuilderMixin
-function CreateTableBuilder(rows, ...) end
-
----@return LinearizedTreeDataProviderMixin
-function CreateTreeDataProvider() end
-
----@param x any
----@param y any
----@return Vector2DMixin
-function CreateVector2D(x, y) end
-
----@param x any
----@param y any
----@param z any
----@return Vector3DMixin
-function CreateVector3D(x, y, z) end
-
----@param x any
----@param y any
----@param z any
----@param w any
----@return Vector4DMixin
-function CreateVector4D(x, y, z, w) end
-
----@param region any
-function CursorOnUpdate(region) end
-
----@param region any
-function CursorUpdate(region) end
-
----@param callback any
-function DevTools_AddMessageHandler(callback) end
-
----@param startKey any
----@return table
-function DevTools_CreateDumpContext(startKey) end
-
----@param value any
----@param startKey any
-function DevTools_Dump(value, startKey) end
-
----@param msg any
----@param editBox any
-function DevTools_DumpCommand(msg, editBox) end
-
----@param value any
----@param context any
----@return any ...
-function DevTools_RunDump(value, context) end
-
----@param texture any
----@param canvasFrame any
----@param startX any
----@param startY any
----@param endX any
----@param endY any
----@param lineWidth any
----@param lineFactor any
----@param relPoint any
-function DrawLine(texture, canvasFrame, startX, startY, endX, endY, lineWidth, lineFactor, relPoint) end
-
----@param self any
-function DynamicResizeButton_Resize(self) end
-
----@param self any
-function EditBox_ClearFocus(self) end
-
----@param self any
-function EditBox_ClearHighlight(self) end
-
----@param self any
----@param tabList any
-function EditBox_HandleTabbing(self, tabList) end
-
----@param self any
-function EditBox_HighlightText(self) end
-
----@param self any
-function EditBox_OnTabPressed(self) end
-
----@param self any
-function EditBox_SetFocus(self) end
-
----@param str any
----@param index any
----@return number
-function ExtractColorValueFromHex(str, index) end
-
----@param linkString any
----@return boolean
----@return any
----@return any
----@return any
-function ExtractHyperlinkString(linkString) end
-
----@param linkString any
----@return any ...
-function ExtractQuestRewardID(linkString) end
-
----@param frame any
----@return any
----@return any
----@return any
----@return any
-function FauxScrollFrame_GetChildFrames(frame) end
-
----@param frame any
----@return any
-function FauxScrollFrame_GetOffset(frame) end
-
----@param self any
----@param value any
----@param itemHeight any
----@param updateFunction any
-function FauxScrollFrame_OnVerticalScroll(self, value, itemHeight, updateFunction) end
-
----@param frame any
----@param offset any
-function FauxScrollFrame_SetOffset(frame, offset) end
-
----@param frame any
----@param numItems any
----@param numToDisplay any
----@param buttonHeight any
----@param button any
----@param smallWidth any
----@param bigWidth any
----@param highlightFrame any
----@param smallHighlightWidth any
----@param bigHighlightWidth any
----@param alwaysShowScrollBar any
----@return integer?
-function FauxScrollFrame_Update(frame, numItems, numToDisplay, buttonHeight, button, smallWidth, bigWidth, highlightFrame, smallHighlightWidth, bigHighlightWidth, alwaysShowScrollBar) end
-
----@param text any
----@param action any
----@param bindingAvailableFormat any
----@param keyStringFormat any
----@param useNotBound any
----@param useParentheses any
----@return any ...
-function FormatBindingKeyIntoText(text, action, bindingAvailableFormat, keyStringFormat, useNotBound, useParentheses) end
-
----@param checkGoldThreshold any
----@param gold any
----@param silver any
----@param copper any
----@return any
-function FormatDisplayCopper(checkGoldThreshold, gold, silver, copper) end

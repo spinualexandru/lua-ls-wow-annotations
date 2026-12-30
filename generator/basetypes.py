@@ -108,6 +108,12 @@ ALIASES: dict[str, tuple[object, str]] = {
     "ClubMemberOpaqueId": ("string", "An opaque community member identifier."),
     "CalendarEventID": ("string", "A calendar event identifier."),
     "DiscordID": ("string", "A Discord account identifier."),
+    "DiscordMemberOpaqueID": ("number", "An opaque numeric ID for a Discord user."),
+    "VoiceChatID": ("number", "A voice chat channel or member identifier."),
+    "PreferredPlaySettingsStatus": (
+        "any",
+        "A guild preferred play settings update status; its values are undocumented.",
+    ),
     "RecruitAcceptanceID": ("string", "A Recruit-A-Friend acceptance identifier."),
     "WeeklyRewardItemDBID": ("string", "A Great Vault reward item identifier."),
     "NotificationDbId": ("string", "A notification identifier."),

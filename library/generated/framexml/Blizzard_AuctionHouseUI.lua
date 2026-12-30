@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -2935,6 +2935,10 @@ function AuctionHouseUtil.GetItemDisplayText(itemName, itemLevel) end
 ---@return any ...
 function AuctionHouseUtil.GetItemDisplayTextFromItemKey(itemKey, itemKeyInfo, hideItemLevel) end
 
+---@param itemKey any
+---@return any
+function AuctionHouseUtil.GetItemKeyDisplayLevel(itemKey) end
+
 ---@param rowData any
 ---@return any
 function AuctionHouseUtil.GetItemLinkFromRowData(rowData) end
@@ -3159,6 +3163,9 @@ function AuctionHouseFilterButton_SetUp(button, info) end
 
 ---@return any
 function AuctionHouseFrame_LoadUI() end
+
+---@return boolean
+function AuctionHouse_ShouldUseRequiredLevel() end
 
 function AuctionWowToken_CancelUpdateTicker() end
 

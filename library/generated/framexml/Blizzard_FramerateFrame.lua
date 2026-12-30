@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -13,15 +13,6 @@ function FramerateFrameMixin:BeginBenchmark() end
 
 ---@param self any
 function FramerateFrameMixin:EndBenchmark() end
-
----@param self any
----@param microMenuPosition any
----@param isMenuHorizontal any
----@return string?
----@return string?
----@return integer?
----@return integer?
-function FramerateFrameMixin:GetMicroMenuRelativeAnchoring(microMenuPosition, isMenuHorizontal) end
 
 ---@param self any
 function FramerateFrameMixin:OnLoad() end
@@ -39,7 +30,8 @@ function FramerateFrameMixin:Toggle() end
 ---@param self any
 ---@param microMenuPosition any
 ---@param isMenuHorizontal any
-function FramerateFrameMixin:UpdatePosition(microMenuPosition, isMenuHorizontal) end
+---@param isDefaultPosition any
+function FramerateFrameMixin:UpdatePosition(microMenuPosition, isMenuHorizontal, isDefaultPosition) end
 
 -- Named frames
 

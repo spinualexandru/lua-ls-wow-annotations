@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -95,6 +95,13 @@ function ProfessionSpecTabMixin:ShouldDisplaySource() end
 
 ---@param self any
 function ProfessionSpecTabMixin:UpdateState() end
+
+---@class ProfessionsBookPageFrameMixin: ProfessionsBookFrameMixin
+ProfessionsBookPageFrameMixin = {}
+
+---@param self any
+---@param professionInfo any
+function ProfessionsBookPageFrameMixin:Refresh(professionInfo) end
 
 ---@class ProfessionsCrafterOrderListElementMixin: TableBuilderRowMixin
 ---@field browseType any
@@ -449,7 +456,13 @@ function ProfessionsCraftingOutputLogMixin:ProcessResultData(resultData) end
 ---@param waitSeconds any
 function ProfessionsCraftingOutputLogMixin:RestartTimer(waitSeconds) end
 
+---@param self any
+---@return boolean
+function ProfessionsCraftingOutputLogMixin:ShouldAutoOpen() end
+
 ---@class ProfessionsCraftingPageMixin: ProfessionsRecipeListPanelMixin
+---@field CreateAllButton any
+---@field CreateButton any
 ---@field flyoutSettings any
 ---@field isOverrideCastBarActive any
 ---@field professionInfo any
@@ -478,10 +491,17 @@ function ProfessionsCraftingPageMixin:Create() end
 function ProfessionsCraftingPageMixin:CreateAll() end
 
 ---@param self any
+function ProfessionsCraftingPageMixin:CreateControls() end
+
+---@param self any
 ---@param recipeID any
 ---@param count any
 ---@param recipeLevel any
 function ProfessionsCraftingPageMixin:CreateInternal(recipeID, count, recipeLevel) end
+
+---@param self any
+---@return string
+function ProfessionsCraftingPageMixin:GetButtonTemplate() end
 
 ---@param self any
 ---@return any
@@ -494,6 +514,11 @@ function ProfessionsCraftingPageMixin:GetCurrentRecraftingRecipeID() end
 ---@param self any
 ---@return any
 function ProfessionsCraftingPageMixin:GetDesiredPageWidth() end
+
+---@param self any
+---@param useCondensedPanel any
+---@return any
+function ProfessionsCraftingPageMixin:GetSchematicWidth(useCondensedPanel) end
 
 ---@param self any
 function ProfessionsCraftingPageMixin:HideInventorySlots() end
@@ -537,6 +562,9 @@ function ProfessionsCraftingPageMixin:OnShow() end
 function ProfessionsCraftingPageMixin:OnViewGuildCraftersClicked() end
 
 ---@param self any
+function ProfessionsCraftingPageMixin:OverrideArt() end
+
+---@param self any
 ---@param professionInfo any
 function ProfessionsCraftingPageMixin:Refresh(professionInfo) end
 
@@ -552,6 +580,9 @@ function ProfessionsCraftingPageMixin:SchematicPostInit() end
 function ProfessionsCraftingPageMixin:SelectRecipe(recipeInfo, skipSelectInList) end
 
 ---@param self any
+function ProfessionsCraftingPageMixin:SetControlAnchors() end
+
+---@param self any
 ---@param tooltipText any
 function ProfessionsCraftingPageMixin:SetCreateButtonTooltipText(tooltipText) end
 
@@ -564,6 +595,9 @@ function ProfessionsCraftingPageMixin:SetMinimized() end
 ---@param self any
 ---@param active any
 function ProfessionsCraftingPageMixin:SetOverrideCastBarActive(active) end
+
+---@param self any
+function ProfessionsCraftingPageMixin:SetRankBarAnchors() end
 
 ---@param self any
 function ProfessionsCraftingPageMixin:SetTitle() end
@@ -595,10 +629,10 @@ function ProfessionsCraftingPageMixin:ValidateControls(skipConstrainCount) end
 ---@param self any
 ---@param currentRecipeInfo any
 ---@param transaction any
----@param isRuneforging any
+---@param hasNoReagentCost any
 ---@param countMax any
 ---@return any
-function ProfessionsCraftingPageMixin:ValidateCraftRequirements(currentRecipeInfo, transaction, isRuneforging, countMax) end
+function ProfessionsCraftingPageMixin:ValidateCraftRequirements(currentRecipeInfo, transaction, hasNoReagentCost, countMax) end
 
 ---@class ProfessionsCraftingPage_HelpPlate
 ---@field FramePos table
@@ -665,11 +699,28 @@ function ProfessionsGuildListingMixin:Refresh() end
 ---@param recipeLevel any
 function ProfessionsGuildListingMixin:ShowGuildRecipe(skillLineID, recipeID, recipeLevel) end
 
+---@class ProfessionsLinkButtonMixin: ButtonStateBehaviorMixin
+ProfessionsLinkButtonMixin = {}
+
+---@param self any
+function ProfessionsLinkButtonMixin:OnButtonStateChanged() end
+
+---@param self any
+function ProfessionsLinkButtonMixin:OnEnter() end
+
+---@param self any
+function ProfessionsLinkButtonMixin:OnLeave() end
+
 ---@class ProfessionsMixin
+---@field adjustAmount any
+---@field bookPageFooter any
 ---@field changingTabs any
 ---@field craftingOrdersFilters any
 ---@field craftingOrdersTabID any
+---@field craftingPageFooter any
 ---@field currentPageWidth any
+---@field gamepadCreateAllIcon any
+---@field gamepadCreateIcon any
 ---@field isCraftingOrdersTabEnabled any
 ---@field openRecipeResponse any
 ---@field pendingPointsHelptipAcknowledged any
@@ -689,12 +740,26 @@ function ProfessionsMixin:ApplyDesiredWidth() end
 function ProfessionsMixin:CheckConfirmClose() end
 
 ---@param self any
+function ProfessionsMixin:FocusGamepad() end
+
+---@param self any
 ---@return any ...
 function ProfessionsMixin:GetCurrentRecraftingRecipeID() end
 
 ---@param self any
 ---@return any
 function ProfessionsMixin:GetProfessionInfo() end
+
+---@param self any
+---@return PromptedBindingMixin
+function ProfessionsMixin:GetReagentMoreOptions() end
+
+---@param self any
+---@return PromptedBindingMixin
+function ProfessionsMixin:GetRecipeMoreOptions() end
+
+---@param self any
+function ProfessionsMixin:InitializeGamepad() end
 
 ---@param self any
 ---@param event any
@@ -711,7 +776,29 @@ function ProfessionsMixin:OnLoad() end
 function ProfessionsMixin:OnShow() end
 
 ---@param self any
+---@param _skillLine any
+function ProfessionsMixin:OnSkillAbandoned(_skillLine) end
+
+---@param self any
+function ProfessionsMixin:OnTradeSkillClosed() end
+
+---@param self any
+function ProfessionsMixin:OverrideArt() end
+
+---@param self any
+function ProfessionsMixin:RecastSelectedProfession() end
+
+---@param self any
 function ProfessionsMixin:Refresh() end
+
+---@param self any
+function ProfessionsMixin:RefreshBookPageSmartNavJumps() end
+
+---@param self any
+function ProfessionsMixin:RefreshRightTabs() end
+
+---@param self any
+function ProfessionsMixin:RegisterForTransitions() end
 
 ---@param self any
 function ProfessionsMixin:SetMaximized() end
@@ -748,47 +835,25 @@ function ProfessionsMixin:SetTabsShown(shown) end
 function ProfessionsMixin:SetTitle(skillLineName) end
 
 ---@param self any
+function ProfessionsMixin:SetUpGamepad() end
+
+---@param self any
+function ProfessionsMixin:SetUpGamepadBookPageFooter() end
+
+---@param self any
+function ProfessionsMixin:SetUpGamepadCraftingPageFooter() end
+
+---@param self any
+function ProfessionsMixin:UnfocusGamepad() end
+
+---@param self any
 function ProfessionsMixin:Update() end
 
 ---@param self any
+function ProfessionsMixin:UpdateSmartNavFocus() end
+
+---@param self any
 function ProfessionsMixin:UpdateTabs() end
-
----@class ProfessionsRankBarDropdownMixin: ButtonStateBehaviorMixin
-ProfessionsRankBarDropdownMixin = {}
-
----@param self any
----@return string
-function ProfessionsRankBarDropdownMixin:GetAtlas() end
-
----@param self any
-function ProfessionsRankBarDropdownMixin:OnButtonStateChanged() end
-
----@param self any
-function ProfessionsRankBarDropdownMixin:OnLoad() end
-
----@class ProfessionsRankBarMixin
----@field interpolator any
----@field lastProfession any
----@field ratio any
-ProfessionsRankBarMixin = {}
-
----@param self any
----@param event any
----@param ... any
-function ProfessionsRankBarMixin:OnEvent(event, ...) end
-
----@param self any
-function ProfessionsRankBarMixin:OnHide() end
-
----@param self any
-function ProfessionsRankBarMixin:OnLoad() end
-
----@param self any
-function ProfessionsRankBarMixin:OnShow() end
-
----@param self any
----@param professionInfo any
-function ProfessionsRankBarMixin:Update(professionInfo) end
 
 ---@class ProfessionsRecipeLevelBarMixin
 ---@field currentExperience any
@@ -1330,6 +1395,8 @@ g_professionsSpecsSelectedTabs = {}
 ---@field StateIconGlowAnim AnimationGroup
 ---@field isTabOnTop boolean
 
+---@class ProfessionsBookPageTemplate: Frame, ProfessionsBookPageFrameMixin, ProfessionsBookFrameTemplate
+
 ---@class ProfessionsCrafterOrderListElementTemplate: Button, ProfessionsCrafterOrderListElementMixin
 ---@field HighlightTexture Texture
 
@@ -1555,13 +1622,12 @@ g_professionsSpecsSelectedTabs = {}
 ---@field CookingGear0Slot ProfessionsCraftingPageTemplate.CookingGear0Slot
 ---@field CookingToolSlot ProfessionsCraftingPageTemplate.CookingToolSlot
 ---@field CraftingOutputLog ProfessionsCraftingOutputLogTemplate
----@field CreateAllButton UIPanelButtonTemplate
----@field CreateButton UIPanelButtonTemplate
 ---@field CreateMultipleInputBox ProfessionsCraftingPageTemplate.CreateMultipleInputBox
 ---@field FishingToolSlot ProfessionsCraftingPageTemplate.FishingToolSlot
+---@field GamepadCreateMultiple ProfessionsCraftingPageTemplate.GamepadCreateMultiple
 ---@field GearSlotDivider Frame
 ---@field GuildFrame ProfessionsGuildListingTemplate
----@field LinkButton DropdownButton
+---@field LinkButton ProfessionsCraftingPageTemplate.LinkButton
 ---@field MinimizedSearchBox ProfessionsCraftingPageTemplate.MinimizedSearchBox
 ---@field MinimizedSearchResults ProfessionsCraftingPageTemplate.MinimizedSearchResults
 ---@field OverlayCastBarAnchor Frame
@@ -1592,6 +1658,14 @@ g_professionsSpecsSelectedTabs = {}
 ---@class ProfessionsCraftingPageTemplate.FishingToolSlot: ItemButton, ProfessionsGearSlotTemplate
 ---@field slotID number
 ---@field slotName string
+
+---@class ProfessionsCraftingPageTemplate.GamepadCreateMultiple: Frame, InputPromptOneIconWithTextTemplate
+---@field Icon1 string
+---@field Text string
+
+---@class ProfessionsCraftingPageTemplate.LinkButton: DropdownButton, ProfessionsLinkButtonMixin
+---@field Background Texture
+---@field Icon Texture
 
 ---@class ProfessionsCraftingPageTemplate.MinimizedSearchBox: EditBox, SearchBoxListTemplate
 ---@field buttonTemplate string
@@ -1625,11 +1699,13 @@ g_professionsSpecsSelectedTabs = {}
 ---@field slotID number
 ---@field slotName string
 
----@class ProfessionsCraftingPageTemplate.SchematicForm: Frame, ProfessionsRecipeSchematicFormTemplate
+---@class ProfessionsCraftingPageTemplate.SchematicForm: Frame, SchematicFormCraftingTemplate
 ---@field Background Texture
 ---@field MinimalBackground Texture
 ---@field NineSlice NineSlicePanelTemplate
 ---@field layoutType string
+
+---@class ProfessionsFrameBase: Frame, ProfessionsMixin, PortraitFrameTemplate, TabSystemOwnerTemplate
 
 ---@class ProfessionsFrameTabTemplate: Button, TabSystemButtonTemplate
 
@@ -1658,28 +1734,6 @@ g_professionsSpecsSelectedTabs = {}
 
 ---@class ProfessionsOutputLogExtraRowTemplate: Frame
 ---@field Bracket Texture
-
----@class ProfessionsRankBarTemplate: Frame, ProfessionsRankBarMixin
----@field Background Texture
----@field BarAnimation ProfessionsRankBarTemplate.BarAnimation
----@field Border Texture
----@field ExpansionDropdownButton ProfessionsRankBarTemplate.ExpansionDropdownButton
----@field Fill Texture
----@field Flare Texture
----@field FlareFadeOut AnimationGroup
----@field Mask MaskTexture
----@field Rank ProfessionsRankBarTemplate.Rank
-
----@class ProfessionsRankBarTemplate.BarAnimation: AnimationGroup
----@field Flipbook FlipBook
-
----@class ProfessionsRankBarTemplate.ExpansionDropdownButton: DropdownButton, ProfessionsRankBarDropdownMixin
----@field Texture Texture
----@field menuPoint string
----@field menuRelativePoint string
-
----@class ProfessionsRankBarTemplate.Rank: Frame
----@field Text FontString
 
 ---@class ProfessionsRecipeLevelBar: StatusBar, ProfessionsRecipeLevelBarMixin, ProfessionsStatusBarArtTemplate
 
@@ -1826,8 +1880,7 @@ InspectRecipeFramePortrait = nil
 ---@type FontString
 InspectRecipeFrameTitleText = nil
 
----@class ProfessionsFrame: Frame, ProfessionsMixin, PortraitFrameTemplateNoCloseButton, TabSystemOwnerTemplate
----@field CloseButton UIPanelCloseButtonDefaultAnchors
+---@class ProfessionsFrame: Frame, ProfessionsFrameBase
 ---@field CraftingPage ProfessionsCraftingPageTemplate
 ---@field MaximizeMinimize MaximizeMinimizeButtonFrameTemplate
 ---@field OrdersPage ProfessionsCraftingOrderPageTemplate
@@ -1843,6 +1896,9 @@ ProfessionsFrame = {}
 
 ---@type Texture
 ProfessionsFrameBg = nil
+
+---@type UIPanelCloseButtonDefaultAnchors
+ProfessionsFrameCloseButton = nil
 
 ---@type Texture
 ProfessionsFramePortrait = nil

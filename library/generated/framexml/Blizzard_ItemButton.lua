@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -117,6 +117,10 @@ function ItemButtonMixin:GetMatchesSearch() end
 function ItemButtonMixin:GetSlotAndBagID() end
 
 ---@param self any
+---@return boolean
+function ItemButtonMixin:IsExtended() end
+
+---@param self any
 function ItemButtonMixin:OnItemContextChanged() end
 
 ---@param self any
@@ -130,6 +134,9 @@ function ItemButtonMixin:PostOnEvent(event, ...) end
 
 ---@param self any
 function ItemButtonMixin:PostOnHide() end
+
+---@param self any
+function ItemButtonMixin:PostOnLoad() end
 
 ---@param self any
 function ItemButtonMixin:PostOnShow() end
@@ -221,6 +228,71 @@ function ItemButtonMixin:UpdateItemContextOverlay() end
 ---@param self any
 ---@param contextMode any
 function ItemButtonMixin:UpdateItemContextOverlayTextures(contextMode) end
+
+---@class ItemSlotDropState
+---@field None integer
+---@field Permitted integer
+---@field Restricted integer
+ItemSlotDropState = {}
+
+---@class ItemSlotDropStateBagRules
+---@field bagStates any
+---@field cursorInfo any
+ItemSlotDropStateBagRules = {}
+
+---@return table?
+function ItemSlotDropStateBagRules:BuildCursorInfo() end
+
+---@param bagID any
+---@param hasBag any
+---@return any
+function ItemSlotDropStateBagRules:GetBagSlotState(bagID, hasBag) end
+
+---@param bagID any
+---@return any
+function ItemSlotDropStateBagRules:GetBagState(bagID) end
+
+---@param bagID any
+---@param slotID any
+---@return any
+function ItemSlotDropStateBagRules:GetContainerSlotBagState(bagID, slotID) end
+
+---@param bagID any
+---@param itemInfo any
+---@param sourceBagID any
+---@return any
+function ItemSlotDropStateBagRules:GetDropStateForBag(bagID, itemInfo, sourceBagID) end
+
+function ItemSlotDropStateBagRules:Init() end
+
+---@return any
+function ItemSlotDropStateBagRules:IsBagOnCursor() end
+
+---@return boolean
+function ItemSlotDropStateBagRules:IsItemOnCursor() end
+
+function ItemSlotDropStateBagRules:Refresh() end
+
+---@class ItemSlotDropStateMixin
+---@field dropFocused any
+---@field dropState any
+---@field showDropStateWhenUnfocused any
+ItemSlotDropStateMixin = {}
+
+---@param self any
+function ItemSlotDropStateMixin:InitDropState() end
+
+---@param self any
+---@param focused any
+function ItemSlotDropStateMixin:SetDropFocused(focused) end
+
+---@param self any
+---@param dropState any
+---@param showWhenUnfocused any
+function ItemSlotDropStateMixin:SetDropState(dropState, showWhenUnfocused) end
+
+---@param self any
+function ItemSlotDropStateMixin:UpdateDropStateVisual() end
 
 -- Global functions
 
@@ -345,6 +417,7 @@ function SetItemCraftingQualityOverlayOverride(button, qualityInfo) end
 ---@field IconOverlay Texture
 ---@field IconOverlay2 Texture
 ---@field ItemContextOverlay Texture
+---@field Mask MaskTexture
 ---@field NormalTexture Texture
 ---@field PushedTexture Texture
 ---@field Stock FontString
@@ -378,6 +451,9 @@ function SetItemCraftingQualityOverlayOverride(button, qualityInfo) end
 ---@field IconMask MaskTexture
 ---@field IconOverlay Texture
 ---@field IconOverlay2 Texture
+
+---@class ItemSlotDropStateTemplate: Frame, ItemSlotDropStateMixin
+---@field DropStateTexture Texture
 
 ---@class LargeItemButtonTemplate: Button
 ---@field Count FontString

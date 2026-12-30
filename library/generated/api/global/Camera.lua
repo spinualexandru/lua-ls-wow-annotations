@@ -21,3 +21,6 @@ function GetCameraFOVDefaults() end
 ---@return number animFrame
 ---@return boolean useModelCenter
 function GetUICameraInfo(uiCameraID) end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+function TurnOrActionToggle() end

@@ -13,6 +13,14 @@ function CanBeRaidTarget(target) end
 ---@param raidMarkerIndex? luaIndex Default: `MAX_RAID_MARKERS`.
 function ClearRaidMarker(raidMarkerIndex) end
 
+---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
+---@param startIndex luaIndex
+---@param reverseSearch? boolean Default: `false`.
+---@param wrapSearch? boolean Default: `false`.
+---@param treatDeadNonFriendlyAsAvailable? boolean Default: `false`.
+---@return luaIndex nextAvailableRaidTargetMarkerIndex
+function GetNextAvailableRaidTargetMarkerIndex(startIndex, reverseSearch, wrapSearch, treatDeadNonFriendlyAsAvailable) end
+
 ---* **Secret values** — always returns secret values to addon code.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetRaidTargetIndex)

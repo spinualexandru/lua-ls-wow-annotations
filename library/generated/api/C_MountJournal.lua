@@ -172,6 +172,9 @@ function C_MountJournal.GetNumMounts() end
 ---@return number numMountsNeedingFanfare
 function C_MountJournal.GetNumMountsNeedingFanfare() end
 
+---@return boolean hasMount
+function C_MountJournal.HasDisplayableMount() end
+
 ---Returns whether the player has unlocked the ability to switch between Skyriding and steady flight styles for flying mounts .
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_MountJournal.IsDragonridingUnlocked)
@@ -212,6 +215,9 @@ function C_MountJournal.IsValidSourceFilter(filterIndex) end
 ---@param filterIndex luaIndex
 ---@return boolean isValid
 function C_MountJournal.IsValidTypeFilter(filterIndex) end
+
+---@return boolean isMountEquipmentAvailable
+function C_MountJournal.MountEquipmentAvailable() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_MountJournal.NeedsFanfare)
 ---@param mountID number

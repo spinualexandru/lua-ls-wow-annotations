@@ -1,7 +1,50 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
+
+-- Mixins and namespaces
+
+---@class ClassTrainerCategoryButtonMixin
+ClassTrainerCategoryButtonMixin = {}
+
+---@param self any
+function ClassTrainerCategoryButtonMixin:OnSmartNavSelect() end
+
+---@class ClassTrainerFrameMixin
+---@field footer any
+ClassTrainerFrameMixin = {}
+
+---@param self any
+function ClassTrainerFrameMixin:FocusGamepad() end
+
+---@param self any
+function ClassTrainerFrameMixin:InitializeGamepad() end
+
+---@param self any
+function ClassTrainerFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function ClassTrainerFrameMixin:SetUpGamepad() end
+
+---@param self any
+function ClassTrainerFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function ClassTrainerFrameMixin:UninitializeGamepad() end
+
+---@class ClassTrainerSkillButtonMixin
+ClassTrainerSkillButtonMixin = {}
+
+---@param self any
+function ClassTrainerSkillButtonMixin:OnSmartNavSelect() end
+
+---@param self any
+function ClassTrainerSkillButtonMixin:UpdateNameWidth() end
 
 -- Global functions
+
+---@param categoryButton any
+---@param node any
+function ClassTrainerFrame_InitCategoryButton(categoryButton, node) end
 
 ---@param skillButton any
 ---@param elementData any
@@ -31,6 +74,8 @@ function ClassTrainerFrame_SetTrainButtonEnabled(enabled, disableReason) end
 ---@param retainScrollPosition any
 function ClassTrainerFrame_Update(retainScrollPosition) end
 
+function ClassTrainerFrame_UpdateTrainingPoints() end
+
 ---@param self any
 ---@param button any
 function ClassTrainerSkillButton_OnClick(self, button) end
@@ -41,8 +86,11 @@ function ClassTrainerTrainButton_OnClick(self, button) end
 
 function ClassTrainer_SelectNearestLearnableSkill() end
 
----@param id any
-function ClassTrainer_SetSelection(id) end
+---@param displayIndex any
+function ClassTrainer_SetSelection(displayIndex) end
+
+---@return boolean
+function TrainerUI_UseCategories() end
 
 -- Global variables and constants
 
@@ -60,25 +108,47 @@ MAX_LEARNABLE_PROFESSIONS = 2
 
 -- XML templates
 
----@class ClassTrainerSkillButtonTemplate: Button
+---@class ClassTrainerSkillButtonTemplate: Button, ClassTrainerSkillButtonMixin
+---@field alternateCost FontString
+---@field buttonContext string
 ---@field disabledBG Texture
 ---@field icon Texture
 ---@field lock Texture
 ---@field money SmallMoneyFrameTemplate
 ---@field name FontString
+---@field nameSubText FontString
 ---@field selectedTex Texture
 ---@field subText FontString
 
+---@class TrainerUICategoryTemplate: Button, ClassTrainerCategoryButtonMixin
+---@field CenterPiece Texture
+---@field CollapseIcon Texture
+---@field CollapseIconAlphaAdd Texture
+---@field Label FontString
+---@field LeftPiece Texture
+---@field RightPiece Texture
+---@field buttonContext string
+
 -- Named frames
 
----@class ClassTrainerFrame: Frame, ButtonFrameTemplate
+---@class ClassTrainerFrame: Frame, ClassTrainerFrameMixin, ButtonFrameTemplate
 ---@field BG Texture
 ---@field FilterDropdown WowStyle1FilterDropdownTemplate
+---@field FilterInputHint ClassTrainerFrame.FilterInputHint
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
+---@field TrainButton MagicButtonTemplate
 ---@field bottomInset InsetFrameTemplate
+---@field money SmallMoneyFrameTemplate
 ---@field skillStepButton ClassTrainerSkillButtonTemplate
+---@field trainingPoints ClassTrainerFrame.trainingPoints
 ClassTrainerFrame = {}
+
+---@class ClassTrainerFrame.FilterInputHint: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+
+---@class ClassTrainerFrame.trainingPoints: Frame
+---@field text FontString
 
 ---@type Texture
 ClassTrainerFrameBg = nil
@@ -95,30 +165,6 @@ ClassTrainerFrameInset = nil
 ---@type Texture
 ClassTrainerFrameMoneyBg = nil
 
----@type SmallMoneyFrameTemplate
-ClassTrainerFrameMoneyFrame = nil
-
----@type SmallMoneyFrameTemplate.CopperButton
-ClassTrainerFrameMoneyFrameCopperButton = nil
-
----@type FontString
-ClassTrainerFrameMoneyFrameCopperButtonText = nil
-
----@type SmallMoneyFrameTemplate.GoldButton
-ClassTrainerFrameMoneyFrameGoldButton = nil
-
----@type FontString
-ClassTrainerFrameMoneyFrameGoldButtonText = nil
-
----@type SmallMoneyFrameTemplate.SilverButton
-ClassTrainerFrameMoneyFrameSilverButton = nil
-
----@type FontString
-ClassTrainerFrameMoneyFrameSilverButtonText = nil
-
----@type Texture
-ClassTrainerFrameMoneyFrameTrialErrorButton = nil
-
 ---@type Texture
 ClassTrainerFramePortrait = nil
 
@@ -131,38 +177,20 @@ ClassTrainerFrameSkillStepButtonHighlight = nil
 ---@type Texture
 ClassTrainerFrameSkillStepButtonIcon = nil
 
----@type SmallMoneyFrameTemplate
-ClassTrainerFrameSkillStepButtonMoneyFrame = nil
-
----@type SmallMoneyFrameTemplate.CopperButton
-ClassTrainerFrameSkillStepButtonMoneyFrameCopperButton = nil
-
----@type FontString
-ClassTrainerFrameSkillStepButtonMoneyFrameCopperButtonText = nil
-
----@type SmallMoneyFrameTemplate.GoldButton
-ClassTrainerFrameSkillStepButtonMoneyFrameGoldButton = nil
-
----@type FontString
-ClassTrainerFrameSkillStepButtonMoneyFrameGoldButtonText = nil
-
----@type SmallMoneyFrameTemplate.SilverButton
-ClassTrainerFrameSkillStepButtonMoneyFrameSilverButton = nil
-
----@type FontString
-ClassTrainerFrameSkillStepButtonMoneyFrameSilverButtonText = nil
-
----@type Texture
-ClassTrainerFrameSkillStepButtonMoneyFrameTrialErrorButton = nil
-
 ---@type FontString
 ClassTrainerFrameSkillStepButtonName = nil
+
+---@type FontString
+ClassTrainerFrameSkillStepButtonNameSubText = nil
 
 ---@type FontString
 ClassTrainerFrameSkillStepButtonSubText = nil
 
 ---@type FontString
 ClassTrainerFrameTitleText = nil
+
+---@type FontString
+ClassTrainerFrameTrainingPointsLabel = nil
 
 ---@class ClassTrainerStatusBar: StatusBar
 ---@field rankText FontString

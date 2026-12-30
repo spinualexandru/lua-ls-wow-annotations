@@ -19,6 +19,10 @@ function C_MajorFactions.GetMajorFactionData(majorFactionID) end
 ---@return number[] majorFactionIDs
 function C_MajorFactions.GetMajorFactionIDs(expansionID) end
 
+---@param majorFactionID number
+---@return MajorFactionProgressionInfo? data
+function C_MajorFactions.GetMajorFactionProgressionInfo(majorFactionID) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_MajorFactions.GetMajorFactionRenownInfo)
 ---@param majorFactionID number
 ---@return MajorFactionRenownInfo? data
@@ -38,6 +42,11 @@ function C_MajorFactions.GetRenownNPCFactionID() end
 ---@param renownLevel number
 ---@return MajorFactionRenownRewardInfo[] rewards
 function C_MajorFactions.GetRenownRewardsForLevel(majorFactionID, renownLevel) end
+
+---@param majorFactionID number
+---@param renownLevel number
+---@return number totalReputation
+function C_MajorFactions.GetTotalReputationForRenownLevel(majorFactionID, renownLevel) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_MajorFactions.HasMaximumRenown)
 ---@param majorFactionID number
@@ -73,6 +82,7 @@ function C_MajorFactions.ShouldUseJourneyRewardTrack(majorFactionID) end
 ---@field bountySetID number
 ---@field isUnlocked boolean
 ---@field useJourneyUnlockToast boolean
+---@field hideRenownLevelUpToast boolean
 ---@field unlockDescription? string
 ---@field uiPriority number
 ---@field renownLevel number
@@ -85,6 +95,15 @@ function C_MajorFactions.ShouldUseJourneyRewardTrack(majorFactionID) end
 ---@field factionFontColor? DBColorExport
 ---@field renownTrackLevelEffectID? number
 ---@field playerCompanionID? number
+
+---@class MajorFactionProgressionInfo
+---@field renownLevel number
+---@field previousWeekProgressiveMaxLevel number
+---@field currentWeekProgressiveMaxLevel number
+---@field maxLevel number
+---@field renownReputationEarned number
+---@field renownLevelThreshold number
+---@field weekNumber number
 
 ---@class MajorFactionRenownInfo
 ---@field renownLevel number

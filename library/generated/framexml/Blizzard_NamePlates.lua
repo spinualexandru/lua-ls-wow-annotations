@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -299,7 +299,6 @@ function ClassNameplateManaBar:UpdatePower() end
 
 ---@class NamePlateAuraItemMixin
 ---@field auraInstanceID any
----@field isBuff any
 ---@field spellID any
 ---@field unitToken any
 NamePlateAuraItemMixin = {}
@@ -569,6 +568,10 @@ function NamePlateClassificationFrameMixin:GetClassification() end
 function NamePlateClassificationFrameMixin:GetClassificationAtlasElement() end
 
 ---@param self any
+---@return string
+function NamePlateClassificationFrameMixin:GetRareClassificationAtlasElement() end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function NamePlateClassificationFrameMixin:OnEvent(event, ...) end
@@ -652,7 +655,7 @@ function NamePlateComponentMixin:SetWidgetsOnlyMode(widgetsOnly) end
 ---@field CLASSIC_HEALTH_BAR_FONT_HEIGHT integer
 ---@field CLASSIC_HEALTH_BAR_HEIGHT integer
 ---@field CLASSIC_HEALTH_BAR_TO_NAME_ABOVE_SPACING integer
----@field CLASSIC_NAMEPLATE_WIDTH integer
+---@field CLASSIC_NAME_PLATE_WIDTH integer
 ---@field DEBUFF_PADDING_CVAR string
 ---@field ENEMY_NPC_AURA_DISPLAY_CVAR string
 ---@field ENEMY_PLAYER_AURA_DISPLAY_CVAR string
@@ -664,13 +667,17 @@ function NamePlateComponentMixin:SetWidgetsOnlyMode(widgetsOnly) end
 ---@field INFO_DISPLAY_CVAR string
 ---@field LARGE_CAST_BAR_HEIGHT integer
 ---@field LARGE_HEALTH_BAR_HEIGHT integer
+---@field LARGE_LEVEL_INDICATOR_HEIGHT integer
 ---@field LEVEL_FONT_HEIGHT integer
 ---@field LEVEL_ICON_HEIGHT integer
 ---@field LEVEL_ICON_WIDTH integer
----@field NAMEPLATE_WIDTH integer
+---@field LEVEL_INDICATOR_WIDTH integer
 ---@field NAME_PLATE_SCALES table<integer, table>
 ---@field NAME_PLATE_SCALES_CLASSIC_STYLE table<integer, table>
+---@field NAME_PLATE_WIDTH integer
 ---@field PREVIEW_UNIT_TOKEN string
+---@field SELECTED_BORDER_ATLAS string
+---@field SELECTED_BORDER_OFFSETS table
 ---@field SHOW_ALL_PERSONAL_AURAS_CVAR string
 ---@field SHOW_DEBUFFS_ON_FRIENDLY_CVAR string
 ---@field SHOW_FRIENDLY_NPCS_CVAR string
@@ -680,6 +687,7 @@ function NamePlateComponentMixin:SetWidgetsOnlyMode(widgetsOnly) end
 ---@field SIZE_CVAR string
 ---@field SMALL_CAST_BAR_HEIGHT integer
 ---@field SMALL_HEALTH_BAR_HEIGHT integer
+---@field SMALL_LEVEL_INDICATOR_HEIGHT integer
 ---@field SOFT_TARGET_ICON_ENEMY_CVAR string
 ---@field SOFT_TARGET_ICON_FRIEND_CVAR string
 ---@field SOFT_TARGET_ICON_INTERACT_CVAR string
@@ -1079,17 +1087,20 @@ function NamePlateScriptBaseMixin:SetStackingBoundsFrame(_frame) end
 ---@field healthBarFontHeight integer
 ---@field healthBarHeight integer
 ---@field healthBarToNameAboveSpacing integer
+---@field healthTextInsideBarWhenNameAboveHealthBar boolean
 ---@field hideIconWhenNotInterruptible boolean
 ---@field horizontalScale number
 ---@field insetWidth integer
 ---@field levelFontHeight integer
 ---@field levelIconHeight integer
 ---@field levelIconWidth integer
+---@field nameJustificationWhenAboveHealthBar string
 ---@field showLevel boolean
 ---@field spellNameInsideCastBar boolean
 ---@field unitNameAnchorStyle integer
 ---@field useClassicCastBar boolean
 ---@field useClassicHealthBar boolean
+---@field useOutlinedFontWhenAboveHealthBar boolean
 ---@field verticalScale number
 NamePlateSetupOptions = {}
 
@@ -1236,6 +1247,10 @@ function NamePlateUnitFrameMixin:UpdateBehindCamera() end
 function NamePlateUnitFrameMixin:UpdateCastBarDisplay() end
 
 ---@param self any
+---@param rightManagedAuraOffset any
+function NamePlateUnitFrameMixin:UpdateControlAnchors(rightManagedAuraOffset) end
+
+---@param self any
 function NamePlateUnitFrameMixin:UpdateForceShowUnitName() end
 
 ---@param self any
@@ -1281,6 +1296,27 @@ function NamePlateUnitFrameMixin:UpdateThreatDisplay() end
 ---@param self any
 function NamePlateUnitFrameMixin:UpdateWidgetsOnlyMode() end
 
+---@class NameplateLevelFrameMixin
+NameplateLevelFrameMixin = {}
+
+---@param self any
+---@param playerTargetLevelDiff any
+---@return ColorMixin
+function NameplateLevelFrameMixin:GetDifficultyColor(playerTargetLevelDiff) end
+
+---@param self any
+---@param isFocus any
+function NameplateLevelFrameMixin:SetIsFocus(isFocus) end
+
+---@param self any
+---@param isTarget any
+function NameplateLevelFrameMixin:SetIsTarget(isTarget) end
+
+---@param self any
+---@param unit UnitToken
+---@return any
+function NameplateLevelFrameMixin:ShouldDisplay(unit) end
+
 -- Global functions
 
 ---@param self any
@@ -1298,7 +1334,7 @@ function ClassNameplateManaBar_OnUpdate(self) end
 ---@field HealthBarsContainer BaseNamePlateUnitFrameTemplate.HealthBarsContainer
 ---@field LevelFrame BaseNamePlateUnitFrameTemplate.LevelFrame
 ---@field LoseAggroAnim AnimationGroup
----@field PlayerLevelDiffFrame BaseNamePlateUnitFrameTemplate.PlayerLevelDiffFrame
+---@field PlayerLevelDiffFrame NameplateLevelFrame
 ---@field RaidTargetFrame BaseNamePlateUnitFrameTemplate.RaidTargetFrame
 ---@field SoftTargetFrame BaseNamePlateUnitFrameTemplate.SoftTargetFrame
 ---@field WidgetContainer UIWidgetContainerTemplate
@@ -1374,10 +1410,6 @@ function ClassNameplateManaBar_OnUpdate(self) end
 ---@field HighLevelTexture Texture
 ---@field LevelText FontString
 
----@class BaseNamePlateUnitFrameTemplate.PlayerLevelDiffFrame: Frame
----@field playerLevelDiffIcon Texture
----@field playerLevelDiffText FontString
-
 ---@class BaseNamePlateUnitFrameTemplate.RaidTargetFrame: Frame, NamePlateRaidTargetMixin
 ---@field RaidTargetIcon Texture
 
@@ -1444,6 +1476,10 @@ function ClassNameplateManaBar_OnUpdate(self) end
 
 ---@class NameplateAuraItemTemplate.CountFrame: Frame
 ---@field Count FontString
+
+---@class NameplateLevelFrame: Frame, NameplateLevelFrameMixin
+---@field playerLevelDiffIcon Texture
+---@field playerLevelDiffText FontString
 
 -- Named frames
 

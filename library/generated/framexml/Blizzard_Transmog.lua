@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -22,7 +22,7 @@ function ShowEquippedGearSpellFrameMixin:OnLoad() end
 
 ---@class TransmogAppearanceSlotMixin: TransmogSlotMixin
 ---@field DEFAULT_ICON_SIZE integer
----@field DEFAULT_WEAPON_OPTION_INFO table
+---@field DEFAULT_OPTION_INFO table
 ---@field illusionSlotFrame any
 ---@field lastOutfitSlotInfo any
 TransmogAppearanceSlotMixin = {}
@@ -46,10 +46,13 @@ function TransmogAppearanceSlotMixin:OnLoad() end
 function TransmogAppearanceSlotMixin:OnShow() end
 
 ---@param self any
+function TransmogAppearanceSlotMixin:OnSmartNavSelect() end
+
+---@param self any
 function TransmogAppearanceSlotMixin:OnTransmogrifySuccess() end
 
 ---@param self any
-function TransmogAppearanceSlotMixin:RefreshWeaponOptions() end
+function TransmogAppearanceSlotMixin:RefreshOptions() end
 
 ---@param self any
 function TransmogAppearanceSlotMixin:Release() end
@@ -70,9 +73,16 @@ function TransmogAppearanceSlotMixin:Update() end
 ---@field CharacterIllusionSlotFramePool any
 ---@field DYNAMIC_EVENTS string[]
 ---@field HELPTIP_INFO table
+---@field auraVisualKitRefreshPending any
 ---@field inAlternateForm any
+---@field rotationSpeed any
 ---@field selectedSlotData any
+---@field zoomSpeed any
 TransmogCharacterMixin = {}
+
+---@param self any
+---@param actor any
+function TransmogCharacterMixin:ApplyAuraVisualKits(actor) end
 
 ---@param self any
 ---@return table
@@ -81,6 +91,12 @@ function TransmogCharacterMixin:GetCurrentTransmogIcons() end
 ---@param self any
 ---@return table
 function TransmogCharacterMixin:GetCurrentTransmogInfo() end
+
+---@param self any
+---@param isStickNavigation any
+---@param direction any
+---@return any
+function TransmogCharacterMixin:GetFirstButtonForSection(isStickNavigation, direction) end
 
 ---@param self any
 ---@return any ...
@@ -120,6 +136,13 @@ function TransmogCharacterMixin:OnLoad() end
 function TransmogCharacterMixin:OnShow() end
 
 ---@param self any
+---@param elapsed any
+function TransmogCharacterMixin:OnUpdate(elapsed) end
+
+---@param self any
+function TransmogCharacterMixin:QueueAuraVisualKitRefresh() end
+
+---@param self any
 function TransmogCharacterMixin:Refresh() end
 
 ---@param self any
@@ -138,11 +161,14 @@ function TransmogCharacterMixin:RefreshSelectedSlot() end
 function TransmogCharacterMixin:RefreshSheatheWeaponToggle() end
 
 ---@param self any
----@param clearCurrentWeaponOptionInfo any
-function TransmogCharacterMixin:RefreshSlotWeaponOptions(clearCurrentWeaponOptionInfo) end
+---@param clearCurrentOptionInfo any
+function TransmogCharacterMixin:RefreshSlotOptions(clearCurrentOptionInfo) end
 
 ---@param self any
 function TransmogCharacterMixin:RefreshSlots() end
+
+---@param self any
+function TransmogCharacterMixin:RefreshSmartNavJumps() end
 
 ---@param self any
 ---@return boolean
@@ -151,6 +177,11 @@ function TransmogCharacterMixin:SetInitialSelectedSlot() end
 ---@param self any
 ---@param slotData any
 function TransmogCharacterMixin:SetSelectedSlotData(slotData) end
+
+---@param self any
+---@param rotation any
+---@param zoom any
+function TransmogCharacterMixin:SetZoomAndRotateSpeeds(rotation, zoom) end
 
 ---@param self any
 ---@param groupData any
@@ -203,11 +234,92 @@ function TransmogCustomSetModelMixin:UpdateSet() end
 ---@field DYNAMIC_EVENTS string[]
 ---@field HELP_PLATE_INFO table<integer, table>
 ---@field STATIC_POPUPS string[]
+---@field cameraBindings any
+---@field cameraFooter any
+---@field characterPreviewFooter any
+---@field currentFocus any
+---@field navigateTransmogFrameSection any
+---@field outfitsFooter any
+---@field returnSlotButton any
+---@field waitingForStickReset any
+---@field wardrobeFooter any
 TransmogFrameMixin = {}
+
+---@param self any
+function TransmogFrameMixin:ClearBindings() end
+
+---@param self any
+function TransmogFrameMixin:ClearSectionBindings() end
+
+---@param self any
+function TransmogFrameMixin:FocusCharacter() end
+
+---@param self any
+function TransmogFrameMixin:FocusGamepad() end
+
+---@param self any
+function TransmogFrameMixin:FocusOutfit() end
+
+---@param self any
+---@param sectionIndex any
+---@param isStickNavigation any
+---@param direction any
+function TransmogFrameMixin:FocusSection(sectionIndex, isStickNavigation, direction) end
+
+---@param self any
+function TransmogFrameMixin:FocusWardrobe() end
+
+---@param self any
+---@return table
+function TransmogFrameMixin:GetNavigationSections() end
 
 ---@param self any
 ---@return any ...
 function TransmogFrameMixin:GetViewedOutfitIcons() end
+
+---@param self any
+function TransmogFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@return boolean
+function TransmogFrameMixin:IsCharacterFocused() end
+
+---@param self any
+---@return boolean
+function TransmogFrameMixin:IsOutfitFocused() end
+
+---@param self any
+---@return boolean
+function TransmogFrameMixin:IsWardrobeFocused() end
+
+---@param self any
+function TransmogFrameMixin:NavigateDown() end
+
+---@param self any
+---@param direction any
+---@param isStickNavigation any
+function TransmogFrameMixin:NavigateHorizontalSection(direction, isStickNavigation) end
+
+---@param self any
+---@param isStickNavigation any
+function TransmogFrameMixin:NavigateNextSection(isStickNavigation) end
+
+---@param self any
+---@param isStickNavigation any
+function TransmogFrameMixin:NavigatePreviousSection(isStickNavigation) end
+
+---@param self any
+---@param x any
+---@param y any
+---@param directionHandlers any
+function TransmogFrameMixin:NavigateSection(x, y, directionHandlers) end
+
+---@param self any
+function TransmogFrameMixin:NavigateUp() end
+
+---@param self any
+---@param direction any
+function TransmogFrameMixin:NavigateVerticalSection(direction) end
 
 ---@param self any
 ---@param event any
@@ -234,15 +346,64 @@ function TransmogFrameMixin:RefreshOutfits(selectActiveOutfit) end
 function TransmogFrameMixin:RefreshSlots() end
 
 ---@param self any
+function TransmogFrameMixin:RefreshTabIndicators() end
+
+---@param self any
+function TransmogFrameMixin:RegisterForTransitions() end
+
+---@param self any
 ---@param slotFrame any
 ---@param forceRefresh any
 function TransmogFrameMixin:SelectSlot(slotFrame, forceRefresh) end
 
 ---@param self any
+function TransmogFrameMixin:SetUpCameraBindings() end
+
+---@param self any
+function TransmogFrameMixin:SetUpCharacterPreviewBindings() end
+
+---@param self any
+function TransmogFrameMixin:SetUpCursorRotation() end
+
+---@param self any
+function TransmogFrameMixin:SetUpGamepad() end
+
+---@param self any
+function TransmogFrameMixin:SetUpNavigation() end
+
+---@param self any
+function TransmogFrameMixin:SetUpOutfitBindings() end
+
+---@param self any
+---@param tabContentFrame any
+function TransmogFrameMixin:SetUpPagingArt(tabContentFrame) end
+
+---@param self any
+function TransmogFrameMixin:SetUpSearch() end
+
+---@param self any
+function TransmogFrameMixin:SetUpTabbing() end
+
+---@param self any
+function TransmogFrameMixin:SetUpWardrobeBindings() end
+
+---@param self any
+---@param show any
+function TransmogFrameMixin:SetWardrobePageIconsShown(show) end
+
+---@param self any
 function TransmogFrameMixin:ToggleSheathe() end
 
 ---@param self any
+function TransmogFrameMixin:UnfocusGamepad() end
+
+---@param self any
 function TransmogFrameMixin:UpdateCostDisplay() end
+
+---@param self any
+---@param pagedContent any
+---@param tabID any
+function TransmogFrameMixin:UpdatePagedContentNavigation(pagedContent, tabID) end
 
 ---@class TransmogIllusionSlotMixin: TransmogSlotMixin
 ---@field lastOutfitSlotInfo any
@@ -353,6 +514,14 @@ function TransmogOutfitCollectionMixin:GetCostModifierTooltip() end
 
 ---@param self any
 ---@return any
+function TransmogOutfitCollectionMixin:GetCurrentlyViewedOutfitEntry() end
+
+---@param self any
+---@return any
+function TransmogOutfitCollectionMixin:GetFirstButtonForSection() end
+
+---@param self any
+---@return any
 function TransmogOutfitCollectionMixin:GetOutfitSavedState() end
 
 ---@param self any
@@ -380,6 +549,9 @@ function TransmogOutfitCollectionMixin:OnShow() end
 ---@param dataProvider any
 ---@param selectActiveOutfit any
 function TransmogOutfitCollectionMixin:Refresh(dataProvider, selectActiveOutfit) end
+
+---@param self any
+function TransmogOutfitCollectionMixin:RefreshSmartNavJumps() end
 
 ---@param self any
 function TransmogOutfitCollectionMixin:RefreshUsableDiscountText() end
@@ -452,6 +624,7 @@ function TransmogOutfitEntryMixin:UpdateCooldown() end
 
 ---@class TransmogOutfitPopupMixin
 ---@field iconDataProvider any
+---@field openedFromContextActionMenu any
 ---@field outfitData any
 TransmogOutfitPopupMixin = {}
 
@@ -612,7 +785,15 @@ function TransmogSituationMixin:IsValid() end
 function TransmogSituationMixin:OnLoad() end
 
 ---@class TransmogSlotFlyoutDropdownMixin: ButtonStateBehaviorMixin
+---@field menuPoint any
+---@field menuPointX any
+---@field menuPointY any
+---@field menuRelativePoint any
 TransmogSlotFlyoutDropdownMixin = {}
+
+---@param self any
+---@param slotPosition any
+function TransmogSlotFlyoutDropdownMixin:InitTransmogFlyout(slotPosition) end
 
 ---@param self any
 function TransmogSlotFlyoutDropdownMixin:OnButtonStateChanged() end
@@ -634,7 +815,7 @@ TransmogSlotMixin = {}
 
 ---@param self any
 ---@return any
-function TransmogSlotMixin:GetCurrentWeaponOptionInfo() end
+function TransmogSlotMixin:GetCurrentOptionInfo() end
 
 ---@param self any
 ---@return any
@@ -673,13 +854,13 @@ function TransmogSlotMixin:OnSelect() end
 function TransmogSlotMixin:Release() end
 
 ---@param self any
----@param weaponOption any
+---@param option any
 ---@return boolean?
-function TransmogSlotMixin:SetCurrentWeaponOption(weaponOption) end
+function TransmogSlotMixin:SetCurrentOption(option) end
 
 ---@param self any
----@param weaponOptionInfo any
-function TransmogSlotMixin:SetCurrentWeaponOptionInfo(weaponOptionInfo) end
+---@param optionInfo any
+function TransmogSlotMixin:SetCurrentOptionInfo(optionInfo) end
 
 ---@class TransmogWardrobeCollectionTabMixin
 TransmogWardrobeCollectionTabMixin = {}
@@ -877,6 +1058,7 @@ function TransmogWardrobeItemsMixin:OnShow() end
 
 ---@param self any
 ---@param transmogID any
+---@return any ...
 function TransmogWardrobeItemsMixin:PageToTransmogID(transmogID) end
 
 ---@param self any
@@ -982,7 +1164,7 @@ function TransmogWardrobeItemsMixin.COLLECTION_TEMPLATES.COLLECTION_ITEM.resetFu
 
 ---@class TransmogWardrobeMixin
 ---@field HELPTIP_INFO table<integer, table>
----@field custmSetsTabID any
+---@field customSetsTabID any
 ---@field itemsTabID any
 ---@field setsTabID any
 ---@field situationsTabID any
@@ -991,6 +1173,14 @@ TransmogWardrobeMixin = {}
 ---@param self any
 ---@param tabID any
 function TransmogWardrobeMixin:CheckShowHelptips(tabID) end
+
+---@param self any
+---@return any
+function TransmogWardrobeMixin:GetFirstButtonForSection() end
+
+---@param self any
+---@return any
+function TransmogWardrobeMixin:GetFirstButtonForTab() end
 
 ---@param self any
 function TransmogWardrobeMixin:OnHide() end
@@ -1127,6 +1317,11 @@ function DressUpFrameLinkingSupported() end
 ---@return any
 function Transmog_LoadUI() end
 
+-- Global variables and constants
+
+---@type table<integer, table>
+TransmogSlotFlyoutLayoutData = {}
+
 -- XML templates
 
 ---@class DisplayTypeButtonTemplate: Button
@@ -1167,14 +1362,15 @@ function Transmog_LoadUI() end
 ---@field SelectedFrame TransmogAppearanceSlotTemplate.SelectedFrame
 ---@field ShowEquippedIcon Texture
 ---@field WarningFrame TransmogAppearanceSlotTemplate.WarningFrame
+---@field buttonContext string
 
 ---@class TransmogAppearanceSlotTemplate.FlyoutDropdown: DropdownButton, TransmogSlotFlyoutDropdownMixin
+---@field HighlightTexture Texture
 ---@field NormalTexture Texture
 ---@field PushedTexture Texture
----@field menuPoint string
----@field menuPointX number
----@field menuPointY number
----@field menuRelativePoint string
+---@field longSideLength number
+---@field shortSideLength number
+---@field smartNavigationIgnored boolean
 
 ---@class TransmogAppearanceSlotTemplate.PendingFrame: Frame
 ---@field AnimLoop AnimationGroup
@@ -1255,6 +1451,8 @@ function Transmog_LoadUI() end
 ---@field PendingFrame TransmogItemModelTemplate.PendingFrame
 ---@field SavedFrame TransmogItemModelTemplate.SavedFrame
 ---@field StateTexture Texture
+---@field WarnVisual TransmogItemModelTemplate.WarnVisual
+---@field buttonContext string
 
 ---@class TransmogItemModelTemplate.FavoriteVisual: Frame
 ---@field Icon Texture
@@ -1288,6 +1486,9 @@ function Transmog_LoadUI() end
 ---@field FlipbookSparks Texture
 ---@field FlipbookTop Texture
 
+---@class TransmogItemModelTemplate.WarnVisual: Frame
+---@field Icon Texture
+
 ---@class TransmogOutfitEntryTemplate: Frame, TransmogOutfitEntryMixin
 ---@field OutfitButton TransmogOutfitEntryTemplate.OutfitButton
 ---@field OutfitIcon TransmogOutfitEntryTemplate.OutfitIcon
@@ -1302,6 +1503,7 @@ function Transmog_LoadUI() end
 ---@field Selected Texture
 ---@field SelectedPurple Texture
 ---@field TextContent TransmogOutfitEntryTemplate.OutfitButton.TextContent
+---@field buttonContext string
 
 ---@class TransmogOutfitEntryTemplate.OutfitButton.TextContent: Frame, VerticalLayoutFrame
 ---@field Name TransmogOutfitEntryTemplate.OutfitButton.TextContent.Name
@@ -1323,6 +1525,7 @@ function Transmog_LoadUI() end
 ---@field Icon Texture
 ---@field OverlayActive Texture
 ---@field OverlayLocked AutoCastOverlayTemplate
+---@field buttonContext string
 
 ---@class TransmogSearchBoxTemplate: EditBox, TransmogSearchBoxMixin, SearchBoxNineSliceTemplate
 ---@field ProgressFrame TransmogSearchBoxTemplate.ProgressFrame
@@ -1354,6 +1557,7 @@ function Transmog_LoadUI() end
 ---@field PendingFrame TransmogSetBaseModelTemplate.PendingFrame
 ---@field SavedFrame TransmogSetBaseModelTemplate.SavedFrame
 ---@field TransmogStateTexture Texture
+---@field buttonContext string
 
 ---@class TransmogSetBaseModelTemplate.Favorite: Frame
 ---@field Icon Texture
@@ -1403,6 +1607,7 @@ function Transmog_LoadUI() end
 ---@field HelpPlateButton MainHelpPlateButton
 ---@field OutfitCollection TransmogFrame.OutfitCollection
 ---@field OutfitPopup TransmogFrame.OutfitPopup
+---@field TabIndicators GamepadTabIndicatorsTemplate
 ---@field WardrobeCollection TransmogFrame.WardrobeCollection
 TransmogFrame = {}
 
@@ -1435,6 +1640,7 @@ TransmogFrame = {}
 
 ---@class TransmogFrame.CharacterPreview.ModelScene: ModelScene, PanningModelSceneMixinTemplate
 ---@field ControlFrame ModelSceneControlFrameTemplate
+---@field smartNavigationIgnoredDontPropagate boolean
 
 ---@class TransmogFrame.CharacterPreview.RightSlots: Frame, VerticalLayoutFrame
 ---@field spacing number
@@ -1480,7 +1686,7 @@ TransmogFrame = {}
 ---@field MoneyFrame TransmogFrame.OutfitCollection.MoneyFrame
 ---@field OutfitList TransmogFrame.OutfitCollection.OutfitList
 ---@field PurchaseOutfitButton TransmogFrame.OutfitCollection.PurchaseOutfitButton
----@field SaveOutfitButton SharedButtonTemplate
+---@field SaveOutfitButton TransmogFrame.OutfitCollection.SaveOutfitButton
 ---@field ShowEquippedGearSpellFrame TransmogFrame.OutfitCollection.ShowEquippedGearSpellFrame
 ---@field UsableDiscountText TransmogFrame.OutfitCollection.UsableDiscountText
 
@@ -1502,6 +1708,10 @@ TransmogFrame = {}
 ---@field NormalTexture Texture
 ---@field PushedTexture Texture
 ---@field Text FontString
+---@field smartNavigationIgnored boolean
+
+---@class TransmogFrame.OutfitCollection.SaveOutfitButton: Button, SharedButtonTemplate
+---@field smartNavigationIgnored boolean
 
 ---@class TransmogFrame.OutfitCollection.ShowEquippedGearSpellFrame: Frame, ShowEquippedGearSpellFrameMixin, UIPanelSpellButtonFrameTemplate
 ---@field OverlayFX TransmogFrame.OutfitCollection.ShowEquippedGearSpellFrame.OverlayFX
@@ -1542,6 +1752,7 @@ TransmogFrame = {}
 ---@class TransmogFrame.WardrobeCollection.TabContent.CustomSetsFrame.PagedContent: Frame, PagedNaturalSizeGridContentFrameTemplate
 ---@field NoEntriesText FontString
 ---@field PagingControls TransmogFrame.WardrobeCollection.TabContent.CustomSetsFrame.PagedContent.PagingControls
+---@field PagingIcon TransmogFrame.WardrobeCollection.TabContent.CustomSetsFrame.PagedContent.PagingIcon
 ---@field View Frame
 ---@field viewsPerPage number
 ---@field xPadding number
@@ -1554,13 +1765,19 @@ TransmogFrame = {}
 ---@field nextPageSound integer
 ---@field prevPageSound integer
 
+---@class TransmogFrame.WardrobeCollection.TabContent.CustomSetsFrame.PagedContent.PagingIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
 ---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame: Frame, TransmogWardrobeItemsMixin
 ---@field ActiveSlotTitle FontString
 ---@field DisplayTypes TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.DisplayTypes
 ---@field Divider Texture
+---@field DropdownIcon TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.DropdownIcon
 ---@field FilterButton TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.FilterButton
 ---@field PagedContent TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.PagedContent
----@field SearchBox TransmogSearchBoxTemplate
+---@field SearchBox TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.SearchBox
+---@field SearchBoxIcon TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.SearchBoxIcon
 ---@field SecondaryAppearanceToggle TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.SecondaryAppearanceToggle
 ---@field WeaponDropdown WowStyle1DropdownTemplate
 ---@field WeaponSheatheDropdown WowStyle1DropdownTemplate
@@ -1577,11 +1794,17 @@ TransmogFrame = {}
 ---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.DisplayTypes.DisplayTypeUnassignedButton: Button, DisplayTypeButtonTemplate
 ---@field layoutIndex number
 
+---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.DropdownIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
 ---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.FilterButton: DropdownButton, WowStyle1FilterDropdownTemplate
 ---@field resizeToText boolean
+---@field smartNavigationIgnored boolean
 
 ---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.PagedContent: Frame, PagedNaturalSizeGridContentFrameTemplate
 ---@field PagingControls TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.PagedContent.PagingControls
+---@field PagingIcon TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.PagedContent.PagingIcon
 ---@field View Frame
 ---@field viewsPerPage number
 ---@field xPadding number
@@ -1593,6 +1816,18 @@ TransmogFrame = {}
 ---@field layoutIndex number
 ---@field nextPageSound integer
 ---@field prevPageSound integer
+---@field smartNavigationIgnored boolean
+
+---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.PagedContent.PagingIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.SearchBox: EditBox, TransmogSearchBoxTemplate
+---@field smartNavigationIgnored boolean
+
+---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.SearchBoxIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class TransmogFrame.WardrobeCollection.TabContent.ItemsFrame.SecondaryAppearanceToggle: Frame
 ---@field Checkbox MinimalCheckboxArtTemplate
@@ -1610,6 +1845,7 @@ TransmogFrame = {}
 ---@class TransmogFrame.WardrobeCollection.TabContent.SetsFrame.PagedContent: Frame, PagedNaturalSizeGridContentFrameTemplate
 ---@field NoEntriesText FontString
 ---@field PagingControls TransmogFrame.WardrobeCollection.TabContent.SetsFrame.PagedContent.PagingControls
+---@field PagingIcon TransmogFrame.WardrobeCollection.TabContent.SetsFrame.PagedContent.PagingIcon
 ---@field View Frame
 ---@field viewsPerPage number
 ---@field xPadding number
@@ -1622,17 +1858,26 @@ TransmogFrame = {}
 ---@field nextPageSound integer
 ---@field prevPageSound integer
 
+---@class TransmogFrame.WardrobeCollection.TabContent.SetsFrame.PagedContent.PagingIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
 ---@class TransmogFrame.WardrobeCollection.TabContent.SituationsFrame: Frame, TransmogWardrobeSituationsMixin
 ---@field ApplyButton SharedButtonTemplate
 ---@field DefaultsButton SharedButtonTemplate
 ---@field DescriptionText FontString
 ---@field EnabledToggle TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.EnabledToggle
+---@field GamepadUndoButton TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.GamepadUndoButton
 ---@field Situations TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.Situations
 ---@field UndoButton TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.UndoButton
 
 ---@class TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.EnabledToggle: Frame
 ---@field Checkbox MinimalCheckboxArtTemplate
 ---@field Text FontString
+
+---@class TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.GamepadUndoButton: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class TransmogFrame.WardrobeCollection.TabContent.SituationsFrame.Situations: Frame, VerticalLayoutFrame
 ---@field Background Texture
@@ -1662,6 +1907,15 @@ TransmogFrameCloseButton = nil
 
 ---@type Texture
 TransmogFramePortrait = nil
+
+---@type GamepadTabIndicatorsTemplate
+TransmogFrameTabIndicators = nil
+
+---@type GamepadTabIndicatorsTemplate.LeftTabButton
+TransmogFrameTabIndicatorsLeftTabButton = nil
+
+---@type GamepadTabIndicatorsTemplate.RightTabButton
+TransmogFrameTabIndicatorsRightTabButton = nil
 
 ---@type FontString
 TransmogFrameTitleText = nil

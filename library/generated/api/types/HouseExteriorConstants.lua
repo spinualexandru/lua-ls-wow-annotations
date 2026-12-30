@@ -17,6 +17,7 @@
 ---@field isLocked boolean
 ---@field isInvalid boolean
 ---@field reasonString string
+---@field onSelectSoundKitID? number If set, a unique custom sound to play when selecting the house type instead of the default sound
 
 ---@class HouseExteriorTypeOptionsInfo
 ---@field selectedExteriorType number

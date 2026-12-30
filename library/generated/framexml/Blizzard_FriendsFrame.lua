@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -285,12 +285,16 @@ FriendsFriendsButtonMixin = {}
 function FriendsFriendsButtonMixin:Init(elementData, friendsFrame) end
 
 ---@param self any
+function FriendsFriendsButtonMixin:OnSmartNavSelect() end
+
+---@param self any
 ---@param selected any
 function FriendsFriendsButtonMixin:SetSelected(selected) end
 
 ---@class FriendsFriendsFrameMixin: SocialUIScrollableElementExtentPreviewerMixin
 ---@field bnetIDAccount any
 ---@field exclusive any
+---@field footer any
 ---@field hideOnEscape any
 ---@field requested any
 ---@field selection any
@@ -299,6 +303,12 @@ FriendsFriendsFrameMixin = {}
 
 ---@param self any
 function FriendsFriendsFrameMixin:Close() end
+
+---@param self any
+function FriendsFriendsFrameMixin:FocusGamepad() end
+
+---@param self any
+function FriendsFriendsFrameMixin:InitGamepad() end
 
 ---@param self any
 function FriendsFriendsFrameMixin:InitializeDropdown() end
@@ -330,6 +340,9 @@ function FriendsFriendsFrameMixin:Open(bnetIDAccount) end
 function FriendsFriendsFrameMixin:RefreshVisualsForFontSize() end
 
 ---@param self any
+function FriendsFriendsFrameMixin:RegisterForTransitions() end
+
+---@param self any
 function FriendsFriendsFrameMixin:Reset() end
 
 ---@param self any
@@ -338,6 +351,12 @@ function FriendsFriendsFrameMixin:SendRequest() end
 ---@param self any
 ---@param friendID any
 function FriendsFriendsFrameMixin:SetSelection(friendID) end
+
+---@param self any
+function FriendsFriendsFrameMixin:SetupGamepad() end
+
+---@param self any
+function FriendsFriendsFrameMixin:UnfocusGamepad() end
 
 ---@param self any
 function FriendsFriendsFrameMixin:Update() end
@@ -773,6 +792,10 @@ function FriendsListUtil.BuildLocationDisplayText(accountInfo) end
 ---@param accountInfo any
 ---@return any ...
 function FriendsListUtil.BuildTooltipBroadcastText(accountInfo) end
+
+---@param inviteIndex any
+---@return boolean
+function FriendsListUtil.CanAddFriendRequestSenderToBattleNetBlockList(inviteIndex) end
 
 ---@return boolean
 function FriendsListUtil.GameStateUsesFactions() end
@@ -1420,6 +1443,7 @@ WHOS_TO_DISPLAY = 17
 ---@field acceptButtonXOffset number
 ---@field acceptButtonYOffset number
 ---@field baseHeight number
+---@field buttonContext string
 ---@field declineButtonXOffset number
 ---@field declineButtonYOffset number
 ---@field lineSpacing number
@@ -1521,11 +1545,12 @@ WHOS_TO_DISPLAY = 17
 ---@field Level FontString
 ---@field Location FontString
 ---@field Name FontString
----@field PartyButton FriendsListSocialCardPartyButtonTemplate
+---@field PartyButton FriendsListSocialCardTemplate.PartyButton
 ---@field PresenceHolder SocialCardPresenceHolderTemplate
 ---@field StateDisplay FriendsListSocialCardStateDisplayTemplate
 ---@field TextHolder Frame
 ---@field baseHeight number
+---@field buttonContext string
 ---@field interStringTextSpacing number
 ---@field lineSpacing number
 ---@field presenceHolderXOffset number
@@ -1538,6 +1563,9 @@ WHOS_TO_DISPLAY = 17
 ---@field textHolderTopLeftXOffset number
 ---@field textHolderTopLeftYOffset number
 ---@field useScaleWeightForHeight boolean
+
+---@class FriendsListSocialCardTemplate.PartyButton: Button, FriendsListSocialCardPartyButtonTemplate
+---@field smartNavigationIgnored boolean
 
 ---@class FriendsListSocialViewTemplate: Frame, FriendsListSocialViewMixin, SocialUIContactsFrameTemplate
 
@@ -1664,9 +1692,10 @@ FriendsFrameTab4 = nil
 ---@type FontString
 FriendsFrameTitleText = nil
 
----@class FriendsFriendsFrame: Frame, FriendsFriendsFrameMixin, UserScaledFrameTemplate
+---@class FriendsFriendsFrame: Frame, FriendsFriendsFrameMixin, UserScaledFrameTemplate, FocusFramesInterfaceTemplate
 ---@field Border DialogBorderTemplate
 ---@field CloseButton FriendsFriendsFrame.CloseButton
+---@field DropdownIcon FriendsFriendsFrame.DropdownIcon
 ---@field FriendsDropdown FriendsFriendsFrameDropdown
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
@@ -1676,6 +1705,7 @@ FriendsFrameTitleText = nil
 ---@field WaitFrame FriendsFriendsFrame.WaitFrame
 ---@field baseHeight number
 ---@field baseWidth number
+---@field layoutType string
 ---@field scaleWeight number
 ---@field useScaleWeight boolean
 ---@field useScaleWeightForHeight boolean
@@ -1684,6 +1714,10 @@ FriendsFriendsFrame = {}
 ---@class FriendsFriendsFrame.CloseButton: Button, UIPanelButtonUserScaledTemplate
 ---@field baseHeight number
 ---@field baseWidth number
+
+---@class FriendsFriendsFrame.DropdownIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class FriendsFriendsFrame.ScrollFrameBorder: Frame, TooltipBackdropTemplate
 ---@field backdropColor any
@@ -1698,6 +1732,7 @@ FriendsFriendsFrame = {}
 ---@field baseHeight number
 ---@field baseWidth number
 ---@field scaleWeight number
+---@field smartNavigationIgnored boolean
 ---@field useScaleWeight boolean
 ---@field useScaleWeightForHeight boolean
 FriendsFriendsFrameDropdown = {}

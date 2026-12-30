@@ -4,7 +4,9 @@
 
 C_Roleset = {}
 
----Sets or clears both blocklist and allowlist filters atomically with a single visibility reevaluation. Pass an empty table to clear the corresponding filter.
+---Sets or clears both blocklist and allowlist filters atomically with a single visibility reevaluation. Pass an empty table to clear the corresponding filter. Blocked for tainted callers while in combat lockdown.
+---
+---* **Restricted** — subject to addon restrictions in some contexts.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Roleset.ApplyRolesetFilters)
 ---@param blockedRolesets string[]

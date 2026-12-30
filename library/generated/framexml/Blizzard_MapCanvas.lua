@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -183,6 +183,7 @@ function MapCanvasDetailLayerMixin:SetMapAndLayer(mapID, layerIndex, mapCanvas) 
 ---@class MapCanvasMixin: CallbackRegistryMixin
 ---@field activeAreaTriggers any
 ---@field areDetailLayersDirty any
+---@field currentPoIPins any
 ---@field cursorHandlers any
 ---@field dataProviderEventsCount any
 ---@field dataProviders any
@@ -305,6 +306,10 @@ function MapCanvasMixin:CallMethodOnDataProviders(methodName, ...) end
 function MapCanvasMixin:CallMethodOnPinsAndDataProviders(methodName, ...) end
 
 ---@param self any
+---@return boolean
+function MapCanvasMixin:ClickHoveredPins() end
+
+---@param self any
 ---@param size any
 ---@return any ...
 function MapCanvasMixin:DenormalizeHorizontalSize(size) end
@@ -369,6 +374,10 @@ function MapCanvasMixin:GetGlobalPosition(normalizedX, normalizedY, insetIndex) 
 
 ---@param self any
 ---@return any
+function MapCanvasMixin:GetHoveredPin() end
+
+---@param self any
+---@return any
 function MapCanvasMixin:GetMapID() end
 
 ---@param self any
@@ -390,6 +399,10 @@ function MapCanvasMixin:GetMinZoomViewRect() end
 ---@param self any
 ---@return any ...
 function MapCanvasMixin:GetNormalizedCursorPosition() end
+
+---@param self any
+---@return any ...
+function MapCanvasMixin:GetNormalizedGamepadCursorPosition() end
 
 ---@param self any
 ---@param pinTemplate any
@@ -431,6 +444,10 @@ function MapCanvasMixin:HandleUIAction(actionType) end
 
 ---@param self any
 ---@return any ...
+function MapCanvasMixin:HasGamepadCursorInput() end
+
+---@param self any
+---@return any ...
 function MapCanvasMixin:HasZoomLevels() end
 
 ---@param self any
@@ -447,6 +464,10 @@ function MapCanvasMixin:IsAtMaxZoom() end
 ---@param self any
 ---@return any ...
 function MapCanvasMixin:IsAtMinZoom() end
+
+---@param self any
+---@return boolean
+function MapCanvasMixin:IsCanvasGamepadFocus() end
 
 ---@param self any
 ---@return any ...
@@ -487,6 +508,11 @@ function MapCanvasMixin:ModifyDataProviderOnUpdate(dataProvider, registered) end
 ---@param ignoreZoneMapPositionData any
 ---@return boolean
 function MapCanvasMixin:NavigateToCursor(ignoreZoneMapPositionData) end
+
+---@param self any
+---@param ignoreZoneMapPositionData any
+---@return boolean
+function MapCanvasMixin:NavigateToGamepadCursor(ignoreZoneMapPositionData) end
 
 ---@param self any
 function MapCanvasMixin:NavigateToParentMap() end
@@ -655,7 +681,8 @@ function MapCanvasMixin:RemovePin(pin) end
 function MapCanvasMixin:ResetInsets() end
 
 ---@param self any
-function MapCanvasMixin:ResetZoom() end
+---@param ignoreScaleRatio any
+function MapCanvasMixin:ResetZoom(ignoreScaleRatio) end
 
 ---@param self any
 function MapCanvasMixin:RunDataProviderOnUpdate() end
@@ -788,6 +815,9 @@ function MapCanvasMixin:UnregisterPin(pin) end
 ---@param self any
 ---@param scrollRect any
 function MapCanvasMixin:UpdateAreaTriggers(scrollRect) end
+
+---@param self any
+function MapCanvasMixin:UpdateGamepadCursor() end
 
 ---@param self any
 function MapCanvasMixin:UpdatePinNudging() end
@@ -1210,8 +1240,16 @@ function MapCanvasPinMixin:UseFrameLevelTypeFromRangeTop(pinFrameLevelType, inde
 ---@field currentScale any
 ---@field currentScrollX any
 ---@field currentScrollY any
+---@field edgePanDistance any
+---@field gamepadPanMagnitude any
+---@field gamepadScrollSpeed any
+---@field gamepadZoom any
+---@field gamepadZoomSpeed any
+---@field hasInitializedGamepadCursor any
 ---@field ignoreZoneMapPositionData any
 ---@field mapID any
+---@field maxGamepadScrollSpeed any
+---@field maxGamepadScrollSpeedFullScreen any
 ---@field mouseButtonInfo any
 ---@field mouseWheelZoomMode any
 ---@field normalizedPanXLerpAmount any
@@ -1289,6 +1327,9 @@ function MapCanvasScrollControllerMixin:CalculateZoomScaleAndPositionForAreaInVi
 function MapCanvasScrollControllerMixin:CanPan() end
 
 ---@param self any
+function MapCanvasScrollControllerMixin:CheckForEdgePan() end
+
+---@param self any
 function MapCanvasScrollControllerMixin:CreateZoomLevels() end
 
 ---@param self any
@@ -1305,6 +1346,10 @@ function MapCanvasScrollControllerMixin:DenormalizeVerticalSize(size) end
 ---@return any
 ---@return any
 function MapCanvasScrollControllerMixin:FindBestLocationForClick() end
+
+---@param self any
+---@param inZoomDirection any
+function MapCanvasScrollControllerMixin:GamepadZoom(inZoomDirection) end
 
 ---@param self any
 ---@return any
@@ -1337,6 +1382,15 @@ function MapCanvasScrollControllerMixin:GetCurrentZoomRange() end
 function MapCanvasScrollControllerMixin:GetCursorPosition() end
 
 ---@param self any
+---@return number
+---@return number
+function MapCanvasScrollControllerMixin:GetGamepadCursorPosition() end
+
+---@param self any
+---@return any
+function MapCanvasScrollControllerMixin:GetGamepadMaxScrollSpeed() end
+
+---@param self any
 ---@return any ...
 function MapCanvasScrollControllerMixin:GetMap() end
 
@@ -1352,6 +1406,11 @@ function MapCanvasScrollControllerMixin:GetMinZoomViewRect() end
 ---@return number
 ---@return number
 function MapCanvasScrollControllerMixin:GetNormalizedCursorPosition() end
+
+---@param self any
+---@return number
+---@return number
+function MapCanvasScrollControllerMixin:GetNormalizedGamepadCursorPosition() end
 
 ---@param self any
 ---@return number
@@ -1376,6 +1435,10 @@ function MapCanvasScrollControllerMixin:GetScaleForMaxZoom() end
 function MapCanvasScrollControllerMixin:GetScaleForMinZoom() end
 
 ---@param self any
+---@return number
+function MapCanvasScrollControllerMixin:GetTraversalSpeedMultiplier() end
+
+---@param self any
 ---@return any
 function MapCanvasScrollControllerMixin:GetViewRect() end
 
@@ -1383,6 +1446,14 @@ function MapCanvasScrollControllerMixin:GetViewRect() end
 ---@param scale any
 ---@return any
 function MapCanvasScrollControllerMixin:GetZoomLevelIndexForScale(scale) end
+
+---@param self any
+---@return any ...
+function MapCanvasScrollControllerMixin:HasGamepadCursorInput() end
+
+---@param self any
+---@return boolean
+function MapCanvasScrollControllerMixin:HasGamepadScrollSpeed() end
 
 ---@param self any
 ---@return boolean
@@ -1402,6 +1473,14 @@ function MapCanvasScrollControllerMixin:IsAtMaxZoom() end
 ---@param self any
 ---@return boolean
 function MapCanvasScrollControllerMixin:IsAtMinZoom() end
+
+---@param self any
+---@return boolean
+function MapCanvasScrollControllerMixin:IsGamepadZooming() end
+
+---@param self any
+---@return boolean
+function MapCanvasScrollControllerMixin:IsGamepadZoomingOut() end
 
 ---@param self any
 ---@return any
@@ -1463,6 +1542,9 @@ function MapCanvasScrollControllerMixin:OnMouseUp(button) end
 function MapCanvasScrollControllerMixin:OnMouseWheel(delta) end
 
 ---@param self any
+function MapCanvasScrollControllerMixin:OnShow() end
+
+---@param self any
 ---@param elapsed any
 function MapCanvasScrollControllerMixin:OnUpdate(elapsed) end
 
@@ -1470,7 +1552,11 @@ function MapCanvasScrollControllerMixin:OnUpdate(elapsed) end
 function MapCanvasScrollControllerMixin:RefreshCanvasScale() end
 
 ---@param self any
-function MapCanvasScrollControllerMixin:ResetZoom() end
+function MapCanvasScrollControllerMixin:RefreshGamepadScrollSpeed() end
+
+---@param self any
+---@param ignoreScaleRatio any
+function MapCanvasScrollControllerMixin:ResetZoom(ignoreScaleRatio) end
 
 ---@param self any
 ---@return any
@@ -1480,6 +1566,23 @@ function MapCanvasScrollControllerMixin:ScalingMode() end
 ---@param width any
 ---@param height any
 function MapCanvasScrollControllerMixin:SetCanvasSize(width, height) end
+
+---@param self any
+---@param inFocus any
+function MapCanvasScrollControllerMixin:SetGamepadFocus(inFocus) end
+
+---@param self any
+---@param magnitude any
+function MapCanvasScrollControllerMixin:SetGamepadPanMagnitude(magnitude) end
+
+---@param self any
+---@param inX any
+---@param inY any
+function MapCanvasScrollControllerMixin:SetGamepadScrollSpeed(inX, inY) end
+
+---@param self any
+---@param magnitude any
+function MapCanvasScrollControllerMixin:SetGamepadZoom(magnitude) end
 
 ---@param self any
 ---@param mapID any
@@ -1614,6 +1717,7 @@ MAP_CANVAS_MOUSE_WHEEL_ZOOM_BEHAVIOR_SMOOTH = 1
 
 ---@class MapCanvasFrameScrollContainerTemplate.Child: Frame
 ---@field TiledBackground Texture
+---@field smartNavigationIgnored boolean
 
 ---@class MapCanvasFrameTemplate: Frame, MapCanvasMixin
 ---@field debugInspectionSystem string

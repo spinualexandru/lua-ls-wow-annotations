@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -19,6 +19,21 @@ function PVPCellClassMixin:Populate(rowData, dataIndex) end
 
 ---@class PVPCellHonorLevelMixin: TableBuilderCellMixin
 PVPCellHonorLevelMixin = {}
+
+---@param self any
+---@param rowData any
+---@return nil
+function PVPCellHonorLevelMixin:GetIconAtlas(rowData) end
+
+---@param self any
+---@param rowData any
+---@return any
+function PVPCellHonorLevelMixin:GetIconTexture(rowData) end
+
+---@param self any
+---@param rowData any
+---@return any ...
+function PVPCellHonorLevelMixin:GetTooltipText(rowData) end
 
 ---@param self any
 function PVPCellHonorLevelMixin:OnEnter() end
@@ -452,6 +467,14 @@ function PVPSoloShuffleCellStatMixin:Populate(rowData, dataIndex) end
 ---@param tableBuilder any
 ---@param useAlternateColor any
 function ConstructPVPMatchTable(tableBuilder, useAlternateColor) end
+
+---@return any
+function GetHonorableKillsHeaderTextID() end
+
+---@param _tableBuilder any
+---@param _textPadding any
+---@param _useAlternateColor any
+function TryAddHonorColumn(_tableBuilder, _textPadding, _useAlternateColor) end
 
 -- XML templates
 

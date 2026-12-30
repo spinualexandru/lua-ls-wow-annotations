@@ -72,7 +72,7 @@ function C_PvP.GetActiveMatchWinner() end
 ---@return LuaDurationObject duration
 function C_PvP.GetArenaCrowdControlDuration(playerToken) end
 
----* **Secret values** — returns secret values if the subject unit is not the active player, unless they are an active spectator or commentator of a PvP match (`SecretWhenLossOfControlInfoRestricted`).
+---* **Secret values** — returns secret values Guarded APIs and events always produce secret values, unless the active player is an active spectator or commentator of a PvP match (`SecretWhenLossOfControlInfoRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PvP.GetArenaCrowdControlInfo)
 ---@param playerToken UnitToken
@@ -705,6 +705,7 @@ function C_PvP.ToggleWarMode() end
 ---@field honorGained number
 ---@field faction number
 ---@field raceName string
+---@field gender number
 ---@field className string
 ---@field classToken string
 ---@field damageDone number

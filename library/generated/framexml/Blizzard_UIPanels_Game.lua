@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -63,50 +63,55 @@ function BankCleanUpConfirmationPopupMixin:OnShow() end
 ---@param self any
 function BankCleanUpConfirmationPopupMixin:RefreshConfirmationText() end
 
----@class BankFrameMixin: CallbackRegistryMixin
+---@class BankFrameBaseMixin: CallbackRegistryMixin
 ---@field TabIDToBankType any
 ---@field accountBankTabID any
 ---@field characterBankTabID any
-BankFrameMixin = {}
+BankFrameBaseMixin = {}
 
 ---@param self any
-function BankFrameMixin:GenerateBankTypeTabs() end
+function BankFrameBaseMixin:GenerateBankTypeTabs() end
 
 ---@param self any
 ---@return any
-function BankFrameMixin:GetActiveBankType() end
+function BankFrameBaseMixin:GetActiveBankType() end
 
 ---@param self any
-function BankFrameMixin:InitializeTabSystem() end
+function BankFrameBaseMixin:InitializeTabSystem() end
 
 ---@param self any
-function BankFrameMixin:OnHide() end
+function BankFrameBaseMixin:OnHide() end
 
 ---@param self any
-function BankFrameMixin:OnLoad() end
+function BankFrameBaseMixin:OnLoad() end
 
 ---@param self any
-function BankFrameMixin:OnShow() end
+function BankFrameBaseMixin:OnShow() end
 
 ---@param self any
 ---@param titleText any
-function BankFrameMixin:OnTitleUpdateRequested(titleText) end
+function BankFrameBaseMixin:OnTitleUpdateRequested(titleText) end
 
 ---@param self any
-function BankFrameMixin:RefreshTabVisibility() end
+function BankFrameBaseMixin:RefreshTabVisibility() end
 
 ---@param self any
-function BankFrameMixin:SelectDefaultTab() end
+function BankFrameBaseMixin:SelectDefaultTab() end
 
 ---@param self any
-function BankFrameMixin:SelectFirstAvailableTab() end
+function BankFrameBaseMixin:SelectFirstAvailableTab() end
 
 ---@param self any
 ---@param tabID any
-function BankFrameMixin:SetTab(tabID) end
+function BankFrameBaseMixin:SetTab(tabID) end
 
 ---@param self any
-function BankFrameMixin:UpdateWidthForSelectedTab() end
+---@param tabID any
+---@param bankType any
+function BankFrameBaseMixin:SetTabIDToBankType(tabID, bankType) end
+
+---@param self any
+function BankFrameBaseMixin:UpdateWidthForSelectedTab() end
 
 ---@class BankPanelAutoDepositFrameMixin: BankPanelSystemMixin
 BankPanelAutoDepositFrameMixin = {}
@@ -300,8 +305,10 @@ function BankPanelLockPromptMixin:Refresh() end
 ---@class BankPanelMixin: CallbackRegistryMixin
 ---@field bankTabPool any
 ---@field bankType any
+---@field currentPage any
 ---@field isDirty any
 ---@field itemButtonPool any
+---@field numGeneratedSlots any
 ---@field purchasedBankTabData any
 ---@field selectedTabID any
 BankPanelMixin = {}
@@ -320,9 +327,29 @@ function BankPanelMixin:EnumerateValidItems() end
 function BankPanelMixin:FetchPurchasedBankTabData() end
 
 ---@param self any
+---@param bankTabID any
 ---@param containerSlotID any
 ---@return any
-function BankPanelMixin:FindItemButtonByContainerSlotID(containerSlotID) end
+function BankPanelMixin:FindItemButtonByBankTabAndContainerSlotID(bankTabID, containerSlotID) end
+
+---@param self any
+---@param numColumns any
+---@param totalSlots any
+---@param bagID any
+---@param isFirstButton any
+---@param currentColumn any
+---@param slotIDOffset any
+---@param firstButtonXOffset any
+---@param lastRowStarterButton any
+---@param lastCreatedButton any
+---@return any
+---@return any
+---@return any
+---@return any
+function BankPanelMixin:GenerateAndPlaceOnePageOfItemButtons(numColumns, totalSlots, bagID, isFirstButton, currentColumn, slotIDOffset, firstButtonXOffset, lastRowStarterButton, lastCreatedButton) end
+
+---@param self any
+function BankPanelMixin:GenerateColumnMajorItemSlotsForSelectedTab() end
 
 ---@param self any
 function BankPanelMixin:GenerateItemSlotsForSelectedTab() end
@@ -337,6 +364,14 @@ function BankPanelMixin:GetBankContainerFrame() end
 
 ---@param self any
 ---@return any
+function BankPanelMixin:GetMaximumTotalSlotsPerPage() end
+
+---@param self any
+---@return any ...
+function BankPanelMixin:GetNumSlotsForSelectedTab() end
+
+---@param self any
+---@return any
 function BankPanelMixin:GetSelectedTabData() end
 
 ---@param self any
@@ -347,6 +382,10 @@ function BankPanelMixin:GetSelectedTabID() end
 ---@param tabID any
 ---@return any
 function BankPanelMixin:GetTabData(tabID) end
+
+---@param self any
+---@return any
+function BankPanelMixin:GetTotalSlotsInAllTabs() end
 
 ---@param self any
 function BankPanelMixin:HideAllPrompts() end
@@ -379,6 +418,14 @@ function BankPanelMixin:OnLoad() end
 ---@param self any
 ---@param tabID any
 function BankPanelMixin:OnNewBankTabSelected(tabID) end
+
+---@param self any
+---@param pageNumber any
+function BankPanelMixin:OnPageSelected(pageNumber) end
+
+---@param self any
+---@param id any
+function BankPanelMixin:OnPageSwitched(id) end
 
 ---@param self any
 function BankPanelMixin:OnShow() end
@@ -440,6 +487,11 @@ function BankPanelMixin:ShowLockPrompt() end
 
 ---@param self any
 function BankPanelMixin:ShowPurchasePrompt() end
+
+---@param self any
+---@param bankBagID any
+---@param show any
+function BankPanelMixin:ToggleButtonGlowForItemsOfBankBag(bankBagID, show) end
 
 ---@param self any
 function BankPanelMixin:UpdateSearchResults() end
@@ -538,7 +590,7 @@ BankPanelSystemMixin = {}
 function BankPanelSystemMixin:GetActiveBankType() end
 
 ---@param self any
----@return BankPanelTemplate
+---@return BankPanel
 function BankPanelSystemMixin:GetBankPanel() end
 
 ---@param self any
@@ -697,7 +749,8 @@ function BankPanelTabSettingsMenuMixin:SetSelectedTab(selectedTabID) end
 function BankPanelTabSettingsMenuMixin:Update() end
 
 ---@param self any
-function BankPanelTabSettingsMenuMixin:UpdateBankTabSettings() end
+---@param itemID any
+function BankPanelTabSettingsMenuMixin:UpdateBankTabSettings(itemID) end
 
 ---@class BankPanelWithdrawMoneyButtonMixin: BankPanelSystemMixin
 ---@field disabledTooltip any
@@ -785,6 +838,14 @@ function BountyFrameMixin:SetNextMapForSelectedBounty(isNewSelection) end
 ---@field ActivityTracker integer
 ---@field BountyBoard integer
 BountyFrameType = {}
+
+---@class CHARACTER_FRAME_TAB
+---@field Character integer
+---@field Currency integer
+---@field PVP integer
+---@field Reputation integer
+---@field Skills integer
+CHARACTER_FRAME_TAB = {}
 
 ---@class CampaignHeaderCollapsibleMixin
 CampaignHeaderCollapsibleMixin = {}
@@ -1338,6 +1399,7 @@ CastingBarType = {}
 
 ---@class CharacterFrameMixin
 ---@field Expanded any
+---@field Tab any
 ---@field activeSubframe any
 CharacterFrameMixin = {}
 
@@ -1346,6 +1408,15 @@ function CharacterFrameMixin:Collapse() end
 
 ---@param self any
 function CharacterFrameMixin:Expand() end
+
+---@param self any
+---@return CharacterStatsPane
+function CharacterFrameMixin:GetStatsPane() end
+
+---@param self any
+---@param tabID any
+---@return any
+function CharacterFrameMixin:GetTab(tabID) end
 
 ---@param self any
 ---@param event any
@@ -1365,11 +1436,18 @@ function CharacterFrameMixin:OnShow() end
 function CharacterFrameMixin:RefreshDisplay() end
 
 ---@param self any
+---@return boolean
+function CharacterFrameMixin:ShouldShowCurrencyTab() end
+
+---@param self any
 ---@param frameName any
 function CharacterFrameMixin:ShowSubFrame(frameName) end
 
 ---@param self any
 function CharacterFrameMixin:ToggleTokenFrame() end
+
+---@param self any
+function CharacterFrameMixin:UpdateCurrencyTabVisibility() end
 
 ---@param self any
 function CharacterFrameMixin:UpdatePortrait() end
@@ -1389,6 +1467,58 @@ CharacterFrameTabButtonMixin = {}
 ---@param self any
 ---@param button any
 function CharacterFrameTabButtonMixin:OnClick(button) end
+
+---@class CharacterStatFrameCategoryScrollBoxElementMixin
+CharacterStatFrameCategoryScrollBoxElementMixin = {}
+
+---@param self any
+---@param elementData any
+function CharacterStatFrameCategoryScrollBoxElementMixin:Init(elementData) end
+
+---@class CharacterStatFrameMixin
+CharacterStatFrameMixin = {}
+
+---@param self any
+function CharacterStatFrameMixin:OnEnter() end
+
+---@param self any
+function CharacterStatFrameMixin:OnLoad() end
+
+---@class CharacterStatFrameScrollBoxBaseElementMixin: CharacterStatFrameMixin
+---@field UpdateTooltip any
+---@field onEnterFunc any
+CharacterStatFrameScrollBoxBaseElementMixin = {}
+
+---@param self any
+---@param elementData any
+function CharacterStatFrameScrollBoxBaseElementMixin:Init(elementData) end
+
+---@class CharacterStatsPanePetScrollBoxMixin: CharacterStatsPaneScrollBoxMixin
+CharacterStatsPanePetScrollBoxMixin = {}
+
+---@param self any
+---@return string
+function CharacterStatsPanePetScrollBoxMixin:GetUnit() end
+
+---@class CharacterStatsPaneScrollBoxMixin
+---@field elementData any
+CharacterStatsPaneScrollBoxMixin = {}
+
+---@param self any
+---@return string
+function CharacterStatsPaneScrollBoxMixin:GetUnit() end
+
+---@param self any
+function CharacterStatsPaneScrollBoxMixin:HideElements() end
+
+---@param self any
+function CharacterStatsPaneScrollBoxMixin:OnLoad() end
+
+---@param self any
+function CharacterStatsPaneScrollBoxMixin:ScrollBoxOnUpdate() end
+
+---@param self any
+function CharacterStatsPaneScrollBoxMixin:UpdateStats() end
 
 ---@class ContainerFrameBackpackMixin: ContainerFrameTokenWatcherMixin, ContainerFrameExtendedSlotPack
 ContainerFrameBackpackMixin = {}
@@ -1418,6 +1548,11 @@ function ContainerFrameBackpackMixin:IsBackpack() end
 function ContainerFrameBackpackMixin:UpdateMiscellaneousFrames() end
 
 ---@class ContainerFrameCombinedBagsMixin: ContainerFrameTokenWatcherMixin, ContainerFrameExtendedSlotPack
+---@field SmartNavigationCloseHandler any
+---@field bagEndDividerPool any
+---@field gamepadFooter any
+---@field navigateCombinedBagsFrame any
+---@field shownSlots any
 ---@field size any
 ContainerFrameCombinedBagsMixin = {}
 
@@ -1430,7 +1565,25 @@ function ContainerFrameCombinedBagsMixin:CalculateExtraHeight() end
 function ContainerFrameCombinedBagsMixin:CalculateWidth() end
 
 ---@param self any
+---@param id any
+---@return boolean
+function ContainerFrameCombinedBagsMixin:CanUseForBagID(id) end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:ClearBagHighlights() end
+
+---@param self any
 function ContainerFrameCombinedBagsMixin:Close() end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:FocusGamepad() end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:Gamepad_OnItemClicked() end
+
+---@param self any
+---@return GridLayoutMixin
+function ContainerFrameCombinedBagsMixin:GetAnchorLayout() end
 
 ---@param self any
 ---@param outContainedBagIDs any
@@ -1452,6 +1605,9 @@ function ContainerFrameCombinedBagsMixin:GetPaddingWidth() end
 function ContainerFrameCombinedBagsMixin:HideItems() end
 
 ---@param self any
+function ContainerFrameCombinedBagsMixin:InitializeGamepad() end
+
+---@param self any
 ---@param id any
 ---@return any
 function ContainerFrameCombinedBagsMixin:IsBagOpen(id) end
@@ -1459,6 +1615,11 @@ function ContainerFrameCombinedBagsMixin:IsBagOpen(id) end
 ---@param self any
 ---@return boolean
 function ContainerFrameCombinedBagsMixin:IsCombinedBagContainer() end
+
+---@param self any
+---@param sortedItems any
+---@param columns any
+function ContainerFrameCombinedBagsMixin:LayoutBagEndDividers(sortedItems, columns) end
 
 ---@param self any
 ---@param id any
@@ -1486,11 +1647,22 @@ function ContainerFrameCombinedBagsMixin:OnShow() end
 function ContainerFrameCombinedBagsMixin:OnTokenWatchChanged() end
 
 ---@param self any
+function ContainerFrameCombinedBagsMixin:RegisterForTransitions() end
+
+---@param self any
 ---@param id any
 function ContainerFrameCombinedBagsMixin:SetBagID(id) end
 
 ---@param self any
 function ContainerFrameCombinedBagsMixin:SetBagSize() end
+
+---@param self any
+---@param itemID any
+function ContainerFrameCombinedBagsMixin:SetFocusByItemID(itemID) end
+
+---@param self any
+---@param itemLink any
+function ContainerFrameCombinedBagsMixin:SetFocusByItemLink(itemLink) end
 
 ---@param self any
 ---@param bagID any
@@ -1500,6 +1672,25 @@ function ContainerFrameCombinedBagsMixin:SetItemsMatchingBagHighlighted(bagID, h
 ---@param self any
 ---@param searchBox any
 function ContainerFrameCombinedBagsMixin:SetSearchBoxPoint(searchBox) end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:SetUpSearchGamepad() end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:SetupGamepad() end
+
+---@param self any
+---@param panelInfo any
+function ContainerFrameCombinedBagsMixin:SmartNavPanelInfoAdded(panelInfo) end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:UnfocusGamepad() end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:UninitializeGamepad() end
+
+---@param self any
+function ContainerFrameCombinedBagsMixin:Update() end
 
 ---@param self any
 function ContainerFrameCombinedBagsMixin:UpdateBackground() end
@@ -1536,10 +1727,10 @@ function ContainerFrameExtendedSlotPack:UpdateAddSlots() end
 
 ---@class ContainerFrameItemButtonMixin
 ---@field GetDebugReportInfo any
----@field ItemSlotBackground any
 ---@field SplitStack any
 ---@field UpdateTooltip any
 ---@field bagID any
+---@field containerFrame any
 ---@field extendedFrame any
 ---@field hasItem any
 ---@field isExtended any
@@ -1563,6 +1754,15 @@ function ContainerFrameItemButtonMixin:GetBagID() end
 
 ---@param self any
 ---@return any
+function ContainerFrameItemButtonMixin:GetBagIcon() end
+
+---@param self any
+---@return string
+---@return boolean
+function ContainerFrameItemButtonMixin:GetItemButtonBackgroundTexture() end
+
+---@param self any
+---@return any
 function ContainerFrameItemButtonMixin:GetItemContextMatchResult() end
 
 ---@param self any
@@ -1575,9 +1775,14 @@ function ContainerFrameItemButtonMixin:GetSlotAndBagID() end
 function ContainerFrameItemButtonMixin:HasItem() end
 
 ---@param self any
+---@param containerFrame any
 ---@param bag any
 ---@param slot any
-function ContainerFrameItemButtonMixin:Initialize(bag, slot) end
+function ContainerFrameItemButtonMixin:Initialize(containerFrame, bag, slot) end
+
+---@param self any
+---@return any
+function ContainerFrameItemButtonMixin:IsCombined() end
 
 ---@param self any
 ---@return boolean
@@ -1623,6 +1828,9 @@ function ContainerFrameItemButtonMixin:OnReceiveDrag() end
 function ContainerFrameItemButtonMixin:OnUpdate() end
 
 ---@param self any
+function ContainerFrameItemButtonMixin:SetAppearanceToEmptyBagSlot() end
+
+---@param self any
 ---@param id any
 function ContainerFrameItemButtonMixin:SetBagID(id) end
 
@@ -1639,8 +1847,18 @@ function ContainerFrameItemButtonMixin:SetIsExtended(isExtended) end
 function ContainerFrameItemButtonMixin:SetReadable(readable) end
 
 ---@param self any
+---@return boolean
+function ContainerFrameItemButtonMixin:ShouldUseBagIconForEmptySlot() end
+
+---@param self any
+function ContainerFrameItemButtonMixin:SyncAppearanceWithHasItem() end
+
+---@param self any
 ---@param hasItem any
 function ContainerFrameItemButtonMixin:UpdateCooldown(hasItem) end
+
+---@param self any
+function ContainerFrameItemButtonMixin:UpdateDropState() end
 
 ---@param self any
 function ContainerFrameItemButtonMixin:UpdateExtended() end
@@ -1754,6 +1972,11 @@ function ContainerFrameMixin:IsPlusTwoBag() end
 function ContainerFrameMixin:LayoutAddSlots() end
 
 ---@param self any
+---@param sortedItems any
+---@param columns any
+function ContainerFrameMixin:LayoutBagEndDividers(sortedItems, columns) end
+
+---@param self any
 ---@param id any
 ---@return boolean
 function ContainerFrameMixin:MatchesBagID(id) end
@@ -1817,6 +2040,10 @@ function ContainerFrameMixin:UpdateSearchBox() end
 ---@class ContainerFramePortraitButtonMixin
 ---@field UpdateTooltip any
 ContainerFramePortraitButtonMixin = {}
+
+---@param self any
+---@return integer
+function ContainerFramePortraitButtonMixin:GetBagID() end
 
 ---@param self any
 function ContainerFramePortraitButtonMixin:OnEnter() end
@@ -2508,6 +2735,92 @@ function FogOfWarFrameMixin:TryFindingBestFogOfWarID(forceUpdate) end
 ---@param self any
 function FogOfWarFrameMixin:UpdateFogOfWar() end
 
+---@class GamepadGroupLootRollFrameMixin
+---@field focusedRollFrame any
+---@field selectedRollIndex any
+---@field waitingRolls any
+GamepadGroupLootRollFrameMixin = {}
+
+---@param self any
+---@param rollID any
+---@param rollTime any
+function GamepadGroupLootRollFrameMixin:AddRoll(rollID, rollTime) end
+
+---@param self any
+---@param offset any
+---@return boolean
+function GamepadGroupLootRollFrameMixin:CanSelectRelativeRoll(offset) end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:DoFullRefresh() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:FocusGamepad() end
+
+---@param self any
+---@return integer
+function GamepadGroupLootRollFrameMixin:GetNumWaitingRolls() end
+
+---@param self any
+---@return any ...
+function GamepadGroupLootRollFrameMixin:GetSelectedElement() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:InitRegions() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:InitScrollBox() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:InitializeGamepad() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:OnDragStart() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:OnDragStop() end
+
+---@param self any
+---@param event any
+---@param ... any
+function GamepadGroupLootRollFrameMixin:OnEvent(event, ...) end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:OnHide() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:OnLoad() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:OnShow() end
+
+---@param self any
+---@param panelInfo any
+function GamepadGroupLootRollFrameMixin:OnSmartNavPanelInfoAdded(panelInfo) end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:RefreshSelectedTooltip() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:RehydrateLootRolls() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:RemoveAllRolls() end
+
+---@param self any
+---@param rollID any
+function GamepadGroupLootRollFrameMixin:RemoveRoll(rollID) end
+
+---@param self any
+---@param offset any
+function GamepadGroupLootRollFrameMixin:SelectRelativeRoll(offset) end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function GamepadGroupLootRollFrameMixin:UninitializeGamepad() end
+
 ---@class GearEnchantAnimationMixin
 GearEnchantAnimationMixin = {}
 
@@ -2543,6 +2856,9 @@ function GearManagerPopupFrameMixin:OnShow() end
 ---@param self any
 function GearManagerPopupFrameMixin:Update() end
 
+---@class GearSetButtonMixin
+GearSetButtonMixin = {}
+
 ---@class GossipActiveQuestButtonMixin: GossipSharedActiveQuestButtonMixin
 GossipActiveQuestButtonMixin = {}
 
@@ -2558,6 +2874,7 @@ GossipAvailableQuestButtonMixin = {}
 function GossipAvailableQuestButtonMixin:Setup(questInfo) end
 
 ---@class GossipFrameMixin: GossipFrameSharedMixin
+---@field gamepadFooter any
 ---@field tutorialButtons any
 ---@field tutorialMode any
 GossipFrameMixin = {}
@@ -2571,6 +2888,9 @@ function GossipFrameMixin:GetTutorialButtons() end
 function GossipFrameMixin:HandleShow(textureKit) end
 
 ---@param self any
+function GossipFrameMixin:InitializeGamepad() end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function GossipFrameMixin:OnEvent(event, ...) end
@@ -2579,8 +2899,14 @@ function GossipFrameMixin:OnEvent(event, ...) end
 function GossipFrameMixin:OnLoad() end
 
 ---@param self any
+function GossipFrameMixin:RegisterForTransitions() end
+
+---@param self any
 ---@param tutorialMode any
 function GossipFrameMixin:SetGossipTutorialMode(tutorialMode) end
+
+---@param self any
+function GossipFrameMixin:SetUpGamepad() end
 
 ---@param self any
 ---@param leftInfo any
@@ -2588,10 +2914,17 @@ function GossipFrameMixin:SetGossipTutorialMode(tutorialMode) end
 ---@return boolean
 function GossipFrameMixin:SortOrder(leftInfo, rightInfo) end
 
+---@param self any
+function GossipFrameMixin:UninitializeGamepad() end
+
+---@param self any
+function GossipFrameMixin:Update() end
+
 ---@class GossipFrameSharedMixin
 ---@field buttons any
 ---@field gossipOptions any
 ---@field hasActiveQuests any
+---@field hasAvailableQuests any
 ---@field interactionIsContinuing any
 ---@field tutorialButtons any
 ---@field tutorialMode any
@@ -2793,6 +3126,47 @@ function ItemRefTooltipMixin:OnUpdate(elapsed) end
 ---@return any ...
 function ItemRefTooltipMixin:SetHyperlink(...) end
 
+---@class ItemTextFrameMixin
+---@field itemTextFrameFooter any
+---@field translationElapsed any
+ItemTextFrameMixin = {}
+
+---@param self any
+function ItemTextFrameMixin:FocusGamepad() end
+
+---@param self any
+function ItemTextFrameMixin:HandlePagingDisplay() end
+
+---@param self any
+function ItemTextFrameMixin:InitializeGamepad() end
+
+---@param self any
+---@param event any
+---@param ... any
+function ItemTextFrameMixin:OnEvent(event, ...) end
+
+---@param self any
+function ItemTextFrameMixin:OnLoad() end
+
+---@param self any
+---@param elapsed any
+function ItemTextFrameMixin:OnUpdate(elapsed) end
+
+---@param self any
+function ItemTextFrameMixin:RefreshBindingVisibility() end
+
+---@param self any
+function ItemTextFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function ItemTextFrameMixin:SetupGamepad() end
+
+---@param self any
+function ItemTextFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function ItemTextFrameMixin:UninitializeGamepad() end
+
 ---@class LargeQuestInfoRewardItemMixin: QuestInfoRewardItemMixin
 LargeQuestInfoRewardItemMixin = {}
 
@@ -2832,6 +3206,28 @@ function LootFrameElementMixin:OnLeave() end
 ---@param self any
 function LootFrameElementMixin:OnLoad() end
 
+---@param self any
+---@param scrollBox any
+function LootFrameElementMixin:OnSmartNavDown(scrollBox) end
+
+---@param self any
+---@param scrollBox any
+function LootFrameElementMixin:OnSmartNavUp(scrollBox) end
+
+---@param self any
+function LootFrameElementMixin:SetupCustomSmartNavJumps() end
+
+---@param self any
+---@param scrollBox any
+---@param slotIndex any
+function LootFrameElementMixin:SmartNavReselect(scrollBox, slotIndex) end
+
+---@class LootFrameElementSlideOutRightAnimMixin
+LootFrameElementSlideOutRightAnimMixin = {}
+
+---@param self any
+function LootFrameElementSlideOutRightAnimMixin:OnAnimFinished() end
+
 ---@class LootFrameItemElementMixin: LootFrameElementMixin
 LootFrameItemElementMixin = {}
 
@@ -2842,17 +3238,30 @@ function LootFrameItemElementMixin:Init() end
 function LootFrameItemElementMixin:OnEnter() end
 
 ---@class LootFrameMixin
+---@field acquiredFromItem any
+---@field gamepadFooter any
 ---@field isAutoLoot any
+---@field selectedItemLink any
 ---@field selectedItemName any
 ---@field selectedLootFrame any
 ---@field selectedQuality any
 ---@field selectedSlot any
 ---@field selectedTexture any
+---@field smartNavLastButtonFocused any
 LootFrameMixin = {}
 
 ---@param self any
 ---@return number
 function LootFrameMixin:CalculateElementsHeight() end
+
+---@param self any
+function LootFrameMixin:FocusGamepad() end
+
+---@param self any
+function LootFrameMixin:FocusGamepadFromAutoLoot() end
+
+---@param self any
+function LootFrameMixin:InitializeGamepad() end
 
 ---@param self any
 ---@param event any
@@ -2872,7 +3281,30 @@ function LootFrameMixin:OnLoad() end
 function LootFrameMixin:OnShow() end
 
 ---@param self any
+---@param panelInfo any
+function LootFrameMixin:OnSmartNavPanelInfoAdded(panelInfo) end
+
+---@param self any
+---@param panelInfo any
+function LootFrameMixin:OnSmartNavPanelInfoRemoved(panelInfo) end
+
+---@param self any
 function LootFrameMixin:Open() end
+
+---@param self any
+function LootFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function LootFrameMixin:SetupGamepad() end
+
+---@param self any
+function LootFrameMixin:SmartNavigationCloseHandler() end
+
+---@param self any
+function LootFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function LootFrameMixin:UninitializeGamepad() end
 
 ---@param self any
 function LootFrameMixin:UpdateShownState() end
@@ -2899,7 +3331,7 @@ function MapLegendButtonMixin:HighlightSelfForPin(pin) end
 ---@param self any
 ---@param buttonInfo any
 ---@param index any
-function MapLegendButtonMixin:InitilizeButton(buttonInfo, index) end
+function MapLegendButtonMixin:InitializeButton(buttonInfo, index) end
 
 ---@param self any
 ---@param pin any
@@ -2923,6 +3355,32 @@ function MapLegendMixin:OnLoad() end
 
 ---@param self any
 function MapLegendMixin:SetupCategories() end
+
+---@class MapLegendPinDefinitions
+---@field BonusObjective table
+---@field CampaignQuest table
+---@field Cave table
+---@field Delve table
+---@field DigSite table
+---@field Dungeon table
+---@field FlightMaster table
+---@field Hub table
+---@field ImportantQuest table
+---@field InProgressQuest table
+---@field LegendEvent table
+---@field LegendaryQuest table
+---@field LocalStoryQuest table
+---@field MetaQuest table
+---@field PetBattle table
+---@field Raid table
+---@field RareCreature table
+---@field RareEliteCreature table
+---@field RepeatableQuest table
+---@field Teleport table
+---@field TurnInQuest table
+---@field WorldBoss table
+---@field WorldQuest table
+MapLegendPinDefinitions = {}
 
 ---@class NPCFriendshipStatusBarMixin
 ---@field friendshipFactionID any
@@ -2975,6 +3433,54 @@ function OverlayPlayerCastingBarMixin:OnShow() end
 ---@param overrideInfo any
 function OverlayPlayerCastingBarMixin:StartReplacingPlayerBarAt(parentFrame, overrideInfo) end
 
+---@class PAPERDOLL_SIDEBARTAB_EQUIPMENTMANAGER
+---@field icon string
+---@field name any
+---@field texCoords number[]
+PAPERDOLL_SIDEBARTAB_EQUIPMENTMANAGER = {}
+
+---@return any
+function PAPERDOLL_SIDEBARTAB_EQUIPMENTMANAGER.IsActive() end
+
+---@return any
+function PAPERDOLL_SIDEBARTAB_EQUIPMENTMANAGER.disabledTooltip() end
+
+---@class PAPERDOLL_SIDEBARTAB_PET
+---@field atlas string
+---@field disabledTooltip any
+---@field name any
+---@field texCoords number[]
+PAPERDOLL_SIDEBARTAB_PET = {}
+
+---@return any ...
+function PAPERDOLL_SIDEBARTAB_PET.IsActive() end
+
+---@param event any
+---@param ... any
+function PAPERDOLL_SIDEBARTAB_PET:OnEvent(event, ...) end
+
+function PAPERDOLL_SIDEBARTAB_PET:OnLoad() end
+
+---@class PAPERDOLL_SIDEBARTAB_STATS
+---@field disabledTooltip any
+---@field icon any
+---@field name any
+---@field texCoords number[]
+PAPERDOLL_SIDEBARTAB_STATS = {}
+
+---@return boolean
+function PAPERDOLL_SIDEBARTAB_STATS.IsActive() end
+
+---@class PAPERDOLL_SIDEBARTAB_TITLES
+---@field disabledTooltip any
+---@field icon string
+---@field name any
+---@field texCoords number[]
+PAPERDOLL_SIDEBARTAB_TITLES = {}
+
+---@return boolean
+function PAPERDOLL_SIDEBARTAB_TITLES.IsActive() end
+
 ---@class PAPERDOLL_STATINFO
 PAPERDOLL_STATINFO = {}
 
@@ -2983,6 +3489,7 @@ PAPERDOLL_STATINFO.AGILITY = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return nil
 function PAPERDOLL_STATINFO.AGILITY.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ALTERNATEMANA
@@ -2990,13 +3497,23 @@ PAPERDOLL_STATINFO.ALTERNATEMANA = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.ALTERNATEMANA.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.ARCANE_RESIST
+PAPERDOLL_STATINFO.ARCANE_RESIST = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.ARCANE_RESIST.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ARMOR
 PAPERDOLL_STATINFO.ARMOR = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.ARMOR.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ATTACK_AP
@@ -3004,6 +3521,7 @@ PAPERDOLL_STATINFO.ATTACK_AP = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.ATTACK_AP.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ATTACK_ATTACKSPEED
@@ -3011,6 +3529,7 @@ PAPERDOLL_STATINFO.ATTACK_ATTACKSPEED = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.ATTACK_ATTACKSPEED.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ATTACK_DAMAGE
@@ -3018,6 +3537,7 @@ PAPERDOLL_STATINFO.ATTACK_DAMAGE = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return number
 function PAPERDOLL_STATINFO.ATTACK_DAMAGE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.AVOIDANCE
@@ -3025,6 +3545,7 @@ PAPERDOLL_STATINFO.AVOIDANCE = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.AVOIDANCE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.BLOCK
@@ -3032,6 +3553,7 @@ PAPERDOLL_STATINFO.BLOCK = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.BLOCK.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.CRITCHANCE
@@ -3039,13 +3561,23 @@ PAPERDOLL_STATINFO.CRITCHANCE = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.CRITCHANCE.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.DEFENSE
+PAPERDOLL_STATINFO.DEFENSE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.DEFENSE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.DODGE
 PAPERDOLL_STATINFO.DODGE = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.DODGE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ENERGY_REGEN
@@ -3053,20 +3585,47 @@ PAPERDOLL_STATINFO.ENERGY_REGEN = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.ENERGY_REGEN.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.EXPERTISE
+PAPERDOLL_STATINFO.EXPERTISE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any ...
+function PAPERDOLL_STATINFO.EXPERTISE.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.FIRE_RESIST
+PAPERDOLL_STATINFO.FIRE_RESIST = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.FIRE_RESIST.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.FOCUS_REGEN
 PAPERDOLL_STATINFO.FOCUS_REGEN = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.FOCUS_REGEN.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.FROST_RESIST
+PAPERDOLL_STATINFO.FROST_RESIST = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.FROST_RESIST.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.HASTE
 PAPERDOLL_STATINFO.HASTE = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.HASTE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.HEALTH
@@ -3074,13 +3633,54 @@ PAPERDOLL_STATINFO.HEALTH = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.HEALTH.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.HITCHANCE
+PAPERDOLL_STATINFO.HITCHANCE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+function PAPERDOLL_STATINFO.HITCHANCE.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.HITCHANCE_MELEE
+PAPERDOLL_STATINFO.HITCHANCE_MELEE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any ...
+function PAPERDOLL_STATINFO.HITCHANCE_MELEE.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.HITCHANCE_RANGED
+PAPERDOLL_STATINFO.HITCHANCE_RANGED = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any ...
+function PAPERDOLL_STATINFO.HITCHANCE_RANGED.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.HITCHANCE_SPELL
+PAPERDOLL_STATINFO.HITCHANCE_SPELL = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any ...
+function PAPERDOLL_STATINFO.HITCHANCE_SPELL.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.HOLY_RESIST
+PAPERDOLL_STATINFO.HOLY_RESIST = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.HOLY_RESIST.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.INTELLECT
 PAPERDOLL_STATINFO.INTELLECT = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return nil
 function PAPERDOLL_STATINFO.INTELLECT.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.ITEMLEVEL
@@ -3088,6 +3688,7 @@ PAPERDOLL_STATINFO.ITEMLEVEL = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return number?
 function PAPERDOLL_STATINFO.ITEMLEVEL.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.LIFESTEAL
@@ -3095,13 +3696,23 @@ PAPERDOLL_STATINFO.LIFESTEAL = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.LIFESTEAL.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.MAINHAND_DAMAGE
+PAPERDOLL_STATINFO.MAINHAND_DAMAGE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return number
+function PAPERDOLL_STATINFO.MAINHAND_DAMAGE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.MANAREGEN
 PAPERDOLL_STATINFO.MANAREGEN = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.MANAREGEN.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.MASTERY
@@ -3109,6 +3720,7 @@ PAPERDOLL_STATINFO.MASTERY = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.MASTERY.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.MOVESPEED
@@ -3118,11 +3730,28 @@ PAPERDOLL_STATINFO.MOVESPEED = {}
 ---@param unit UnitToken
 function PAPERDOLL_STATINFO.MOVESPEED.updateFunc(statFrame, unit) end
 
+---@class PAPERDOLL_STATINFO.NATURE_RESIST
+PAPERDOLL_STATINFO.NATURE_RESIST = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.NATURE_RESIST.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.OFFHAND_DAMAGE
+PAPERDOLL_STATINFO.OFFHAND_DAMAGE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return number
+function PAPERDOLL_STATINFO.OFFHAND_DAMAGE.updateFunc(statFrame, unit) end
+
 ---@class PAPERDOLL_STATINFO.PARRY
 PAPERDOLL_STATINFO.PARRY = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.PARRY.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.POWER
@@ -3130,34 +3759,87 @@ PAPERDOLL_STATINFO.POWER = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.POWER.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.RANGED_ATTACK_AP
+PAPERDOLL_STATINFO.RANGED_ATTACK_AP = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any ...
+function PAPERDOLL_STATINFO.RANGED_ATTACK_AP.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.RANGED_DAMAGE
+PAPERDOLL_STATINFO.RANGED_DAMAGE = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return number
+function PAPERDOLL_STATINFO.RANGED_DAMAGE.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.RUNE_REGEN
 PAPERDOLL_STATINFO.RUNE_REGEN = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.RUNE_REGEN.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.SHADOW_RESIST
+PAPERDOLL_STATINFO.SHADOW_RESIST = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.SHADOW_RESIST.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.SPEED
 PAPERDOLL_STATINFO.SPEED = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.SPEED.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.SPELLHEALING
+PAPERDOLL_STATINFO.SPELLHEALING = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
+function PAPERDOLL_STATINFO.SPELLHEALING.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.SPELLPENETRATION
+PAPERDOLL_STATINFO.SPELLPENETRATION = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return number?
+function PAPERDOLL_STATINFO.SPELLPENETRATION.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.SPELLPOWER
 PAPERDOLL_STATINFO.SPELLPOWER = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.SPELLPOWER.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.SPIRIT
+PAPERDOLL_STATINFO.SPIRIT = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@return nil
+function PAPERDOLL_STATINFO.SPIRIT.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.STAGGER
 PAPERDOLL_STATINFO.STAGGER = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.STAGGER.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.STAMINA
@@ -3165,6 +3847,7 @@ PAPERDOLL_STATINFO.STAMINA = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return nil
 function PAPERDOLL_STATINFO.STAMINA.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.STRENGTH
@@ -3172,6 +3855,7 @@ PAPERDOLL_STATINFO.STRENGTH = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return nil
 function PAPERDOLL_STATINFO.STRENGTH.updateFunc(statFrame, unit) end
 
 ---@class PAPERDOLL_STATINFO.VERSATILITY
@@ -3179,7 +3863,23 @@ PAPERDOLL_STATINFO.VERSATILITY = {}
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PAPERDOLL_STATINFO.VERSATILITY.updateFunc(statFrame, unit) end
+
+---@class PAPERDOLL_STATINFO.WEAPON_SKILL
+PAPERDOLL_STATINFO.WEAPON_SKILL = {}
+
+---@param statFrame any
+---@param unit UnitToken
+---@param id any
+---@return any
+function PAPERDOLL_STATINFO.WEAPON_SKILL.updateFunc(statFrame, unit, id) end
+
+---@class PaperDollEquipmentManagerPaneMixin
+PaperDollEquipmentManagerPaneMixin = {}
+
+---@class PaperDollFrameMixin
+PaperDollFrameMixin = {}
 
 ---@class PaperDollItemSlotButtonBaseMixin
 PaperDollItemSlotButtonBaseMixin = {}
@@ -3202,7 +3902,42 @@ PaperDollItemSocketDisplayMixin = {}
 ---@param item any
 function PaperDollItemSocketDisplayMixin:SetItem(item) end
 
+---@class PaperDollSidebarTabMixin
+---@field disabledTooltip any
+PaperDollSidebarTabMixin = {}
+
+---@param self any
+function PaperDollSidebarTabMixin:OnClick() end
+
+---@param self any
+function PaperDollSidebarTabMixin:OnDisable() end
+
+---@param self any
+function PaperDollSidebarTabMixin:OnEnable() end
+
+---@param self any
+function PaperDollSidebarTabMixin:OnEnter() end
+
+---@param self any
+---@param event any
+---@param ... any
+function PaperDollSidebarTabMixin:OnEvent(event, ...) end
+
+---@param self any
+function PaperDollSidebarTabMixin:OnLeave() end
+
+---@param self any
+function PaperDollSidebarTabMixin:OnLoad() end
+
+---@class PlayerCastingBarFrameMixin
+PlayerCastingBarFrameMixin = {}
+
+---@param self any
+function PlayerCastingBarFrameMixin:OnShow() end
+
 ---@class PlayerCastingBarMixin
+---@field isBottomManagedFrame any
+---@field isManagedFrame any
 PlayerCastingBarMixin = {}
 
 ---@param self any
@@ -3211,9 +3946,6 @@ function PlayerCastingBarMixin:IsAttachedToPlayerFrame() end
 
 ---@param self any
 function PlayerCastingBarMixin:OnLoad() end
-
----@param self any
-function PlayerCastingBarMixin:OnShow() end
 
 ---@class PlayerInteractionFrameManagerMixin
 PlayerInteractionFrameManagerMixin = {}
@@ -3428,8 +4160,16 @@ function QuestLogMixin:GetPanelExtraWidth() end
 function QuestLogMixin:HideCampaignOverview(campaignID) end
 
 ---@param self any
+---@param inButton any
+function QuestLogMixin:OnButtonSelected(inButton) end
+
+---@param self any
 ---@param questID any
 function QuestLogMixin:OnHighlightedQuestPOIChange(questID) end
+
+---@param self any
+---@param parentFrame any
+function QuestLogMixin:OnSmartNavFocus(parentFrame) end
 
 ---@param self any
 function QuestLogMixin:Refresh() end
@@ -3470,6 +4210,60 @@ QuestLogObjectiveMixin = {}
 ---@param self any
 ---@return any
 function QuestLogObjectiveMixin:GetButtonType() end
+
+---@class QuestLogPopupDetailMixin
+---@field questDetailsFooter any
+---@field questID any
+QuestLogPopupDetailMixin = {}
+
+---@param self any
+function QuestLogPopupDetailMixin:FocusGamepad() end
+
+---@param self any
+function QuestLogPopupDetailMixin:GamepadHideUnneededElements() end
+
+---@param self any
+function QuestLogPopupDetailMixin:GamepadShowUnneededElements() end
+
+---@param self any
+function QuestLogPopupDetailMixin:InitializeGamepad() end
+
+---@param self any
+---@param questID any
+---@return boolean
+function QuestLogPopupDetailMixin:IsShowingQuest(questID) end
+
+---@param self any
+function QuestLogPopupDetailMixin:OnHide() end
+
+---@param self any
+function QuestLogPopupDetailMixin:OnLoad() end
+
+---@param self any
+function QuestLogPopupDetailMixin:OpenQuestOptions() end
+
+---@param self any
+function QuestLogPopupDetailMixin:RegisterForTransitions() end
+
+---@param self any
+function QuestLogPopupDetailMixin:SetupGamepad() end
+
+---@param self any
+---@param questID any
+function QuestLogPopupDetailMixin:ShowQuest(questID) end
+
+---@param self any
+function QuestLogPopupDetailMixin:ToggleQuestFocus() end
+
+---@param self any
+function QuestLogPopupDetailMixin:UnfocusGamepad() end
+
+---@param self any
+function QuestLogPopupDetailMixin:UninitializeGamepad() end
+
+---@param self any
+---@param resetScrollBar any
+function QuestLogPopupDetailMixin:Update(resetScrollBar) end
 
 ---@class QuestLogQuestDetailsMixin
 QuestLogQuestDetailsMixin = {}
@@ -3582,6 +4376,20 @@ function QuestLogTitleMixin:OnLoad() end
 
 ---@param self any
 function QuestLogTitleMixin:ToggleTracking() end
+
+---@class QuestMapFrameOverrides
+---@field titleFrameLeftPadding integer
+QuestMapFrameOverrides = {}
+
+---@return integer
+---@return integer
+function QuestMapFrameOverrides.GetQuestsTabAnchorOffset() end
+
+---@class QuestMapFrameUtils
+QuestMapFrameUtils = {}
+
+---@return boolean
+function QuestMapFrameUtils:IsPartySyncEnabled() end
 
 ---@class QuestSessionManagementMixin
 ---@field suppressed any
@@ -3822,6 +4630,10 @@ function ReputationEntryMixin:RefreshBackgroundHighlightOpacity() end
 function ReputationEntryMixin:RefreshHighlightVisuals() end
 
 ---@param self any
+---@return boolean
+function ReputationEntryMixin:ShouldIndentNonAccountReputations() end
+
+---@param self any
 ---@param factionID any
 ---@param anchor any
 ---@param canClickForOptions any
@@ -3861,6 +4673,10 @@ function ReputationFrameMixin:OnShow() end
 
 ---@param self any
 function ReputationFrameMixin:RefreshAccountWideReputationTutorial() end
+
+---@param self any
+---@return boolean
+function ReputationFrameMixin:ShouldShowFilters() end
 
 ---@param self any
 function ReputationFrameMixin:Update() end
@@ -4049,12 +4865,61 @@ TabardModelControlRotateButtonMixin = {}
 ---@param self any
 function TabardModelControlRotateButtonMixin:OnLoad() end
 
+---@class TaxiButtonMixin
+TaxiButtonMixin = {}
+
+---@param self any
+function TaxiButtonMixin:OnClick() end
+
+---@param self any
+function TaxiButtonMixin:OnEnter() end
+
+---@param self any
+function TaxiButtonMixin:OnLeave() end
+
 ---@class TaxiButtonTypes
 ---@field CURRENT table
 ---@field DISTANT table
 ---@field REACHABLE table
 ---@field UNREACHABLE table
 TaxiButtonTypes = {}
+
+---@class TaxiFrameMixin
+---@field gamepadFooter any
+---@field gamepadSelection any
+TaxiFrameMixin = {}
+
+---@param self any
+function TaxiFrameMixin:FocusGamepad() end
+
+---@param self any
+---@param event any
+---@param ... any
+function TaxiFrameMixin:OnEvent(event, ...) end
+
+---@param self any
+function TaxiFrameMixin:OnHide() end
+
+---@param self any
+function TaxiFrameMixin:OnLoad() end
+
+---@param self any
+function TaxiFrameMixin:OnShow() end
+
+---@param self any
+---@param x any
+---@param y any
+function TaxiFrameMixin:OnSoftCursorMoved(x, y) end
+
+---@param self any
+---@param newButton any
+function TaxiFrameMixin:SetGamepadSelection(newButton) end
+
+---@param self any
+function TaxiFrameMixin:SetupGamepad() end
+
+---@param self any
+function TaxiFrameMixin:UnfocusGamepad() end
 
 ---@class TradeFrameTradeButtonMixin
 ---@field warningTooltip any
@@ -4602,6 +5467,12 @@ function WorldMapPOIQuantizerMixin:RemoveQuantization(poiList) end
 ---@param numCellsHigh any
 function WorldMapPOIQuantizerMixin:Resize(numCellsWide, numCellsHigh) end
 
+---@class characterFrameDisplayInfo
+---@field Default table
+---@field ReputationFrame table
+---@field TokenFrame table
+characterFrameDisplayInfo = {}
+
 -- Global functions
 
 ---@return table?
@@ -4694,6 +5565,14 @@ function CharacterFrameCorruption_OnLoad(self) end
 ---@param self any
 function CharacterFrameCorruption_UpdateVisibility(self) end
 
+---@param tabID any
+---@return any ...
+function CharacterFrame_GetTab(tabID) end
+
+---@param self any
+---@param hitStats any
+function CharacterHitFrame_OnEnter(self, hitStats) end
+
 ---@param self any
 function CharacterSpellBonusDamage_OnEnter(self) end
 
@@ -4773,6 +5652,14 @@ function ContainerFrameUtil_GetItemButtonAndContainer(bagID, slot) end
 ---@return any
 ---@return any
 function ContainerFrameUtil_GetShownFrameForID(id) end
+
+---@param description any
+---@param bagID any
+function ContainerFrame_AddButtons_BagCleanup(description, bagID) end
+
+---@param description any
+---@param bagID any
+function ContainerFrame_AddButtons_BagFilters(description, bagID) end
 
 ---@return any
 function ContainerFrame_AllowedToOpenBags() end
@@ -4878,6 +5765,9 @@ function ContainerFrame_UpdateLocked(frame) end
 ---@param slotID any
 function ContainerFrame_UpdateLockedItem(bagID, slotID) end
 
+---@param self any
+function ContainerFrame_UpdatePortraitPosition(self) end
+
 ---@param link any
 function DisplayDungeonScoreLink(link) end
 
@@ -4911,6 +5801,9 @@ function DressUpCollectionAppearance(appearanceID, transmogLocation, categoryID)
 ---@param forcePlayerRefresh any
 ---@param fromLink any
 function DressUpFrame_Show(frame, itemModifiedAppearanceIDs, forcePlayerRefresh, fromLink) end
+
+---@return boolean
+function DressUpFrames_UsesClassBackgrounds() end
 
 ---@param link any
 ---@param forcedFrame any
@@ -4984,6 +5877,9 @@ function DungeonScoreLinkAddDungeonsToTable() end
 function FormatPaperDollTooltipStat(name, base, posBuff, negBuff) end
 
 ---@param self any
+function GamepadGroupLootFrame_SetupGamepad(self) end
+
+---@param self any
 ---@param button any
 ---@param down any
 function GearSetButton_OnClick(self, button, down) end
@@ -4992,7 +5888,8 @@ function GearSetButton_OnClick(self, button, down) end
 function GearSetButton_OnEnter(self) end
 
 ---@param self any
-function GearSetButton_OpenPopup(self) end
+---@param openedFromContextActionMenu any
+function GearSetButton_OpenPopup(self, openedFromContextActionMenu) end
 
 ---@param self any
 ---@param specID any
@@ -5104,9 +6001,9 @@ function GetIsPVPInactive(unit, timeNowSeconds) end
 ---@return integer
 function GetKnownTitles() end
 
----@param index any
----@return any
-function GetPaperDollSideBarFrame(index) end
+---@param tabIndex any
+---@return any ...
+function GetPaperDollSideBarFrame(tabIndex) end
 
 ---@param playerName any
 ---@param linkDisplayText any
@@ -5138,12 +6035,20 @@ function GroupLootContainer_AddRoll(rollID, rollTime) end
 function GroupLootContainer_CalcMaxIndex(self) end
 
 ---@param self any
+function GroupLootContainer_InitGamepad(self) end
+
+---@param self any
 function GroupLootContainer_OnLoad(self) end
 
 ---@param rollID any
 ---@param rollTime any
 ---@return boolean
 function GroupLootContainer_OpenNewFrame(rollID, rollTime) end
+
+function GroupLootContainer_RefreshRolls() end
+
+---@param self any
+function GroupLootContainer_RemoveAllRolls(self) end
 
 ---@param self any
 ---@param frame any
@@ -5157,7 +6062,13 @@ function GroupLootContainer_RemoveFrame(self, frame, cancellingAll) end
 function GroupLootContainer_ReplaceFrame(self, oldFrame, newFrame) end
 
 ---@param self any
+function GroupLootContainer_UninitGamepad(self) end
+
+---@param self any
 function GroupLootContainer_Update(self) end
+
+---@param self any
+function GroupLootFrameIconFrame_OnEnter(self) end
 
 ---@param button any
 function GroupLootFrame_DisableLootButton(button) end
@@ -5188,6 +6099,10 @@ function GroupLootFrame_OnUpdate(self, elapsed) end
 function GroupLootFrame_Remove(self, cancellingAll) end
 
 ---@param self any
+---@return boolean
+function GroupLootFrame_SetupItemDisplay(self) end
+
+---@param self any
 ---@param roll any
 ---@param isWinning any
 function GroupLootFrame_StartNeedAnimation(self, roll, isWinning) end
@@ -5216,17 +6131,9 @@ function IsAnyStandardHeldBagOpen() end
 ---@return boolean
 function IsBagOpen(id) end
 
----@param self any
----@param event any
----@param ... any
-function ItemTextFrame_OnEvent(self, event, ...) end
+function ItemTextFrame_NextPageOnClick() end
 
----@param self any
-function ItemTextFrame_OnLoad(self) end
-
----@param self any
----@param elapsed any
-function ItemTextFrame_OnUpdate(self, elapsed) end
+function ItemTextFrame_PrevPageOnClick() end
 
 ---@return boolean
 function LootFrame_EscapePressed() end
@@ -5239,12 +6146,28 @@ function MasterLooterFrame_OnHide(self) end
 ---@param self any
 function MasterLooterFrame_OnLoad(self) end
 
+---@param candidateId any
+---@param candidateName any
+function MasterLooterFrame_SelectLootRecipient(candidateId, candidateName) end
+
 function MasterLooterFrame_Show() end
 
 function MasterLooterFrame_UpdatePlayers() end
 
 ---@param self any
-function MasterLooterPlayerFrame_OnClick(self) end
+function MasterLooterPlayerButton_OnClick(self) end
+
+---@param self any
+function MasterLooterPlayerButton_OnEnter(self) end
+
+---@param self any
+function MasterLooterPlayerButton_OnLeave(self) end
+
+---@param self any
+function MasterLooterPlayerButton_OnMouseDown(self) end
+
+---@param self any
+function MasterLooterPlayerButton_OnMouseUp(self) end
 
 ---@param statFrame any
 function Mastery_OnEnter(statFrame) end
@@ -5284,6 +6207,9 @@ function MerchantFrame_GetLimitedCurrencyItemInfo(itemLink) end
 ---@return any
 function MerchantFrame_GetProductInfo(itemButton) end
 
+---@param self any
+function MerchantFrame_InitializeGamepad(self) end
+
 function MerchantFrame_MerchantClosed() end
 
 function MerchantFrame_MerchantShow() end
@@ -5316,6 +6242,9 @@ function MerchantFrame_OnUpdate(self, dt) end
 
 function MerchantFrame_RegisterForQualityUpdates() end
 
+---@param self any
+function MerchantFrame_RegisterTransitions(self) end
+
 function MerchantFrame_ResetRefundItem() end
 
 ---@param item any
@@ -5323,7 +6252,13 @@ function MerchantFrame_ResetRefundItem() end
 function MerchantFrame_SetRefundItem(item, isEquipped) end
 
 ---@param self any
+function MerchantFrame_SetupGamepad(self) end
+
+---@param self any
 function MerchantFrame_ShowCurrencyTooltip(self) end
+
+---@param self any
+function MerchantFrame_UninitializeGamepad(self) end
 
 function MerchantFrame_UnregisterForQualityUpdates() end
 
@@ -5356,6 +6291,9 @@ function MerchantFrame_UpdateMerchantInfo() end
 function MerchantFrame_UpdateRepairButtons() end
 
 ---@param self any
+function MerchantItemButton_BuyMultipleStacks(self) end
+
+---@param self any
 ---@param button any
 function MerchantItemButton_OnClick(self, button) end
 
@@ -5375,6 +6313,8 @@ function MerchantItemBuybackButton_OnLoad(self) end
 function MerchantNextPageButton_OnClick() end
 
 function MerchantPrevPageButton_OnClick() end
+
+function MerchantRepairItemButton_OnClick() end
 
 ---@param statFrame any
 function MovementSpeed_OnEnter(statFrame) end
@@ -5466,6 +6406,16 @@ function PaperDollFrame_GetArmorReduction(armor, attackerLevel) end
 ---@return number?
 function PaperDollFrame_GetArmorReductionAgainstTarget(armor) end
 
+---@param unit UnitToken
+---@param damageFunc any
+---@param invType any
+---@return string?
+---@return number
+---@return number
+---@return string
+---@return any
+function PaperDollFrame_GetDamage(unit, damageFunc, invType) end
+
 ---@param self any
 function PaperDollFrame_HideInventoryFixupComplete(self) end
 
@@ -5486,6 +6436,10 @@ function PaperDollFrame_OnHide(self) end
 ---@param self any
 function PaperDollFrame_OnLoad(self) end
 
+---@param frame any
+---@param actor any
+function PaperDollFrame_OnModelLoaded(frame, actor) end
+
 ---@param self any
 function PaperDollFrame_OnShow(self) end
 
@@ -5494,58 +6448,88 @@ function PaperDollFrame_QueuedUpdate(self) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetAlternateMana(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetArmor(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetAttackPower(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetAttackSpeed(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetAvoidance(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetBlock(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetCritChance(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return number
 function PaperDollFrame_SetDamage(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
-function PaperDollFrame_SetDodge(statFrame, unit) end
+---@return any
+function PaperDollFrame_SetDefense(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
+function PaperDollFrame_SetDodge(statFrame, unit) end
+
+---@param statFrame any
+---@param dodgeChance any
+function PaperDollFrame_SetDodgeTooltip(statFrame, dodgeChance) end
+
+---@param statFrame any
+function PaperDollFrame_SetDodgeTooltip2(statFrame) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetEnergyRegen(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetFocusRegen(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetHaste(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetHealth(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+function PaperDollFrame_SetHitChance(statFrame, unit) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return number?
 function PaperDollFrame_SetItemLevel(statFrame, unit) end
 
 ---@param statFrame any
@@ -5559,14 +6543,22 @@ function PaperDollFrame_SetLevel() end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetLifesteal(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return number
+function PaperDollFrame_SetMainhandDamage(statFrame, unit) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetManaRegen(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetMastery(statFrame, unit) end
 
 ---@param statFrame any
@@ -5575,20 +6567,55 @@ function PaperDollFrame_SetMovementSpeed(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return number
+function PaperDollFrame_SetOffhandDamage(statFrame, unit) end
+
+---@param statFrame any
+---@param func any
+function PaperDollFrame_SetOnEnter(statFrame, func) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetParry(statFrame, unit) end
+
+---@param statFrame any
+---@param parryChance any
+function PaperDollFrame_SetParryTooltip(statFrame, parryChance) end
+
+---@param statFrame any
+function PaperDollFrame_SetParryTooltip2(statFrame) end
+
+function PaperDollFrame_SetPet() end
+
+function PaperDollFrame_SetPetLevel() end
 
 function PaperDollFrame_SetPlayer() end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetPower(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return number
+function PaperDollFrame_SetRangedDamage(statFrame, unit) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetResilience(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@param damageClass any
+---@return any
+function PaperDollFrame_SetResistance(statFrame, unit, damageClass) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetRuneRegen(statFrame, unit) end
 
 ---@param self any
@@ -5597,27 +6624,66 @@ function PaperDollFrame_SetSidebar(self, index) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetSpeed(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
+function PaperDollFrame_SetSpellHealing(statFrame, unit) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return number?
+function PaperDollFrame_SetSpellPenetration(statFrame, unit) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetSpellPower(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetStagger(statFrame, unit) end
 
 ---@param statFrame any
 ---@param unit UnitToken
 ---@param statIndex any
+---@return nil
 function PaperDollFrame_SetStat(statFrame, unit, statIndex) end
 
 ---@param statFrame any
+---@param statName any
+---@param stat any
+---@param effectiveStatDisplay any
+---@param posBuff any
+---@param negBuff any
+function PaperDollFrame_SetStatTooltip(statFrame, statName, stat, effectiveStatDisplay, posBuff, negBuff) end
+
+---@param statFrame any
+---@param statName any
+---@param statIndex any
+---@param effectiveStat any
 ---@param unit UnitToken
+function PaperDollFrame_SetStatTooltip2(statFrame, statName, statIndex, effectiveStat, unit) end
+
+---@param statFrame any
+---@param unit UnitToken
+---@return any
 function PaperDollFrame_SetVersatility(statFrame, unit) end
 
----@param self any
-function PaperDollFrame_SidebarTab_OnEnter(self) end
+---@param statFrame any
+---@param unit UnitToken
+---@param skillID any
+---@return any
+function PaperDollFrame_SetWeaponSkill(statFrame, unit, skillID) end
+
+---@return boolean
+function PaperDollFrame_ShowFlightSpeed() end
+
+---@param frame any
+function PaperDollFrame_ShowSidebar(frame) end
 
 ---@param glow any
 function PaperDollFrame_UpdateCorruptedItemGlows(glow) end
@@ -5625,6 +6691,8 @@ function PaperDollFrame_UpdateCorruptedItemGlows(glow) end
 function PaperDollFrame_UpdateSidebarTabs() end
 
 function PaperDollFrame_UpdateStats() end
+
+function PaperDollFrame_UpdateStatsInternal() end
 
 ---@param self any
 ---@return any
@@ -5699,11 +6767,27 @@ function PetitionFrame_Update(self) end
 ---@param self any
 function PlayerTitleButton_OnClick(self) end
 
+function PvPObjectiveBannerFrame_OnAnimFinished() end
+
+---@param self any
+---@param data any
+function PvPObjectiveBannerFrame_PlayBanner(self, data) end
+
+---@param self any
+function PvPObjectiveBannerFrame_StopBanner(self) end
+
 function QuestDetailAcceptButton_OnClick() end
 
 function QuestDetailDeclineButton_OnClick() end
 
+---@param self any
+function QuestFrameDetailPanel_OnHide(self) end
+
 function QuestFrameDetailPanel_OnShow() end
+
+---@param self any
+---@param elapsed any
+function QuestFrameDetailPanel_OnUpdate(self, elapsed) end
 
 ---@param self any
 function QuestFrameGreetingPanel_OnLoad(self) end
@@ -5717,12 +6801,21 @@ function QuestFrameProgressPanel_OnShow(self) end
 
 function QuestFrameRewardPanel_OnShow() end
 
+---@param self any
+function QuestFrame_ActivateRewardsCursor(self) end
+
+---@param self any
+function QuestFrame_GeneralProgressAction(self) end
+
 ---@return any
 ---@return boolean
 function QuestFrame_GetMaterial() end
 
 ---@param optPortraitOwnerCheckFrame any
 function QuestFrame_HideQuestPortrait(optPortraitOwnerCheckFrame) end
+
+---@param self any
+function QuestFrame_InitializeGamepad(self) end
 
 ---@param self any
 ---@param event any
@@ -5735,6 +6828,12 @@ function QuestFrame_OnHide() end
 function QuestFrame_OnLoad(self) end
 
 function QuestFrame_OnShow() end
+
+---@param self any
+function QuestFrame_RegisterForTransitions(self) end
+
+---@param self any
+function QuestFrame_SelectFocusedButton(self) end
 
 ---@param frame any
 ---@param material any
@@ -5750,6 +6849,9 @@ function QuestFrame_SetTextColor(fontString, material) end
 ---@param material any
 function QuestFrame_SetTitleTextColor(fontString, material) end
 
+---@param self any
+function QuestFrame_SetupGamepad(self) end
+
 ---@param parentFrame any
 ---@param portraitDisplayID any
 ---@param mountPortraitDisplayID any
@@ -5761,10 +6863,17 @@ function QuestFrame_SetTitleTextColor(fontString, material) end
 ---@param useCompactDescription any
 function QuestFrame_ShowQuestPortrait(parentFrame, portraitDisplayID, mountPortraitDisplayID, modelSceneID, text, name, x, y, useCompactDescription) end
 
+---@param self any
+function QuestFrame_UninitializeGamepad(self) end
+
 ---@param text any
 function QuestFrame_UpdatePortraitText(text) end
 
 function QuestGoodbyeButton_OnClick() end
+
+---@param self any
+---@return boolean
+function QuestInfoItem_IsSelected(self) end
 
 ---@param self any
 function QuestInfoItem_OnClick(self) end
@@ -5786,6 +6895,10 @@ function QuestInfo_AdjustTitleWidth(delta) end
 ---@param mapView any
 function QuestInfo_Display(template, parentFrame, acceptButton, material, mapView) end
 
+---@param parent any
+---@param fadeTime any
+function QuestInfo_FadeInAlphaDependentText(parent, fadeTime) end
+
 ---@return any
 function QuestInfo_GetNumRewardRows() end
 
@@ -5793,6 +6906,9 @@ function QuestInfo_GetNumRewardRows() end
 ---@param index any
 ---@return any
 function QuestInfo_GetRewardButton(rewardsFrame, index) end
+
+---@param parent any
+function QuestInfo_HideAlphaDependentText(parent) end
 
 ---@param self any
 ---@param link any
@@ -5806,6 +6922,9 @@ function QuestInfo_OnHyperlinkEnter(self, link, text, region, left, bottom, widt
 
 ---@param self any
 function QuestInfo_OnHyperlinkLeave(self) end
+
+---@param parent any
+function QuestInfo_ShowAlphaDependentText(parent) end
 
 ---@return FontString
 function QuestInfo_ShowAnchor() end
@@ -5859,17 +6978,10 @@ function QuestInfo_ShowTitle() end
 function QuestInfo_ShowType() end
 
 ---@param questID any
----@return boolean
-function QuestLogPopupDetailFrame_IsShowingQuest(questID) end
+---@return any
+function QuestLogQuests_GetQuestButton(questID) end
 
----@param self any
-function QuestLogPopupDetailFrame_OnHide(self) end
-
----@param questID any
-function QuestLogPopupDetailFrame_Show(questID) end
-
----@param resetScrollBar any
-function QuestLogPopupDetailFrame_Update(resetScrollBar) end
+function QuestLogQuests_ShowQuestCount() end
 
 function QuestLogQuests_Update() end
 
@@ -5947,7 +7059,11 @@ function QuestMapFrame_UpdateQuestSessionState(self) end
 function QuestMapFrame_UpdateSuperTrackedQuest(self) end
 
 ---@param self any
-function QuestMapLogTitleButton_CreateContextMenu(self) end
+function QuestMapLogHeaderButton_CreateContextMenu(self) end
+
+---@param self any
+---@param parent any
+function QuestMapLogTitleButton_CreateContextMenu(self, parent) end
 
 ---@param self any
 ---@param button any
@@ -5979,6 +7095,10 @@ function QuestMapQuestOptions_ShareQuest(questID) end
 
 ---@param questID any
 function QuestMapQuestOptions_TrackQuest(questID) end
+
+---@param self any
+---@param parent any
+function QuestMapWaypoint_CreateContextMenu(self, parent) end
 
 function QuestProgressCompleteButton_OnClick() end
 
@@ -6015,6 +7135,10 @@ function ReputationParagonWatchBar_OnEnter(self) end
 
 ---@param self any
 function ReputationParagonWatchBar_OnLeave(self) end
+
+---@param itemID any
+---@return any
+function SearchBagsForFirstItem(itemID) end
 
 ---@param itemID any
 ---@return any
@@ -6145,23 +7269,6 @@ function TaskPOI_OnEnter(self, skipSetOwner) end
 ---@param self any
 function TaskPOI_OnLeave(self) end
 
----@param self any
----@param event any
----@param ... any
-function TaxiFrame_OnEvent(self, event, ...) end
-
----@param self any
-function TaxiFrame_OnLoad(self) end
-
----@param self any
-function TaxiFrame_OnShow(self) end
-
----@param button any
-function TaxiNodeOnButtonEnter(button) end
-
----@param button any
-function TaxiNodeOnButtonLeave(button) end
-
 function ToggleAllBags() end
 
 function ToggleBackpack() end
@@ -6182,6 +7289,8 @@ function ToggleBag_Individual(id) end
 ---@param tab any
 ---@param onlyShow any
 function ToggleCharacter(tab, onlyShow) end
+
+function ToggleLootRollFrame() end
 
 function TradeFrameCancelButton_OnClick() end
 
@@ -6265,6 +7374,9 @@ function WorldMap_IsWorldQuestEffectivelyTracked(questID) end
 
 ATTACK_POWER_MAGIC_NUMBER = 3.5
 
+---@type string[]
+ActivitiesCategoryData = {}
+
 ---@type table<integer, string>
 BAG_FILTER_ICONS = {}
 
@@ -6288,8 +7400,6 @@ BASE_MOVEMENT_SPEED = 7
 BLOCK_PER_STRENGTH = 0.5
 
 BUYBACK_ITEMS_PER_PAGE = 12
-
-CHARACTERFRAME_EXPANDED_WIDTH = 540
 
 ---@type string[]
 CHARACTERFRAME_SUBFRAMES = {}
@@ -6370,7 +7480,11 @@ DEFAULT_ITEM_TEXT_FRAME_HEIGHT = 424
 
 DEFAULT_ITEM_TEXT_FRAME_WIDTH = 338
 
+DEFAULT_PET_MODEL_SCENE_ID = 1156
+
 DUAL_WIELD_HIT_PENALTY = 19.0
+
+ENDING_BAG_INDEX = NUM_TOTAL_BAG_FRAMES
 
 EQUIPMENTSET_BUTTON_HEIGHT = 44
 
@@ -6390,7 +7504,10 @@ GOSSIP_BUTTON_TYPE_OPTION = 3
 
 GOSSIP_BUTTON_TYPE_TITLE = 1
 
-MANA_PER_INTELLECT = 15
+---@type string[]
+LimitedCategoryData = {}
+
+MANA_PER_INTELLECT = 0
 
 MAX_BOUNTY_OBJECTIVES = 7
 
@@ -6419,7 +7536,15 @@ MIN_PLAYER_LEVEL_FOR_ITEM_LEVEL_DISPLAY = 10
 ---@type any
 MOVING_STAT_CATEGORY = nil
 
+---@type table[]
+MapLegendData = {}
+
+---@type string[]
+MovementCategoryData = {}
+
 NUM_BAG_FRAMES = Constants.InventoryConstants.NumBagSlots
+
+NUM_CHARACTERFRAME_TABS = 3
 
 ---@type number
 NUM_CONTAINER_FRAMES = nil
@@ -6435,7 +7560,7 @@ NUM_TAXI_ROUTES = 0
 ---@type any
 NUM_TOTAL_BAG_FRAMES = nil
 
----@type table[]
+---@type (PAPERDOLL_SIDEBARTAB_EQUIPMENTMANAGER|PAPERDOLL_SIDEBARTAB_STATS|PAPERDOLL_SIDEBARTAB_TITLES)[]
 PAPERDOLL_SIDEBARS = {}
 
 ---@type table<integer, table>
@@ -6453,14 +7578,17 @@ QUEST_DESCRIPTION_GRADIENT_CPS = 70
 
 QUEST_DESCRIPTION_GRADIENT_LENGTH = 30
 
+---@type string[]
+QuestsCategoryData = {}
+
+STAMINA_BREAK = 0
+
+STARTING_BAG_INDEX = KEYRING_CONTAINER
+
 ---@type number
 TAXIROUTE_LINEFACTOR = nil
 
 TAXI_BUTTON_MIN_DIST = 18
-
-TAXI_MAP_HEIGHT = 580
-
-TAXI_MAP_WIDTH = 580
 
 TRADE_ENCHANT_SLOT = MAX_TRADE_ITEMS
 
@@ -6484,10 +7612,17 @@ ZoneAbilityFramePriority = 200
 
 ---@class AddExtendedSlotsButtonTemplate: Button
 
+---@class BagEndDividerTemplate: Texture
+
 ---@class BankAutoSortButtonTemplate: Button, BankAutoSortButtonMixin
+
+---@class BankFrameTemplate: Frame, BankFrameBaseMixin, PortraitFrameTemplate, TabSystemOwnerTemplate, CallbackRegistrantTemplate
+---@field Background Texture
+---@field BankItemSearchBox BankItemSearchBoxTemplate
 
 ---@class BankItemButtonTemplate: ItemButton, BankPanelItemButtonMixin
 ---@field Background Texture
+---@field BagIndicator Texture
 ---@field Cooldown CooldownFrameTemplate
 ---@field IconQuestTexture Texture
 
@@ -6585,10 +7720,8 @@ ZoneAbilityFramePriority = 200
 ---@field TabContentsChangedAnim AnimationGroup
 
 ---@class BankPanelTemplate: Frame, BankPanelMixin, CallbackRegistrantTemplate
----@field AutoDepositFrame BankPanelAutoDepositFrameTemplate
 ---@field AutoSortButton BankAutoSortButtonTemplate
 ---@field EdgeShadows BankPanelEdgeShadowTemplate
----@field Header BankPanelHeaderFrameTemplate
 ---@field LockPrompt BankPanelLockPromptTemplate
 ---@field MoneyFrame BankPanelMoneyFrameTemplate
 ---@field NineSlice NineSlicePanelTemplate
@@ -6896,17 +8029,38 @@ ZoneAbilityFramePriority = 200
 
 ---@class CharacterFrameTabTemplate: Button, CharacterFrameTabButtonMixin, PanelTabButtonTemplate
 
+---@class CharacterStatFrameCategoryScrollBoxElementTemplate: Frame, CharacterStatFrameCategoryScrollBoxElementMixin, CharacterStatFrameCategoryTemplate
+---@field buttonContext string
+
 ---@class CharacterStatFrameCategoryTemplate: Frame
 ---@field Background Texture
 ---@field Title FontString
 
----@class CharacterStatFrameTemplate: Frame
+---@class CharacterStatFrameScrollBoxBaseElementTemplate: Frame, CharacterStatFrameScrollBoxBaseElementMixin
+---@field Background Texture
+---@field Value FontString
+
+---@class CharacterStatFrameScrollBoxIconElementTemplate: Frame, CharacterStatFrameScrollBoxBaseElementTemplate
+---@field Icon Texture
+---@field Label FontString
+---@field buttonContext string
+
+---@class CharacterStatFrameScrollBoxLabelElementTemplate: Frame, CharacterStatFrameScrollBoxBaseElementTemplate
+---@field Label FontString
+---@field buttonContext string
+
+---@class CharacterStatFrameTemplate: Frame, CharacterStatFrameMixin
 ---@field Background Texture
 ---@field Label FontString
 ---@field Value FontString
 
+---@class CharacterStatsPaneScrollBoxTemplate: Frame
+---@field ScrollBar WowTrimScrollBar
+---@field ScrollBox WowScrollBoxList
+
 ---@class ContainerFrameBackpackTemplate: Frame, ContainerFrameBackpackMixin, ContainerFrameTemplate
 ---@field MoneyFrame ContainerMoneyFrameTemplate
+---@field isBackpack boolean
 
 ---@class ContainerFrameCurrencyBorderTemplate: Frame, ContainerFrameCurrencyBorderMixin
 ---@field Left Texture
@@ -6915,25 +8069,29 @@ ZoneAbilityFramePriority = 200
 
 ---@class ContainerFrameExtendedItemButtonTemplate: Frame
 
----@class ContainerFrameItemButtonTemplate: ItemButton, ContainerFrameItemButtonMixin, EnchantingItemButtonAnimTemplate
+---@class ContainerFrameItemButtonTemplate: ItemButton, ContainerFrameItemButtonMixin, EnchantingItemButtonAnimTemplate, ItemSlotDropStateTemplate
 ---@field BagIndicator Texture
 ---@field BattlepayItemTexture Texture
 ---@field Cooldown CooldownFrameTemplate
+---@field EmptyBagIcon Texture
 ---@field ExtendedSlot Texture
+---@field Highlight Texture
 ---@field IconQuestTexture Texture
 ---@field JunkIcon Texture
 ---@field NewItemTexture Texture
 ---@field UpgradeIcon Texture
----@field emptyBackgroundAtlas string
+---@field buttonContext string
 ---@field flash Texture
 ---@field flashAnim AnimationGroup
 ---@field newitemglowAnim AnimationGroup
 
 ---@class ContainerFramePortraitButtonRouterTemplate: Button, DropdownButtonProxyMixin
 ---@field routeToSibling string
+---@field smartNavigationIgnored boolean
 
 ---@class ContainerFramePortraitButtonTemplate: DropdownButton, ContainerFramePortraitButtonMixin
 ---@field Highlight Texture
+---@field buttonContext string
 
 ---@class ContainerFrameReagentBagTemplate: Frame, ContainerFrameTemplate
 ---@field canUseForReagentBag boolean
@@ -6942,6 +8100,7 @@ ZoneAbilityFramePriority = 200
 ---@field Background1Slot Texture
 ---@field FilterIcon ContainerFrameTemplate.FilterIcon
 ---@field PortraitButton ContainerFramePortraitButtonTemplate
+---@field isBagContainer boolean
 ---@field layoutType string
 ---@field onCloseCallback function
 
@@ -6951,6 +8110,7 @@ ZoneAbilityFramePriority = 200
 ---@class ContainerMoneyFrameTemplate: Frame, SmallMoneyFrameTemplate
 ---@field Border ContainerMoneyFrameTemplate.Border
 ---@field showCurrencyTracking boolean
+---@field smartNavigationIgnored boolean
 
 ---@class ContainerMoneyFrameTemplate.Border: Frame, ContainerFrameCurrencyBorderTemplate
 ---@field centerEdge string
@@ -7062,7 +8222,17 @@ ZoneAbilityFramePriority = 200
 
 ---@class FogOfWarFrameTemplate: FogOfWarFrame, FogOfWarFrameMixin
 
----@class GearSetButtonTemplate: Button
+---@class GamepadGroupLootRollFrameTemplate: Frame, GroupLootFrameBaseTemplate
+---@field LootButtonContainer GamepadGroupLootRollFrameTemplate.LootButtonContainer
+---@field smartNavigationIgnored boolean
+
+---@class GamepadGroupLootRollFrameTemplate.LootButtonContainer: Frame
+---@field GreedButton LootRollButtonTemplate
+---@field NeedButton LootRollButtonTemplate
+---@field PassButton LootRollButtonTemplate
+---@field TransmogButton LootRollButtonTemplate
+
+---@class GearSetButtonTemplate: Button, GearSetButtonMixin
 ---@field BgBottom Char_Stat_Top
 ---@field BgMiddle Texture
 ---@field BgTop Char_Stat_Top
@@ -7074,6 +8244,7 @@ ZoneAbilityFramePriority = 200
 ---@field SpecIcon Texture
 ---@field SpecRing Texture
 ---@field Stripe Texture
+---@field buttonContext string
 ---@field icon Texture
 ---@field text FontString
 
@@ -7105,24 +8276,20 @@ ZoneAbilityFramePriority = 200
 
 ---@class GossipTitleOptionButtonTemplate: Button, GossipOptionButtonMixin, GossipTitleButtonTemplate
 
----@class GroupLootFrameTemplate: Frame
+---@class GroupLootFrameBaseTemplate: Frame, DefaultDialogPanelTemplate
 ---@field Background Texture
 ---@field Border Texture
----@field GreedButton LootRollButtonTemplate
----@field IconFrame GroupLootFrameTemplate.IconFrame
+---@field IconFrame GroupLootFrameBaseTemplate.IconFrame
 ---@field Name FontString
----@field NeedButton LootRollButtonTemplate
----@field NeedRollAnim GroupLootFrameTemplate.NeedRollAnim
----@field PassButton LootRollButtonTemplate
----@field Timer GroupLootFrameTemplate.Timer
----@field TransmogButton LootRollButtonTemplate
+---@field NeedRollAnim GroupLootFrameBaseTemplate.NeedRollAnim
+---@field Timer GroupLootFrameBaseTemplate.Timer
 
----@class GroupLootFrameTemplate.IconFrame: Button
+---@class GroupLootFrameBaseTemplate.IconFrame: Button
 ---@field Border Texture
 ---@field Count FontString
 ---@field Icon Texture
 
----@class GroupLootFrameTemplate.NeedRollAnim: Frame
+---@class GroupLootFrameBaseTemplate.NeedRollAnim: Frame
 ---@field Animation AnimationGroup
 ---@field DiceGlow Texture
 ---@field DiceRoll Texture
@@ -7132,11 +8299,9 @@ ZoneAbilityFramePriority = 200
 ---@field FX_RevealFade Texture
 ---@field RollNumber FontString
 
----@class GroupLootFrameTemplate.Timer: StatusBar
+---@class GroupLootFrameBaseTemplate.Timer: StatusBar
 ---@field Background Texture
 ---@field Bar Texture
-
----@class ItemSlotBackgroundCombinedBagsTemplate: Texture
 
 ---@class LargeQuestInfoRewardFollowerTemplate: Button, QuestInfoRewardFollowerCodeTemplate
 ---@field AdventuresFollowerPortraitFrame LargeQuestInfoRewardFollowerTemplate.AdventuresFollowerPortraitFrame
@@ -7158,6 +8323,7 @@ ZoneAbilityFramePriority = 200
 ---@field IconOverlay Texture
 ---@field IconOverlay2 Texture
 ---@field QuestRewardContextIcon QuestRewardContextIconTemplate
+---@field buttonContext string
 
 ---@class LootFrameBaseElementTemplate: Frame, LootFrameBaseElementMixin
 
@@ -7169,7 +8335,9 @@ ZoneAbilityFramePriority = 200
 ---@field NameFrame Texture
 ---@field PushedNameFrame Texture
 ---@field ShowAnim AnimationGroup
----@field SlideOutRightAnim AnimationGroup
+---@field SlideOutRightAnim LootFrameElementTemplate.SlideOutRightAnim
+
+---@class LootFrameElementTemplate.SlideOutRightAnim: AnimationGroup, LootFrameElementSlideOutRightAnimMixin
 
 ---@class LootFrameItemElementTemplate: Frame, LootFrameItemElementMixin, LootFrameElementTemplate
 ---@field QualityStripe Texture
@@ -7183,6 +8351,15 @@ ZoneAbilityFramePriority = 200
 ---@class LootRollButtonTemplate: Button
 
 ---@class LoreButtonTemplate: Button, CampaignLoreButtonMixin
+
+---@class MKBGroupLootFrameTemplate: Frame, GroupLootFrameBaseTemplate
+---@field LootButtonContainer MKBGroupLootFrameTemplate.LootButtonContainer
+
+---@class MKBGroupLootFrameTemplate.LootButtonContainer: Frame
+---@field GreedButton LootRollButtonTemplate
+---@field NeedButton LootRollButtonTemplate
+---@field PassButton LootRollButtonTemplate
+---@field TransmogButton LootRollButtonTemplate
 
 ---@class MapLegendButtonTemplate: Button, MapLegendButtonMixin
 ---@field Icon Texture
@@ -7222,6 +8399,7 @@ ZoneAbilityFramePriority = 200
 
 ---@class MerchantItemTemplate.ItemButton: ItemButton
 ---@field IconQuestTexture Texture
+---@field buttonContext string
 
 ---@class NPCFriendshipStatusBarTemplate: StatusBar, NPCFriendshipStatusBarMixin
 ---@field Bar Texture
@@ -7281,6 +8459,7 @@ ZoneAbilityFramePriority = 200
 
 ---@class PaperDollItemSlotButtonTemplate: ItemButton, PaperDollItemSlotButtonMixin, PaperDollAzeriteItemOverlayTemplate, EnchantingItemButtonAnimTemplate
 ---@field Cooldown CooldownFrameTemplate
+---@field buttonContext string
 ---@field ignoreTexture Texture
 ---@field popoutButton EquipmentFlyoutPopoutButtonTemplate
 
@@ -7306,11 +8485,18 @@ ZoneAbilityFramePriority = 200
 ---@field Gem Texture
 ---@field Slot Texture
 
----@class PaperDollSidebarTabTemplate: Button
+---@class PaperDollSidebarTabTemplate: Button, PaperDollSidebarTabMixin
 ---@field Hider Texture
 ---@field Highlight Texture
 ---@field Icon Texture
 ---@field TabBg Texture
+
+---@class PlayerCastingBarFrameTemplate: StatusBar, PlayerCastingBarMixin, CastingBarFrameTemplate, EditModeCastBarSystemTemplate
+---@field bottomPadding number
+---@field editModeSelectionBottomOffset number
+---@field editModeSelectionTopOffset number
+---@field layoutIndex number
+---@field playCastFX boolean
 
 ---@class PlayerTitleButtonTemplate: Button
 ---@field BgBottom Char_Stat_Top
@@ -7376,28 +8562,17 @@ ZoneAbilityFramePriority = 200
 ---@field Checkbox Frame
 ---@field HighlightTexture Texture
 ---@field StorylineTexture Texture
+---@field TagText FontString
 ---@field TagTexture Texture
 ---@field TaskIcon Texture
 ---@field Text FontString
+---@field leftPadding integer
 
 ---@class QuestLogTrackCheckboxTemplate: Frame
 ---@field CheckMark Texture
 
----@class QuestPortrait_Corner_BL: Texture
-
----@class QuestPortrait_Corner_BR: Texture
-
----@class QuestPortrait_Corner_UL: Texture
-
----@class QuestPortrait_Corner_UR: Texture
-
----@class QuestPortrait_Divider_noname: Texture
-
----@class QuestPortrait_MrBrownstone: Texture
-
----@class QuestPortrait_Nameplate: Texture
-
----@class QuestPortrait_StoneSwirls_Top: Texture
+---@class QuestProgressItemTemplate: Button, QuestItemTemplate
+---@field buttonContext string
 
 ---@class QuestRewardContextIconTemplate: Texture
 
@@ -7461,6 +8636,7 @@ ZoneAbilityFramePriority = 200
 ---@field Middle Texture
 ---@field Name FontString
 ---@field Right Texture
+---@field buttonContext string
 ---@field HighlightTextureRegions Texture[]
 
 ---@class ReputationSubHeaderTemplate: Button, ReputationSubHeaderMixin, ReputationEntryTemplate
@@ -7535,7 +8711,8 @@ ZoneAbilityFramePriority = 200
 
 ---@class TabardFrameCustomizeTemplate: Frame
 
----@class TaxiButtonTemplate: Button
+---@class TaxiButtonTemplate: Button, TaxiButtonMixin
+---@field smartNavigationIgnored boolean
 
 ---@class TradeHighlightTemplate: Frame
 
@@ -7560,6 +8737,7 @@ ZoneAbilityFramePriority = 200
 ---@class WorldMapActionButtonTemplate: Frame, WorldMapActionButtonMixin
 ---@field ActionFrameTexture Texture
 ---@field SpellButton WorldMapActionButtonTemplate.SpellButton
+---@field smartNavigationIgnored boolean
 
 ---@class WorldMapActionButtonTemplate.SpellButton: Button
 ---@field Cooldown CooldownFrameTemplate
@@ -7613,8 +8791,9 @@ BackpackTokenFrame = {}
 ---@type Button
 BagItemAutoSortButton = nil
 
----@type BagSearchBoxTemplate
-BagItemSearchBox = nil
+---@class BagItemSearchBox: EditBox, BagSearchBoxTemplate
+---@field smartNavigationIgnored boolean
+BagItemSearchBox = {}
 
 ---@type SearchBoxTemplate.clearButton
 BagItemSearchBoxClearButton = nil
@@ -7636,10 +8815,8 @@ BankCleanUpConfirmationPopup = {}
 ---@field Checkbox BankPanelCheckboxTemplate
 ---@field Label FontString
 
----@class BankFrame: Frame, BankFrameMixin, PortraitFrameTemplate, TabSystemOwnerTemplate, CallbackRegistrantTemplate
----@field Background Texture
----@field BankItemSearchBox BankItemSearchBoxTemplate
----@field BankPanel BankPanelTemplate
+---@class BankFrame: Frame, BankFrameTemplate
+---@field BankPanel BankPanel
 ---@field TabSystem BankFrame.TabSystem
 BankFrame = {}
 
@@ -7668,8 +8845,10 @@ BankItemSearchBoxClearButton = nil
 ---@type Texture
 BankItemSearchBoxSearchIcon = nil
 
----@type BankPanelTemplate
-BankPanel = nil
+---@class BankPanel: Frame, BankPanelTemplate
+---@field AutoDepositFrame BankPanelAutoDepositFrameTemplate
+---@field Header BankPanelHeaderFrameTemplate
+BankPanel = {}
 
 ---@type BonusRollFrameTemplate
 BonusRollFrame = nil
@@ -7682,6 +8861,22 @@ BonusRollMoneyWonFrame = nil
 
 ---@type Texture
 BuybackBG = nil
+
+---@class CharacterAmmoSlot: ItemButton
+---@field Count FontString
+CharacterAmmoSlot = {}
+
+---@type CooldownFrameTemplate
+CharacterAmmoSlotCooldown = nil
+
+---@type FontString
+CharacterAmmoSlotCount = nil
+
+---@type Texture
+CharacterAmmoSlotIconTexture = nil
+
+---@type Texture
+CharacterAmmoSlotNormalTexture = nil
 
 ---@type PaperDollItemSlotButtonLeftTemplate
 CharacterBackSlot = nil
@@ -7771,6 +8966,12 @@ CharacterFrameTab2 = nil
 
 ---@type CharacterFrameTabTemplate
 CharacterFrameTab3 = nil
+
+---@type CharacterFrameTabTemplate
+CharacterFrameTab4 = nil
+
+---@type CharacterFrameTabTemplate
+CharacterFrameTab5 = nil
 
 ---@type FontString
 CharacterFrameTitleText = nil
@@ -7879,6 +9080,18 @@ CharacterNeckSlotFrame = nil
 CharacterNeckSlotPopoutButton = nil
 
 ---@type PaperDollItemSlotButtonBottomTemplate
+CharacterRangedSlot = nil
+
+---@type CooldownFrameTemplate
+CharacterRangedSlotCooldown = nil
+
+---@type Char_BottomSlot
+CharacterRangedSlotFrame = nil
+
+---@type EquipmentFlyoutPopoutButtonTemplate
+CharacterRangedSlotPopoutButton = nil
+
+---@type PaperDollItemSlotButtonBottomTemplate
 CharacterSecondaryHandSlot = nil
 
 ---@type CooldownFrameTemplate
@@ -7938,6 +9151,12 @@ CharacterStatsPane = {}
 
 ---@class CharacterStatsPane.ItemLevelFrame.Corruption: Frame
 ---@field Eye Texture
+
+---@class CharacterStatsPanePetScrollBox: Frame, CharacterStatsPanePetScrollBoxMixin, CharacterStatsPaneScrollBoxTemplate
+CharacterStatsPanePetScrollBox = {}
+
+---@class CharacterStatsPaneScrollBox: Frame, CharacterStatsPaneScrollBoxMixin, CharacterStatsPaneScrollBoxTemplate
+CharacterStatsPaneScrollBox = {}
 
 ---@type PaperDollItemSlotButtonLeftTemplate
 CharacterTabardSlot = nil
@@ -8116,18 +9335,43 @@ ContainerFrame6PortraitButton = nil
 ---@type FontString
 ContainerFrame6TitleText = nil
 
+---@type ContainerFrameTemplate
+ContainerFrame7 = nil
+
+---@type Texture
+ContainerFrame7Background1Slot = nil
+
+---@type Texture
+ContainerFrame7Portrait = nil
+
+---@type ContainerFramePortraitButtonTemplate
+ContainerFrame7PortraitButton = nil
+
+---@type FontString
+ContainerFrame7TitleText = nil
+
 ---@class ContainerFrameCombinedBags: Frame, ContainerFrameCombinedBagsMixin, PortraitFrameFlatTemplate
+---@field CountContainer ContainerFrameCombinedBags.CountContainer
 ---@field MoneyFrame ContainerMoneyFrameTemplate
----@field PortraitButton ContainerFramePortraitButtonTemplate
+---@field PortraitButton ContainerFrameCombinedBagsPortraitButton
+---@field SearchBoxIcon ContainerFrameCombinedBags.SearchBoxIcon
 ---@field layoutType string
 ---@field onCloseCallback function
 ContainerFrameCombinedBags = {}
 
+---@class ContainerFrameCombinedBags.CountContainer: Frame
+---@field Count FontString
+
+---@class ContainerFrameCombinedBags.SearchBoxIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
 ---@type Texture
 ContainerFrameCombinedBagsPortrait = nil
 
----@type ContainerFramePortraitButtonTemplate
-ContainerFrameCombinedBagsPortraitButton = nil
+---@class ContainerFrameCombinedBagsPortraitButton: DropdownButton, ContainerFramePortraitButtonTemplate
+---@field smartNavigationIgnoreGrid boolean
+ContainerFrameCombinedBagsPortraitButton = {}
 
 ---@type FontString
 ContainerFrameCombinedBagsTitleText = nil
@@ -8166,6 +9410,10 @@ DressUpFrame = {}
 ---@class DressUpFrame.MaximizeMinimizeFrame: Frame, DressUpModelFrameMaximizeMinimizeMixin, MaximizeMinimizeButtonFrameTemplate
 
 ---@class DressUpFrame.ModelScene: ModelScene, PanningModelSceneMixinTemplate
+---@field BGBottomLeft Texture
+---@field BGBottomRight Texture
+---@field BGTopLeft Texture
+---@field BGTopRight Texture
 ---@field ControlFrame ModelSceneControlFrameTemplate
 ---@field highlightIntensity number
 ---@field normalIntensity number
@@ -8215,6 +9463,24 @@ ExtraAbilityContainer = {}
 ---@class FrameXML.TabardModel: TabardModel, TabardModelFrameMixin
 TabardModel = {}
 
+---@class GamepadGroupLootRollFrame: Frame, GamepadGroupLootRollFrameMixin, DefaultPanelFlatTemplate
+---@field ScrollBar MinimalScrollBar
+---@field ScrollBox WowScrollBoxList
+---@field panelWidth number
+GamepadGroupLootRollFrame = {}
+
+---@type FlatPanelBackgroundTemplate
+GamepadGroupLootRollFrameBg = nil
+
+---@type FontString
+GamepadGroupLootRollFrameTitleText = nil
+
+---@type GamepadNextPageButtonTemplate
+GamepadItemTextNextPageButton = nil
+
+---@type GamepadPrevPageButtonTemplate
+GamepadItemTextPrevPageButton = nil
+
 ---@class GearManagerPopupFrame: Frame, GearManagerPopupFrameMixin, IconSelectorPopupFrameTemplate
 ---@field editBoxHeaderText any
 GearManagerPopupFrame = {}
@@ -8252,16 +9518,16 @@ GreetingText = nil
 ---@field layoutIndex number
 GroupLootContainer = {}
 
----@type GroupLootFrameTemplate
+---@type MKBGroupLootFrameTemplate
 GroupLootFrame1 = nil
 
----@type GroupLootFrameTemplate
+---@type MKBGroupLootFrameTemplate
 GroupLootFrame2 = nil
 
----@type GroupLootFrameTemplate
+---@type MKBGroupLootFrameTemplate
 GroupLootFrame3 = nil
 
----@type GroupLootFrameTemplate
+---@type MKBGroupLootFrameTemplate
 GroupLootFrame4 = nil
 
 ---@type QuestTitleButtonTemplate
@@ -8684,8 +9950,8 @@ ItemRefTooltipTexture9 = nil
 ---@type FontString
 ItemTextCurrentPage = nil
 
----@type ButtonFrameTemplate
-ItemTextFrame = nil
+---@class ItemTextFrame: Frame, ItemTextFrameMixin, ButtonFrameTemplate
+ItemTextFrame = {}
 
 ---@type Texture
 ItemTextFrameBg = nil
@@ -8794,6 +10060,8 @@ MapQuestInfoRewardsFrameSkillPointBg = nil
 MapQuestInfoRewardsFrameSkillPointBgGlow = nil
 
 ---@class MasterLooterFrame: Frame, DefaultPanelTemplate
+---@field CloseButton UIPanelCloseButton
+---@field HighlightFrame DialogFrameGlowTemplate
 ---@field Item MasterLooterFrame.Item
 ---@field player1 MasterLooterPlayerTemplate
 MasterLooterFrame = {}
@@ -8878,6 +10146,7 @@ MerchantExtraCurrencyInset = nil
 
 ---@class MerchantFrame: Frame, ButtonFrameTemplate
 ---@field FilterDropdown WowStyle1DropdownTemplate
+---@field TabIndicators GamepadTabIndicatorsTemplate
 MerchantFrame = {}
 
 ---@type Texture
@@ -8900,6 +10169,15 @@ MerchantFrameTab1 = nil
 
 ---@type PanelTabButtonTemplate
 MerchantFrameTab2 = nil
+
+---@type GamepadTabIndicatorsTemplate
+MerchantFrameTabIndicators = nil
+
+---@type GamepadTabIndicatorsTemplate.LeftTabButton
+MerchantFrameTabIndicatorsLeftTabButton = nil
+
+---@type GamepadTabIndicatorsTemplate.RightTabButton
+MerchantFrameTabIndicatorsRightTabButton = nil
 
 ---@type FontString
 MerchantFrameTitleText = nil
@@ -9781,6 +11059,12 @@ MerchantNextPageButton = nil
 ---@type FontString
 MerchantPageText = nil
 
+---@type GamepadPrevPageButtonTemplate
+MerchantPageTurnIndicatorLeft = nil
+
+---@type GamepadNextPageButtonTemplate
+MerchantPageTurnIndicatorRight = nil
+
 ---@type Button
 MerchantPrevPageButton = nil
 
@@ -9800,12 +11084,14 @@ MerchantSellAllJunkButton = {}
 ---@field playCastFX boolean
 OverlayPlayerCastingBarFrame = {}
 
----@class PaperDollFrame: Frame
+---@class PaperDollFrame: Frame, PaperDollFrameMixin
+---@field CharacterModelScene CharacterModelScene
 ---@field EquipmentManagerPane PaperDollFrame.EquipmentManagerPane
+---@field ItemsFrame Frame
 ---@field TitleManagerPane PaperDollFrame.TitleManagerPane
 PaperDollFrame = {}
 
----@class PaperDollFrame.EquipmentManagerPane: Frame
+---@class PaperDollFrame.EquipmentManagerPane: Frame, PaperDollEquipmentManagerPaneMixin
 ---@field EquipSet UIPanelButtonTemplate
 ---@field SaveSet UIPanelButtonTemplate
 ---@field ScrollBar MinimalScrollBar
@@ -9870,6 +11156,18 @@ PaperDollSidebarTab3 = nil
 ---@field DecorLeft Texture
 ---@field DecorRight Texture
 PaperDollSidebarTabs = {}
+
+---@type FontString
+PetLoyaltyText = nil
+
+---@type PetExpStatusBarTemplate
+PetPaperDollFrameExpBar = nil
+
+---@type Texture
+PetPaperDollFrameExpBarXPBar1 = nil
+
+---@type PetFrameHappinessTemplate
+PetPaperDollPetHappinessInfo = nil
 
 ---@class PetitionFrame: Frame, ButtonFrameTemplate
 ---@field Bg Texture
@@ -9966,13 +11264,26 @@ PetitionFrameTitleText = nil
 ---@type Frame
 PetitionNpcNameFrame = nil
 
----@class PlayerCastingBarFrame: StatusBar, PlayerCastingBarMixin, CastingBarFrameTemplate, BottomManagedFrameTemplate, EditModeCastBarSystemTemplate
----@field bottomPadding number
----@field editModeSelectionBottomOffset number
----@field editModeSelectionTopOffset number
----@field layoutIndex number
----@field playCastFX boolean
+---@class PlayerCastingBarFrame: StatusBar, PlayerCastingBarFrameMixin, PlayerCastingBarFrameTemplate, BottomManagedFrameTemplate
 PlayerCastingBarFrame = {}
+
+---@class PvPObjectiveBannerFrame: Frame
+---@field Anim PvPObjectiveBannerFrame.Anim
+---@field BG1 Texture
+---@field BG2 Texture
+---@field BonusLabel FontString
+---@field Icon Texture
+---@field Icon2 Texture
+---@field Icon3 Texture
+---@field Title FontString
+---@field TitleFlash FontString
+PvPObjectiveBannerFrame = {}
+
+---@class PvPObjectiveBannerFrame.Anim: AnimationGroup
+---@field BG1Translation Translation
+---@field BonusLabelTranslation Translation
+---@field IconTranslation Translation
+---@field TitleTranslation Translation
 
 ---@type Frame
 QuestDetailScrollChildFrame = nil
@@ -10314,7 +11625,10 @@ QuestInfoTitleHeader = nil
 ---@field ValueText FontString
 QuestInfoXPFrame = {}
 
----@class QuestLogPopupDetailFrame: Frame, ButtonFrameTemplate, QuestFramePanelTemplate
+---@class QuestLogCount: Frame, InputBoxVisualTemplate
+QuestLogCount = {}
+
+---@class QuestLogPopupDetailFrame: Frame, QuestLogPopupDetailMixin, ButtonFrameTemplate, QuestFramePanelTemplate
 ---@field AbandonButton UIPanelButtonTemplate
 ---@field ScrollFrame QuestLogPopupDetailFrameScrollFrame
 ---@field ShareButton UIPanelButtonTemplate
@@ -10357,7 +11671,7 @@ QuestLogPopupDetailFrameMaterialTopRight = nil
 ---@type Texture
 QuestLogPopupDetailFramePortrait = nil
 
----@class QuestLogPopupDetailFrameScrollFrame: ScrollFrame, ScrollFrameTemplate
+---@class QuestLogPopupDetailFrameScrollFrame: EventScrollFrame, ScrollFrameTemplate
 ---@field ScrollChild Frame
 ---@field scrollBarBottomY number
 ---@field scrollBarTopY number
@@ -10378,6 +11692,9 @@ QuestLogPopupDetailFrameTrackButton = nil
 
 ---@type FontString
 QuestLogPopupDetailFrameTrackButtonText = nil
+
+---@type FontString
+QuestLogQuestCount = nil
 
 ---@class QuestMapDetailsScrollFrame: EventScrollFrame, ScrollFrameTemplate
 ---@field Contents Frame
@@ -10406,6 +11723,7 @@ QuestMapFrame = {}
 ---@field activeAtlas string
 ---@field displayMode any
 ---@field inactiveAtlas string
+---@field smartNavigationIgnored boolean
 ---@field tooltipText any
 
 ---@class QuestMapFrame.MapLegend: Frame, MapLegendFrameTemplate
@@ -10415,6 +11733,7 @@ QuestMapFrame = {}
 ---@field activeAtlas string
 ---@field displayMode any
 ---@field inactiveAtlas string
+---@field smartNavigationIgnored boolean
 ---@field tooltipText any
 
 ---@class QuestMapFrame.QuestSessionManagement: Frame, QuestSessionManagementMixin
@@ -10469,6 +11788,7 @@ QuestMapFrame = {}
 ---@field activeAtlas string
 ---@field displayMode any
 ---@field inactiveAtlas string
+---@field smartNavigationIgnored boolean
 ---@field tooltipText any
 
 ---@class QuestModelScene: ModelScene, QuestFrameModelSceneMixin, PanningModelSceneMixinTemplate
@@ -10507,7 +11827,7 @@ QuestNPCModelTextScrollFrame = {}
 ---@type Frame
 QuestNpcNameFrame = nil
 
----@type QuestItemTemplate
+---@type QuestProgressItemTemplate
 QuestProgressItem1 = nil
 
 ---@type FontString
@@ -10522,7 +11842,7 @@ QuestProgressItem1Name = nil
 ---@type Texture
 QuestProgressItem1NameFrame = nil
 
----@type QuestItemTemplate
+---@type QuestProgressItemTemplate
 QuestProgressItem2 = nil
 
 ---@type FontString
@@ -10537,7 +11857,7 @@ QuestProgressItem2Name = nil
 ---@type Texture
 QuestProgressItem2NameFrame = nil
 
----@type QuestItemTemplate
+---@type QuestProgressItemTemplate
 QuestProgressItem3 = nil
 
 ---@type FontString
@@ -10552,7 +11872,7 @@ QuestProgressItem3Name = nil
 ---@type Texture
 QuestProgressItem3NameFrame = nil
 
----@type QuestItemTemplate
+---@type QuestProgressItemTemplate
 QuestProgressItem4 = nil
 
 ---@type FontString
@@ -10567,7 +11887,7 @@ QuestProgressItem4Name = nil
 ---@type Texture
 QuestProgressItem4NameFrame = nil
 
----@type QuestItemTemplate
+---@type QuestProgressItemTemplate
 QuestProgressItem5 = nil
 
 ---@type FontString
@@ -10582,7 +11902,7 @@ QuestProgressItem5Name = nil
 ---@type Texture
 QuestProgressItem5NameFrame = nil
 
----@type QuestItemTemplate
+---@type QuestProgressItemTemplate
 QuestProgressItem6 = nil
 
 ---@type FontString
@@ -10648,6 +11968,7 @@ QuestRewardScrollFrame = nil
 ---@field Contents QuestScrollFrame.Contents
 ---@field Edge Texture
 ---@field EmptyText FontString
+---@field GamepadSearchFocusIcon QuestScrollFrame.GamepadSearchFocusIcon
 ---@field NoSearchResultsText FontString
 ---@field SearchBox QuestScrollFrame.SearchBox
 ---@field SettingsDropdown UIPanelIconDropdownButtonTemplate
@@ -10673,6 +11994,10 @@ QuestScrollFrame = {}
 ---@field HighlightTexture QuestLogHighlightTextureTemplate
 ---@field Progress FontString
 ---@field Text FontString
+
+---@class QuestScrollFrame.GamepadSearchFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class QuestScrollFrame.SearchBox: EditBox, QuestLogSearchBoxMixin, SearchBoxTemplate
 
@@ -11007,8 +12332,16 @@ TabardFramePortrait = nil
 ---@type FontString
 TabardFrameTitleText = nil
 
----@type BasicFrameTemplateWithInset
-TaxiFrame = nil
+---@class TaxiFrame: Frame, GamepadBaseDialogTemplate
+---@field CloseButton UIPanelCloseButtonDefaultAnchors
+---@field FocusFrameParent string
+---@field MapTexture Texture
+---@field NineSlice TaxiFrame.NineSlice
+TaxiFrame = {}
+
+---@class TaxiFrame.NineSlice: Frame, NineSlicePanelTemplate, FocusFramesInterfaceBaseTemplate
+---@field Text FontString
+---@field layoutType string
 
 ---@type Frame
 TaxiRouteMap = nil

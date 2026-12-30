@@ -1,9 +1,11 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
 ---@class CatalogShopDefaultProductCardMixin
+---@field appliesOverrideActorPosition any
+---@field cardDisplayData any
 ---@field defaultCardModelSceneID any
 ---@field isSelected any
 ---@field notificationFrame any
@@ -41,6 +43,18 @@ function CatalogShopDefaultProductCardMixin:IsSelected() end
 function CatalogShopDefaultProductCardMixin:Layout() end
 
 ---@param self any
+---@return any
+function CatalogShopDefaultProductCardMixin:NarrationGetDescription() end
+
+---@param self any
+---@return nil
+function CatalogShopDefaultProductCardMixin:NarrationGetIndexInfo() end
+
+---@param self any
+---@return any
+function CatalogShopDefaultProductCardMixin:NarrationGetName() end
+
+---@param self any
 function CatalogShopDefaultProductCardMixin:OnClick() end
 
 ---@param self any
@@ -66,6 +80,9 @@ function CatalogShopDefaultProductCardMixin:OnProductInfoChanged(productInfo) en
 
 ---@param self any
 function CatalogShopDefaultProductCardMixin:OnShow() end
+
+---@param self any
+function CatalogShopDefaultProductCardMixin:OnSmartNavSelect() end
 
 ---@param self any
 function CatalogShopDefaultProductCardMixin:SetAsNonInteractive() end
@@ -243,6 +260,7 @@ function FormatPriceStrings(productInfo) end
 
 ---@class DefaultCatalogShopCardTemplate.ModelScene: ModelScene, NoCameraControlModelSceneMixinTemplate
 ---@field allowOverlappedModels boolean
+---@field smartNavigationIgnored boolean
 
 ---@class DefaultCatalogShopCardTemplate.SelectedContainer: Frame
 ---@field FrameBackground Texture

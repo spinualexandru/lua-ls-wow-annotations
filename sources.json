@@ -1,16 +1,16 @@
 {
-  "build": "12.1.5.70575",
+  "build": "12.1.7.71586",
   "sources": {
     "wow-ui-source": {
       "url": "https://github.com/Gethe/wow-ui-source.git",
       "branch": "live",
-      "commit": "15881d522c44cd106d3d8660106ec9f9d2f44167",
+      "commit": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
       "description": "Blizzard's interface code (FrameXML + Blizzard_APIDocumentationGenerated), mirrored from the game client."
     },
     "BlizzardInterfaceResources": {
       "url": "https://github.com/Ketho/BlizzardInterfaceResources.git",
       "branch": "live",
-      "commit": "f3b334b33bd19fa6a0250f7922ecfa83db7fe356",
+      "commit": "e0ce0084f987ec53882e51491f9c37281bcad1be",
       "description": "Runtime dumps from the game client: global API list, widget hierarchy, full Enum table, events, CVars, GlobalStrings."
     }
   },

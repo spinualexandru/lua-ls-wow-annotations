@@ -2,6 +2,10 @@
 -- Source: Blizzard_APIDocumentationGenerated/InputDocumentation.lua
 -- This file is generated. Do not edit it by hand.
 
+---@return number posX
+---@return number posY
+function GetCursorCenterPosition() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetCursorDelta)
 ---@return number deltaX
 ---@return number deltaY
@@ -37,6 +41,9 @@ function IsAltKeyDown() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:IsControlKeyDown)
 ---@return boolean down
 function IsControlKeyDown() end
+
+---@return boolean visible
+function IsCursorVisible() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:IsKeyDown)
 ---@param keyOrMouseName string

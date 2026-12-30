@@ -215,6 +215,9 @@ function PlayerIsSpellTarget(unit) end
 ---@return boolean vehicleHasComboPoints
 function PlayerVehicleHasComboPoints() end
 
+---@return boolean result
+function RegionalUniqueNamesEnabled() end
+
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ReportPlayerIsPVPAFK)
@@ -243,8 +246,9 @@ function SetPortraitTextureFromCreatureDisplayID(textureObject, creatureDisplayI
 ---@param unit UnitToken
 ---@param style? Enum.CursorStyle
 ---@param includeLowPriority? boolean
+---@param preferGamepadIcon? boolean
 ---@return boolean hasCursor
-function SetUnitCursorTexture(textureObject, unit, style, includeLowPriority) end
+function SetUnitCursorTexture(textureObject, unit, style, includeLowPriority, preferGamepadIcon) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitAffectingCombat)
 ---@param unit UnitToken
@@ -282,6 +286,7 @@ function UnitAttackPower(unit) end
 ---@param unit UnitToken
 ---@return number attackSpeed
 ---@return number? offhandAttackSpeed
+---@return number? rangedAttackSpeed
 function UnitAttackSpeed(unit) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitBattlePetLevel)
@@ -449,6 +454,12 @@ function UnitCreatureType(unit) end
 ---@return number percent
 function UnitDamage(unit) end
 
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@param unit UnitToken
+---@return number base
+---@return number modifier
+function UnitDefenseSkill(unit) end
+
 ---* **Secret values** — returns secret values based upon supplied unit tokens. Queries where only one unit token is specified, or where one unit token is the player, their pet, or an ally while the other is a non-boss or nameplate target, are generally not secret (`SecretWhenUnitThreatValuesRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitDetailedThreatSituation)
@@ -570,6 +581,19 @@ function UnitGroupRolesAssignedEnum(unit) end
 ---@param unit UnitToken
 ---@return number result
 function UnitHPPerStamina(unit) end
+
+---* **Secret values** — returns secret values when the unit isn't player-controlled or in the party/raid. For compound tokens (eg. 'boss1target'), results are secret if any unit in the chain fails this (`SecretWhenUnitIdentityRestricted`).
+---@param unit? UnitToken
+---@return boolean result
+function UnitHasEffectivelyTankAura(unit) end
+
+---@param unit UnitToken
+---@return boolean result
+function UnitHasLootInteraction(unit) end
+
+---@param unit UnitToken
+---@return boolean result
+function UnitHasMouseoverHighlight(unit) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitHasPowerType)
 ---@param unitToken UnitTokenPvPRestrictedForAddOns
@@ -827,6 +851,10 @@ function UnitIsGroupLeader(unit, partyCategory) end
 ---@param partyIndex? luaIndex
 ---@return boolean result
 function UnitIsHumanPlayer(unit, partyIndex) end
+
+---@param unit UnitToken
+---@return boolean result
+function UnitIsInInteractRange(unit) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitIsInMyGuild)
 ---@param unit string
@@ -1213,6 +1241,15 @@ function UnitReaction(unit, target) end
 ---@return luaIndex? realmRelationship
 function UnitRealmRelationship(unit) end
 
+---* **Secret values** — returns secret values when the unit isn't player-controlled or in the party/raid. For compound tokens (eg. 'boss1target'), results are secret if any unit in the chain fails this (`SecretWhenUnitIdentityRestricted`).
+---@param unit UnitToken
+---@param damageClass Enum.Damageclass
+---@return number baseResistance
+---@return number realResistance
+---@return number effectiveResistance
+---@return number bonusResistance
+function UnitResistance(unit, damageClass) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitSelectionColor)
 ---@param unit UnitToken
 ---@param useExtendedColors? boolean Default: `false`.
@@ -1276,7 +1313,7 @@ function UnitSpellTargetClass(unit) end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitSpellTargetName)
 ---@param unit UnitToken
----@return string targetName
+---@return string? targetName
 function UnitSpellTargetName(unit) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitStagger)
@@ -1355,6 +1392,10 @@ function UnitTrialBankedLevels(unit) end
 ---@param unit UnitToken
 ---@return number result
 function UnitTrialXP(unit) end
+
+---@param unit UnitToken
+---@return boolean result
+function UnitUsesAmmo(unit) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:UnitUsingVehicle)
 ---@param unit UnitToken

@@ -95,8 +95,9 @@ function C_TransmogCollection.GetArtifactAppearanceStrings(appearanceID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogCollection.GetCategoryAppearances)
 ---@param category Enum.TransmogCollectionType
 ---@param transmogLocation? TransmogLocationMixin
+---@param option? Enum.TransmogOutfitSlotOption
 ---@return TransmogCategoryAppearanceInfo[]? appearances
-function C_TransmogCollection.GetCategoryAppearances(category, transmogLocation) end
+function C_TransmogCollection.GetCategoryAppearances(category, transmogLocation, option) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogCollection.GetCategoryCollectedCount)
 ---@param category Enum.TransmogCollectionType
@@ -251,6 +252,9 @@ function C_TransmogCollection.GetUncollectedShown() end
 ---@param transmogLocation? TransmogLocationMixin
 ---@return AppearanceSourceInfo[]? sources
 function C_TransmogCollection.GetValidAppearanceSourcesForClass(appearanceID, classID, categoryType, transmogLocation) end
+
+---@return boolean hasAnyAppearance
+function C_TransmogCollection.HasAnyAppearance() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogCollection.HasFavorites)
 ---@return boolean hasFavorites
@@ -458,6 +462,8 @@ function C_TransmogCollection.UpdateUsableAppearances() end
 ---@field isUsable boolean
 ---@field hasRequiredHoliday boolean
 ---@field hasActiveRequiredHoliday boolean
+---@field minIlvl number
+---@field isValidForEquippedItem boolean
 ---@field alwaysShowItem? boolean For internal testing only
 
 ---@class TransmogCategoryInfo

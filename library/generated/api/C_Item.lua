@@ -36,6 +36,10 @@ function C_Item.CanViewItemPowers(itemLoc) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Item.ConfirmBindOnUse)
 function C_Item.ConfirmBindOnUse() end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param itemGUID WOWGUID
+function C_Item.ConfirmDeleteItem(itemGUID) end
+
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Item.ConfirmNoRefundOnUse)
@@ -43,6 +47,10 @@ function C_Item.ConfirmNoRefundOnUse() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Item.ConfirmOnUse)
 function C_Item.ConfirmOnUse() end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param itemGUID WOWGUID
+function C_Item.DeleteItem(itemGUID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Item.DoesItemContainSpec)
 ---@param itemInfo ItemInfo
@@ -423,6 +431,10 @@ function C_Item.GetSetBonusesForSpecializationByItemID(specID, itemID) end
 ---@return number stackCount
 function C_Item.GetStackCount(itemLocation) end
 
+---@param weaponSlot Enum.WeaponSlot
+---@return WeaponEnchantInfo[] enchants
+function C_Item.GetWeaponEnchantInfo(weaponSlot) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Item.IsAnimaItemByID)
 ---@param itemInfo ItemInfo
 ---@return boolean isAnimaItem
@@ -672,3 +684,11 @@ function C_Item.UseItemByName(itemInfo, target) end
 ---@field maxItemLevel number
 ---@field trackString? string
 ---@field trackStringID? number
+
+---@class WeaponEnchantInfo
+---@field hasEnchant boolean
+---@field enchantType Enum.ItemEnchantType
+---@field timeLeft number
+---@field charges number
+---@field enchantID number
+---@field enchantIconID number

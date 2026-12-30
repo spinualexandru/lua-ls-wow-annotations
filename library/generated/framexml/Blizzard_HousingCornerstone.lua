@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -167,7 +167,7 @@ function MoveHouseConfirmationDialogMixin:OnShow() end
 ---@class HousingCornerstoneVisitorTemplate: Frame
 ---@field Background Texture
 ---@field Border Texture
----@field CloseButton UIPanelCloseButtonDefaultAnchors
+---@field CloseButton UIPanelCloseButton
 ---@field GearDropdown UIPanelIconDropdownButtonTemplate
 ---@field Header Texture
 ---@field HouseNameText FontString
@@ -214,7 +214,7 @@ BuyHouseConfirmationDialogTopLeftCorner = nil
 BuyHouseConfirmationDialogTopRightCorner = nil
 
 ---@class HousingCornerstoneFrame: Frame, HousingCornerstoneFrameMixin, DefaultPanelTemplate, TabSystemOwnerTemplate
----@field CloseButton UIPanelCloseButtonDefaultAnchors
+---@field CloseButton UIPanelCloseButton
 ---@field DropboxFrame HousingCornerstoneFrame.DropboxFrame
 ---@field HouseNameText FontString
 ---@field InfoFrame HousingCornerstoneFrame.InfoFrame
@@ -235,7 +235,7 @@ HousingCornerstoneFrame = {}
 ---@type Texture
 HousingCornerstoneFrameBg = nil
 
----@type UIPanelCloseButtonDefaultAnchors
+---@type UIPanelCloseButton
 HousingCornerstoneFrameCloseButton = nil
 
 ---@type FontString
@@ -248,7 +248,7 @@ HousingCornerstoneFrameTopTileStreaks = nil
 ---@field LoadingSpinner SpinnerTemplate
 HousingCornerstoneHouseInfoFrame = {}
 
----@type UIPanelCloseButtonDefaultAnchors
+---@type UIPanelCloseButton
 HousingCornerstoneHouseInfoFrameCloseButton = nil
 
 ---@type SmallMoneyFrameTemplate
@@ -279,7 +279,7 @@ HousingCornerstonePriceMoneyFrameTrialErrorButton = nil
 ---@field Background Texture
 ---@field Border Texture
 ---@field BuyButton UIPanelButtonTemplate
----@field CloseButton UIPanelCloseButtonDefaultAnchors
+---@field CloseButton UIPanelCloseButton
 ---@field CostTextFrame HousingCornerstonePurchaseFrame.CostTextFrame
 ---@field ErrorText FontString
 ---@field Footer Texture
@@ -307,7 +307,7 @@ HousingCornerstonePurchaseFrame = {}
 ---@field ForSaleText FontString
 ---@field WoodSign Texture
 
----@type UIPanelCloseButtonDefaultAnchors
+---@type UIPanelCloseButton
 HousingCornerstonePurchaseFrameCloseButton = nil
 
 ---@type MoneyFrameTemplate
@@ -334,7 +334,7 @@ HousingCornerstonePurchaseFrameMoneyFrameSilverButtonText = nil
 ---@class HousingCornerstoneVisitorFrame: Frame, HousingCornerstoneVisitorFrameMixin, HousingCornerstoneVisitorTemplate
 HousingCornerstoneVisitorFrame = {}
 
----@type UIPanelCloseButtonDefaultAnchors
+---@type UIPanelCloseButton
 HousingCornerstoneVisitorFrameCloseButton = nil
 
 ---@class ImportHouseConfirmationDialog: Frame, ImportHouseConfirmationDialogMixin, TranslucentFrameTemplate

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -691,6 +691,17 @@ PerksProgramModelSceneContainerFrameMixin = {}
 
 ---@param self any
 function PerksProgramModelSceneContainerFrameMixin:CancelMountSpecialTimer() end
+
+---@param self any
+---@return table
+function PerksProgramModelSceneContainerFrameMixin:FetchCurrentModelSceneData() end
+
+---@param self any
+---@param categoryID any
+---@return any
+---@return any
+---@return any
+function PerksProgramModelSceneContainerFrameMixin:GetProductModelSceneActorAndCamera(categoryID) end
 
 ---@param self any
 function PerksProgramModelSceneContainerFrameMixin:Init() end
@@ -1615,9 +1626,9 @@ PerksProgramFrame = {}
 ---@class PerksProgramFrame.ModelSceneContainerFrame: Frame, PerksProgramModelSceneContainerFrameMixin
 ---@field AlteredFormButton PerksProgramFrame.ModelSceneContainerFrame.AlteredFormButton
 ---@field CelebrateModelScene NoZoomModelSceneMixinTemplate
----@field MainModelScene PerksProgramFrame.ModelSceneContainerFrame.MainModelScene
+---@field MainModelScene NoZoomModelSceneMixinTemplate
 ---@field NormalFormButton PerksProgramFrame.ModelSceneContainerFrame.NormalFormButton
----@field PlayerModelScene PerksProgramFrame.ModelSceneContainerFrame.PlayerModelScene
+---@field PlayerModelScene NoZoomModelSceneMixinTemplate
 ---@field ToyOverlayFrame PerksProgramFrame.ModelSceneContainerFrame.ToyOverlayFrame
 
 ---@class PerksProgramFrame.ModelSceneContainerFrame.AlteredFormButton: CheckButton, PerksProgramAlteredFormButtonMixin, RingedMaskedButtonTemplate
@@ -1631,9 +1642,6 @@ PerksProgramFrame = {}
 ---@field tooltipMinWidth any
 ---@field tooltipYOffset number
 
----@class PerksProgramFrame.ModelSceneContainerFrame.MainModelScene: ModelScene, NoZoomModelSceneMixinTemplate
----@field dropShadow Texture
-
 ---@class PerksProgramFrame.ModelSceneContainerFrame.NormalFormButton: CheckButton, PerksProgramAlteredFormButtonMixin, RingedMaskedButtonTemplate
 ---@field checkedTextureSize number
 ---@field disabledOverlayAlpha number
@@ -1644,9 +1652,6 @@ PerksProgramFrame = {}
 ---@field tooltipAnchor string
 ---@field tooltipMinWidth any
 ---@field tooltipYOffset number
-
----@class PerksProgramFrame.ModelSceneContainerFrame.PlayerModelScene: ModelScene, NoZoomModelSceneMixinTemplate
----@field dropShadow Texture
 
 ---@class PerksProgramFrame.ModelSceneContainerFrame.ToyOverlayFrame: Frame
 ---@field DetailsFrame PerksProgramToyDetailsFrameTemplate

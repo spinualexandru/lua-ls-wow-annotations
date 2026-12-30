@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -26,6 +26,8 @@ function BagSlotItemFlyInMixin:OnFinished() end
 function BagSlotItemFlyInMixin:OnPlay() end
 
 ---@class BagsBarMixin
+---@field HorizontalDividersPool any
+---@field VerticalDividersPool any
 ---@field bagBarExpandToggleInitialHeight any
 ---@field bagBarExpandToggleInitialWidth any
 ---@field initialHeight any
@@ -63,6 +65,17 @@ function BagsBarMixin:MainActionBarStateOverridden(overridden) end
 
 ---@param self any
 function BagsBarMixin:OnLoad() end
+
+---@param self any
+---@param show any
+function BagsBarMixin:OnUpdateEndCaps(show) end
+
+---@param self any
+---@return boolean
+function BagsBarMixin:ShouldShowExpandToggle() end
+
+---@param self any
+function BagsBarMixin:UpdateDividers() end
 
 ---@class BaseBagSlotButtonMixin
 ---@field UpdateTooltip any
@@ -129,6 +142,10 @@ function BaseBagSlotButtonMixin:HasBagEquipped() end
 function BaseBagSlotButtonMixin:IsBackpack() end
 
 ---@param self any
+---@return boolean
+function BaseBagSlotButtonMixin:IsExtended() end
+
+---@param self any
 function BaseBagSlotButtonMixin:OnEnterInternal() end
 
 ---@param self any
@@ -175,6 +192,93 @@ function CharacterReagentBagMixin:GetSlotAtlases() end
 ---@param self any
 ---@param isExpanded any
 function CharacterReagentBagMixin:SetBarExpanded(isExpanded) end
+
+---@class GamepadBackpackButtonMixin: MainMenuBarBackpackMixin
+GamepadBackpackButtonMixin = {}
+
+---@param self any
+---@param button any
+---@param down any
+function GamepadBackpackButtonMixin:BagSlotOnClick(button, down) end
+
+---@param self any
+function GamepadBackpackButtonMixin:BagSlotOnLoad() end
+
+---@param self any
+function GamepadBackpackButtonMixin:SetCountShown() end
+
+---@class GamepadBagBarMixin
+GamepadBagBarMixin = {}
+
+---@param self any
+---@param bagID any
+---@return any
+function GamepadBagBarMixin:GetBagButton(bagID) end
+
+---@param self any
+function GamepadBagBarMixin:OnLoad() end
+
+---@class GamepadBagSlotButtonMixin: BaseBagSlotButtonMixin
+GamepadBagSlotButtonMixin = {}
+
+---@param self any
+---@param button any
+---@param down any
+function GamepadBagSlotButtonMixin:BagSlotOnClick(button, down) end
+
+---@param self any
+function GamepadBagSlotButtonMixin:BagSlotOnLoad() end
+
+---@class GamepadBagSlotMixin
+---@field ammunitionBagItemID any
+---@field isAmmunitionBag any
+---@field minDisplayCount any
+GamepadBagSlotMixin = {}
+
+---@param self any
+---@return any ...
+function GamepadBagSlotMixin:HasBag() end
+
+---@param self any
+---@return any
+function GamepadBagSlotMixin:IsAmmunitionBag() end
+
+---@param self any
+function GamepadBagSlotMixin:OnDropStateEnter() end
+
+---@param self any
+function GamepadBagSlotMixin:OnDropStateLeave() end
+
+---@param self any
+function GamepadBagSlotMixin:OnLoad() end
+
+---@param self any
+---@param button any
+---@return boolean
+function GamepadBagSlotMixin:TryOpenBagMenu(button) end
+
+---@param self any
+function GamepadBagSlotMixin:UpdateBagFiltered() end
+
+---@param self any
+function GamepadBagSlotMixin:UpdateBorderAtlases() end
+
+---@param self any
+function GamepadBagSlotMixin:UpdateDropState() end
+
+---@param self any
+function GamepadBagSlotMixin:UpdateItemCount() end
+
+---@class GamepadCharacterReagentBagMixin: CharacterReagentBagMixin
+GamepadCharacterReagentBagMixin = {}
+
+---@param self any
+---@param button any
+---@param down any
+function GamepadCharacterReagentBagMixin:BagSlotOnClick(button, down) end
+
+---@param self any
+function GamepadCharacterReagentBagMixin:BagSlotOnLoad() end
 
 ---@class MainMenuBarBackpackMixin: BaseBagSlotButtonMixin
 ---@field freeSlots any
@@ -287,7 +391,29 @@ function BackpackButton_OnModifiedClick(self) end
 
 -- XML templates
 
----@class BaseBagSlotButtonTemplate: ItemButton, BaseBagSlotButtonMixin, QuickKeybindButtonTemplate, CircularItemButtonTemplate
+---@class BagSlotClusterTemplate: Frame
+
+---@class BagSlotClusterTemplate.BagBarExpandToggle: Button, BagBarExpandToggleMixin
+---@field HighlightTexture Texture
+---@field NormalTexture Texture
+---@field PushedTexture Texture
+
+---@class BagSlotClusterTemplate.CharacterBag0Slot: ItemButton, ShapedBagSlotButtonTemplate
+---@field commandName string
+
+---@class BagSlotClusterTemplate.CharacterBag1Slot: ItemButton, ShapedBagSlotButtonTemplate
+---@field commandName string
+
+---@class BagSlotClusterTemplate.CharacterBag2Slot: ItemButton, ShapedBagSlotButtonTemplate
+---@field commandName string
+
+---@class BagSlotClusterTemplate.CharacterBag3Slot: ItemButton, ShapedBagSlotButtonTemplate
+---@field commandName string
+
+---@class BagSlotClusterTemplate.CharacterReagentBag0Slot: ItemButton, CharacterReagentBagMixin, ShapedBagSlotButtonTemplate
+---@field commandName string
+
+---@class BaseBagSlotButtonTemplate: ItemButton, BaseBagSlotButtonMixin, QuickKeybindButtonTemplate
 ---@field AnimIcon Texture
 ---@field FlyIn BaseBagSlotButtonTemplate.FlyIn
 ---@field SlotHighlightTexture Texture
@@ -296,41 +422,46 @@ function BackpackButton_OnModifiedClick(self) end
 
 ---@class BaseBagSlotButtonTemplate.FlyIn: AnimationGroup, BagSlotItemFlyInMixin
 
+---@class CircularBagSlotButtonTemplate: ItemButton, BaseBagSlotButtonTemplate, CircularItemButtonTemplate
+---@field buttonShape string
+
+---@class MainMenuBarBackpackButtonBase: ItemButton, MainMenuBarBackpackMixin, QuickKeybindButtonTemplate, ShapedBagSlotButtonTemplate
+---@field FreeSlots FontString
+---@field commandName string
+---@field quickKeybindHighlightAtlas string
+
+---@class ShapedBagSlotButtonTemplate: ItemButton, CircularBagSlotButtonTemplate
+
 -- Named frames
 
----@class BagBarExpandToggle: Button, BagBarExpandToggleMixin
----@field HighlightTexture Texture
----@field NormalTexture Texture
----@field PushedTexture Texture
-BagBarExpandToggle = {}
+---@type BagSlotClusterTemplate.BagBarExpandToggle
+BagBarExpandToggle = nil
+
+---@type BagSlotClusterTemplate
+BagSlotCluster = nil
 
 ---@class BagsBar: Frame, BagsBarMixin, EditModeBagsSystemTemplate
+---@field bagPadding number
 ---@field direction any
 ---@field hideExpandToggle boolean
 ---@field isHorizontal boolean
+---@field useDividers boolean
 BagsBar = {}
 
----@class CharacterBag0Slot: ItemButton, BaseBagSlotButtonTemplate
----@field commandName string
-CharacterBag0Slot = {}
+---@type BagSlotClusterTemplate.CharacterBag0Slot
+CharacterBag0Slot = nil
 
----@class CharacterBag1Slot: ItemButton, BaseBagSlotButtonTemplate
----@field commandName string
-CharacterBag1Slot = {}
+---@type BagSlotClusterTemplate.CharacterBag1Slot
+CharacterBag1Slot = nil
 
----@class CharacterBag2Slot: ItemButton, BaseBagSlotButtonTemplate
----@field commandName string
-CharacterBag2Slot = {}
+---@type BagSlotClusterTemplate.CharacterBag2Slot
+CharacterBag2Slot = nil
 
----@class CharacterBag3Slot: ItemButton, BaseBagSlotButtonTemplate
----@field commandName string
-CharacterBag3Slot = {}
+---@type BagSlotClusterTemplate.CharacterBag3Slot
+CharacterBag3Slot = nil
 
----@class CharacterReagentBag0Slot: ItemButton, CharacterReagentBagMixin, BaseBagSlotButtonTemplate
----@field commandName string
-CharacterReagentBag0Slot = {}
+---@type BagSlotClusterTemplate.CharacterReagentBag0Slot
+CharacterReagentBag0Slot = nil
 
----@class MainMenuBarBackpackButton: ItemButton, MainMenuBarBackpackMixin, QuickKeybindButtonTemplate, BaseBagSlotButtonTemplate
----@field commandName string
----@field quickKeybindHighlightAtlas string
-MainMenuBarBackpackButton = {}
+---@type MainMenuBarBackpackButtonBase
+MainMenuBarBackpackButton = nil

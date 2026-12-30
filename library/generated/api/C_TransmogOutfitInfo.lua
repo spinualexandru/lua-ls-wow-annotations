@@ -75,10 +75,10 @@ function C_TransmogOutfitInfo.GetAllTransmogOutfitOptionSheatheCategoryInfo(imaI
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetCollectionInfoForSlotAndOption)
 ---@param slot Enum.TransmogOutfitSlot
----@param weaponOption Enum.TransmogOutfitSlotOption
+---@param option Enum.TransmogOutfitSlotOption
 ---@param collectionType Enum.TransmogCollectionType
----@return TransmogOutfitWeaponCollectionInfo? collectionInfo
-function C_TransmogOutfitInfo.GetCollectionInfoForSlotAndOption(slot, weaponOption, collectionType) end
+---@return TransmogOutfitCollectionInfo? collectionInfo
+function C_TransmogOutfitInfo.GetCollectionInfoForSlotAndOption(slot, option, collectionType) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetCurrentlyViewedOutfitID)
 ---@return number outfitID
@@ -86,7 +86,7 @@ function C_TransmogOutfitInfo.GetCurrentlyViewedOutfitID() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetEquippedSlotOptionFromTransmogSlot)
 ---@param slot Enum.TransmogOutfitSlot
----@return Enum.TransmogOutfitSlotOption? weaponOption
+---@return Enum.TransmogOutfitSlotOption? option
 function C_TransmogOutfitInfo.GetEquippedSlotOptionFromTransmogSlot(slot) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetIllusionDefaultIMAIDForCollectionType)
@@ -121,6 +121,11 @@ function C_TransmogOutfitInfo.GetNextOutfitCost() end
 ---@param source Enum.TransmogOutfitEntrySource
 ---@return number unlockedOutfitCount
 function C_TransmogOutfitInfo.GetNumberOfOutfitsUnlockedForSource(source) end
+
+---@param slot Enum.TransmogOutfitSlot
+---@return TransmogOutfitOptionInfo[]? options
+---@return TransmogOutfitOptionInfo[]? artifactOptions
+function C_TransmogOutfitInfo.GetOptionsForSlot(slot) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetOutfitInfo)
 ---@param outfitID number
@@ -157,8 +162,9 @@ function C_TransmogOutfitInfo.GetPendingTransmogCost() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetSecondarySlotState)
 ---@param slot Enum.TransmogOutfitSlot
+---@param option Enum.TransmogOutfitSlotOption
 ---@return boolean state
-function C_TransmogOutfitInfo.GetSecondarySlotState(slot) end
+function C_TransmogOutfitInfo.GetSecondarySlotState(slot, option) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetSetSourcesForSlot)
 ---@param transmogSetID number
@@ -206,12 +212,6 @@ function C_TransmogOutfitInfo.GetUnassignedDisplayAtlasForSlot(slot) end
 ---@param option Enum.TransmogOutfitSlotOption
 ---@return ViewedTransmogOutfitSlotInfo? slotInfo
 function C_TransmogOutfitInfo.GetViewedOutfitSlotInfo(slot, type, option) end
-
----[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.GetWeaponOptionsForSlot)
----@param slot Enum.TransmogOutfitSlot
----@return TransmogOutfitWeaponOptionInfo[]? weaponOptions
----@return TransmogOutfitWeaponOptionInfo[]? artifactOptions
-function C_TransmogOutfitInfo.GetWeaponOptionsForSlot(slot) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.HasPendingOutfitSituations)
 ---@return boolean hasPending
@@ -301,13 +301,13 @@ function C_TransmogOutfitInfo.SetPendingTransmogSheatheCategory(slot, option, ca
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.SetSecondarySlotState)
 ---@param slot Enum.TransmogOutfitSlot
+---@param option Enum.TransmogOutfitSlotOption
 ---@param state boolean
-function C_TransmogOutfitInfo.SetSecondarySlotState(slot, state) end
+function C_TransmogOutfitInfo.SetSecondarySlotState(slot, option, state) end
 
----[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.SetViewedWeaponOptionForSlot)
 ---@param slot Enum.TransmogOutfitSlot
----@param weaponOption Enum.TransmogOutfitSlotOption
-function C_TransmogOutfitInfo.SetViewedWeaponOptionForSlot(slot, weaponOption) end
+---@param option Enum.TransmogOutfitSlotOption
+function C_TransmogOutfitInfo.SetViewedOptionForSlot(slot, option) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_TransmogOutfitInfo.SlotHasSecondary)
 ---@param slot Enum.TransmogOutfitSlot
@@ -323,6 +323,11 @@ function C_TransmogOutfitInfo.TransmogEventActive() end
 ---@param value boolean
 function C_TransmogOutfitInfo.UpdatePendingSituation(option, value) end
 
+---@class TransmogOutfitCollectionInfo
+---@field name string
+---@field isWeapon boolean
+---@field canHaveIllusions boolean
+
 ---@class TransmogOutfitEntryInfo
 ---@field outfitID number
 ---@field name string
@@ -335,6 +340,11 @@ function C_TransmogOutfitInfo.UpdatePendingSituation(option, value) end
 ---@class TransmogOutfitLinkedSlotInfo
 ---@field primarySlotInfo TransmogOutfitSlotInfo
 ---@field secondarySlotInfo TransmogOutfitSlotInfo
+
+---@class TransmogOutfitOptionInfo
+---@field type Enum.TransmogOutfitSlotOption
+---@field name string
+---@field enabled boolean
 
 ---@class TransmogOutfitOptionSheatheCategoryInfo
 ---@field sheatheCategory Enum.TransmogOutfitSlotOptionSheatheCategory
@@ -351,16 +361,6 @@ function C_TransmogOutfitInfo.UpdatePendingSituation(option, value) end
 ---@field collectionType Enum.TransmogCollectionType
 ---@field slotName string
 ---@field isSecondary boolean
-
----@class TransmogOutfitWeaponCollectionInfo
----@field name string
----@field isWeapon boolean
----@field canHaveIllusions boolean
-
----@class TransmogOutfitWeaponOptionInfo
----@field weaponOption Enum.TransmogOutfitSlotOption
----@field name string
----@field enabled boolean
 
 ---@class TransmogSituationCategory
 ---@field triggerID number
@@ -388,6 +388,7 @@ function C_TransmogOutfitInfo.UpdatePendingSituation(option, value) end
 ---@class ViewedTransmogOutfitSlotInfo
 ---@field transmogID number
 ---@field displayType Enum.TransmogOutfitDisplayType
+---@field isAppearanceOverridden boolean
 ---@field isTransmogrified boolean
 ---@field hasPending boolean
 ---@field isPendingCollected boolean

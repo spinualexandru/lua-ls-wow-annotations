@@ -1,7 +1,43 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
+
+---@class GamepadPopupHandler
+---@field activePopup any
+---@field gamepadBindings any
+---@field visiblePopups any
+GamepadPopupHandler = {}
+
+function GamepadPopupHandler:ClearFocus() end
+
+function GamepadPopupHandler:DisablePopupBindings() end
+
+function GamepadPopupHandler:EnableBindings() end
+
+---@param dialog any
+function GamepadPopupHandler:FocusPopup(dialog) end
+
+function GamepadPopupHandler:Init() end
+
+function GamepadPopupHandler:InitializeBindings() end
+
+---@param dialog any
+function GamepadPopupHandler:InitializePopup(dialog) end
+
+---@return boolean
+function GamepadPopupHandler:IsStaticPopupShowing() end
+
+function GamepadPopupHandler:TrackPopupFrames() end
+
+---@param button any
+---@param down any
+function GamepadPopupHandler:TryClickOrHoldButton(button, down) end
+
+function GamepadPopupHandler:UpdateVisiblePopups() end
+
+---@class PopupEventManager: CallbackRegistryMixin
+PopupEventManager = {}
 
 ---@class StaticPopupDialogNarrationMixin
 StaticPopupDialogNarrationMixin = {}

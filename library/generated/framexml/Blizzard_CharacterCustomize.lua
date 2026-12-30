@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -161,6 +161,9 @@ function CharCustomizeMixin:OnHide() end
 function CharCustomizeMixin:OnLoad() end
 
 ---@param self any
+function CharCustomizeMixin:OnOptionButtonsUpdated() end
+
+---@param self any
 function CharCustomizeMixin:OnShow() end
 
 ---@param self any
@@ -230,6 +233,9 @@ function CharCustomizeMixin:UpdateOptionButtons(forceReset) end
 
 ---@param self any
 function CharCustomizeMixin:UpdateOptionsContainer() end
+
+---@param self any
+function CharCustomizeMixin:UpdateZoomButtonStates() end
 
 ---@class CharCustomizeParentFrameBaseMixin: CustomizationParentFrameBaseMixin
 CharCustomizeParentFrameBaseMixin = {}
@@ -355,13 +361,16 @@ CHAR_CUSTOMIZE_MAX_SCALE = 0.75
 ---@field tooltipMinWidth any
 ---@field tooltipYOffset number
 
+---@class CharacterCustomizeOptions: Frame, SpaceToFitVerticalLayoutFrame
+---@field baseSpacing number
+
 -- Named frames
 
 ---@class CharCustomizeFrame: Frame, CharCustomizeMixin, CustomizationFrameBaseTemplate
 ---@field AlteredForms CharCustomizeFrame.AlteredForms
 ---@field Categories CharCustomizeFrame.Categories
 ---@field FormsDropdown CharCustomizeAlteredFormsDropdownTemplate
----@field Options CharCustomizeFrame.Options
+---@field Options CharacterCustomizeOptions
 ---@field RandomizeAppearanceButton CustomizationRandomizeAppearanceButtonTemplate
 ---@field SmallButtons CharCustomizeFrame.SmallButtons
 ---@field categoryButtonTemplate string
@@ -371,9 +380,6 @@ CharCustomizeFrame = {}
 ---@field spacing number
 
 ---@class CharCustomizeFrame.Categories: Frame, SpaceToFitHorizontalLayoutFrame
----@field baseSpacing number
-
----@class CharCustomizeFrame.Options: Frame, SpaceToFitVerticalLayoutFrame
 ---@field baseSpacing number
 
 ---@class CharCustomizeFrame.SmallButtons: Frame, HorizontalLayoutFrame

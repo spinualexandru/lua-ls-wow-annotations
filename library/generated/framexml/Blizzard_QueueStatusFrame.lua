@@ -1,82 +1,15 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
----@class EyeTemplateMixin
----@field activeAnim any
----@field currActiveAnims any
----@field currAnim any
----@field isStatic any
-EyeTemplateMixin = {}
-
----@param self any
----@return any
-function EyeTemplateMixin:IsStaticMode() end
-
----@param self any
-function EyeTemplateMixin:OnLoad() end
-
----@param self any
----@param parentFrame any
----@param anim any
-function EyeTemplateMixin:PlayAnim(parentFrame, anim) end
-
----@param self any
----@param set any
-function EyeTemplateMixin:SetStaticMode(set) end
-
----@param self any
-function EyeTemplateMixin:StartFoundAnimationInit() end
-
----@param self any
-function EyeTemplateMixin:StartFoundAnimationLoop() end
-
----@param self any
-function EyeTemplateMixin:StartHoverAnimation() end
-
----@param self any
-function EyeTemplateMixin:StartInitialAnimation() end
-
----@param self any
-function EyeTemplateMixin:StartPokeAnimationEnd() end
-
----@param self any
-function EyeTemplateMixin:StartPokeAnimationInitial() end
-
----@param self any
-function EyeTemplateMixin:StartPokeAnimationLoop() end
-
----@param self any
-function EyeTemplateMixin:StartSearchingAnimation() end
-
----@param self any
-function EyeTemplateMixin:StopAnimating() end
-
 ---@class QueueStatusButtonMixin
----@field angerVal any
 ---@field cursorOnButton any
 ---@field glowLocks any
 QueueStatusButtonMixin = {}
 
 ---@param self any
 function QueueStatusButtonMixin:CheckTutorials() end
-
----@param self any
----@return boolean
-function QueueStatusButtonMixin:IsFoundInitialAnimFinished() end
-
----@param self any
----@return boolean
-function QueueStatusButtonMixin:IsInitialEyeAnimFinished() end
-
----@param self any
----@return boolean
-function QueueStatusButtonMixin:IsPokeEndAnimFinished() end
-
----@param self any
----@return boolean
-function QueueStatusButtonMixin:IsPokeInitAnimFinished() end
 
 ---@param self any
 ---@param button any
@@ -102,36 +35,23 @@ function QueueStatusButtonMixin:OnLoad() end
 function QueueStatusButtonMixin:OnShow() end
 
 ---@param self any
-function QueueStatusButtonMixin:OnUpdate() end
-
----@param self any
 ---@param lock any
 ---@param enabled any
 ---@param numPingSounds any
 function QueueStatusButtonMixin:SetGlowLock(lock, enabled, numPingSounds) end
 
 ---@param self any
----@return any
-function QueueStatusButtonMixin:ShouldStartHoverAnim() end
-
----@param self any
----@return boolean
-function QueueStatusButtonMixin:ShouldStartPokeEndAnim() end
-
----@param self any
----@return boolean
-function QueueStatusButtonMixin:ShouldStartPokeInitAnim() end
-
----@param self any
 function QueueStatusButtonMixin:ShowContextMenu() end
 
 ---@param self any
-function QueueStatusButtonMixin:UpdateGlow() end
+---@param toggle any
+function QueueStatusButtonMixin:ShowLFGFrame(toggle) end
 
 ---@param self any
----@param microMenuPosition any
----@param isMenuHorizontal any
-function QueueStatusButtonMixin:UpdatePosition(microMenuPosition, isMenuHorizontal) end
+function QueueStatusButtonMixin:UpdateDefaultAnchor() end
+
+---@param self any
+function QueueStatusButtonMixin:UpdateGlow() end
 
 ---@class QueueStatusFrameMixin
 ---@field hasNonPlunderstormQueue any
@@ -155,12 +75,17 @@ function QueueStatusFrameMixin:OnEvent(event, ...) end
 function QueueStatusFrameMixin:OnLoad() end
 
 ---@param self any
+---@param _parent any
+---@param _anchor any
+function QueueStatusFrameMixin:SetOwner(_parent, _anchor) end
+
+---@param self any
 function QueueStatusFrameMixin:Update() end
 
 ---@param self any
----@param microMenuPosition any
+---@param position any
 ---@param isMenuHorizontal any
-function QueueStatusFrameMixin:UpdatePosition(microMenuPosition, isMenuHorizontal) end
+function QueueStatusFrameMixin:UpdatePosition(position, isMenuHorizontal) end
 
 -- Global functions
 
@@ -179,7 +104,8 @@ function QueueStatusDropdown_AddLFGButtons(description, category) end
 function QueueStatusDropdown_AddLFGListApplicationButtons(description, resultID) end
 
 ---@param description any
-function QueueStatusDropdown_AddLFGListButtons(description) end
+---@param queueStatusButton any
+function QueueStatusDropdown_AddLFGListButtons(description, queueStatusButton) end
 
 ---@param description any
 function QueueStatusDropdown_AddPVPRoleCheckButtons(description) end
@@ -273,60 +199,6 @@ function TogglePVPScoreboardOrResults() end
 
 -- XML templates
 
----@class EyeTemplate: Frame, EyeTemplateMixin
----@field EyeFoundInitial EyeTemplate.EyeFoundInitial
----@field EyeFoundLoop EyeTemplate.EyeFoundLoop
----@field EyeInitial EyeTemplate.EyeInitial
----@field EyeMouseOver EyeTemplate.EyeMouseOver
----@field EyePokeEnd EyeTemplate.EyePokeEnd
----@field EyePokeInitial EyeTemplate.EyePokeInitial
----@field EyePokeLoop EyeTemplate.EyePokeLoop
----@field EyeSearchingLoop EyeTemplate.EyeSearchingLoop
----@field GlowBackLoop EyeTemplate.GlowBackLoop
----@field texture Texture
-
----@class EyeTemplate.EyeFoundInitial: Frame
----@field EyeFoundInitialAnim AnimationGroup
----@field EyeFoundInitialTexture Texture
----@field GlowBack Texture
----@field GlowFront Texture
----@field SpriteShards Texture
-
----@class EyeTemplate.EyeFoundLoop: Frame
----@field EyeFoundLoopAnim AnimationGroup
----@field EyeFoundLoopTexture Texture
-
----@class EyeTemplate.EyeInitial: Frame
----@field CircShine Texture
----@field EyeInitialAnim AnimationGroup
----@field EyeInitialTexture Texture
----@field GlowBack Texture
----@field GlowFront Texture
-
----@class EyeTemplate.EyeMouseOver: Frame
----@field EyeMouseOverAnim AnimationGroup
----@field EyeMouseOverTexture Texture
-
----@class EyeTemplate.EyePokeEnd: Frame
----@field EyePokeEndAnim AnimationGroup
----@field EyePokeEndTexture Texture
-
----@class EyeTemplate.EyePokeInitial: Frame
----@field EyePokeInitialAnim AnimationGroup
----@field EyePokeInitialTexture Texture
-
----@class EyeTemplate.EyePokeLoop: Frame
----@field EyePokeLoopAnim AnimationGroup
----@field EyePokeLoopTexture Texture
-
----@class EyeTemplate.EyeSearchingLoop: Frame
----@field EyeSearchingLoopAnim AnimationGroup
----@field EyeSearchingTexture Texture
-
----@class EyeTemplate.GlowBackLoop: Frame
----@field GlowBack Texture
----@field GlowBackLoopAnim AnimationGroup
-
 ---@class QueueStatusEntryTemplate: Frame
 ---@field AssignedSpec QueueStatusEntryTemplate.AssignedSpec
 ---@field AverageWait FontString
@@ -354,13 +226,13 @@ function TogglePVPScoreboardOrResults() end
 
 -- Named frames
 
----@class QueueStatusButton: Button, QueueStatusButtonMixin
----@field Eye EyeTemplate
+---@class QueueStatusButton: Button, QueueStatusButtonMixin, EditModeGroupFinderSystemTemplate
+---@field Eye LFGEyeTemplate
 ---@field EyeHighlightAnim AnimationGroup
 ---@field Highlight Texture
 QueueStatusButton = {}
 
----@type EyeTemplate
+---@type LFGEyeTemplate
 QueueStatusButtonIcon = nil
 
 ---@class QueueStatusFrame: Frame, QueueStatusFrameMixin, TooltipBackdropTemplate

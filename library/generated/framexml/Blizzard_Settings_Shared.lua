@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -37,6 +37,9 @@ function AudioOverrides.CreateGameplaySoundEffectsSettings(category, layout, vol
 ---@param category any
 ---@param layout any
 function AudioOverrides.CreatePingSoundSettings(category, layout) end
+
+---@return boolean
+function AudioOverrides.HasPetBattleMusic() end
 
 ---@class CVarSettingMixin: SettingMixin
 ---@field ConvertValueInternal any
@@ -115,10 +118,6 @@ function GraphicsOverrides.CreateAdvancedRaidSettingsTable(category, addFunc) en
 ---@param addFunc any
 ---@return table
 function GraphicsOverrides.CreateAdvancedSettingsTable(category, addFunc) end
-
----@param category any
----@param layout any
-function GraphicsOverrides.CreateHiResOptions(category, layout) end
 
 ---@param settingTextureResolution any
 ---@param addValidatedSettingOptionFunc any
@@ -260,6 +259,13 @@ function KeybindListener:StopListening() end
 ---@return any
 function KeybindListener:UnbindKey(newKey, action) end
 
+---@class LanguagesOverrides
+LanguagesOverrides = {}
+
+---@param category any
+---@param layout any
+function LanguagesOverrides.CreateSocialSettings(category, layout) end
+
 ---@class ModifiedClickSettingMixin: SettingMixin
 ---@field GetDefaultValueDerived any
 ---@field GetNameDerived any
@@ -331,6 +337,12 @@ function NewSettingsPredicates.cooldownViewerEnabled() end
 ---@return any ...
 function NewSettingsPredicates.enableConnectToPhotoSharing() end
 
+---@return any ...
+function NewSettingsPredicates.voiceProvider() end
+
+---@return any ...
+function NewSettingsPredicates.voiceUseDiscordSettings() end
+
 ---@class ProxySettingMixin: SettingMixin
 ---@field GetDefaultValueDerived any
 ---@field GetNameDerived any
@@ -348,6 +360,13 @@ ProxySettingMixin = {}
 ---@param getValue any
 ---@param setValue any
 function ProxySettingMixin:Init(name, variable, variableType, defaultValue, getValue, setValue) end
+
+---@class RequestPreferredPlaySettings
+RequestPreferredPlaySettings = {}
+
+---@param category any
+---@param layout any
+function RequestPreferredPlaySettings.Setup(category, layout) end
 
 ---@class SettingMixin
 ---@field commitFlags any
@@ -661,7 +680,8 @@ function Settings.GetValue(variable) end
 ---@param setting any
 ---@param elementInserter any
 ---@param initTooltip any
-function Settings.InitDropdown(dropdown, setting, elementInserter, initTooltip) end
+---@param initializer any
+function Settings.InitDropdown(dropdown, setting, elementInserter, initTooltip, initializer) end
 
 ---@param name any
 ---@param tooltip any
@@ -836,6 +856,7 @@ Settings.CategorySet = {}
 ---@field None integer
 ---@field Revertable integer
 ---@field SaveBindings integer
+---@field UIReload integer
 ---@field UpdateWindow integer
 Settings.CommitFlag = {}
 
@@ -978,6 +999,10 @@ function SettingsCategoryListMixin:AddCategoryInternal(category, group, addOn) e
 function SettingsCategoryListMixin:CreateCategories() end
 
 ---@param self any
+---@return function
+function SettingsCategoryListMixin:EnumerateCategoryButtons() end
+
+---@param self any
 ---@param category any
 ---@return any ...
 function SettingsCategoryListMixin:FindCategoryElementData(category) end
@@ -1004,10 +1029,18 @@ function SettingsCategoryListMixin:GetCategorySet() end
 function SettingsCategoryListMixin:GetCurrentCategory() end
 
 ---@param self any
+---@return any ...
+function SettingsCategoryListMixin:GetFirstCategoryButton() end
+
+---@param self any
 ---@param groupText any
 ---@param order any
 ---@return any
 function SettingsCategoryListMixin:GetOrCreateGroup(groupText, order) end
+
+---@param self any
+---@return any ...
+function SettingsCategoryListMixin:GetSelectedCategoryButton() end
 
 ---@param self any
 function SettingsCategoryListMixin:OnLoad() end
@@ -1156,6 +1189,7 @@ function SettingsCheckboxControlMixin:SetValue(value) end
 ---@class SettingsCheckboxDropdownControlMixin: SettingsListElementMixin, SettingsCheckboxNarrationContextMixin
 ---@field Checkbox any
 ---@field Control any
+---@field bindingGroup PromptedBindingFooterMixin
 SettingsCheckboxDropdownControlMixin = {}
 
 ---@param self any
@@ -1179,6 +1213,12 @@ function SettingsCheckboxDropdownControlMixin:OnCheckboxValueChanged(value) end
 
 ---@param self any
 function SettingsCheckboxDropdownControlMixin:OnLoad() end
+
+---@param self any
+function SettingsCheckboxDropdownControlMixin:OnSmartNavDeselect() end
+
+---@param self any
+function SettingsCheckboxDropdownControlMixin:OnSmartNavSelect() end
 
 ---@param self any
 function SettingsCheckboxDropdownControlMixin:Release() end
@@ -1212,6 +1252,7 @@ function SettingsCheckboxNarrationContextMixin:NarrationGetContext() end
 ---@class SettingsCheckboxSliderControlMixin: SettingsListElementMixin
 ---@field Checkbox any
 ---@field SliderWithSteppers any
+---@field bindingGroup PromptedBindingFooterMixin
 SettingsCheckboxSliderControlMixin = {}
 
 ---@param self any
@@ -1243,6 +1284,12 @@ function SettingsCheckboxSliderControlMixin:OnLoad() end
 ---@param self any
 ---@param value any
 function SettingsCheckboxSliderControlMixin:OnSliderValueChanged(value) end
+
+---@param self any
+function SettingsCheckboxSliderControlMixin:OnSmartNavDeselect() end
+
+---@param self any
+function SettingsCheckboxSliderControlMixin:OnSmartNavSelect() end
 
 ---@param self any
 function SettingsCheckboxSliderControlMixin:Release() end
@@ -1289,6 +1336,7 @@ function SettingsCheckboxWithButtonControlMixin:SetValue(value) end
 ---@class SettingsCheckboxWithColorSwatchControlMixin: SettingsControlMixin, SettingsCheckboxNarrationContextMixin
 ---@field Checkbox any
 ---@field ColorSwatch any
+---@field bindingGroup PromptedBindingFooterMixin
 SettingsCheckboxWithColorSwatchControlMixin = {}
 
 ---@param self any
@@ -1309,6 +1357,12 @@ function SettingsCheckboxWithColorSwatchControlMixin:OnLoad() end
 ---@param setting any
 ---@param value any
 function SettingsCheckboxWithColorSwatchControlMixin:OnSettingValueChanged(setting, value) end
+
+---@param self any
+function SettingsCheckboxWithColorSwatchControlMixin:OnSmartNavDeselect() end
+
+---@param self any
+function SettingsCheckboxWithColorSwatchControlMixin:OnSmartNavSelect() end
 
 ---@param self any
 function SettingsCheckboxWithColorSwatchControlMixin:Release() end
@@ -1426,6 +1480,7 @@ function SettingsControlMixin:ShouldInterceptSetting(value) end
 
 ---@class SettingsDropdownControlMixin: SettingsControlMixin
 ---@field Control any
+---@field settingsDropdownControlFooter PromptedBindingFooterMixin
 SettingsDropdownControlMixin = {}
 
 ---@param self any
@@ -1444,12 +1499,23 @@ function SettingsDropdownControlMixin:InitDropdown() end
 function SettingsDropdownControlMixin:NarrationGetContext() end
 
 ---@param self any
+---@param event any
+---@param ... any
+function SettingsDropdownControlMixin:OnEvent(event, ...) end
+
+---@param self any
 function SettingsDropdownControlMixin:OnLoad() end
 
 ---@param self any
 ---@param setting any
 ---@param value any
 function SettingsDropdownControlMixin:OnSettingValueChanged(setting, value) end
+
+---@param self any
+function SettingsDropdownControlMixin:OnSmartNavDeselect() end
+
+---@param self any
+function SettingsDropdownControlMixin:OnSmartNavSelect() end
 
 ---@param self any
 function SettingsDropdownControlMixin:Release() end
@@ -1785,10 +1851,14 @@ function SettingsListElementMixin:OnSettingValueChanged(setting, value) end
 function SettingsListElementMixin:Release() end
 
 ---@param self any
+---@param control any
+function SettingsListElementMixin:SetSmartNavCursorAnchor(control) end
+
+---@param self any
 ---@param tooltipFunc any
 function SettingsListElementMixin:SetTooltipFunc(tooltipFunc) end
 
----@class SettingsListMixin
+---@class SettingsListMixin: CallbackRegistryMixin
 SettingsListMixin = {}
 
 ---@param self any
@@ -1837,7 +1907,11 @@ function SettingsListSearchCategoryMixin:OnEnter() end
 function SettingsListSearchCategoryMixin:OnLeave() end
 
 ---@class SettingsListSectionHeaderMixin: DefaultTooltipMixin, SettingsNewTagMixin
+---@field customNameUpdateFunc any
 SettingsListSectionHeaderMixin = {}
+
+---@param self any
+function SettingsListSectionHeaderMixin:EvaluateState() end
 
 ---@param self any
 ---@param initializer any
@@ -1850,6 +1924,11 @@ function SettingsListSectionHeaderMixin:NarrationGetIndexInfo() end
 ---@param self any
 ---@return any ...
 function SettingsListSectionHeaderMixin:NarrationGetName() end
+
+---@param self any
+---@param event any
+---@param ... any
+function SettingsListSectionHeaderMixin:OnEvent(event, ...) end
 
 ---@param self any
 function SettingsListSectionHeaderMixin:OnLoad() end
@@ -1872,6 +1951,7 @@ function SettingsNewTagMixin:MarkSettingAsSeen() end
 ---@field isCommitInProgress any
 ---@field isSettingDefaults any
 ---@field keybindingsCategory any
+---@field lastSettingOption any
 ---@field modified any
 ---@field onCloseCallback any
 ---@field revertableSettings any
@@ -1879,6 +1959,11 @@ function SettingsNewTagMixin:MarkSettingAsSeen() end
 ---@field settings any
 ---@field tabsGroup any
 SettingsPanelMixin = {}
+
+---@param self any
+---@param category any
+---@param force any
+function SettingsPanelMixin:ActivateCategory(category, force) end
 
 ---@param self any
 ---@param category any
@@ -1893,6 +1978,9 @@ function SettingsPanelMixin:CallRefreshOnCanvases() end
 
 ---@param self any
 function SettingsPanelMixin:CancelPendingRevertTimer() end
+
+---@param self any
+function SettingsPanelMixin:CategoriesUpdated() end
 
 ---@param self any
 function SettingsPanelMixin:CheckApplyButton() end
@@ -1935,6 +2023,10 @@ function SettingsPanelMixin:CommitCanvases() end
 function SettingsPanelMixin:CommitSettings(unrevertable) end
 
 ---@param self any
+---@return PromptedBindingFooterMixin
+function SettingsPanelMixin:CreateGamepadFooter() end
+
+---@param self any
 function SettingsPanelMixin:DiscardRevertableSettings() end
 
 ---@param self any
@@ -1956,7 +2048,8 @@ function SettingsPanelMixin:ExitWithoutCommit() end
 ---@param saveBindings any
 ---@param gxRestart any
 ---@param windowUpdate any
-function SettingsPanelMixin:FinalizeCommit(saveBindings, gxRestart, windowUpdate) end
+---@param uiReload any
+function SettingsPanelMixin:FinalizeCommit(saveBindings, gxRestart, windowUpdate, uiReload) end
 
 ---@param self any
 ---@param searchText any
@@ -1965,6 +2058,13 @@ function SettingsPanelMixin:FindInitializersMatchingSearchText(searchText) end
 
 ---@param self any
 function SettingsPanelMixin:Flush() end
+
+---@param self any
+function SettingsPanelMixin:FocusApplyOrClose() end
+
+---@param self any
+---@param button any
+function SettingsPanelMixin:FocusContainer(button) end
 
 ---@param self any
 ---@param func any
@@ -1990,6 +2090,14 @@ function SettingsPanelMixin:GetCurrentCategory() end
 ---@param self any
 ---@return any
 function SettingsPanelMixin:GetCurrentLayout() end
+
+---@param self any
+---@return any
+function SettingsPanelMixin:GetFirstSmartNavFocusableSettingFrame() end
+
+---@param self any
+---@return any
+function SettingsPanelMixin:GetLastSmartNavFocusableSettingFrame() end
 
 ---@param self any
 ---@param category any
@@ -2018,6 +2126,9 @@ function SettingsPanelMixin:GetSettingsList() end
 ---@param self any
 ---@return boolean
 function SettingsPanelMixin:HasUnappliedSettings() end
+
+---@param self any
+function SettingsPanelMixin:InitGamepad() end
 
 ---@param self any
 ---@return any
@@ -2153,7 +2264,26 @@ function SettingsPanelMixin:SetKeybindingsCategory(category) end
 function SettingsPanelMixin:SetOutputText(text) end
 
 ---@param self any
+function SettingsPanelMixin:SettingsUpdated() end
+
+---@param self any
+function SettingsPanelMixin:SetupGamepad() end
+
+---@param self any
+---@param panelInfo any
+function SettingsPanelMixin:SmartNavPanelInfoAdded(panelInfo) end
+
+---@param self any
+---@return boolean?
+function SettingsPanelMixin:SmartNavigationCloseHandler() end
+
+---@param self any
 function SettingsPanelMixin:TransitionBackOpeningPanel() end
+
+---@param self any
+---@param button any
+---@return boolean?
+function SettingsPanelMixin:UnfocusContainer(button) end
 
 ---@param self any
 function SettingsPanelMixin:WipeModifiedTable() end
@@ -2206,6 +2336,7 @@ function SettingsSearchableElementMixin:ShouldShow() end
 
 ---@class SettingsSliderControlMixin: SettingsControlMixin
 ---@field SliderWithSteppers any
+---@field bindingGroup PromptedBindingFooterMixin
 SettingsSliderControlMixin = {}
 
 ---@param self any
@@ -2230,6 +2361,12 @@ function SettingsSliderControlMixin:OnSettingValueChanged(setting, value) end
 ---@param self any
 ---@param value any
 function SettingsSliderControlMixin:OnSliderValueChanged(value) end
+
+---@param self any
+function SettingsSliderControlMixin:OnSmartNavDeselect() end
+
+---@param self any
+function SettingsSliderControlMixin:OnSmartNavSelect() end
 
 ---@param self any
 function SettingsSliderControlMixin:Release() end
@@ -2387,6 +2524,7 @@ NewSettingsSeen = {}
 ---@field Button2 KeyBindingFrameBindingTemplate.Button2
 ---@field Highlight Texture
 ---@field Label FontString
+---@field ModifierWarning Texture
 ---@field NewFeature NewFeatureLabelTemplate
 ---@field Buttons (KeyBindingFrameBindingTemplate.Button1|KeyBindingFrameBindingTemplate.Button2)[]
 
@@ -2494,7 +2632,7 @@ NewSettingsSeen = {}
 
 -- Named frames
 
----@class SettingsPanel: Frame, SettingsPanelMixin, SettingsFrameTemplate
+---@class SettingsPanel: Frame, SettingsPanelMixin, SettingsFrameTemplate, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field AddOnsTab SettingsPanel.AddOnsTab
 ---@field ApplyButton UIPanelButtonTemplate
 ---@field CategoryList SettingsCategoryListTemplate
@@ -2504,6 +2642,7 @@ NewSettingsSeen = {}
 ---@field InputBlocker Frame
 ---@field OutputText FontString
 ---@field SearchBox SearchBoxTemplate
+---@field layoutType string
 SettingsPanel = {}
 
 ---@class SettingsPanel.AddOnsTab: Button, MinimalTabTemplate

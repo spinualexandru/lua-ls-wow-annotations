@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -11,6 +11,47 @@ function AlertMountEquipmentFeatureMixin:ClearAlert() end
 
 ---@param self any
 function AlertMountEquipmentFeatureMixin:ValidateIsShown() end
+
+---@class CollectionsCountTemplateMixin
+CollectionsCountTemplateMixin = {}
+
+---@param self any
+function CollectionsCountTemplateMixin:OnLoad() end
+
+---@param self any
+---@param displayStyle any
+function CollectionsCountTemplateMixin:UpdateDisplayStyle(displayStyle) end
+
+---@class CollectionsJournalMixin
+---@field TABS_DATA table<integer, table>
+CollectionsJournalMixin = {}
+
+---@param self any
+function CollectionsJournalMixin:FocusGamepad() end
+
+---@param self any
+---@param tabID any
+---@return any
+function CollectionsJournalMixin:GetPageTitleText(tabID) end
+
+---@param self any
+function CollectionsJournalMixin:InitializeGamepad() end
+
+---@param self any
+function CollectionsJournalMixin:RegisterForTransitions() end
+
+---@param self any
+function CollectionsJournalMixin:SetupGamepad() end
+
+---@param self any
+function CollectionsJournalMixin:SetupTabs() end
+
+---@param self any
+function CollectionsJournalMixin:UnfocusGamepad() end
+
+---@param self any
+---@param selectedID any
+function CollectionsJournalMixin:UpdateTabFocus(selectedID) end
 
 ---@class CollectionsPagingMixin
 ---@field currentPage any
@@ -248,6 +289,59 @@ function MountJournalDynamicFlightModeButtonMixin:OnShow() end
 ---@param self any
 function MountJournalDynamicFlightModeButtonMixin:UpdateIcon() end
 
+---@class MountJournalMixin
+---@field cameraBindings any
+---@field footer any
+MountJournalMixin = {}
+
+---@param self any
+function MountJournalMixin:InitializeGamepad() end
+
+---@param self any
+function MountJournalMixin:RegisterForTransitions() end
+
+---@param self any
+---@param inX any
+---@param inY any
+function MountJournalMixin:RotateAndZoomMount(inX, inY) end
+
+---@param self any
+function MountJournalMixin:SetupGamepad() end
+
+---@param self any
+---@return PromptedBindingFooterMixin
+function MountJournalMixin:SetupGamepadFooter() end
+
+---@param self any
+function MountJournalMixin:SmartNavSelectFirstButton() end
+
+---@param self any
+function MountJournalMixin:SmartNavTabFocus() end
+
+---@param self any
+function MountJournalMixin:SmartNavTabUnfocus() end
+
+---@param self any
+---@param show any
+function MountJournalMixin:SmartNavUpdateTabFocus(show) end
+
+---@class MountJournalModelSceneMixin
+MountJournalModelSceneMixin = {}
+
+---@param self any
+---@param button any
+function MountJournalModelSceneMixin:OnEnter(button) end
+
+---@param self any
+---@param button any
+function MountJournalModelSceneMixin:OnLeave(button) end
+
+---@param self any
+function MountJournalModelSceneMixin:OnSmartNavDeselect() end
+
+---@param self any
+function MountJournalModelSceneMixin:OnSmartNavSelect() end
+
 ---@class MountJournalOpenDynamicFlightSkillTreeButtonMixin
 MountJournalOpenDynamicFlightSkillTreeButtonMixin = {}
 
@@ -275,6 +369,9 @@ function MountJournalSummonRandomFavoriteSpellFrameMixin:OnIconDragStart() end
 ---@param self any
 function MountJournalSummonRandomFavoriteSpellFrameMixin:OnIconEnter() end
 
+---@param self any
+function MountJournalSummonRandomFavoriteSpellFrameMixin:UpdateVisibility() end
+
 ---@class MountJournalToggleDynamicFlightFlyoutButtonMixin: FlyoutButtonMixin
 ---@field canSpendDragonridingGlyphs any
 MountJournalToggleDynamicFlightFlyoutButtonMixin = {}
@@ -301,6 +398,15 @@ function MountJournalToggleDynamicFlightFlyoutButtonMixin:UpdateUnspentGlyphsAni
 
 ---@param self any
 function MountJournalToggleDynamicFlightFlyoutButtonMixin:UpdateVisibility() end
+
+---@class MountListButtonMixin
+MountListButtonMixin = {}
+
+---@param self any
+function MountListButtonMixin:OnGamepadReleased() end
+
+---@param self any
+function MountListButtonMixin:OnSmartNavSelect() end
 
 ---@class PetJournalDragButtonMixin
 PetJournalDragButtonMixin = {}
@@ -417,6 +523,39 @@ function SuppressedMountEquipmentButtonMixin:OnEnter() end
 ---@param self any
 function SuppressedMountEquipmentButtonMixin:OnLeave() end
 
+---@class ToyBoxMixin
+---@field footer any
+ToyBoxMixin = {}
+
+---@param self any
+function ToyBoxMixin:InitializeGamepad() end
+
+---@param self any
+function ToyBoxMixin:RegisterForTransitions() end
+
+---@param self any
+function ToyBoxMixin:SetupGamepad() end
+
+---@param self any
+---@return PromptedBindingFooterMixin
+function ToyBoxMixin:SetupGamepadFooter() end
+
+---@param self any
+function ToyBoxMixin:SmartNavTabFocus() end
+
+---@param self any
+function ToyBoxMixin:SmartNavTabUnfocus() end
+
+---@param self any
+---@param show any
+function ToyBoxMixin:SmartNavUpdateTabFocus(show) end
+
+---@param self any
+function ToyBoxMixin:TurnPageLeft() end
+
+---@param self any
+function ToyBoxMixin:TurnPageRight() end
+
 ---@class WarbandSceneJounalMixin
 ---@field activeSearchParams any
 WarbandSceneJounalMixin = {}
@@ -462,6 +601,7 @@ function WardrobeCollectionClassDropdownMixin:SetClassFilter(classID) end
 
 ---@class WardrobeCollectionFrameMixin
 ---@field activeFrame any
+---@field footer any
 ---@field fromSuggestedContent any
 ---@field inAlternateForm any
 ---@field jumpToVisualID any
@@ -518,6 +658,15 @@ function WardrobeCollectionFrameMixin:InitBaseSetsFilterButton() end
 function WardrobeCollectionFrameMixin:InitItemsFilterButton() end
 
 ---@param self any
+---@param dropdown any
+---@param rootDescription any
+---@param CreateSourceFilters any
+function WardrobeCollectionFrameMixin:InitItemsFilterButtonSetupMenu(dropdown, rootDescription, CreateSourceFilters) end
+
+---@param self any
+function WardrobeCollectionFrameMixin:InitializeGamepad() end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function WardrobeCollectionFrameMixin:OnEvent(event, ...) end
@@ -547,6 +696,9 @@ function WardrobeCollectionFrameMixin:OpenTransmogLink(link) end
 function WardrobeCollectionFrameMixin:RefreshCameras() end
 
 ---@param self any
+function WardrobeCollectionFrameMixin:RegisterForTransitions() end
+
+---@param self any
 function WardrobeCollectionFrameMixin:RestartSearchTracking() end
 
 ---@param self any
@@ -566,10 +718,33 @@ function WardrobeCollectionFrameMixin:SetSearch(text) end
 function WardrobeCollectionFrameMixin:SetTab(tabID) end
 
 ---@param self any
+function WardrobeCollectionFrameMixin:SetupGamepad() end
+
+---@param self any
+---@return PromptedBindingFooterMixin
+function WardrobeCollectionFrameMixin:SetupGamepadFooter() end
+
+---@param self any
 function WardrobeCollectionFrameMixin:ShowItemTrackingHelptipOnShow() end
 
 ---@param self any
+function WardrobeCollectionFrameMixin:SmartNavTabFocus() end
+
+---@param self any
+function WardrobeCollectionFrameMixin:SmartNavTabUnfocus() end
+
+---@param self any
+---@param show any
+function WardrobeCollectionFrameMixin:SmartNavUpdateTabFocus(show) end
+
+---@param self any
 function WardrobeCollectionFrameMixin:SwitchSearchCategory() end
+
+---@param self any
+function WardrobeCollectionFrameMixin:TurnPageLeft() end
+
+---@param self any
+function WardrobeCollectionFrameMixin:TurnPageRight() end
 
 ---@param self any
 ---@param value any
@@ -690,6 +865,7 @@ function WardrobeItemModelMixin:UpdateTrackingDisabledOverlay() end
 ---@field PAGE_SIZE any
 ---@field activeCategory any
 ---@field chosenVisualSources any
+---@field defaultSectionSpacing integer
 ---@field filteredVisualsList any
 ---@field geoDirty any
 ---@field illusionWeaponAppearanceID any
@@ -699,7 +875,11 @@ function WardrobeItemModelMixin:UpdateTrackingDisabledOverlay() end
 ---@field lastWeaponCategory any
 ---@field latestAppearanceID any
 ---@field resetPageOnSearchUpdated any
+---@field shorterSectionSpacing integer
 ---@field slotAllowed any
+---@field slots table<any, any>
+---@field spacingNoSmallButton integer
+---@field spacingWithSmallButton integer
 ---@field tooltipModel any
 ---@field tooltipVisualID any
 ---@field trackingModifierDown any
@@ -837,6 +1017,9 @@ function WardrobeItemsCollectionMixin:OnUnitModelChangedEvent() end
 function WardrobeItemsCollectionMixin:OnUpdate() end
 
 ---@param self any
+function WardrobeItemsCollectionMixin:OverrideDefaults() end
+
+---@param self any
 function WardrobeItemsCollectionMixin:RefreshAppearanceTooltip() end
 
 ---@param self any
@@ -866,6 +1049,10 @@ function WardrobeItemsCollectionMixin:SetAppearanceTooltip(frame) end
 ---@param visualID any
 ---@param sourceID any
 function WardrobeItemsCollectionMixin:SetChosenVisualSource(visualID, sourceID) end
+
+---@param self any
+---@param category any
+function WardrobeItemsCollectionMixin:SetProgressBarVisibility(category) end
 
 ---@param self any
 function WardrobeItemsCollectionMixin:SortVisuals() end
@@ -959,10 +1146,6 @@ function WardrobeSetsCollectionMixin:GetSelectedSetID() end
 function WardrobeSetsCollectionMixin:HandleKey(key) end
 
 ---@param self any
----@return any
-function WardrobeSetsCollectionMixin:HasSetsToShow() end
-
----@param self any
 ---@param event any
 ---@param ... any
 function WardrobeSetsCollectionMixin:OnEvent(event, ...) end
@@ -1012,6 +1195,10 @@ function WardrobeSetsCollectionMixin:SetAppearanceTooltip(frame) end
 ---@param self any
 ---@param itemFrame any
 function WardrobeSetsCollectionMixin:SetItemFrameQuality(itemFrame) end
+
+---@param self any
+---@param show any
+function WardrobeSetsCollectionMixin:SetProgressBarVisibility(show) end
 
 ---@param self any
 function WardrobeSetsCollectionMixin:UpdateProgressBar() end
@@ -1151,13 +1338,24 @@ function CollectionItemListButton_SetRedOverlayShown(self, showRedOverlay) end
 ---@param ... any
 function CollectionsButton_OnEvent(self, event, ...) end
 
-function CollectionsJournal_CheckAndDisplayHeirloomsTab() end
+function CollectionsJournal_CheckAndDisplayTabs() end
+
+---@param self any
+function CollectionsJournal_ClickTab(self) end
 
 ---@param self any
 ---@return any
 function CollectionsJournal_GetTab(self) end
 
+---@param tabContainer any
+---@return any
+function CollectionsJournal_GetTab_Internal(tabContainer) end
+
 function CollectionsJournal_HideTabHelpTips() end
+
+---@param tabContainer any
+---@param tabID any
+function CollectionsJournal_HideTab_Internal(tabContainer, tabID) end
 
 ---@return any
 function CollectionsJournal_LoadUI() end
@@ -1166,17 +1364,35 @@ function CollectionsJournal_LoadUI() end
 function CollectionsJournal_OnHide(self) end
 
 ---@param self any
+function CollectionsJournal_OnLoad(self) end
+
+---@param self any
 function CollectionsJournal_OnShow(self) end
+
+---@param self any
+function CollectionsJournal_SearchBox_OnLoad(self) end
+
+---@param tabContainer any
+---@param numTabs any
+function CollectionsJournal_SetNumTabs_Internal(tabContainer, numTabs) end
 
 ---@param self any
 ---@param tab any
 function CollectionsJournal_SetTab(self, tab) end
 
+---@param tabContainer any
+---@param tab any
+function CollectionsJournal_SetTab_Internal(tabContainer, tab) end
+
+---@param tabContainer any
+---@param tabID any
+function CollectionsJournal_ShowTab_Internal(tabContainer, tabID) end
+
 ---@param self any
 function CollectionsJournal_UpdateSelectedTab(self) end
 
 ---@param tabIndex any
----@return boolean
+---@return any ...
 function CollectionsJournal_ValidateTab(tabIndex) end
 
 ---@param self any
@@ -1392,6 +1608,15 @@ function MountJournal_ValidateCursorDragSourceCompatible(self) end
 ---@param self any
 ---@param button any
 function MountListDragButton_OnClick(self, button) end
+
+---@param parent any
+---@param index any
+function MountListItem_CreateContextMenu(parent, index) end
+
+---@param self any
+---@param index any
+---@return any ...
+function MountListItem_IsCollected(self, index) end
 
 ---@param self any
 ---@param button any
@@ -1619,7 +1844,7 @@ function ToyBox_UpdateButtons() end
 function ToyBox_UpdatePages() end
 
 ---@param self any
-function ToyBox_UpdateProgressBar(self) end
+function ToyBox_UpdateProgress(self) end
 
 ---@param self any
 ---@param itemID any
@@ -1627,6 +1852,10 @@ function ToySpellButton_CreateContextMenu(self, itemID) end
 
 ---@param self any
 function ToySpellButton_FadeInIcon(self) end
+
+---@param self any
+---@return boolean
+function ToySpellButton_HasFanFare(self) end
 
 ---@param self any
 ---@param button any
@@ -1649,9 +1878,28 @@ function ToySpellButton_OnModifiedClick(self, button) end
 function ToySpellButton_OnShow(self) end
 
 ---@param self any
+function ToySpellButton_Unwrap(self) end
+
+---@param self any
 function ToySpellButton_UpdateButton(self) end
 
 -- Global variables and constants
+
+BLIZZARD_COLLECTIONS_COUNT_DISPLAY_STYLE = BLIZZARD_COLLECTIONS_COUNT_DISPLAY_STYLE_LEFT
+
+BLIZZARD_COLLECTIONS_COUNT_DISPLAY_STYLE_CENTER = "CENTER"
+
+BLIZZARD_COLLECTIONS_COUNT_DISPLAY_STYLE_LEFT = "LEFT"
+
+BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES = true
+
+BLIZZARD_COLLECTIONS_PETS_SHOW_SUMMON_RANDOM = true
+
+BLIZZARD_COLLECTIONS_TAB_STYLE = BLIZZARD_COLLECTIONS_TAB_STYLE_BOTTOM
+
+BLIZZARD_COLLECTIONS_TAB_STYLE_BOTTOM = "BOTTOM"
+
+BLIZZARD_COLLECTIONS_TAB_STYLE_SIDE = "SIDE"
 
 COLLECTIONS_FANFARE_ICON = "Interface/Icons/Item_Shop_GiftBox01"
 
@@ -1684,7 +1932,19 @@ WARDROBE_TAB_SETS = 2
 
 ---@class AlertMountEquipmentFeatureTemplate: Frame, AlertMountEquipmentFeatureMixin, NewFeatureLabelTemplate
 
+---@class CollectionsCountTemplate: Frame, CollectionsCountTemplateMixin, InsetFrameTemplate3
+---@field Count FontString
+---@field Label FontString
+
 ---@class CollectionsJournalTab: Button, PanelTabButtonTemplate
+
+---@class CollectionsJournalTabContainer: Frame
+---@field HeirloomsTab CollectionsJournalTab
+---@field MountsTab CollectionsJournalTab
+---@field PetsTab CollectionsJournalTab
+---@field ToysTab CollectionsJournalTab
+---@field WarbandScenesTab CollectionsJournalTab
+---@field WardrobeTab CollectionsJournalTab
 
 ---@class CollectionsNextPageButton: Button
 
@@ -1829,10 +2089,12 @@ WARDROBE_TAB_SETS = 2
 ---@field SlotBorder Texture
 ---@field SlotBorderOpen Texture
 
----@class MountListButtonTemplate: Button
+---@class MountListButtonTemplate: Button, MountListButtonMixin
 ---@field DragButton MountListButtonTemplate.DragButton
+---@field HighlightTexture Texture
 ---@field SteadyFlightLabel FontString
 ---@field background Texture
+---@field buttonContext string
 ---@field factionIcon Texture
 ---@field favorite Texture
 ---@field icon Texture
@@ -1854,6 +2116,9 @@ WARDROBE_TAB_SETS = 2
 ---@field BlackCover Texture
 ---@field LevelRequirement FontString
 ---@field icon Texture
+
+---@class ToyProgressTracker: StatusBar, CollectionsProgressBarTemplate
+---@field isBar boolean
 
 ---@class ToySpellButtonTemplate: CheckButton, CollectionsSpellButtonTemplate
 
@@ -1904,6 +2169,7 @@ WARDROBE_TAB_SETS = 2
 ---@field Highlight Texture
 ---@field NormalTexture Texture
 ---@field SelectedTexture Texture
+---@field buttonContext string
 ---@field isSecondary boolean
 ---@field transmogType any
 
@@ -1915,13 +2181,9 @@ WARDROBE_TAB_SETS = 2
 
 -- Named frames
 
----@class CollectionsJournal: Frame, PortraitFrameTemplate
----@field HeirloomsTab CollectionsJournalTab
----@field MountsTab CollectionsJournalTab
----@field PetsTab CollectionsJournalTab
----@field ToysTab CollectionsJournalTab
----@field WarbandScenesTab CollectionsJournalTab
----@field WardrobeTab CollectionsJournalTab
+---@class CollectionsJournal: Frame, CollectionsJournalMixin, PortraitFrameTemplate
+---@field TabContainer CollectionsJournalTabContainer
+---@field TabIndicators CollectionsJournalTabIndicators
 CollectionsJournal = {}
 
 ---@type Texture
@@ -1933,23 +2195,15 @@ CollectionsJournalCloseButton = nil
 ---@type Texture
 CollectionsJournalPortrait = nil
 
----@type CollectionsJournalTab
-CollectionsJournalTab1 = nil
+---@class CollectionsJournalTabIndicators: Frame, GamepadTabIndicatorsTemplate
+---@field isVertical boolean
+CollectionsJournalTabIndicators = {}
 
----@type CollectionsJournalTab
-CollectionsJournalTab2 = nil
+---@type GamepadTabIndicatorsTemplate.LeftTabButton
+CollectionsJournalTabIndicatorsLeftTabButton = nil
 
----@type CollectionsJournalTab
-CollectionsJournalTab3 = nil
-
----@type CollectionsJournalTab
-CollectionsJournalTab4 = nil
-
----@type CollectionsJournalTab
-CollectionsJournalTab5 = nil
-
----@type CollectionsJournalTab
-CollectionsJournalTab6 = nil
+---@type GamepadTabIndicatorsTemplate.RightTabButton
+CollectionsJournalTabIndicatorsRightTabButton = nil
 
 ---@type FontString
 CollectionsJournalTitleText = nil
@@ -1975,7 +2229,7 @@ HeirloomsJournalSearchBoxClearButton = nil
 ---@type Texture
 HeirloomsJournalSearchBoxSearchIcon = nil
 
----@class MountJournal: Frame
+---@class MountJournal: Frame, MountJournalMixin
 ---@field BottomLeftInset MountJournal.BottomLeftInset
 ---@field DynamicFlightFlyoutPopup MountJournal.DynamicFlightFlyoutPopup
 ---@field FilterDropdown MountJournal.FilterDropdown
@@ -1988,7 +2242,7 @@ HeirloomsJournalSearchBoxSearchIcon = nil
 ---@field ScrollBox WowScrollBoxList
 ---@field SummonRandomFavoriteSpellFrame MountJournal.SummonRandomFavoriteSpellFrame
 ---@field ToggleDynamicFlightFlyoutButton MountJournal.ToggleDynamicFlightFlyoutButton
----@field searchBox SearchBoxTemplate
+---@field searchBox MountJournalSearchBox
 MountJournal = {}
 
 ---@class MountJournal.BottomLeftInset: Frame, InsetFrameTemplate
@@ -2019,9 +2273,8 @@ MountJournal = {}
 ---@class MountJournal.FilterDropdown: DropdownButton, WowStyle1FilterDropdownTemplate
 ---@field resizeToText boolean
 
----@class MountJournal.MountCount: Frame, InsetFrameTemplate3
----@field Count FontString
----@field Label FontString
+---@class MountJournal.MountCount: Frame, CollectionsCountTemplate
+---@field labelText any
 
 ---@class MountJournal.MountDisplay: Frame
 ---@field InfoButton MountJournal.MountDisplay.InfoButton
@@ -2039,13 +2292,19 @@ MountJournal = {}
 ---@field NewGlow Texture
 ---@field Source FontString
 ---@field hasIconHyperlinks boolean
+---@field smartNavigationIgnored boolean
 
----@class MountJournal.MountDisplay.ModelScene: ModelScene, WrappedAndUnwrappedModelScene
----@field ControlFrame ModelSceneControlFrameTemplate
+---@class MountJournal.MountDisplay.ModelScene: ModelScene, MountJournalModelSceneMixin, WrappedAndUnwrappedModelScene
+---@field ControlFrame MountJournal.MountDisplay.ModelScene.ControlFrame
 ---@field TogglePlayer MountJournal.MountDisplay.ModelScene.TogglePlayer
+---@field buttonContext string
+
+---@class MountJournal.MountDisplay.ModelScene.ControlFrame: Frame, ModelSceneControlFrameTemplate
+---@field smartNavigationIgnored boolean
 
 ---@class MountJournal.MountDisplay.ModelScene.TogglePlayer: CheckButton, PlayerPreviewToggle, UICheckButtonTemplate
 ---@field TogglePlayerText FontString
+---@field smartNavigationIgnored boolean
 
 ---@class MountJournal.SummonRandomFavoriteSpellFrame: Frame, MountJournalSummonRandomFavoriteSpellFrameMixin, UIPanelSpellButtonFrameTemplate
 ---@field labelText any
@@ -2071,8 +2330,14 @@ MountJournalMountButtonText = nil
 ---@type FontString
 MountJournalName = nil
 
----@type SearchBoxTemplate
-MountJournalSearchBox = nil
+---@class MountJournalSearchBox: EditBox, SearchBoxTemplate
+---@field GamepadFocusIcon MountJournalSearchBox.GamepadFocusIcon
+---@field smartNavigationIgnored boolean
+MountJournalSearchBox = {}
+
+---@class MountJournalSearchBox.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@type SearchBoxTemplate.clearButton
 MountJournalSearchBoxClearButton = nil
@@ -2110,13 +2375,12 @@ PetJournal = {}
 ---@class PetJournal.HealPetSpellFrame: Frame, PetJournalHealPetSpellFrameMixin, UIPanelSpellButtonFrameTemplate
 ---@field spellID number
 
----@class PetJournal.PetCount: Frame, InsetFrameTemplate3
----@field Count FontString
----@field Label FontString
+---@class PetJournal.PetCount: Frame, CollectionsCountTemplate
+---@field labelText any
 
 ---@class PetJournal.SummonRandomPetSpellFrame: Frame, PetJournalSummonRandomPetSpellFrameMixin, UIPanelSpellButtonFrameTemplate
 ---@field labelText any
----@field spellID number
+---@field spellID any
 
 ---@class PetJournalAchievementStatus: Button
 ---@field SumText FontString
@@ -2951,16 +3215,19 @@ PetJournalSummonButtonText = nil
 ---@type MainHelpPlateButton
 PetJournalTutorialButton = nil
 
----@class ToyBox: Frame
+---@class ToyBox: Frame, ToyBoxMixin
 ---@field FilterDropdown ToyBox.FilterDropdown
----@field PagingFrame CollectionsPagingFrameTemplate
+---@field PagingFrame ToyBox.PagingFrame
+---@field ProgressTracker ToyProgressTracker
 ---@field iconsFrame ToyBox.iconsFrame
----@field progressBar CollectionsProgressBarTemplate
----@field searchBox SearchBoxTemplate
+---@field searchBox ToyBox.searchBox
 ToyBox = {}
 
 ---@class ToyBox.FilterDropdown: DropdownButton, WowStyle1FilterDropdownTemplate
 ---@field resizeToText boolean
+
+---@class ToyBox.PagingFrame: Frame, CollectionsPagingFrameTemplate
+---@field smartNavigationIgnored boolean
 
 ---@class ToyBox.iconsFrame: Frame, CollectionsBackgroundTemplate
 ---@field spellButton1 ToySpellButtonTemplate
@@ -2981,6 +3248,14 @@ ToyBox = {}
 ---@field spellButton7 ToySpellButtonTemplate
 ---@field spellButton8 ToySpellButtonTemplate
 ---@field spellButton9 ToySpellButtonTemplate
+
+---@class ToyBox.searchBox: EditBox, SearchBoxTemplate
+---@field GamepadFocusIcon ToyBox.searchBox.GamepadFocusIcon
+---@field smartNavigationIgnored boolean
+
+---@class ToyBox.searchBox.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class TrackingInterfaceShortcutsFrame: Frame
 ---@field HeaderText FontString
@@ -3036,7 +3311,12 @@ WardrobeCollectionFrame = {}
 ---@class WardrobeCollectionFrame.ClassDropdown: DropdownButton, WardrobeCollectionClassDropdownMixin, WowStyle1DropdownTemplate
 
 ---@class WardrobeCollectionFrame.FilterButton: DropdownButton, WowStyle1FilterDropdownTemplate
+---@field GamepadFocusIcon WardrobeCollectionFrame.FilterButton.GamepadFocusIcon
 ---@field resizeToText boolean
+
+---@class WardrobeCollectionFrame.FilterButton.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class WardrobeCollectionFrame.InfoButton: Button, WardrobeCollectionTutorialMixin, MainHelpPlateButton
 
@@ -3099,8 +3379,13 @@ WardrobeCollectionFrame = {}
 ---@class WardrobeCollectionFrame.SetsCollectionFrame.Model: DressUpModel, WardrobeSetsDetailsModelMixin
 
 ---@class WardrobeCollectionFrameSearchBox: EditBox, WardrobeCollectionFrameSearchBoxMixin, SearchBoxTemplate
+---@field GamepadFocusIcon WardrobeCollectionFrameSearchBox.GamepadFocusIcon
 ---@field ProgressFrame WardrobeCollectionFrameSearchBox.ProgressFrame
 WardrobeCollectionFrameSearchBox = {}
+
+---@class WardrobeCollectionFrameSearchBox.GamepadFocusIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class WardrobeCollectionFrameSearchBox.ProgressFrame: Frame, WardrobeCollectionFrameSearchBoxProgressMixin
 ---@field LoadingFrame WardrobeCollectionFrameSearchBox.ProgressFrame.LoadingFrame

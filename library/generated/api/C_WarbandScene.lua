@@ -33,6 +33,9 @@ function C_WarbandScene.SearchWarbandSceneEntries(searchParams) end
 ---@param favorite boolean
 function C_WarbandScene.SetFavorite(warbandSceneID, favorite) end
 
+---@return boolean areWarbandScenesAvailable
+function C_WarbandScene.WarbandScenesAvailable() end
+
 ---@class WarbandSceneEntry
 ---@field warbandSceneID number Default: `0`.
 ---@field name string

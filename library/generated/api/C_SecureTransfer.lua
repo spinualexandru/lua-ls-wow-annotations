@@ -29,12 +29,20 @@ function C_SecureTransfer.GetHousingPurchaseQuantity() end
 function C_SecureTransfer.GetHousingVCPurchaseProductID() end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
----@return MailInfo mailInfo
-function C_SecureTransfer.GetMailInfo() end
+---@return MailReceiveInfo mailInfo
+function C_SecureTransfer.GetMailReceiveInfo() end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@return MailSendInfo mailInfo
+function C_SecureTransfer.GetMailSendInfo() end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---@return string? name
 function C_SecureTransfer.GetTradePartner() end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@return number productID
+function C_SecureTransfer.GetVCPurchaseProductID() end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 function C_SecureTransfer.SendMail() end
@@ -43,6 +51,17 @@ function C_SecureTransfer.SendMail() end
 ---@return boolean shouldShow
 function C_SecureTransfer.ShouldShowTradeOfferWarning() end
 
----@class MailInfo
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@return boolean shouldShow
+function C_SecureTransfer.ShouldShowTradeRMTWarning() end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+function C_SecureTransfer.TakeMailMoney() end
+
+---@class MailReceiveInfo
+---@field sender string
+---@field money number
+
+---@class MailSendInfo
 ---@field target string
 ---@field sendMoney number

@@ -17,6 +17,11 @@ function C_CharacterServices.AssignFCMDistribution(...) end
 ---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
 ---@param ... any
 ---@return any ...
+function C_CharacterServices.AssignHCTDistribution(...) end
+
+---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
+---@param ... any
+---@return any ...
 function C_CharacterServices.AssignNameChangeDistribution(...) end
 
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
@@ -83,6 +88,16 @@ function C_CharacterServices.GetCharacterServiceDisplayDataByVASType(...) end
 ---@return any ...
 function C_CharacterServices.GetCharacterServiceDisplayInfo(...) end
 
+---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
+---@param ... any
+---@return any ...
+function C_CharacterServices.GetHardcoreTransferSuperDistrictDestinations(...) end
+
+---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
+---@param ... any
+---@return any ...
+function C_CharacterServices.GetPaidCharacterTransferSuperDistrictDestinations(...) end
+
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
 ---@param ... any
@@ -100,6 +115,11 @@ function C_CharacterServices.HasRequiredBoostForClassTrial(...) end
 ---@param ... any
 ---@return any ...
 function C_CharacterServices.HasRequiredBoostForUnrevoke(...) end
+
+---* Signature unknown: not described by Blizzard's API documentation or the community wiki.
+---@param ... any
+---@return any ...
+function C_CharacterServices.IsRealmlessRealmSelectionEnabled(...) end
 
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---* Signature unknown: not described by Blizzard's API documentation or the community wiki.

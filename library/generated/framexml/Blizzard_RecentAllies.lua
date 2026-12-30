@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -405,6 +405,10 @@ RecentAlliesUtil = {}
 ---@return any
 function RecentAlliesUtil.GenerateContextStringForInteraction(interactionData) end
 
+---@param characterData any
+---@return any
+function RecentAlliesUtil.GetBestDisplayNameForCharacter(characterData) end
+
 ---@param stateData any
 ---@return integer
 function RecentAlliesUtil.GetBestSocialUIPresenceTypeForStateData(stateData) end
@@ -412,6 +416,13 @@ function RecentAlliesUtil.GetBestSocialUIPresenceTypeForStateData(stateData) end
 ---@param time any
 ---@return any ...
 function RecentAlliesUtil.GetFormattedTime(time) end
+
+---@param interactionCategoryFilter any
+---@return any
+function RecentAlliesUtil.GetLabelForInteractionCategoryFilter(interactionCategoryFilter) end
+
+---@return table
+function RecentAlliesUtil.GetSupportedInteractionCategoryFiltersForCurrentGameType() end
 
 -- XML templates
 

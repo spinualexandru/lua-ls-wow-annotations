@@ -147,6 +147,11 @@ function C_AuctionHouse.GetItemKeyInfo(itemKey, restrictQualityToFilter) end
 ---@return number? requiredLevel
 function C_AuctionHouse.GetItemKeyRequiredLevel(itemKey) end
 
+---Returns a link for an item in this key's results with player-applied enchants, gems and reforges stripped
+---@param itemKey ItemKey
+---@return string? sampleItemLink
+function C_AuctionHouse.GetItemKeySampleLink(itemKey) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_AuctionHouse.GetItemSearchResultInfo)
 ---@param itemKey ItemKey
 ---@param itemSearchResultIndex luaIndex

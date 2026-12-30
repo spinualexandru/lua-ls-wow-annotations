@@ -12,7 +12,8 @@ function C_Minimap.CanTrackBattlePets() end
 function C_Minimap.ClearAllTracking() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Minimap.ClearMinimapInsetInfo)
-function C_Minimap.ClearMinimapInsetInfo() end
+---@param id string
+function C_Minimap.ClearMinimapInsetInfo(id) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Minimap.GetDefaultTrackingValue)
 ---@param filterType Enum.MinimapTrackingFilter
@@ -92,10 +93,12 @@ function C_Minimap.SetDrawGroundTextures(draw) end
 function C_Minimap.SetIgnoreRotateMinimap(ignore) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Minimap.SetMinimapInsetInfo)
+---@param id string
 ---@param minAngle number
 ---@param maxAngle number
 ---@param scalar number
-function C_Minimap.SetMinimapInsetInfo(minAngle, maxAngle, scalar) end
+---@param isCircular boolean
+function C_Minimap.SetMinimapInsetInfo(id, minAngle, maxAngle, scalar, isCircular) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Minimap.SetTracking)
 ---@param index luaIndex

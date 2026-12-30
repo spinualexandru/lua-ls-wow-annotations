@@ -14,3 +14,7 @@ function C_Tutorial.GetCombatEventInfo() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Tutorial.ReturnToTutorialArea)
 function C_Tutorial.ReturnToTutorialArea() end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param skipTutorial boolean
+function C_Tutorial.SendTutorialStartButtonTelem(skipTutorial) end

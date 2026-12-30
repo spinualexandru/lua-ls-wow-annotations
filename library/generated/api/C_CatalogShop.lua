@@ -15,12 +15,14 @@ function C_CatalogShop.BulkPurchaseProducts(productIDs) end
 ---@param decorGUIDs WOWGUID[]
 function C_CatalogShop.BulkRefundDecors(decorGUIDs) end
 
+---@return boolean force
+function C_CatalogShop.BypassAchievementRequirement() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.CloseCatalogShopInteraction)
 function C_CatalogShop.CloseCatalogShopInteraction() end
 
----[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.ConfirmHousingPurchase)
 ---@param productIDs number[]
-function C_CatalogShop.ConfirmHousingPurchase(productIDs) end
+function C_CatalogShop.ConfirmVCProductPurchase(productIDs) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.FindBestCurrencyProductForNeededAmount)
 ---@param vcCurrencyCode string
@@ -112,6 +114,10 @@ function C_CatalogShop.GetRefundableDecors(productIdFilterOpt) end
 ---@return number[] sectionIDs
 function C_CatalogShop.GetSectionIDsForCategory(categoryID) end
 
+---@param bundleProductID number
+---@return CatalogShopSelectionGroupInfo[] selectionGroups
+function C_CatalogShop.GetSelectionGroupInfo(bundleProductID) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.GetSpellVisualInfoForMount)
 ---@param spellVisualID number
 ---@return CatalogShopSpellVisualInfo spellVisualInfo
@@ -129,6 +135,9 @@ function C_CatalogShop.GetVirtualCurrencyBalance(currencyCode) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.HasNewProducts)
 ---@return boolean hasNewProducts
 function C_CatalogShop.HasNewProducts() end
+
+---@return boolean isDone
+function C_CatalogShop.IsFinishedLoadingVirtualCurrencies() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.IsProductIncludedInAnyBundle)
 ---@param productID number
@@ -149,6 +158,9 @@ function C_CatalogShop.OnLegalPersonalizedOptOutClicked() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.OpenCatalogShopInteractionFromHouse)
 ---@return string shoppingSessionUUIDStr
 function C_CatalogShop.OpenCatalogShopInteractionFromHouse() end
+
+---@return string shoppingSessionUUIDStr
+function C_CatalogShop.OpenCatalogShopInteractionFromRewards() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.OpenCatalogShopInteractionFromShop)
 ---@return string shoppingSessionUUIDStr
@@ -178,12 +190,22 @@ function C_CatalogShop.ProductSelectedTelemetry(categoryId, sectionId, catalogSh
 ---@return boolean canPurchase
 function C_CatalogShop.PurchaseProduct(productID) end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+---@param productID number
+---@param selectedProductIDs? number[]
+---@return boolean canPurchase
+function C_CatalogShop.PurchaseProductWithSelectedProducts(productID, selectedProductIDs) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.RefreshRefundableDecors)
 function C_CatalogShop.RefreshRefundableDecors() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.RefreshVirtualCurrencyBalance)
 ---@param currencyCode string
 function C_CatalogShop.RefreshVirtualCurrencyBalance(currencyCode) end
+
+---@param catalogShopProductId number
+---@return boolean shouldShow
+function C_CatalogShop.ShouldDisplayUsesTemporaryCharactersWarningText(catalogShopProductId) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.ShouldShowHousingWarning)
 ---@return boolean shouldShowHousingWarning
@@ -192,6 +214,10 @@ function C_CatalogShop.ShouldShowHousingWarning() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_CatalogShop.StartHousingVCPurchaseConfirmation)
 ---@param productID number
 function C_CatalogShop.StartHousingVCPurchaseConfirmation(productID) end
+
+---@param shoppingSessionUUIDStr? string
+---@return boolean isValid
+function C_CatalogShop.ValidateOverrideShopInteraction(shoppingSessionUUIDStr) end
 
 ---@class AvailableRaceInfo
 ---@field raceID number
@@ -208,6 +234,7 @@ function C_CatalogShop.StartHousingVCPurchaseConfirmation(productID) end
 ---@field childProductID number
 ---@field displayOrder number
 ---@field quantityInBundle number
+---@field selectionConstraint? Enum.SelectionConstraint
 
 ---@class CatalogShopCategoryInfo
 ---@field ID number
@@ -299,6 +326,12 @@ function C_CatalogShop.StartHousingVCPurchaseConfirmation(productID) end
 ---@field isVCProduct boolean
 ---@field containsHousingItem boolean
 ---@field deferredGameTimeDays number
+---@field vcCurrencyCode? string
+---@field hasAllRequiredAchievements? boolean
+---@field missingAchievementName? string
+---@field doNotShowWebString boolean
+---@field purchaseEligibility Enum.CatalogShopPurchaseEligibility
+---@field purchaseEligibilityText? string
 
 ---@class CatalogShopSectionInfo
 ---@field ID number
@@ -307,6 +340,13 @@ function C_CatalogShop.StartHousingVCPurchaseConfirmation(productID) end
 ---@field cardType? string
 ---@field scrollGridSize? number
 ---@field shouldShowRecommendationOptOutDisclaimer boolean
+
+---@class CatalogShopSelectionGroupInfo
+---@field name string
+---@field description string
+---@field quantity number
+---@field inclusionMode Enum.InclusionMode
+---@field products CatalogShopBundleChildInfo[]
 
 ---@class CatalogShopSpellVisualInfo
 ---@field animID? number
@@ -335,3 +375,4 @@ function C_CatalogShop.StartHousingVCPurchaseConfirmation(productID) end
 ---@field timeRemainingSeconds time_t
 ---@field name string
 ---@field price string
+---@field currencyCode string

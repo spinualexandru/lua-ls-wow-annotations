@@ -5,13 +5,15 @@
 C_VoiceChat = {}
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.ActivateChannel)
----@param channelID number
+---@param channelID VoiceChatID
 function C_VoiceChat.ActivateChannel(channelID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.ActivateChannelTranscription)
----@param channelID number
+---@param channelID VoiceChatID
 function C_VoiceChat.ActivateChannelTranscription(channelID) end
 
+---* **Restricted** — subject to addon restrictions in some contexts.
+---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.BeginLocalCapture)
 ---@param listenToLocalUser boolean
 function C_VoiceChat.BeginLocalCapture(listenToLocalUser) end
@@ -30,23 +32,26 @@ function C_VoiceChat.CanPlayerUseVoiceChat() end
 function C_VoiceChat.CreateChannel(channelDisplayName) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.DeactivateChannel)
----@param channelID number
+---@param channelID VoiceChatID
 function C_VoiceChat.DeactivateChannel(channelID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.DeactivateChannelTranscription)
----@param channelID number
+---@param channelID VoiceChatID
 function C_VoiceChat.DeactivateChannelTranscription(channelID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.EndLocalCapture)
 function C_VoiceChat.EndLocalCapture() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetActiveChannelID)
----@return number? channelID
+---@return VoiceChatID? channelID
 function C_VoiceChat.GetActiveChannelID() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetActiveChannelType)
 ---@return Enum.ChatChannelType? channelType
 function C_VoiceChat.GetActiveChannelType() end
+
+---@return Enum.VoiceProviderID activeVoiceProviderID
+function C_VoiceChat.GetActiveVoiceProviderID() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetAvailableInputDevices)
 ---@return VoiceAudioDevice[]? inputDevices
@@ -59,7 +64,7 @@ function C_VoiceChat.GetAvailableOutputDevices() end
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetChannel)
----@param channelID number
+---@param channelID VoiceChatID
 ---@return VoiceChatChannel? channel
 function C_VoiceChat.GetChannel(channelID) end
 
@@ -100,8 +105,8 @@ function C_VoiceChat.GetJoinClubVoiceChannelError(clubId) end
 function C_VoiceChat.GetLocalPlayerActiveChannelMemberInfo() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetLocalPlayerMemberID)
----@param channelID number
----@return number? memberID
+---@param channelID VoiceChatID
+---@return VoiceChatID? memberID
 function C_VoiceChat.GetLocalPlayerMemberID(channelID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetMasterVolumeScale)
@@ -111,32 +116,32 @@ function C_VoiceChat.GetMasterVolumeScale() end
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetMemberGUID)
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 ---@return WOWGUID memberGUID
 function C_VoiceChat.GetMemberGUID(memberID, channelID) end
 
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetMemberID)
----@param channelID number
+---@param channelID VoiceChatID
 ---@param memberGUID WOWGUID
----@return number? memberID
+---@return VoiceChatID? memberID
 function C_VoiceChat.GetMemberID(channelID, memberGUID) end
 
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetMemberInfo)
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 ---@return VoiceChatMember? memberInfo
 function C_VoiceChat.GetMemberInfo(memberID, channelID) end
 
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.GetMemberName)
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 ---@return string? memberName
 function C_VoiceChat.GetMemberName(memberID, channelID) end
 
@@ -193,8 +198,8 @@ function C_VoiceChat.IsEnabled() end
 function C_VoiceChat.IsLoggedIn() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.IsMemberLocalPlayer)
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 ---@return boolean isLocalPlayer
 function C_VoiceChat.IsMemberLocalPlayer(memberID, channelID) end
 
@@ -206,16 +211,16 @@ function C_VoiceChat.IsMemberMuted(playerLocation) end
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.IsMemberMutedForAll)
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 ---@return boolean? mutedForAll
 function C_VoiceChat.IsMemberMutedForAll(memberID, channelID) end
 
 ---* **Secret values** — returns secret values when encounter, challenge mode, or PvP match addon restrictions are in effect, and when the player is on a communication-restricted map such as a dungeon or raid (`SecretInChatMessagingLockdown`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.IsMemberSilenced)
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 ---@return boolean? silenced
 function C_VoiceChat.IsMemberSilenced(memberID, channelID) end
 
@@ -230,6 +235,9 @@ function C_VoiceChat.IsParentalDisabled() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.IsParentalMuted)
 ---@return boolean isParentalMuted
 function C_VoiceChat.IsParentalMuted() end
+
+---@return boolean isPartyLeaderInVoiceChat
+function C_VoiceChat.IsPartyLeaderInVoiceChat() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.IsPlayerUsingVoice)
 ---@param playerLocation PlayerLocationMixin
@@ -261,12 +269,13 @@ function C_VoiceChat.IsTranscriptionAllowed() end
 function C_VoiceChat.IsVoiceChatConnected() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.LeaveChannel)
----@param channelID number
+---@param channelID VoiceChatID
 function C_VoiceChat.LeaveChannel(channelID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.Login)
+---@param channelType? Enum.ChatChannelType
 ---@return Enum.VoiceChatStatusCode status
-function C_VoiceChat.Login() end
+function C_VoiceChat.Login(channelType) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.Logout)
 ---@return Enum.VoiceChatStatusCode status
@@ -286,6 +295,15 @@ function C_VoiceChat.RequestJoinAndActivateCommunityStreamChannel(clubId, stream
 ---@param channelType Enum.ChatChannelType
 ---@param autoActivate? boolean
 function C_VoiceChat.RequestJoinChannelByChannelType(channelType, autoActivate) end
+
+---Changes the active voice provider to the party voice provider, or to the preferred voice provider when the party has none.
+---@return boolean changed
+function C_VoiceChat.RestoreActiveVoiceProvider() end
+
+---Changes the active voice provider without changing the preferred voice provider.
+---@param voiceProviderID Enum.VoiceProviderID
+---@return boolean success
+function C_VoiceChat.SetActiveVoiceProvider(voiceProviderID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.SetCommunicationMode)
 ---@param communicationMode Enum.CommunicationMode
@@ -333,8 +351,8 @@ function C_VoiceChat.SetOutputVolume(volume) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.SetPortraitTexture)
 ---@param textureObject Texture
----@param memberID number
----@param channelID number
+---@param memberID VoiceChatID
+---@param channelID VoiceChatID
 function C_VoiceChat.SetPortraitTexture(textureObject, memberID, channelID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_VoiceChat.SetPushToTalkBinding)
@@ -389,7 +407,7 @@ function C_VoiceChat.ToggleMuted() end
 
 ---@class VoiceChatChannel
 ---@field name string
----@field channelID number
+---@field channelID VoiceChatID
 ---@field channelType Enum.ChatChannelType
 ---@field clubId ClubId
 ---@field streamId ClubStreamId
@@ -402,7 +420,7 @@ function C_VoiceChat.ToggleMuted() end
 
 ---@class VoiceChatMember
 ---@field energy number
----@field memberID number
+---@field memberID VoiceChatID
 ---@field isActive boolean
 ---@field isSpeaking boolean
 ---@field isMutedForAll boolean

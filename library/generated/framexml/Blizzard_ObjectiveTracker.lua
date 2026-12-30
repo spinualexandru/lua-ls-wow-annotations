@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -183,8 +183,9 @@ function AutoQuestPopupTrackerMixin:RemoveAutoQuestPopUp(questID) end
 
 ---@param self any
 ---@param questID any
+---@param _popUpType any
 ---@return any
-function AutoQuestPopupTrackerMixin:ShouldDisplayAutoQuest(questID) end
+function AutoQuestPopupTrackerMixin:ShouldDisplayAutoQuest(questID, _popUpType) end
 
 ---@class BonusObjectiveBlockMixin: ObjectiveTrackerQuestPOIBlockMixin
 ---@field hasRewardsTooltip any
@@ -614,11 +615,17 @@ function ObjectiveTrackerContainerHeaderMixin:SetCollapsed(collapsed) end
 ---@field isCollapsed any
 ---@field modules any
 ---@field needsSorting any
+---@field topModulePadding any
+---@field topPaddingProviders any
 ObjectiveTrackerContainerMixin = {}
 
 ---@param self any
 ---@param module any
 function ObjectiveTrackerContainerMixin:AddModule(module) end
+
+---@param self any
+---@param topPaddingProvider any
+function ObjectiveTrackerContainerMixin:AddTopPaddingProvider(topPaddingProvider) end
 
 ---@param self any
 ---@param callback any
@@ -690,9 +697,28 @@ function ObjectiveTrackerContainerMixin:Update(dirtyUpdate) end
 ---@param self any
 function ObjectiveTrackerContainerMixin:UpdateHeight() end
 
+---@param self any
+function ObjectiveTrackerContainerMixin:UpdateTopPadding() end
+
 ---@class ObjectiveTrackerFrameMixin
+---@field gamepadFooter any
 ---@field lastSortMapID any
 ObjectiveTrackerFrameMixin = {}
+
+---@param self any
+function ObjectiveTrackerFrameMixin:BindQuestItemFromTracker() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:FocusGamepad() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:FocusQuestFromTracker() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:InitializeGamepad() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:MinimizeTrackerModule() end
 
 ---@param self any
 ---@param event any
@@ -703,13 +729,52 @@ function ObjectiveTrackerFrameMixin:OnEvent(event, ...) end
 function ObjectiveTrackerFrameMixin:OnLoad() end
 
 ---@param self any
+function ObjectiveTrackerFrameMixin:OnSmartNavFocus() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:OpenQuestDetailsFromTracker() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:OpenQuestOptionsFromTracker() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:RegisterForTransitions() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:SelectFirstButton() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:SetTrackerTargetButton() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:SetUpGamepad() end
+
+---@param self any
 ---@return boolean
 function ObjectiveTrackerFrameMixin:ShouldShowHeader() end
 
 ---@param self any
+function ObjectiveTrackerFrameMixin:SmartNavigationCloseHandler() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:UninitializeGamepad() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:UntrackQuestFromTracker() end
+
+---@param self any
 ---@param dirtyUpdate any
----@return boolean?
+---@return any
 function ObjectiveTrackerFrameMixin:Update(dirtyUpdate) end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:UpdateHeaderPosition() end
+
+---@param self any
+function ObjectiveTrackerFrameMixin:UpdateSmartNavigationOverrides() end
 
 ---@class ObjectiveTrackerLineMixin
 ObjectiveTrackerLineMixin = {}
@@ -1361,6 +1426,10 @@ QuestObjectiveItemButtonMixin = {}
 function QuestObjectiveItemButtonMixin:CheckUpdateInsideBlob() end
 
 ---@param self any
+---@return any
+function QuestObjectiveItemButtonMixin:GetItemID() end
+
+---@param self any
 ---@param button any
 function QuestObjectiveItemButtonMixin:OnClick(button) end
 
@@ -1419,12 +1488,17 @@ function QuestObjectiveLineMixin:OnGlowAnimFinished() end
 
 ---@class QuestObjectiveTrackerMixin: ObjectiveTrackerModuleMixin, AutoQuestPopupTrackerMixin
 ---@field playerMoney any
+---@field restoreGamepadFocusOnMenuClose any
 ---@field watchMoney any
 QuestObjectiveTrackerMixin = {}
 
 ---@param self any
 ---@return table
 function QuestObjectiveTrackerMixin:BuildQuestWatchInfos() end
+
+---@param self any
+---@return boolean
+function QuestObjectiveTrackerMixin:CanShowTimerBar() end
 
 ---@param self any
 ---@param block any
@@ -1443,6 +1517,11 @@ function QuestObjectiveTrackerMixin:EnumQuestWatchData(func) end
 ---@param block any
 ---@return table
 function QuestObjectiveTrackerMixin:GetDebugReportInfo(block) end
+
+---@param self any
+---@param _questID any
+---@return nil
+function QuestObjectiveTrackerMixin:GetQuestTagText(_questID) end
 
 ---@param self any
 function QuestObjectiveTrackerMixin:InitModule() end
@@ -1779,6 +1858,56 @@ function ScenarioTimerMixin:StartTimer(block) end
 ---@param timerID any
 function ScenarioTimerMixin:StopTimer(timerID) end
 
+---@class ScenarioTrackerCharacterStatsBlockMixin
+---@field statDeltas any
+ScenarioTrackerCharacterStatsBlockMixin = {}
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:ClearStatDeltas() end
+
+---@param self any
+---@param elementData any
+---@return any
+function ScenarioTrackerCharacterStatsBlockMixin:GetDeltaForEntry(elementData) end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:InitStatLines() end
+
+---@param self any
+---@param _event any
+function ScenarioTrackerCharacterStatsBlockMixin:OnEvent(_event) end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:OnHide() end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:OnLoad() end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:OnShow() end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:RaiseAboveOutfitter() end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:ResetFrameStrata() end
+
+---@param self any
+---@param spellID any
+function ScenarioTrackerCharacterStatsBlockMixin:SetStatDeltas(spellID) end
+
+---@param self any
+---@param textureKit any
+function ScenarioTrackerCharacterStatsBlockMixin:SetTextureKit(textureKit) end
+
+---@param self any
+---@param statLine any
+---@param elementData any
+function ScenarioTrackerCharacterStatsBlockMixin:UpdateStatLine(statLine, elementData) end
+
+---@param self any
+function ScenarioTrackerCharacterStatsBlockMixin:UpdateStats() end
+
 ---@class ScenarioTrackerProgressBarMixin
 ---@field percentage any
 ScenarioTrackerProgressBarMixin = {}
@@ -1795,6 +1924,21 @@ function ScenarioTrackerProgressBarMixin:PlayFlareAnim(oldPercentage) end
 ---@param self any
 ---@param percentage any
 function ScenarioTrackerProgressBarMixin:SetValue(percentage) end
+
+---@class ScenarioTrackerStatLineMixin
+---@field truncatedTooltipScriptText any
+ScenarioTrackerStatLineMixin = {}
+
+---@param self any
+function ScenarioTrackerStatLineMixin:OnLoad() end
+
+---@param self any
+---@param statName any
+function ScenarioTrackerStatLineMixin:SetName(statName) end
+
+---@param self any
+---@param value any
+function ScenarioTrackerStatLineMixin:SetValue(value) end
 
 ---@class UIWidgetObjectiveTrackerMixin: ObjectiveTrackerModuleMixin
 UIWidgetObjectiveTrackerMixin = {}
@@ -1965,6 +2109,8 @@ OBJECTIVE_DASH_STYLE_SHOW = 1
 ---@field HeaderText FontString
 
 ---@class ObjectiveTrackerBlockTemplate.HeaderButton: Button, ObjectiveTrackerBlockHeaderMixin
+---@field buttonContext string
+---@field smartNavigationIgnored boolean
 
 ---@class ObjectiveTrackerContainerFilterButtonTemplate: Button
 
@@ -2006,6 +2152,8 @@ OBJECTIVE_DASH_STYLE_SHOW = 1
 ---@field MinimizeButton ObjectiveTrackerModuleHeaderTemplate.MinimizeButton
 ---@field Shine Texture
 ---@field Text ObjectiveTrackerModuleHeaderTemplate.Text
+---@field buttonContext string
+---@field smartNavigationCanFocus boolean
 
 ---@class ObjectiveTrackerModuleHeaderTemplate.MinimizeButton: Button, ObjectiveTrackerModuleMinimizeButtonTemplate
 ---@field buttonType string
@@ -2014,6 +2162,7 @@ OBJECTIVE_DASH_STYLE_SHOW = 1
 ---@field minLineHeight number
 
 ---@class ObjectiveTrackerModuleMinimizeButtonTemplate: Button
+---@field smartNavigationIgnored boolean
 
 ---@class ObjectiveTrackerModuleTemplate: Frame, ObjectiveTrackerModuleMixin, POIButtonOwnerTemplate
 ---@field ContentsFrame Frame
@@ -2021,6 +2170,7 @@ OBJECTIVE_DASH_STYLE_SHOW = 1
 
 ---@class ObjectiveTrackerPOIButtonTemplate: Button, POIButtonTemplate
 ---@field AddAnim AnimationGroup
+---@field buttonContext string
 
 ---@class ObjectiveTrackerProgressBarTemplate: Frame, ObjectiveTrackerProgressBarMixin
 ---@field Bar ObjectiveTrackerProgressBarTemplate.Bar
@@ -2079,6 +2229,7 @@ OBJECTIVE_DASH_STYLE_SHOW = 1
 ---@field GlowAnim QuestObjectiveItemButtonTemplate.GlowAnim
 ---@field HotKey FontString
 ---@field NormalTexture Texture
+---@field buttonContext string
 ---@field icon Texture
 
 ---@class QuestObjectiveItemButtonTemplate.GlowAnim: AnimationGroup, QuestObjectiveItemGlowAnimMixin
@@ -2127,6 +2278,20 @@ OBJECTIVE_DASH_STYLE_SHOW = 1
 ---@field Cooldown CooldownFrameTemplate
 ---@field Icon Texture
 ---@field NormalTexture Texture
+
+---@class ScenarioTrackerCharacterStatsBlockTemplate: Frame, ScenarioTrackerCharacterStatsBlockMixin
+---@field BG Texture
+---@field Header FontString
+---@field ScrollBar MinimalScrollBar
+---@field ScrollBox WowScrollBoxList
+---@field ScrollShadows ScenarioTrackerCharacterStatsBlockTemplate.ScrollShadows
+
+---@class ScenarioTrackerCharacterStatsBlockTemplate.ScrollShadows: Frame
+---@field TopRule Texture
+
+---@class ScenarioTrackerStatLineTemplate: Frame, ScenarioTrackerStatLineMixin, TruncatedTooltipScriptTemplate
+---@field Name FontString
+---@field Value FontString
 
 ---@class TrackerButton_AutoComplete_Down: Texture
 
@@ -2275,6 +2440,7 @@ ScenarioObjectiveTracker = {}
 ---@field verticalRelativePoint string
 
 ---@class ScenarioObjectiveTracker.TieredEntranceTraitsBlock: Frame
+---@field CharacterStatsBlock ScenarioTrackerCharacterStatsBlockTemplate
 ---@field Container TieredEntranceTraitsContainer
 ---@field height number
 

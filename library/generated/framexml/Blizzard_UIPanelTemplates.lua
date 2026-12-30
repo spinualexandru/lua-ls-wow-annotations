@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -517,6 +517,14 @@ ITEM_SEARCHBAR_LIST = {}
 ---@class PetTalent_TreeBorder: Texture
 
 ---@class PetTalent_TreeTitle_BG: Texture
+
+---@class RoleCountLargeNoScriptsTemplate: Frame
+---@field DamagerCount FontString
+---@field DamagerIcon Texture
+---@field HealerCount FontString
+---@field HealerIcon Texture
+---@field TankCount FontString
+---@field TankIcon Texture
 
 ---@class RoleCountNoScriptsTemplate: Frame
 ---@field DamagerCount FontString

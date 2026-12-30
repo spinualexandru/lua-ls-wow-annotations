@@ -4,6 +4,12 @@
 
 C_GameRules = {}
 
+---@return boolean isSDEnabled
+function C_GameRules.AccountHasSDEnabled() end
+
+---@return boolean alreadyShownOnce
+function C_GameRules.AlreadyShownOnce() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.AutoConnectToGameModeRealm)
 ---@param gameModeRecordID number
 function C_GameRules.AutoConnectToGameModeRealm(gameModeRecordID) end
@@ -16,6 +22,12 @@ function C_GameRules.DoesGameModeHavePromo(gameModeRecordID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.GetActiveGameMode)
 ---@return Enum.GameMode gameMode
 function C_GameRules.GetActiveGameMode() end
+
+---@return Enum.GameMode? activeGameModeForSplashScreen
+function C_GameRules.GetActiveGameModeForSplashScreen() end
+
+---@return number? activeGameModeRecIdForSplashScreen
+function C_GameRules.GetActiveGameModeRecIdForSplashScreen() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.GetCurrentEventRealmQueues)
 ---@return Enum.EventRealmQueues eventRealmQueues
@@ -33,6 +45,9 @@ function C_GameRules.GetCurrentGameModeRecordID() end
 ---@param displayIndex luaIndex
 ---@return number gameModeRecordID
 function C_GameRules.GetDisplayedGameModeRecordIDAtIndex(displayIndex) end
+
+---@return Enum.ForeverExperiencePreset? preset
+function C_GameRules.GetForeverExperiencePreset() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.GetGameModeDisplayInfoByRecordID)
 ---@param gameModeRecordID number
@@ -67,6 +82,9 @@ function C_GameRules.GetGameRuleAsFrameStrata(gameRule) end
 ---@return number numDisplayedGameModes
 function C_GameRules.GetNumDisplayedGameModes() end
 
+---@return boolean active
+function C_GameRules.IsAccountKeyBindingsEnabled() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.IsCharacterlessLoginActive)
 ---@return boolean active
 function C_GameRules.IsCharacterlessLoginActive() end
@@ -86,6 +104,9 @@ function C_GameRules.IsGameModeEnabled(gameModeRecordID) end
 ---@return boolean isActive
 function C_GameRules.IsGameRuleActive(gameRule) end
 
+---@return boolean active
+function C_GameRules.IsHardcoreActive() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.IsMultiActionBarVisibilityForced)
 ---@return boolean valid
 function C_GameRules.IsMultiActionBarVisibilityForced() end
@@ -100,6 +121,15 @@ function C_GameRules.IsPersonalResourceDisplayEnabled() end
 ---@return boolean active
 function C_GameRules.IsPlunderstorm() end
 
+---@return boolean enabled
+function C_GameRules.IsRewardsShopEnabled() end
+
+---@return boolean isEnabled
+function C_GameRules.IsSDHDToggleEnabled() end
+
+---@return boolean active
+function C_GameRules.IsSelfFoundAllowed() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.IsStandard)
 ---@return boolean active
 function C_GameRules.IsStandard() end
@@ -107,6 +137,22 @@ function C_GameRules.IsStandard() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GameRules.IsWoWHack)
 ---@return boolean active
 function C_GameRules.IsWoWHack() end
+
+---@param alreadyShownOnce boolean
+function C_GameRules.SetAlreadyShownOnce(alreadyShownOnce) end
+
+---@param preset Enum.ForeverExperiencePreset
+function C_GameRules.SetForeverExperiencePresetPostLogin(preset) end
+
+---@param preset Enum.ForeverExperiencePreset
+function C_GameRules.SetForeverExperiencePresetPreLogin(preset) end
+
+---@param setToSD boolean
+---@param usageLocation Enum.SdToggleUsageLocationUI
+function C_GameRules.SetSDHDToggleValue(setToSD, usageLocation) end
+
+---@return boolean shouldShowGameModeSplashScreen
+function C_GameRules.ShouldShowGameModeSplashScreen() end
 
 ---@class GameModeDisplayInfo
 ---@field logo fileID

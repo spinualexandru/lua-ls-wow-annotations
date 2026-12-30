@@ -58,6 +58,9 @@ function C_GamePad.GetAllConfigIDs() end
 ---@return number[] deviceIDs
 function C_GamePad.GetAllDeviceIDs() end
 
+---@return boolean enabled
+function C_GamePad.GetAllowHoverEventsWithFreeLook() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GamePad.GetCombinedDeviceID)
 ---@return number deviceID
 function C_GamePad.GetCombinedDeviceID() end
@@ -89,6 +92,9 @@ function C_GamePad.GetPowerLevel(deviceID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_GamePad.IsEnabled)
 ---@return boolean enabled
 function C_GamePad.IsEnabled() end
+
+---@param enable boolean
+function C_GamePad.SetAllowHoverEventsWithFreeLook(enable) end
 
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---

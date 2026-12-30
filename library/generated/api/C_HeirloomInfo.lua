@@ -12,6 +12,9 @@ function C_HeirloomInfo.AreAllCollectionFiltersChecked() end
 ---@return boolean areAllSourceFiltersChecked
 function C_HeirloomInfo.AreAllSourceFiltersChecked() end
 
+---@return boolean areHeirloomsAvailable
+function C_HeirloomInfo.HeirloomsAvailable() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_HeirloomInfo.IsHeirloomSourceValid)
 ---@param source luaIndex
 ---@return boolean isHeirloomSourceValid

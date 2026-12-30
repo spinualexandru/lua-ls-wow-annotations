@@ -4,6 +4,21 @@
 
 C_PetInfo = {}
 
+---@param itemID number
+---@return boolean canEat
+function C_PetInfo.CanPetEatItem(itemID) end
+
+---@return string[] foodTypes
+function C_PetInfo.GetPetFoodTypes() end
+
+---@return number? happiness
+---@return number? damagePercentage
+---@return number? loyaltyRate
+function C_PetInfo.GetPetHappiness() end
+
+---@return string? loyaltyName
+function C_PetInfo.GetPetLoyalty() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PetInfo.GetPetTalentTree)
 ---@return string? talentTreeName
 function C_PetInfo.GetPetTalentTree() end
@@ -12,6 +27,13 @@ function C_PetInfo.GetPetTalentTree() end
 ---@param uiMapID number
 ---@return PetTamerMapInfo[] petTamers
 function C_PetInfo.GetPetTamersForMap(uiMapID) end
+
+---@return number totalPoints
+---@return number usedPoints
+function C_PetInfo.GetPetTrainingPoints() end
+
+---@return number modelSceneID
+function C_PetInfo.GetPetUIModelSceneID() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PetInfo.GetSpellForPetAction)
 ---@param actionID number
@@ -22,6 +44,9 @@ function C_PetInfo.GetSpellForPetAction(actionID) end
 ---@param actionID number
 ---@return boolean isPassive
 function C_PetInfo.IsPetActionPassive(actionID) end
+
+---@return boolean isPetOrderMoveToPending
+function C_PetInfo.IsPetOrderMoveToPending() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PetInfo.PetAbandon)
 ---@param petNumber? number

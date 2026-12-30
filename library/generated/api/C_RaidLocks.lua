@@ -20,3 +20,6 @@ function C_RaidLocks.IsEncounterComplete(mapID, encounterID, difficultyID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_RaidLocks.IsRaidLockExtendFeatureEnabled)
 ---@return boolean raidLockExtendFeatureEnabled
 function C_RaidLocks.IsRaidLockExtendFeatureEnabled() end
+
+---@return boolean raidLockExtendFeatureSupported
+function C_RaidLocks.IsRaidLockExtendFeatureSupported() end

@@ -1,7 +1,611 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
--- Global functions (continued)
+-- Mixins and namespaces (continued)
+
+---@class WrappedModelSceneMixin
+---@field isUnwrapping any
+---@field needsFanFare any
+WrappedModelSceneMixin = {}
+
+---@param self any
+---@return any
+function WrappedModelSceneMixin:IsUnwrapAnimating() end
+
+---@param self any
+---@return any
+function WrappedModelSceneMixin:NeedsFanfare() end
+
+---@param self any
+function WrappedModelSceneMixin:OnMouseEnter() end
+
+---@param self any
+function WrappedModelSceneMixin:OnMouseLeave() end
+
+---@param self any
+function WrappedModelSceneMixin:OnShow() end
+
+---@param self any
+---@param needsFanFare any
+function WrappedModelSceneMixin:PrepareForFanfare(needsFanFare) end
+
+---@param self any
+---@param OnFinishedCallback any
+function WrappedModelSceneMixin:StartUnwrapAnimation(OnFinishedCallback) end
+
+-- Global functions
+
+---@param left any
+---@param right any
+---@return any ...
+function AreColorsEqual(left, right) end
+
+---@param left any
+---@param right any
+---@return any ...
+function AreVector2DEqual(left, right) end
+
+---@param left any
+---@param right any
+---@return any ...
+function AreVector3DEqual(left, right) end
+
+---@param left any
+---@param right any
+---@return any ...
+function AreVector4DEqual(left, right) end
+
+---@param accountName any
+---@param bnetIDAccount any
+---@param chatFrame any
+---@return any
+function BNet_GetAccountNameForDisplay(accountName, bnetIDAccount, chatFrame) end
+
+---@param accountInfo any
+---@return any
+function BNet_GetBNetAccountName(accountInfo) end
+
+---@param name any
+---@return any ...
+function BNet_GetBNetIDAccount(name) end
+
+---@param name any
+---@return any
+function BNet_GetBNetIDAccountFromCharacterName(name) end
+
+---@param battleTag any
+---@return table?
+function BNet_GetBattleTagComponents(battleTag) end
+
+---@param battleTag any
+---@param isPlayer any
+---@return any
+function BNet_GetBattleTagForDisplay(battleTag, isPlayer) end
+
+---@return any
+function BNet_GetBattleTagSelf() end
+
+---@return any
+function BNet_GetBattleTagSelfForDisplay() end
+
+---@return any
+function BNet_GetBroadcastTextSelf() end
+
+---@param friendLevel any
+---@return any
+function BNet_GetFriendLevelRank(friendLevel) end
+
+---@param accountName any
+---@param friendLevel any
+---@param chatFrame any
+---@param bnetIDAccount any
+---@return any
+function BNet_GetNameForDisplayByFriendLevel(accountName, friendLevel, chatFrame, bnetIDAccount) end
+
+---@param battleTag any
+---@param isPlayer any
+---@return any
+function BNet_GetTruncatedBattleTag(battleTag, isPlayer) end
+
+---@param characterName any
+---@param battleTag any
+---@param client any
+---@param clientTextureSize any
+---@return any
+function BNet_GetValidatedCharacterName(characterName, battleTag, client, clientTextureSize) end
+
+---@param characterName any
+---@param battleTag any
+---@param client any
+---@param texWidth any
+---@param texHeight any
+---@param texXOffset any
+---@param texYOffset any
+---@return string
+function BNet_GetValidatedCharacterNameWithClientEmbeddedAtlas(characterName, battleTag, client, texWidth, texHeight, texXOffset, texYOffset) end
+
+---@param characterName any
+---@param battleTag any
+---@param texture any
+---@param fileWidth any
+---@param fileHeight any
+---@param texWidth any
+---@param texHeight any
+---@param texXOffset any
+---@param texYOffset any
+---@return string
+function BNet_GetValidatedCharacterNameWithClientEmbeddedTexture(characterName, battleTag, texture, fileWidth, fileHeight, texWidth, texHeight, texXOffset, texYOffset) end
+
+---@param friendLevel any
+---@param comparisonLevel any
+---@return boolean
+function BNet_IsFriendLevelEqualOrHigher(friendLevel, comparisonLevel) end
+
+---@param self any
+function BaseExpandableDialogMixin_OnCloseClick(self) end
+
+---@param self any
+function BaseNineSliceDialog_OnCloseClick(self) end
+
+---@param keyBindingButton any
+---@return any
+function BindingButtonTemplate_IsSelected(keyBindingButton) end
+
+---@param keyBindingButton any
+---@param isSelected any
+---@return any
+function BindingButtonTemplate_SetSelected(keyBindingButton, isSelected) end
+
+---@param binding any
+---@param button any
+---@return any
+function BindingButtonTemplate_SetupBindingButton(binding, button) end
+
+---@param keyBindingButton any
+---@return any
+function BindingButtonTemplate_ToggleSelected(keyBindingButton) end
+
+---@param self any
+function ButtonFrameTemplateMinimizable_HidePortrait(self) end
+
+---@param self any
+function ButtonFrameTemplateMinimizable_ShowPortrait(self) end
+
+---@param self any
+function ButtonFrameTemplate_HideAttic(self) end
+
+---@param self any
+function ButtonFrameTemplate_HideButtonBar(self) end
+
+---@param self any
+function ButtonFrameTemplate_HidePortrait(self) end
+
+---@param self any
+function ButtonFrameTemplate_ShowAttic(self) end
+
+---@param self any
+function ButtonFrameTemplate_ShowButtonBar(self) end
+
+---@param self any
+function ButtonFrameTemplate_ShowPortrait(self) end
+
+---@param self any
+function CarouselLeftButton_OnClick(self) end
+
+---@param self any
+function CarouselRightButton_OnClick(self) end
+
+---@param t any
+---@param p1x any
+---@param p1y any
+---@param p2x any
+---@param p2y any
+---@param p3x any
+---@param p3y any
+---@param p4x any
+---@param p4y any
+---@return number
+---@return number
+function CatmullRom_Calculate2DPointOnCurve(t, p1x, p1y, p2x, p2y, p3x, p3y, p4x, p4y) end
+
+---@param t any
+---@param p1x any
+---@param p1y any
+---@param p1z any
+---@param p2x any
+---@param p2y any
+---@param p2z any
+---@param p3x any
+---@param p3y any
+---@param p3z any
+---@param p4x any
+---@param p4y any
+---@param p4z any
+---@return number
+---@return number
+---@return number
+function CatmullRom_Calculate3DPointOnCurve(t, p1x, p1y, p1z, p2x, p2y, p2z, p3x, p3y, p3z, p4x, p4y, p4z) end
+
+---@param t any
+---@param p1x any
+---@param p1y any
+---@param p1z any
+---@param p1w any
+---@param p2x any
+---@param p2y any
+---@param p2z any
+---@param p2w any
+---@param p3x any
+---@param p3y any
+---@param p3z any
+---@param p3w any
+---@param p4x any
+---@param p4y any
+---@param p4z any
+---@param p4w any
+---@return number
+---@return number
+---@return number
+---@return number
+function CatmullRom_Calculate4DPointOnCurve(t, p1x, p1y, p1z, p1w, p2x, p2y, p2z, p2w, p3x, p3y, p3z, p3w, p4x, p4y, p4z, p4w) end
+
+---@param t any
+---@param p1 any
+---@param p2 any
+---@param p3 any
+---@param p4 any
+---@return number
+function CatmullRom_CalculatePointOnCurve(t, p1, p2, p3, p4) end
+
+---@param level any
+function CloseDropDownMenus(level) end
+
+---@param self any
+function ColumnDisplayButton_OnClick(self) end
+
+---@param unitGUID any
+---@return string
+function ConcatinateServerNameToPlayerName(unitGUID) end
+
+---@param editBox any
+---@param expectedText any
+---@return boolean
+function ConfirmationEditBoxMatches(editBox, expectedText) end
+
+---@param userInput any
+---@param expectedText any
+---@return boolean
+function ConfirmationStringMatches(userInput, expectedText) end
+
+---@param pixels any
+---@param frameScale any
+---@return number
+function ConvertPixelsToUI(pixels, frameScale) end
+
+---@param timestamp any
+---@return table
+function ConvertSecondsToUnits(timestamp) end
+
+---@return ButtonGroupMixin
+function CreateButtonGroup() end
+
+---@param numDimensions any
+---@return CatmullRomSplineMixin
+function CreateCatmullRomSpline(numDimensions) end
+
+---@param maxElements any
+---@return any
+function CreateCircularBuffer(maxElements) end
+
+---@param hexColor any
+---@return ColorMixin?
+function CreateColorFromBestRGBHexString(hexColor) end
+
+---@param r any
+---@param g any
+---@param b any
+---@param a any
+---@return ColorMixin
+function CreateColorFromBytes(r, g, b, a) end
+
+---@param hexColor any
+---@return ColorMixin?
+function CreateColorFromHexString(hexColor) end
+
+---@param hexColor any
+---@return ColorMixin?
+function CreateColorFromRGBAHexString(hexColor) end
+
+---@param hexColor any
+---@return ColorMixin?
+function CreateColorFromRGBHexString(hexColor) end
+
+---@param tbl any
+---@return DataProviderMixin
+function CreateDataProvider(tbl) end
+
+---@param indexCount any
+---@return DataProviderMixin
+function CreateDataProviderByIndexCount(indexCount) end
+
+---@param tbl any
+---@param key any
+---@return DataProviderMixin
+function CreateDataProviderWithAssignedKey(tbl, key) end
+
+---@return DeselectableRadioButtonGroupMixin
+function CreateDeselectableRadioButtonGroup() end
+
+---@param size any
+---@return IndexRangeDataProviderMixin
+function CreateIndexRangeDataProvider(size) end
+
+---@param interpolateFunc any
+---@return InterpolatorMixin
+function CreateInterpolator(interpolateFunc) end
+
+---@param key any
+---@param ... any
+---@return string
+function CreateKeyChordString(key, ...) end
+
+---@param keys any
+---@param preventSort any
+---@return string
+function CreateKeyChordStringFromTable(keys, preventSort) end
+
+---@param key any
+---@return string
+function CreateKeyChordStringUsingMetaKeyState(key) end
+
+---@param startingSound any
+---@param loopingSound any
+---@param endingSound any
+---@param loopStartDelay any
+---@param loopEndDelay any
+---@param loopFadeTime any
+---@return LoopingSoundEffectMixin
+function CreateLoopingSoundEffectEmitter(startingSound, loopingSound, endingSound, loopStartDelay, loopEndDelay, loopFadeTime) end
+
+---@param labelType any
+---@param value any
+---@return any
+function CreateMinimalSliderFormatter(labelType, value) end
+
+---@param wrapTable any
+---@return PredictedSettingMixin
+function CreatePredictedSetting(wrapTable) end
+
+---@param wrapTable any
+---@return PredictedToggleMixin
+function CreatePredictedToggle(wrapTable) end
+
+---@return RadioButtonGroupMixin
+function CreateRadioButtonGroup() end
+
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param horizontalSpacing any
+---@param verticalSpacing any
+---@return any
+function CreateScrollBoxBiaxalPadding(top, bottom, left, right, horizontalSpacing, verticalSpacing) end
+
+---@param scrollBox any
+---@return ScrollBoxDragBehavior
+function CreateScrollBoxDragBehavior(scrollBox) end
+
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param spacing any
+---@return ScrollBoxLinearViewMixin
+function CreateScrollBoxLinearView(top, bottom, left, right, spacing) end
+
+---@param stride any
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param horizontalSpacing any
+---@param verticalSpacing any
+---@return ScrollBoxListGridViewMixin
+function CreateScrollBoxListGridView(stride, top, bottom, left, right, horizontalSpacing, verticalSpacing) end
+
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param spacing any
+---@return ScrollBoxListLinearViewMixin
+function CreateScrollBoxListLinearView(top, bottom, left, right, spacing) end
+
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param horizontalSpacing any
+---@param verticalSpacing any
+---@return ScrollBoxListSequenceViewMixin
+function CreateScrollBoxListSequenceView(top, bottom, left, right, horizontalSpacing, verticalSpacing) end
+
+---@param indent any
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param spacing any
+---@return ScrollBoxListTreeListViewMixin
+function CreateScrollBoxListTreeListView(indent, top, bottom, left, right, spacing) end
+
+---@param top any
+---@param bottom any
+---@param left any
+---@param right any
+---@param spacing any
+---@return any
+function CreateScrollBoxPadding(top, bottom, left, right, spacing) end
+
+---@return SequencerMixin
+function CreateSequencer() end
+
+---@param ... any
+---@return TabGroupMixin
+function CreateTabGroup(...) end
+
+---@param rows any
+---@param ... any
+---@return TableBuilderMixin
+function CreateTableBuilder(rows, ...) end
+
+---@return LinearizedTreeDataProviderMixin
+function CreateTreeDataProvider() end
+
+---@param x any
+---@param y any
+---@return Vector2DMixin
+function CreateVector2D(x, y) end
+
+---@param x any
+---@param y any
+---@param z any
+---@return Vector3DMixin
+function CreateVector3D(x, y, z) end
+
+---@param x any
+---@param y any
+---@param z any
+---@param w any
+---@return Vector4DMixin
+function CreateVector4D(x, y, z, w) end
+
+---@param region any
+function CursorOnUpdate(region) end
+
+---@param region any
+function CursorUpdate(region) end
+
+---@param callback any
+function DevTools_AddMessageHandler(callback) end
+
+---@param startKey any
+---@return table
+function DevTools_CreateDumpContext(startKey) end
+
+---@param value any
+---@param startKey any
+function DevTools_Dump(value, startKey) end
+
+---@param msg any
+---@param editBox any
+function DevTools_DumpCommand(msg, editBox) end
+
+---@param value any
+---@param context any
+---@return any ...
+function DevTools_RunDump(value, context) end
+
+---@param texture any
+---@param canvasFrame any
+---@param startX any
+---@param startY any
+---@param endX any
+---@param endY any
+---@param lineWidth any
+---@param lineFactor any
+---@param relPoint any
+function DrawLine(texture, canvasFrame, startX, startY, endX, endY, lineWidth, lineFactor, relPoint) end
+
+---@param self any
+function DynamicResizeButton_Resize(self) end
+
+---@param self any
+function EditBox_ClearFocus(self) end
+
+---@param self any
+function EditBox_ClearHighlight(self) end
+
+---@param self any
+---@param tabList any
+function EditBox_HandleTabbing(self, tabList) end
+
+---@param self any
+function EditBox_HighlightText(self) end
+
+---@param self any
+function EditBox_OnTabPressed(self) end
+
+---@param self any
+function EditBox_SetFocus(self) end
+
+---@param str any
+---@param index any
+---@return number
+function ExtractColorValueFromHex(str, index) end
+
+---@param linkString any
+---@return boolean
+---@return any
+---@return any
+---@return any
+function ExtractHyperlinkString(linkString) end
+
+---@param linkString any
+---@return any ...
+function ExtractQuestRewardID(linkString) end
+
+---@param frame any
+---@return any
+---@return any
+---@return any
+---@return any
+function FauxScrollFrame_GetChildFrames(frame) end
+
+---@param frame any
+---@return any
+function FauxScrollFrame_GetOffset(frame) end
+
+---@param self any
+---@param value any
+---@param itemHeight any
+---@param updateFunction any
+function FauxScrollFrame_OnVerticalScroll(self, value, itemHeight, updateFunction) end
+
+---@param frame any
+---@param offset any
+function FauxScrollFrame_SetOffset(frame, offset) end
+
+---@param frame any
+---@param numItems any
+---@param numToDisplay any
+---@param buttonHeight any
+---@param button any
+---@param smallWidth any
+---@param bigWidth any
+---@param highlightFrame any
+---@param smallHighlightWidth any
+---@param bigHighlightWidth any
+---@param alwaysShowScrollBar any
+---@return integer?
+function FauxScrollFrame_Update(frame, numItems, numToDisplay, buttonHeight, button, smallWidth, bigWidth, highlightFrame, smallHighlightWidth, bigHighlightWidth, alwaysShowScrollBar) end
+
+---@param text any
+---@param action any
+---@param bindingAvailableFormat any
+---@param keyStringFormat any
+---@param useNotBound any
+---@param useParentheses any
+---@return any ...
+function FormatBindingKeyIntoText(text, action, bindingAvailableFormat, keyStringFormat, useNotBound, useParentheses) end
+
+---@param checkGoldThreshold any
+---@param gold any
+---@param silver any
+---@param copper any
+---@return any
+function FormatDisplayCopper(checkGoldThreshold, gold, silver, copper) end
 
 ---@param numerator any
 ---@param denominator any
@@ -103,6 +707,14 @@ function GameTooltip_AddHighlightLine(tooltip, text, wrap, leftOffset) end
 ---@param leftOffset any
 function GameTooltip_AddInstructionLine(tooltip, text, wrap, leftOffset) end
 
+---@param tooltip any
+---@param text any
+---@param color any
+---@param inputKey any
+---@param wrap any
+---@param leftOffset any
+function GameTooltip_AddLineWithInputIcon(tooltip, text, color, inputKey, wrap, leftOffset) end
+
 ---@param frame any
 ---@param normalText any
 ---@param r any
@@ -165,6 +777,13 @@ function GetAchievementInfoFromHyperlink(link) end
 ---@param chatTarget any
 ---@return string
 function GetBNPlayerLink(name, linkDisplayText, bnetIDAccount, lineID, chatType, chatTarget) end
+
+---@param role any
+---@return number?
+---@return any
+---@return number?
+---@return any
+function GetBackgroundTexCoordsForRole(role) end
 
 ---@param input any
 ---@return any ...
@@ -275,6 +894,33 @@ function GetPlayerGuid() end
 ---@param chatTarget any
 ---@return string
 function GetPlayerLink(characterName, linkDisplayText, lineID, chatType, chatTarget) end
+
+---@param raceName any
+---@param gender any
+---@param useHiRez any
+---@return any ...
+function GetRaceAtlas(raceName, gender, useHiRez) end
+
+---@param role any
+---@return number?
+---@return any
+---@return number?
+---@return any
+function GetTexCoordsForRole(role) end
+
+---@param role any
+---@return number?
+---@return number?
+---@return integer?
+---@return integer?
+function GetTexCoordsForRoleSmall(role) end
+
+---@param role any
+---@return number?
+---@return number?
+---@return number?
+---@return number?
+function GetTexCoordsForRoleSmallCircle(role) end
 
 ---@param timeAmount any
 ---@param hasMS any
@@ -1677,6 +2323,79 @@ FACTION_LOGO_TEXTURES = {}
 
 FONT_COLOR_CODE_CLOSE = "|r"
 
+GAMEPAD_BINDS_ALWAYS_ON_TOP = true
+
+---@type string[]
+GAMEPAD_BUTTON_ANY_DOWN = {}
+
+---@type string[]
+GAMEPAD_BUTTON_ANY_DOWN_OR_UP = {}
+
+---@type string[]
+GAMEPAD_BUTTON_ANY_UP = {}
+
+GAMEPAD_DPAD = "<dir-pad>"
+
+GAMEPAD_DPAD_BOTTOM = "PADDDOWN"
+
+GAMEPAD_DPAD_HORIZONTAL = "<dir-pad-horizontal>"
+
+GAMEPAD_DPAD_LEFT = "PADDLEFT"
+
+GAMEPAD_DPAD_RIGHT = "PADDRIGHT"
+
+GAMEPAD_DPAD_TOP = "PADDUP"
+
+GAMEPAD_DPAD_VERTICAL = "<dir-pad-vertical>"
+
+GAMEPAD_FACE_BOTTOM = "PAD1"
+
+GAMEPAD_FACE_LEFT = "PAD3"
+
+GAMEPAD_FACE_RIGHT = "PAD2"
+
+GAMEPAD_FACE_TOP = "PAD4"
+
+GAMEPAD_MENU_CENTER = "CENTERBUTTON"
+
+GAMEPAD_MENU_LEFT = "PADBACK"
+
+GAMEPAD_MENU_RIGHT = "PADFORWARD"
+
+GAMEPAD_MOD_LEFT = "SHIFT"
+
+GAMEPAD_MOD_LEFT_AND_RIGHT = "CTRL-SHIFT"
+
+GAMEPAD_MOD_RIGHT = "CTRL"
+
+GAMEPAD_PROMPT_DIVIDER_PLUS = "PLUS"
+
+GAMEPAD_PROMPT_DIVIDER_SLASH = "SLASH"
+
+GAMEPAD_SHOULDER_LEFT = "PADLSHOULDER"
+
+GAMEPAD_SHOULDER_RIGHT = "PADRSHOULDER"
+
+GAMEPAD_STICK_LEFT = "<pad-lstick-axis>"
+
+GAMEPAD_STICK_LEFT_HORIZONTAL = "<left-stick-horizontal>"
+
+GAMEPAD_STICK_LEFT_PRESS = "PADLSTICK"
+
+GAMEPAD_STICK_LEFT_VERTICAL = "<left-stick-vertical>"
+
+GAMEPAD_STICK_RIGHT = "<pad-rstick-axis>"
+
+GAMEPAD_STICK_RIGHT_HORIZONTAL = "<right-stick-horizontal>"
+
+GAMEPAD_STICK_RIGHT_PRESS = "PADRSTICK"
+
+GAMEPAD_STICK_RIGHT_VERTICAL = "<right-stick-vertical>"
+
+GAMEPAD_TRIGGER_LEFT = "PADLTRIGGER"
+
+GAMEPAD_TRIGGER_RIGHT = "PADRTRIGGER"
+
 MODELFRAME_DEFAULT_ROTATION = 0.61
 
 MODELFRAME_DRAG_ROTATION_CONSTANT = 0.010
@@ -1829,6 +2548,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field FontStringContainer Frame
 ---@field allowScroll boolean
 ---@field isScrollingMessageFrame boolean
+---@field smartNavRightStickMaxScrollSpeed number
 
 -- XML templates
 
@@ -1902,8 +2622,10 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@class BigRedRefreshButtonTemplate: Button, UIButtonTemplate
 ---@field buttonArtKit string
 
----@class BigRedThreeSliceButtonTemplate: Button, ThreeSliceButtonTemplate
+---@class BigRedThreeSliceButtonTemplate: Button, UIButtonFitToTextBehaviorMixin, ThreeSliceButtonTemplate
 ---@field atlasName string
+---@field fitTextCanWidthDecrease boolean
+---@field fitTextWidthPadding number
 
 ---@class BottomPopupScrollBoxTemplate: Frame
 ---@field ScrollBar MinimalScrollBar
@@ -1931,6 +2653,9 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 
 ---@class ButtonFrameTemplateMinimizable: Frame, ButtonFrameTemplate
 ---@field layoutType string
+
+---@class CheckboxWithLabelTemplate: CheckButton, MinimalCheckboxArtTemplate
+---@field Text FontString
 
 ---@class ClickToDragTemplate: Frame, ClickToDragMixin
 
@@ -1996,8 +2721,19 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@class DarkMenuElementTemplate.HighlightBGTex: Frame
 ---@field ignoreInLayout boolean
 
----@class DefaultPanelBaseTemplate: Frame, DefaultPanelMixin
+---@class DefaultDialogPanelTemplate: Frame, FocusFramesInterfaceMixin
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow DialogFrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
+---@field RightJumpHint FrameRightJumpHintTemplate
+---@field layoutType string
+
+---@class DefaultPanelBaseTemplate: Frame, DefaultPanelMixin, FocusFramesInterfaceMixin
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
 ---@field NineSlice NineSlicePanelTemplate
+---@field RightJumpHint FrameRightJumpHintTemplate
 ---@field TitleContainer DefaultPanelBaseTemplate.TitleContainer
 ---@field layoutType string
 
@@ -2055,20 +2791,20 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field menuPoint string
 ---@field menuRelativePoint string
 
+---@class DropdownWithSteppersAndLabelLargeTemplate: Frame, DropdownWithSteppersAndLabelMixin, DropdownWithSteppersLargeTemplate
+---@field Label FontString
+---@field useDropdownWithSteppersDefaultSmartNavCursorAnchor boolean
+
 ---@class DropdownWithSteppersAndLabelTemplate: Frame, DropdownWithSteppersAndLabelMixin, DropdownWithSteppersTemplate
 ---@field Label FontString
 
+---@class DropdownWithSteppersLargeTemplate: Frame, DropdownWithSteppersMixin
+---@field DecrementButton SteppersDecrementButtonTemplate
+---@field IncrementButton SteppersIncrementButtonTemplate
+
 ---@class DropdownWithSteppersTemplate: Frame, DropdownWithSteppersMixin
----@field DecrementButton DropdownWithSteppersTemplate.DecrementButton
----@field IncrementButton DropdownWithSteppersTemplate.IncrementButton
-
----@class DropdownWithSteppersTemplate.DecrementButton: Button, WowStyle2IconButtonTemplate
----@field disabledAtlas string
----@field normalAtlas string
-
----@class DropdownWithSteppersTemplate.IncrementButton: Button, WowStyle2IconButtonTemplate
----@field disabledAtlas string
----@field normalAtlas string
+---@field DecrementButton SteppersDecrementButtonTemplate
+---@field IncrementButton SteppersIncrementButtonTemplate
 
 ---@class EasyFrameAnimationsTemplate: Frame, AnimateWhileShownTemplate
 
@@ -2160,19 +2896,25 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@class IconButtonTemplate: Button, IconButtonMixin, UIButtonTemplate
 ---@field Icon Texture
 
----@class IconSelectorPopupFrameTemplate: Frame, IconSelectorPopupFrameTemplateMixin
+---@class IconSelectorPopupFrameTemplate: Frame, IconSelectorPopupFrameTemplateMixin, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field BG Texture
 ---@field BorderBox IconSelectorPopupFrameTemplate.BorderBox
 ---@field IconSelector ScrollBoxSelectorTemplate
 ---@field editBoxHeaderText any
+---@field layoutType string
 
 ---@class IconSelectorPopupFrameTemplate.BorderBox: Frame, SelectionFrameTemplate
+---@field DropdownIcon IconSelectorPopupFrameTemplate.BorderBox.DropdownIcon
 ---@field EditBoxHeaderText FontString
 ---@field IconDragArea IconSelectorPopupFrameTemplate.BorderBox.IconDragArea
 ---@field IconSelectionText FontString
 ---@field IconSelectorEditBox IconSelectorPopupFrameTemplate.BorderBox.IconSelectorEditBox
 ---@field IconTypeDropdown WowStyle1DropdownTemplate
 ---@field SelectedIconArea IconSelectorPopupFrameTemplate.BorderBox.SelectedIconArea
+
+---@class IconSelectorPopupFrameTemplate.BorderBox.DropdownIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class IconSelectorPopupFrameTemplate.BorderBox.IconDragArea: Frame
 ---@field IconDragAreaContent IconSelectorPopupFrameTemplate.BorderBox.IconDragArea.IconDragAreaContent
@@ -2231,6 +2973,25 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Middle Texture
 ---@field Right Texture
 
+---@class InputIconTextureFrameTemplate: Frame, InputIconTextureMixin
+---@field ActiveTexture Texture
+---@field DisabledTexture Texture
+---@field HoldAnim InputIconTextureFrameTemplate.HoldAnim
+---@field HoldIndicator Texture
+---@field HoldIndicatorBG Texture
+---@field HoverTexture Texture
+---@field LoadBar Texture
+---@field LoadBarBG Texture
+---@field LoadBarGlow Texture
+---@field NormalTexture Texture
+---@field PressedTexture Texture
+---@field SpinnerTip Texture
+---@field useDropShadow boolean
+
+---@class InputIconTextureFrameTemplate.HoldAnim: AnimationGroup
+---@field LoadBarGlowAnim Alpha
+---@field SpinnerTipAnim Rotation
+
 ---@class InputScrollFrameTemplate: ScrollFrame, ScrollFrameTemplate
 ---@field BottomLeftTex Texture
 ---@field BottomRightTex Texture
@@ -2247,6 +3008,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 
 ---@class InputScrollFrameTemplate.EditBox: EditBox
 ---@field Instructions FontString
+---@field smartNavigationIgnored boolean
 
 ---@class InsetFrameTemplate: Frame
 ---@field Bg Texture
@@ -2266,6 +3028,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Background Texture
 ---@field HighlightTexture Texture
 ---@field Icon Texture
+---@field Mask MaskTexture
 ---@field SelectedTexture Texture
 ---@field TabGlow Texture
 ---@field TabGlowAnimation AnimationGroup
@@ -2307,7 +3070,10 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 
 ---@class ListHeaderVisualTemplate: Button, ListHeaderVisualMixin
 ---@field ButtonText FontString
----@field CollapseButton CollapseButtonTemplate
+---@field CollapseButton ListHeaderVisualTemplate.CollapseButton
+
+---@class ListHeaderVisualTemplate.CollapseButton: Button, CollapseButtonTemplate
+---@field smartNavigationIgnored boolean
 
 ---@class ListScrollFrameTemplate: ScrollFrame, FauxScrollFrameTemplate
 ---@field ScrollBarBottom Texture
@@ -2391,6 +3157,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Forward MinimalScrollBar.Forward
 ---@field Track MinimalScrollBar.Track
 ---@field minThumbExtent number
+---@field smartNavigationIgnored boolean
 ---@field thumbAnchor string
 
 ---@class MinimalScrollBar.Back: EventButton, MinimalScrollBarStepperScripts
@@ -2730,9 +3497,13 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field offsetToX number
 ---@field offsetToY number
 
----@class PortraitFrameBaseTemplate: Frame, PortraitFrameMixin
+---@class PortraitFrameBaseTemplate: Frame, PortraitFrameMixin, FocusFramesInterfaceMixin
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
 ---@field NineSlice NineSlicePanelTemplate
 ---@field PortraitContainer PortraitFrameBaseTemplate.PortraitContainer
+---@field RightJumpHint FrameRightJumpHintTemplate
 ---@field TitleContainer PortraitFrameBaseTemplate.TitleContainer
 ---@field layoutType string
 
@@ -2767,6 +3538,22 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Text FontString
 
 ---@class PropertySliderTemplate: Slider, PropertyBindingMixin, PropertySliderMixin, UISliderTemplate
+
+---@class QuestPortrait_Corner_BL: Texture
+
+---@class QuestPortrait_Corner_BR: Texture
+
+---@class QuestPortrait_Corner_UL: Texture
+
+---@class QuestPortrait_Corner_UR: Texture
+
+---@class QuestPortrait_Divider_noname: Texture
+
+---@class QuestPortrait_MrBrownstone: Texture
+
+---@class QuestPortrait_Nameplate: Texture
+
+---@class QuestPortrait_StoneSwirls_Top: Texture
 
 ---@class RadialWheelButtonTemplate: Frame, RadialWheelButtonMixin
 ---@field CooldownDoneAnim RadialWheelButtonTemplate.CooldownDoneAnim
@@ -2813,6 +3600,10 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Label FontString
 
 ---@class ResizeLayoutFrame: Frame, ResizeLayoutMixin, BaseLayoutFrameTemplate
+
+---@class RightSideTabTemplate: CheckButton, RightSideTabMixin
+---@field Icon Texture
+---@field IconOverlay Texture
 
 ---@class RingedFrameWithTooltipTemplate: Frame, RingedFrameWithTooltipMixin
 ---@field tooltipAnchor string
@@ -2964,7 +3755,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@class SearchBoxNineSliceTemplate.clearButton: Button, ClearButtonMixin
 ---@field Icon Texture
 
----@class SearchBoxTemplate: EditBox, NarrationSearchBoxMixin, InputBoxInstructionsTemplate
+---@class SearchBoxTemplate: EditBox, NarrationSearchBoxMixin, SearchBoxGamepadMixin, InputBoxInstructionsTemplate
 ---@field clearButton SearchBoxTemplate.clearButton
 ---@field instructionText any
 ---@field searchIcon Texture
@@ -3022,6 +3813,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@class SharedButtonTemplate: Button, BigRedThreeSliceButtonTemplate
 
 ---@class SharedEditBoxTemplate: EditBox, SharedEditBoxMixin, NarrationEditBoxMixin
+---@field Instructions FontString
 ---@field Left Texture
 ---@field Middle Texture
 ---@field Right Texture
@@ -3099,12 +3891,22 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 
 ---@class StaticGridLayoutFrame: Frame, StaticGridLayoutFrameMixin, BaseLayoutFrameTemplate
 
+---@class SteppersDecrementButtonTemplate: Button, WowStyle2IconButtonTemplate
+---@field disabledAtlas string
+---@field normalAtlas string
+
+---@class SteppersIncrementButtonTemplate: Button, WowStyle2IconButtonTemplate
+---@field disabledAtlas string
+---@field normalAtlas string
+
 ---@class StoreModelSceneMixinTemplate: ModelScene, ModelSceneMixinTemplate
 ---@field allowOverlappedModels boolean
 
 ---@class SyncedAnimGroupTemplate: AnimationGroup, SyncedAnimGroupMixin
 
 ---@class TabSystemButtonArtTemplate: Button, TabSystemButtonArtMixin
+---@field Icon Texture
+---@field IconMask MaskTexture
 ---@field Left Texture
 ---@field LeftActive Texture
 ---@field LeftHighlight Texture
@@ -3114,12 +3916,16 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Right Texture
 ---@field RightActive Texture
 ---@field RightHighlight Texture
+---@field SquareBackground Texture
+---@field SquareBackgroundActive Texture
+---@field SquareBackgroundActiveGlow Texture
 ---@field Text FontString
 ---@field isTabOnTop boolean
 ---@field tooltipAnchor string
 ---@field tooltipAnchorX number
 ---@field tooltipAnchorY number
 ---@field RotatedTextures Texture[]
+---@field SquareTextures Texture[]
 
 ---@class TabSystemButtonTemplate: Button, TabSystemButtonMixin, TabSystemButtonArtTemplate
 
@@ -3237,6 +4043,9 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field TopMiddle Texture
 ---@field TopRight Texture
 
+---@class UIPanelArrowDropdownButtonTemplate: DropdownButton, UIPanelIconDropdownButtonMixin
+---@field Icon Texture
+
 ---@class UIPanelButtonDisabledDownTexture: Texture
 
 ---@class UIPanelButtonDisabledTexture: Texture
@@ -3270,7 +4079,7 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 
 ---@class UIPanelCloseButton: Button, UIPanelCloseButtonNoScripts
 
----@class UIPanelCloseButtonDefaultAnchors: Button, UIPanelCloseButton
+---@class UIPanelCloseButtonDefaultAnchors: Button, UIPanelCloseButtonDefaultAnchorsMixin, UIPanelCloseButton
 
 ---@class UIPanelCloseButtonNoScripts: Button, UIPanelCloseButtonNarrationMixin
 
@@ -3446,6 +4255,49 @@ WRAPPED_PRESENT_SPELL_VISUAL_KIT_ID = 73393
 ---@field Name FontString
 ---@field NameBackground Texture
 ---@field SlotFavorite Texture
+
+---@class WowClassicScrollBar: EventFrame, WowTrimScrollBarMixin, VerticalScrollBarTemplate
+---@field Back WowClassicScrollBar.Back
+---@field Background WowClassicScrollBar.Background
+---@field Forward WowClassicScrollBar.Forward
+---@field Track WowClassicScrollBar.Track
+---@field canInterpolateScroll boolean
+---@field fixedThumbExtent number
+---@field minThumbExtent number
+
+---@class WowClassicScrollBar.Back: EventButton, WowTrimScrollBarStepperScripts
+---@field Overlay Texture
+---@field Texture Texture
+---@field direction integer
+---@field disabledTexture string
+---@field downTexture string
+---@field mouseDownSoundKitID integer
+---@field upTexture string
+
+---@class WowClassicScrollBar.Background: Frame
+---@field Begin Texture
+---@field End Texture
+---@field Middle Texture
+
+---@class WowClassicScrollBar.Forward: EventButton, WowTrimScrollBarStepperScripts
+---@field Overlay Texture
+---@field Texture Texture
+---@field direction integer
+---@field disabledTexture string
+---@field downTexture string
+---@field mouseDownSoundKitID integer
+---@field upTexture string
+
+---@class WowClassicScrollBar.Track: Frame
+---@field Thumb WowClassicScrollBar.Track.Thumb
+
+---@class WowClassicScrollBar.Track.Thumb: EventButton, WowClassicScrollBarThumbScripts
+---@field Begin Texture
+---@field End Texture
+---@field Middle Texture
+---@field thumbTexture Texture
+
+---@class WowClassicScrollBarThumbScripts: Frame, WowTrimScrollBarThumbScripts
 
 ---@class WowScrollBox: Frame, ScrollBoxMixin, ScrollBoxBaseTemplate
 

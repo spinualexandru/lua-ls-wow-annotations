@@ -1,17 +1,19 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
----@class SubscriptionInterstitialCloseButtonMixin
-SubscriptionInterstitialCloseButtonMixin = {}
+---@class SubscriptionInterstitialFrameMixin
+---@field ShadowOverlay any
+---@field cinematicIsShowing any
+---@field interstitialType any
+SubscriptionInterstitialFrameMixin = {}
 
 ---@param self any
-function SubscriptionInterstitialCloseButtonMixin:OnClick() end
+function SubscriptionInterstitialFrameMixin:CreateShadowOverlay() end
 
----@class SubscriptionInterstitialFrameMixin
----@field cinematicIsShowing any
-SubscriptionInterstitialFrameMixin = {}
+---@param self any
+function SubscriptionInterstitialFrameMixin:HideInterstitial() end
 
 ---@param self any
 function SubscriptionInterstitialFrameMixin:OnCinematicStarting() end
@@ -37,25 +39,15 @@ function SubscriptionInterstitialFrameMixin:OnShow() end
 ---@param interstitialType any
 function SubscriptionInterstitialFrameMixin:SetInterstitialType(interstitialType) end
 
+---@param self any
+---@param interstitialType any
+function SubscriptionInterstitialFrameMixin:ShowInterstitial(interstitialType) end
+
 ---@class SubscriptionInterstitialSubscribeButtonBaseMixin
----@field wasClicked any
 SubscriptionInterstitialSubscribeButtonBaseMixin = {}
 
 ---@param self any
-function SubscriptionInterstitialSubscribeButtonBaseMixin:ClearClickState() end
-
----@param self any
-function SubscriptionInterstitialSubscribeButtonBaseMixin:OnClick() end
-
----@param self any
 function SubscriptionInterstitialSubscribeButtonBaseMixin:OnLoad() end
-
----@param self any
-function SubscriptionInterstitialSubscribeButtonBaseMixin:OnShow() end
-
----@param self any
----@return any
-function SubscriptionInterstitialSubscribeButtonBaseMixin:WasClicked() end
 
 ---@class SubscriptionInterstitialSubscribeButtonMixin
 SubscriptionInterstitialSubscribeButtonMixin = {}
@@ -74,6 +66,8 @@ function SubscriptionInterstitialUpgradeButtonMixin:OnLoad() end
 
 function SubscriptionInterstitial_LoadUI() end
 
+function SubscriptionInterstitial_ShowSubscriptionPeriod() end
+
 -- XML templates
 
 ---@class SubscriptionInterstitialBulletPointTemplate: Frame
@@ -85,18 +79,13 @@ function SubscriptionInterstitial_LoadUI() end
 
 -- Named frames
 
----@class SubscriptionInterstitialFrame: Frame, SubscriptionInterstitialFrameMixin, DefaultPanelTemplate
----@field CloseButton SubscriptionInterstitialFrame.CloseButton
----@field ClosePanelButton SubscriptionInterstitialFrame.ClosePanelButton
+---@class SubscriptionInterstitialFrame: Frame, SubscriptionInterstitialFrameMixin, DefaultPanelTemplate, GamepadBaseDialogTemplate, FocusFramesInterfaceTemplate
+---@field CloseButton UIPanelCloseButtonDefaultAnchors
+---@field ClosePanelButton UIPanelButtonTemplate
 ---@field Inset InsetFrameTemplate
----@field ShadowOverlay ShadowOverlaySmallTemplate
 ---@field SubscribeButton SubscriptionInterstitialFrame.SubscribeButton
 ---@field UpgradeButton SubscriptionInterstitialFrame.UpgradeButton
 SubscriptionInterstitialFrame = {}
-
----@class SubscriptionInterstitialFrame.CloseButton: Button, SubscriptionInterstitialCloseButtonMixin, UIPanelCloseButtonNoScripts
-
----@class SubscriptionInterstitialFrame.ClosePanelButton: Button, SubscriptionInterstitialCloseButtonMixin, UIPanelButtonTemplate
 
 ---@class SubscriptionInterstitialFrame.SubscribeButton: Button, SubscriptionInterstitialSubscribeButtonMixin, SubscriptionInterstitialSubscribeButtonTemplate
 ---@field ButtonText SubscriptionInterstitialFrame.SubscribeButton.ButtonText

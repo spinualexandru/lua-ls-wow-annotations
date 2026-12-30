@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Font objects
 
@@ -804,6 +804,9 @@ NumberFontSmallWhiteLeft = {}
 ---@class NumberFontSmallYellowLeft: Font
 NumberFontSmallYellowLeft = {}
 
+---@class NumberFont_GameLarge: Font
+NumberFont_GameLarge = {}
+
 ---@class NumberFont_GameNormal: Font
 NumberFont_GameNormal = {}
 
@@ -1268,6 +1271,9 @@ UserScaledFontSystem_Header = {}
 
 ---@class VehicleMenuBarStatusBarText: Font
 VehicleMenuBarStatusBarText = {}
+
+---@class WhiteLargeNumberFont: Font
+WhiteLargeNumberFont = {}
 
 ---@class WhiteNormalNumberFont: Font
 WhiteNormalNumberFont = {}

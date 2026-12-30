@@ -243,6 +243,9 @@ function Minimap:SetTaskBlobRingScalar(scalar) end
 ---@param asset TextureAsset
 function Minimap:SetTaskBlobRingTexture(asset) end
 
+---@param usingSoftCursor boolean
+function Minimap:SetUsingSoftCursor(usingSoftCursor) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:Minimap_SetZoom)
 ---@param zoomFactor number
 function Minimap:SetZoom(zoomFactor) end

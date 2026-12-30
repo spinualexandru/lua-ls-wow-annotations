@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -313,9 +313,27 @@ BossSpellBarMixin = {}
 function BossSpellBarMixin:AdjustPosition() end
 
 ---@class BossTargetFrameContainerMixin
+---@field alwaysUseTopCenterAnchor any
+---@field alwaysUseTopLeftAnchor any
+---@field alwaysUseTopRightAnchor any
 ---@field castBarOnSide any
+---@field growDirection any
+---@field isHorizontal any
+---@field rightPadding any
 ---@field smallSize any
 BossTargetFrameContainerMixin = {}
+
+---@param self any
+---@return any
+function BossTargetFrameContainerMixin:IsInDefaultPosition() end
+
+---@param self any
+---@param children any
+---@param ... any
+---@return any
+---@return any
+---@return boolean
+function BossTargetFrameContainerMixin:LayoutChildren(children, ...) end
 
 ---@param self any
 ---@param event any
@@ -333,8 +351,20 @@ function BossTargetFrameContainerMixin:OnShow() end
 function BossTargetFrameContainerMixin:SetCastBarPosition(castBarOnSide) end
 
 ---@param self any
+---@param direction any
+---@param entireSystemUpdate any
+function BossTargetFrameContainerMixin:SetGrowDirection(direction, entireSystemUpdate) end
+
+---@param self any
 ---@param smallSize any
 function BossTargetFrameContainerMixin:SetSmallSize(smallSize) end
+
+---@param self any
+---@param isHorizontal any
+function BossTargetFrameContainerMixin:SetUseHorizontalLayout(isHorizontal) end
+
+---@param self any
+function BossTargetFrameContainerMixin:UpdateGrowDirection() end
 
 ---@param self any
 function BossTargetFrameContainerMixin:UpdateSize() end
@@ -456,6 +486,10 @@ function ClassPowerBar:SetTooltip(tooltipTitle, tooltip) end
 function ClassPowerBar:Setup() end
 
 ---@param self any
+---@return boolean
+function ClassPowerBar:ShouldShowBar() end
+
+---@param self any
 ---@param frame any
 ---@param texture any
 ---@param toAlpha any
@@ -566,7 +600,13 @@ function CompactPartyFrameMixin:ApplyFunctionToAllFrames(updateSpecifier, func, 
 function CompactPartyFrameMixin:OnEvent() end
 
 ---@param self any
+function CompactPartyFrameMixin:OnHide() end
+
+---@param self any
 function CompactPartyFrameMixin:OnLoad() end
+
+---@param self any
+function CompactPartyFrameMixin:OnShow() end
 
 ---@param self any
 function CompactPartyFrameMixin:RefreshMembers() end
@@ -851,6 +891,7 @@ DefaultCompactNamePlatePlayerFrameSetUpOptions = {}
 ---@field displayRoleIcon boolean
 ---@field displaySelectionHighlight boolean
 ---@field displayStatusText boolean
+---@field displayVehicleRoleIcon boolean
 ---@field fadeOutOfRange boolean
 ---@field healthBarColor ColorMixin
 ---@field healthBarColorBG any
@@ -946,7 +987,7 @@ DruidComboPointBarMixin = {}
 
 ---@param self any
 ---@return boolean
-function DruidComboPointBarMixin:ShouldShowBar() end
+function DruidComboPointBarMixin:ShouldShowComboPointBar() end
 
 ---@param self any
 function DruidComboPointBarMixin:UpdatePower() end
@@ -965,6 +1006,10 @@ function DruidComboPointMixin:ResetVisuals() end
 ---@param self any
 ---@param isActive any
 function DruidComboPointMixin:SetActive(isActive) end
+
+---@param self any
+---@param isActive any
+function DruidComboPointMixin:SetActiveNoAnimation(isActive) end
 
 ---@param self any
 function DruidComboPointMixin:Setup() end
@@ -987,6 +1032,10 @@ function EssencePointButtonMixin:AnimIn(animationSpeedMultiplier, animationElaps
 ---@param self any
 function EssencePointButtonMixin:AnimOut() end
 
+---@param framePool any
+---@param self any
+function EssencePointButtonMixin.OnRelease(framePool, self) end
+
 ---@param self any
 ---@param elapsed any
 function EssencePointButtonMixin:OnUpdate(elapsed) end
@@ -994,12 +1043,11 @@ function EssencePointButtonMixin:OnUpdate(elapsed) end
 ---@param self any
 function EssencePointButtonMixin:SetEssennceFull() end
 
+---@param self any
+function EssencePointButtonMixin:Setup() end
+
 ---@class EssencePowerBar
 EssencePowerBar = {}
-
----@param self any
----@return boolean
-function EssencePowerBar:SetupEvoker() end
 
 ---@param self any
 function EssencePowerBar:UpdateChargedPowerPoints() end
@@ -1060,6 +1108,9 @@ function EvokerEbonMightBarMixin:UpdateAuraState() end
 ---@field showPVP any
 ---@field smallSize any
 FocusFrameMixin = {}
+
+---@param self any
+function FocusFrameMixin:HideIfGameRuleActive() end
 
 ---@param self any
 ---@return any
@@ -1278,6 +1329,11 @@ function PartyAuraFrameMixin:UpdateTooltip() end
 PartyFrameMixin = {}
 
 ---@param self any
+---@param index any
+---@return any
+function PartyFrameMixin:GetPartyMemberFrame(index) end
+
+---@param self any
 function PartyFrameMixin:HidePartyFrames() end
 
 ---@param self any
@@ -1383,6 +1439,7 @@ function PartyMemberBuffTooltipMixin:UpdateGridLayout(frames, numFrames, anchor)
 function PartyMemberBuffTooltipMixin:UpdateTooltip(frame) end
 
 ---@class PartyMemberFrameMixin: PartyMemberAuraMixin
+---@field ArtLayoutInfo table
 ---@field AuraFramePool any
 ---@field debuffCountdown any
 ---@field initialized any
@@ -1422,7 +1479,12 @@ function PartyMemberFrameMixin:OnUpdate(elapsed) end
 function PartyMemberFrameMixin:PartyMemberHealthCheck(value) end
 
 ---@param self any
-function PartyMemberFrameMixin:Setup() end
+---@param optionalUnitToken any
+---@param optionalPetUnitToken any
+function PartyMemberFrameMixin:Setup(optionalUnitToken, optionalPetUnitToken) end
+
+---@param self any
+function PartyMemberFrameMixin:ToCharacterStyleArt() end
 
 ---@param self any
 function PartyMemberFrameMixin:ToPlayerArt() end
@@ -1500,7 +1562,8 @@ function PartyMemberPetFrameMixin:OnLeave() end
 function PartyMemberPetFrameMixin:OnShow() end
 
 ---@param self any
-function PartyMemberPetFrameMixin:Setup() end
+---@param optionalPetUnitToken any
+function PartyMemberPetFrameMixin:Setup(optionalPetUnitToken) end
 
 ---@param self any
 ---@param unitAuraUpdateInfo any
@@ -1540,6 +1603,9 @@ function PetFrameMixin:OnLeave() end
 
 ---@param self any
 function PetFrameMixin:OnLoad() end
+
+---@param self any
+function PetFrameMixin:OnLoadBase() end
 
 ---@param self any
 function PetFrameMixin:OnShow() end
@@ -1637,6 +1703,12 @@ function PlayerFrameEvokerEbonMightBarMixin:SetOverflowVisualsActive(active) end
 
 ---@param self any
 function PlayerFrameEvokerEbonMightBarMixin:UpdatePower() end
+
+---@class PlayerFrameMixin
+PlayerFrameMixin = {}
+
+---@param self any
+function PlayerFrameMixin:RegisterForInterfaceTransitions() end
 
 ---@class PlayerPowerBarAltMixin
 ---@field barInfo any
@@ -1795,12 +1867,21 @@ function RogueComboPointMixin.OnRelease(framePool, self) end
 function RogueComboPointMixin:ResetVisuals() end
 
 ---@param self any
+---@param isActive any
+function RogueComboPointMixin:SetActive(isActive) end
+
+---@param self any
+---@param isActive any
+function RogueComboPointMixin:SetActiveNoAnimation(isActive) end
+
+---@param self any
 function RogueComboPointMixin:Setup() end
 
 ---@param self any
 ---@param isFull any
 ---@param isCharged any
-function RogueComboPointMixin:Update(isFull, isCharged) end
+---@param suppressTransition any
+function RogueComboPointMixin:Update(isFull, isCharged, suppressTransition) end
 
 ---@class RogueComboPointTransitions
 RogueComboPointTransitions = {}
@@ -2047,9 +2128,17 @@ function TargetFrameMixin:CreateTargetofTarget(unit) end
 function TargetFrameMixin:GetAuraContainer() end
 
 ---@param self any
+---@return table
+function TargetFrameMixin:GetPvPIndicatorElements() end
+
+---@param self any
 ---@param elapsed any
 ---@param unit UnitToken
 function TargetFrameMixin:HealthUpdate(elapsed, unit) end
+
+---@param self any
+---@param parentFrame any
+function TargetFrameMixin:HidePvPFrames(parentFrame) end
 
 ---@param self any
 ---@return any
@@ -2069,12 +2158,28 @@ function TargetFrameMixin:OnHide_TargetFrame() end
 function TargetFrameMixin:OnLoad(unit, menuFunc) end
 
 ---@param self any
+---@param unit UnitToken
+---@param menuFunc any
+function TargetFrameMixin:OnLoadBase(unit, menuFunc) end
+
+---@param self any
 ---@param elapsed any
 function TargetFrameMixin:OnUpdate(elapsed) end
 
 ---@param self any
 ---@return boolean
 function TargetFrameMixin:ShouldAnchorSpellBarToAuraContainer() end
+
+---@param self any
+---@param parentFrame any
+---@param factionGroup any
+---@param honorRewardInfo any
+function TargetFrameMixin:ShowPrestigeLevel(parentFrame, factionGroup, honorRewardInfo) end
+
+---@param self any
+---@param parentFrame any
+---@param factionGroup any
+function TargetFrameMixin:ShowPvPIcon(parentFrame, factionGroup) end
 
 ---@param self any
 function TargetFrameMixin:Update() end
@@ -2084,6 +2189,10 @@ function TargetFrameMixin:UpdateAuraContainerAnchors() end
 
 ---@param self any
 function TargetFrameMixin:UpdateAuras() end
+
+---@param self any
+---@param classification any
+function TargetFrameMixin:UpdateHealthBarVisuals(classification) end
 
 ---@param self any
 function TargetFrameMixin:UpdateRaidTargetIcon() end
@@ -2115,6 +2224,9 @@ function TargetOfTargetMixin:OnHide() end
 
 ---@param self any
 function TargetOfTargetMixin:OnLoad() end
+
+---@param self any
+function TargetOfTargetMixin:OnLoadBase() end
 
 ---@param self any
 function TargetOfTargetMixin:OnShow() end
@@ -2280,26 +2392,6 @@ function BuilderSpender_OnUpdateFeedbackGain(self) end
 
 ---@param self any
 function BuilderSpender_OnUpdateFeedbackLoss(self) end
-
----@param self any
----@param event any
----@param ... any
-function ComboFrame_OnEvent(self, event, ...) end
-
----@param self any
-function ComboFrame_OnLoad(self) end
-
----@param self any
-function ComboFrame_Update(self) end
-
----@param self any
-function ComboFrame_UpdateMax(self) end
-
----@param frame any
-function ComboPointShineFadeIn(frame) end
-
----@param frame any
-function ComboPointShineFadeOut(frame) end
 
 ---@return CompactArenaFrame|Frame
 ---@return boolean
@@ -2698,14 +2790,21 @@ function FocusFrame_OpenMenu(self) end
 ---@param event any
 function FullResourcePulse_OnEvent(self, event) end
 
+---@param unit UnitToken
+---@param classification any
+---@return string?
+---@return integer?
+---@return integer?
+function GetBossPortraitFrameData(unit, classification) end
+
 ---@param powerType any
 ---@return any
 function GetPowerBarColor(powerType) end
 
 ---@param unit UnitToken
----@param showServerName any
+---@param showSurname any
 ---@return any
-function GetUnitName(unit, showServerName) end
+function GetUnitName(unit, showSurname) end
 
 ---@param unit UnitToken
 ---@return any
@@ -2753,14 +2852,25 @@ function PlayerFrame_GetHealthBar() end
 ---@return any
 function PlayerFrame_GetHealthBarContainer() end
 
+---@return number
+---@return number
+---@return number
+---@return number
+function PlayerFrame_GetLevelRGBA() end
+
 ---@return any
 function PlayerFrame_GetManaBar() end
 
 ---@return any
 function PlayerFrame_GetPlayerFrameContentContextual() end
 
+---@return table
+function PlayerFrame_GetPvPIndicatorElements() end
+
 ---@return any
 function PlayerFrame_GetTempMaxHealthLossBar() end
+
+function PlayerFrame_HidePvPFrames() end
 
 ---@param alternatePowerBar any
 function PlayerFrame_OnAlternatePowerBarDisabled(alternatePowerBar) end
@@ -2776,11 +2886,27 @@ function PlayerFrame_OnEvent(self, event, ...) end
 ---@param self any
 function PlayerFrame_OnLoad(self) end
 
+---@param self any
+function PlayerFrame_OnLoadBase(self) end
+
 function PlayerFrame_OnReceiveDrag() end
 
 ---@param self any
 ---@param elapsed any
 function PlayerFrame_OnUpdate(self, elapsed) end
+
+---@param atlas any
+---@param factionGroup any
+---@param honorRewardInfo any
+---@return any
+function PlayerFrame_ShowPrestigeWithAtlas(atlas, factionGroup, honorRewardInfo) end
+
+---@param factionGroup any
+---@return any
+function PlayerFrame_ShowPvPIcon(factionGroup) end
+
+---@return boolean
+function PlayerFrame_ShowRoleIconInsideInstances() end
 
 ---@param self any
 function PlayerFrame_ToPlayerArt(self) end
@@ -2794,9 +2920,15 @@ function PlayerFrame_Update() end
 ---@param self any
 function PlayerFrame_UpdateArt(self) end
 
+function PlayerFrame_UpdateFlashTextureVisuals() end
+
 function PlayerFrame_UpdateGroupIndicator() end
 
+function PlayerFrame_UpdateHealthBarVisuals() end
+
 function PlayerFrame_UpdateLevel() end
+
+function PlayerFrame_UpdateManaBarVisuals() end
 
 function PlayerFrame_UpdatePartyLeader() end
 
@@ -2807,13 +2939,20 @@ function PlayerFrame_UpdatePlayerRestLoop(state) end
 
 function PlayerFrame_UpdatePlaytime() end
 
+---@return any
 function PlayerFrame_UpdatePvPStatus() end
+
+---@param displayInfo any
+---@param elements any
+function PlayerFrame_UpdatePvPTimerText(displayInfo, elements) end
 
 function PlayerFrame_UpdateReadyCheck() end
 
 function PlayerFrame_UpdateRolesAssigned() end
 
 function PlayerFrame_UpdateStatus() end
+
+function PlayerFrame_UpdateStatusTextureVisuals() end
 
 ---@param status any
 function PlayerFrame_UpdateVoiceStatus(status) end
@@ -2839,9 +2978,17 @@ function ShouldShowPartyFrames() end
 ---@return any
 function ShouldShowRaidFrames() end
 
+---@param classification any
+---@return boolean
+function ShouldShowStar(classification) end
+
 ---@param targetFrame any
 ---@return any
 function ShouldShowTargetFrame(targetFrame) end
+
+---@param classification any
+---@return boolean
+function ShouldUseSilverUnitFrame(classification) end
 
 ---@return boolean
 function ShowNumericThreat() end
@@ -3139,18 +3286,6 @@ ALT_POWER_TYPE_PILL = 3
 
 ALT_POWER_TYPE_VERTICAL = 1
 
-COMBOFRAME_FADE_IN = 0.3
-
-COMBOFRAME_FADE_OUT = 0.5
-
-COMBOFRAME_HIGHLIGHT_FADE_IN = 0.4
-
-COMBOFRAME_SHINE_FADE_IN = 0.3
-
-COMBOFRAME_SHINE_FADE_OUT = 0.4
-
-COMBO_FRAME_LAST_NUM_POINTS = 0
-
 ---@type ColorMixin
 CUF_MY_HEAL_PREDICTION_COLOR = nil
 
@@ -3270,10 +3405,6 @@ REQUIRED_REST_HOURS = 5
 ---@field resourceBarMixin ClassPowerBar
 ---@field usePooledResourceButtons boolean
 
----@class ComboPointTemplate: Frame
----@field Highlight Texture
----@field Shine Texture
-
 ---@class CompactArenaFrameTemplate: Frame, CompactArenaFrameMixin, CompactPartyFrameTemplate, RightManagedFrameTemplate, EditModeArenaUnitFrameSystemTemplate
 ---@field PreMatchFramesContainer CompactArenaFrameTemplate.PreMatchFramesContainer
 ---@field groupType integer
@@ -3294,10 +3425,12 @@ REQUIRED_REST_HOURS = 5
 ---@field groupType integer
 ---@field isFlowGroup boolean
 ---@field minUnitFrames number
----@field title Button
+---@field title CompactRaidGroupTemplate.title
 
 ---@class CompactRaidGroupTemplate.borderFrame: Frame
 ---@field Background Texture
+
+---@class CompactRaidGroupTemplate.title: Button, SmartNavigationIgnoredTemplate
 
 ---@class CompactRaidGroupUnitFrameTemplate: Button, ContainerPrivateAuraBehaviorMixin, CompactUnitFrameTemplate
 
@@ -3306,7 +3439,7 @@ REQUIRED_REST_HOURS = 5
 ---@field childYPadding number
 ---@field stride number
 
----@class CompactUnitFrameTemplate: Button, BasePrivateAuraBehaviorMixin, SecureUnitButtonTemplate, PingableUnitFrameTemplate
+---@class CompactUnitFrameTemplate: Button, BasePrivateAuraBehaviorMixin, SecureUnitButtonTemplate, PingableUnitFrameTemplate, SmartNavigationNoContextActions
 ---@field TempMaxHealthLoss CompactUnitFrameTemplate.TempMaxHealthLoss
 ---@field TotalAbsorbLeftShadow Texture
 ---@field aggroHighlight Texture
@@ -3333,7 +3466,7 @@ REQUIRED_REST_HOURS = 5
 
 ---@class CompactUnitFrameTemplate.TempMaxHealthLoss: StatusBar, TempMaxHealthLossMixin
 
----@class CompactUnitFrameTemplate.centerStatusIcon: Button, CompactUnitFrameCenterStatusIconMixin
+---@class CompactUnitFrameTemplate.centerStatusIcon: Button, CompactUnitFrameCenterStatusIconMixin, SmartNavigationIgnoredTemplate
 ---@field texture Texture
 
 ---@class CompactUnitFrameTemplate.pingIconFrame: Frame, UnitPingIconFrameTemplate
@@ -3355,8 +3488,7 @@ REQUIRED_REST_HOURS = 5
 ---@field class string
 ---@field powerToken string
 ---@field powerType any
----@field resourcePointReleaseFunc function
----@field resourcePointSetupFunc function
+---@field resourcePointMixin DruidComboPointMixin
 ---@field resourcePointTemplate string
 ---@field shouldShowBarFunc function
 ---@field spacing number
@@ -3375,14 +3507,16 @@ REQUIRED_REST_HOURS = 5
 ---@field Smoke Texture
 ---@field activateAnim AnimationGroup
 ---@field deactivateAnim AnimationGroup
+---@field instantActivateAnim AnimationGroup
+---@field instantDeactivateAnim AnimationGroup
 ---@field fxTextures Texture[]
 
 ---@class EssencePlayerFrameTemplate: Frame, EssencePowerBar, ClassResourceBarTemplate
 ---@field class string
 ---@field powerToken string
 ---@field powerType any
+---@field resourcePointMixin EssencePointButtonMixin
 ---@field resourcePointTemplate string
----@field shouldShowBarFunc function
 ---@field spacing number
 ---@field tooltip1 any
 ---@field tooltip2 any
@@ -3465,6 +3599,10 @@ REQUIRED_REST_HOURS = 5
 ---@class HealAbsorbBarTemplate: Frame, ShadowedStatusBarOverlaySegmentTemplate
 ---@field fillColor any
 
+---@class LevelBackgroundCircleTemplate: Texture
+
+---@class LevelTextTemplate: FontString
+
 ---@class LinedStatusBarOverlaySegmentTemplate: Frame, StatusBarOverlaySegmentTemplate
 ---@field TiledFillOverlay Texture
 ---@field tiledFillOverlaySize number
@@ -3474,8 +3612,7 @@ REQUIRED_REST_HOURS = 5
 ---@field class string
 ---@field powerToken string
 ---@field powerType any
----@field resourcePointReleaseFunc function
----@field resourcePointSetupFunc function
+---@field resourcePointMixin ArcaneChargeMixin
 ---@field resourcePointTemplate string
 ---@field spacing number
 ---@field spec integer
@@ -3490,8 +3627,7 @@ REQUIRED_REST_HOURS = 5
 ---@field powerToken string
 ---@field powerToken2 string
 ---@field powerType any
----@field resourcePointReleaseFunc function
----@field resourcePointSetupFunc function
+---@field resourcePointMixin MonkLightEnergyMixin
 ---@field resourcePointTemplate string
 ---@field spacing number
 ---@field spec integer
@@ -3601,7 +3737,7 @@ REQUIRED_REST_HOURS = 5
 ---@class PartyFrameBarSegmentTemplate: Frame
 ---@field fillAtlas string
 
----@class PartyMemberFrameTemplate: Button, PartyMemberFrameMixin, SecureUnitButtonTemplate, PingableUnitFrameTemplate
+---@class PartyMemberFrameTemplate: Button, PartyMemberFrameMixin, SecureUnitButtonTemplate, PingableUnitFrameTemplate, SmartNavigationNoContextActions
 ---@field AuraFrameContainer PartyMemberFrameTemplate.AuraFrameContainer
 ---@field Flash Texture
 ---@field HealthBarContainer PartyMemberFrameTemplate.HealthBarContainer
@@ -3612,8 +3748,8 @@ REQUIRED_REST_HOURS = 5
 ---@field PetFrame PartyMemberPetFrameTemplate
 ---@field Portrait Texture
 ---@field PortraitMask MaskTexture
----@field PowerBarAlt UnitPowerBarAltTemplate
----@field ReadyCheck ReadyCheckStatusTemplate
+---@field PowerBarAlt PartyMemberFrameTemplate.PowerBarAlt
+---@field ReadyCheck PartyMemberFrameTemplate.ReadyCheck
 ---@field ResurrectableIndicator ResurrectableIndicatorTemplate
 ---@field Texture Texture
 ---@field VehicleTexture Texture
@@ -3622,7 +3758,7 @@ REQUIRED_REST_HOURS = 5
 ---@class PartyMemberFrameTemplate.AuraFrameContainer: Frame, HorizontalLayoutFrame
 ---@field spacing number
 
----@class PartyMemberFrameTemplate.HealthBarContainer: Frame, SecureFrameParentPropagationTemplate
+---@class PartyMemberFrameTemplate.HealthBarContainer: Frame, SecureFrameParentPropagationTemplate, SmartNavigationIgnoredTemplate
 ---@field CenterText FontString
 ---@field HealthBar PartyMemberFrameTemplate.HealthBarContainer.HealthBar
 ---@field HealthBarMask MaskTexture
@@ -3649,18 +3785,20 @@ REQUIRED_REST_HOURS = 5
 ---@class PartyMemberFrameTemplate.HealthBarContainer.HealthBar.TotalAbsorbBar: Frame, PartyFrameBarSegmentTemplate, TotalAbsorbBarTemplate
 
 ---@class PartyMemberFrameTemplate.HealthBarContainer.TempMaxHealthLoss: StatusBar, TempMaxHealthLossMixin
+---@field Texture Texture
 
----@class PartyMemberFrameTemplate.ManaBar: StatusBar, TextStatusBar, SecureFrameParentPropagationTemplate
+---@class PartyMemberFrameTemplate.ManaBar: StatusBar, TextStatusBar, SecureFrameParentPropagationTemplate, SmartNavigationIgnoredTemplate
 ---@field CenterText FontString
 ---@field LeftText FontString
 ---@field ManaBarMask MaskTexture
 ---@field RightText FontString
+---@field Texture Texture
 
----@class PartyMemberFrameTemplate.NotPresentIcon: Frame
+---@class PartyMemberFrameTemplate.NotPresentIcon: Frame, SmartNavigationIgnoredTemplate
 ---@field Border Texture
 ---@field texture Texture
 
----@class PartyMemberFrameTemplate.PartyMemberOverlay: Frame
+---@class PartyMemberFrameTemplate.PartyMemberOverlay: Frame, SmartNavigationIgnoredTemplate
 ---@field Disconnect Texture
 ---@field GuideIcon Texture
 ---@field LeaderIcon Texture
@@ -3668,17 +3806,23 @@ REQUIRED_REST_HOURS = 5
 ---@field RoleIcon Texture
 ---@field Status Texture
 
----@class PartyMemberPetFrameTemplate: Button, PartyMemberPetFrameMixin, SecureUnitButtonTemplate
+---@class PartyMemberFrameTemplate.PowerBarAlt: Frame, UnitPowerBarAltTemplate, SmartNavigationIgnoredTemplate
+
+---@class PartyMemberFrameTemplate.ReadyCheck: Frame, ReadyCheckStatusTemplate, SmartNavigationIgnoredTemplate
+
+---@class PartyMemberPetFrameTemplate: Button, PartyMemberPetFrameMixin, SecureUnitButtonTemplate, SmartNavigationNoContextActions
 ---@field AuraFrameContainer PartyMemberPetFrameTemplate.AuraFrameContainer
 ---@field Flash Texture
----@field HealthBar TextStatusBar
+---@field HealthBar PartyMemberPetFrameTemplate.HealthBar
 ---@field Name FontString
 ---@field Portrait Texture
 ---@field PortraitMask MaskTexture
 ---@field Texture Texture
 
----@class PartyMemberPetFrameTemplate.AuraFrameContainer: Frame, HorizontalLayoutFrame
+---@class PartyMemberPetFrameTemplate.AuraFrameContainer: Frame, HorizontalLayoutFrame, SmartNavigationIgnoredTemplate
 ---@field spacing number
+
+---@class PartyMemberPetFrameTemplate.HealthBar: StatusBar, TextStatusBar, SmartNavigationIgnoredTemplate
 
 ---@class PetFrameBarSegmentTemplate: Frame
 ---@field fillAtlas string
@@ -3695,6 +3839,10 @@ REQUIRED_REST_HOURS = 5
 ---@class PlayerFrameBarSegmentTemplate: Frame
 ---@field fillAtlas string
 
+---@class PlayerLevelBackgroundCircleTemplate: Texture
+
+---@class PlayerLevelTextTemplate: FontString
+
 ---@class PlayerManagedContainerTemplate: Frame, ManagedFrameContainerMixin, VerticalLayoutFrame
 ---@field BottomManagedLayoutContainer PlayerManagedContainerTemplate.BottomManagedLayoutContainer
 ---@field minimumHeight number
@@ -3707,6 +3855,8 @@ REQUIRED_REST_HOURS = 5
 ---@field layoutIndex number
 ---@field spacing number
 
+---@class PlayerPvpBackgroundIconTemplate: Texture
+
 ---@class PreMatchArenaUnitFrameTemplate: Frame, PreMatchArenaUnitFrameMixin
 ---@field BarTexture Texture
 ---@field CircleMask MaskTexture
@@ -3716,14 +3866,15 @@ REQUIRED_REST_HOURS = 5
 ---@field SpecPortraitBorderTexture Texture
 ---@field SpecPortraitTexture Texture
 
+---@class PvpBackgroundIconTemplate: Texture
+
 ---@class ResurrectableIndicatorTemplate: FontString, ResurrectableIndicatorMixin
 
 ---@class RogueComboPointBarTemplate: Frame, RogueComboPointBarMixin, ClassResourceBarTemplate
 ---@field class string
 ---@field powerToken string
 ---@field powerType any
----@field resourcePointReleaseFunc function
----@field resourcePointSetupFunc function
+---@field resourcePointMixin RogueComboPointMixin
 ---@field resourcePointTemplate string
 ---@field spacing number
 ---@field tooltip1 any
@@ -3750,6 +3901,8 @@ REQUIRED_REST_HOURS = 5
 ---@field chargedFullToChargedEmpty AnimationGroup
 ---@field chargedFullToUnchargedEmpty AnimationGroup
 ---@field chargedFullToUnchargedFull AnimationGroup
+---@field instantUnchargedEmpty AnimationGroup
+---@field instantUnchargedFull AnimationGroup
 ---@field unchargedEmpty AnimationGroup
 ---@field unchargedEmptyToChargedEmpty AnimationGroup
 ---@field unchargedEmptyToChargedFull AnimationGroup
@@ -3870,6 +4023,7 @@ REQUIRED_REST_HOURS = 5
 ---@field Cooldown CooldownFrameTemplate
 ---@field Count FontString
 ---@field Icon Texture
+---@field smartNavigationCanFocus boolean
 
 ---@class TargetFrameAuraContainerTemplate: AuraContainer
 ---@field buffFilterString any
@@ -3925,6 +4079,7 @@ REQUIRED_REST_HOURS = 5
 ---@field PingIconFrame UnitPingIconFrameTemplate
 ---@field PrestigeBadge Texture
 ---@field PrestigePortrait Texture
+---@field PvpBackgroundIcon PvpBackgroundIconTemplate
 ---@field PvpIcon Texture
 ---@field QuestIcon Texture
 ---@field RaidTargetIcon Texture
@@ -3935,7 +4090,8 @@ REQUIRED_REST_HOURS = 5
 
 ---@class TargetFrameTemplate.TargetFrameContent.TargetFrameContentMain: Frame, SecureFrameParentPropagationTemplate
 ---@field HealthBarsContainer TargetFrameTemplate.TargetFrameContent.TargetFrameContentMain.HealthBarsContainer
----@field LevelText FontString
+---@field LevelBackgroundCircle LevelBackgroundCircleTemplate
+---@field LevelText LevelTextTemplate
 ---@field ManaBar TargetFrameTemplate.TargetFrameContent.TargetFrameContentMain.ManaBar
 ---@field Name FontString
 ---@field ReputationColor Texture
@@ -4060,8 +4216,7 @@ REQUIRED_REST_HOURS = 5
 ---@field powerToken string
 ---@field powerType any
 ---@field requiredShownLevel number
----@field resourcePointReleaseFunc function
----@field resourcePointSetupFunc function
+---@field resourcePointMixin WarlockShardMixin
 ---@field resourcePointTemplate string
 ---@field spacing number
 ---@field tooltip1 any
@@ -4329,43 +4484,11 @@ Boss5TargetFramePowerBarAltStatusFrameText = nil
 ---@type FontString
 Boss5TargetFrameValue = nil
 
----@class BossTargetFrameContainer: Frame, BossTargetFrameContainerMixin, VerticalLayoutFrame, RightManagedFrameTemplate, EditModeBossUnitFrameSystemTemplate
+---@class BossTargetFrameContainer: Frame, LayoutMixin, BossTargetFrameContainerMixin, BaseLayoutFrameTemplate, RightManagedFrameTemplate, EditModeBossUnitFrameSystemTemplate
 ---@field layoutIndex number
 ---@field respectChildScale boolean
----@field rightPadding number
 ---@field spacing number
 BossTargetFrameContainer = {}
-
----@class ComboFrame: Frame
----@field ComboPoints ComboPointTemplate[]
-ComboFrame = {}
-
----@type ComboPointTemplate
-ComboPoint1 = nil
-
----@type ComboPointTemplate
-ComboPoint2 = nil
-
----@type ComboPointTemplate
-ComboPoint3 = nil
-
----@type ComboPointTemplate
-ComboPoint4 = nil
-
----@type ComboPointTemplate
-ComboPoint5 = nil
-
----@type ComboPointTemplate
-ComboPoint6 = nil
-
----@type ComboPointTemplate
-ComboPoint7 = nil
-
----@type ComboPointTemplate
-ComboPoint8 = nil
-
----@type ComboPointTemplate
-ComboPoint9 = nil
 
 ---@class CompactArenaFrame: Frame, CompactArenaFrameTemplate
 CompactArenaFrame = {}
@@ -4574,6 +4697,9 @@ PetFrame = {}
 ---@type Texture
 PetFrameFlash = nil
 
+---@type PetFrameHappinessTemplate
+PetFrameHappiness = nil
+
 ---@class PetFrameHealAbsorbBar: Frame, PetFrameBarSegmentTemplate, HealAbsorbBarTemplate
 PetFrameHealAbsorbBar = {}
 
@@ -4641,7 +4767,7 @@ PlayerBottomManagedFrameContainer = {}
 ---@type Frame
 PlayerBuffTimerManager = nil
 
----@class PlayerFrame: Button, PingableType_PlayerUnitFrameMixin, SecureUnitButtonTemplate, EditModePlayerFrameSystemTemplate
+---@class PlayerFrame: Button, PingableType_PlayerUnitFrameMixin, PlayerFrameMixin, SecureUnitButtonTemplate, EditModePlayerFrameSystemTemplate
 ---@field PlayerFrameContainer PlayerFrame.PlayerFrameContainer
 ---@field PlayerFrameContent PlayerFrame.PlayerFrameContent
 ---@field disablePortraitMask boolean
@@ -4690,7 +4816,9 @@ PlayerFrame = {}
 ---@field AlternatePowerBarArea SecureFrameParentPropagationTemplate
 ---@field HealthBarsContainer PlayerFrame.PlayerFrameContent.PlayerFrameContentMain.HealthBarsContainer
 ---@field HitIndicator PlayerFrame.PlayerFrameContent.PlayerFrameContentMain.HitIndicator
+---@field LevelBackgroundCircle PlayerLevelBackgroundCircleTemplate
 ---@field ManaBarArea PlayerFrame.PlayerFrameContent.PlayerFrameContentMain.ManaBarArea
+---@field PvpBackgroundIcon PlayerPvpBackgroundIconTemplate
 ---@field StatusTexture Texture
 
 ---@class PlayerFrame.PlayerFrameContent.PlayerFrameContentMain.HealthBarsContainer: Frame, SecureFrameParentPropagationTemplate
@@ -4754,7 +4882,7 @@ PlayerFrameAlternatePowerBarArea = nil
 ---@type FontString
 PlayerFrameGroupIndicatorText = nil
 
----@type FontString
+---@type PlayerLevelTextTemplate
 PlayerLevelText = nil
 
 ---@type FontString

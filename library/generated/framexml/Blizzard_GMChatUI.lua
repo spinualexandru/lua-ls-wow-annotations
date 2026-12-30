@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -103,13 +103,13 @@ GMChatFrameButtonFrameTopRightTexture = nil
 ---@type Texture
 GMChatFrameButtonFrameTopTexture = nil
 
----@type Button
+---@type FloatingChatFrameTemplate.clickAnywhereButton
 GMChatFrameClickAnywhereButton = nil
 
 ---@type UIPanelCloseButton
 GMChatFrameCloseButton = nil
 
----@type ChatFrameEditBoxTemplate
+---@type FloatingChatFrameTemplate.editBox
 GMChatFrameEditBox = nil
 
 ---@type Texture

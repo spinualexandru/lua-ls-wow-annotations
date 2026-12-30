@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -432,6 +432,11 @@ function CollectionWardrobeUtil.AddTrackingTooltipLine(tooltip, sourceID) end
 ---@return boolean
 function CollectionWardrobeUtil.AreAllSourcesDisplayableOnPlayer(sources) end
 
+---@param source1 any
+---@param source2 any
+---@return any
+function CollectionWardrobeUtil.CompareAppearance(source1, source2) end
+
 ---@param appearanceInfo any
 ---@param preferArtifact any
 ---@return any
@@ -520,6 +525,12 @@ function CollectionWardrobeUtil.SetAppearanceTooltip(tooltip, appearanceData) en
 ---@param primarySourceID any
 ---@return any
 function CollectionWardrobeUtil.SortSources(sources, primaryVisualID, primarySourceID) end
+
+---@class CollectionsUtil
+CollectionsUtil = {}
+
+---@return boolean
+function CollectionsUtil.IsJournalDisabled() end
 
 ---@class CommunitiesUtil
 CommunitiesUtil = {}
@@ -731,6 +742,9 @@ function DifficultyUtil.GetScalingQuestDifficultyColor(questLevel) end
 function DifficultyUtil.GetWorldTierDifficultyName() end
 
 ---@return boolean
+function DifficultyUtil.HasAnyUserSelectableDifficulties() end
+
+---@return boolean
 function DifficultyUtil.InStoryRaid() end
 
 ---@param difficultyID any
@@ -760,6 +774,8 @@ function DifficultyUtil.IsRaidDifficultyEnabled(compareDifficultyID) end
 ---@field Raid25Heroic integer
 ---@field Raid25Normal integer
 ---@field Raid40 integer
+---@field RaidClassic10Normal integer
+---@field RaidClassic20Normal integer
 ---@field RaidLFR integer
 ---@field RaidMythicFlexible integer
 ---@field RaidStory integer
@@ -829,8 +845,13 @@ function GroupBuffMixin:UnregisterHiddenGroupBuffsChangedEvent() end
 ---@field Event any
 ItemButtonUtil = {}
 
+function ItemButtonUtil.ClearPendingItemSelectionSource() end
+
 ---@param frame any
 function ItemButtonUtil.CloseFilteredBags(frame) end
+
+---@return any ...
+function ItemButtonUtil.ConsumePendingItemSelectionSource() end
 
 ---@return any ...
 function ItemButtonUtil.GetItemContext() end
@@ -846,8 +867,18 @@ function ItemButtonUtil.GetItemContextMatchResultForItem(itemLocation) end
 ---@return integer
 function ItemButtonUtil.GetItemContextMatchResultForPaperDollFrame() end
 
+---@return any ...
+function ItemButtonUtil.GetPendingItemSelectionSource() end
+
 ---@return boolean
 function ItemButtonUtil.HasItemContext() end
+
+---@return boolean
+function ItemButtonUtil.IsItemSelectionSourceTrackingEnabled() end
+
+function ItemButtonUtil.MarkItemSelectionFromActionBarItem() end
+
+function ItemButtonUtil.MarkItemSelectionFromBag() end
 
 ---@param frame any
 function ItemButtonUtil.OpenAndFilterBags(frame) end
@@ -857,6 +888,12 @@ function ItemButtonUtil.OpenAndFilterCharacterFrame() end
 ---@param ... any
 ---@return any
 function ItemButtonUtil.RegisterCallback(...) end
+
+---@return boolean
+function ItemButtonUtil.ShouldOpenBagsForEnchantSelection() end
+
+---@return boolean
+function ItemButtonUtil.ShouldOpenCharacterFrameForEnchantSelection() end
 
 ---@param ... any
 function ItemButtonUtil.TriggerEvent(...) end
@@ -869,6 +906,8 @@ function ItemButtonUtil.UnregisterCallback(...) end
 ---@field CheckItemCondition integer
 ---@field CleanseCorruption integer
 ---@field Enchanting integer
+---@field FeedPet integer
+---@field GuildBankDepositing integer
 ---@field ItemConversion integer
 ---@field ItemRecrafting integer
 ---@field JumpUpgradeTrack integer
@@ -1102,6 +1141,43 @@ function MinimapUtil.SetTrackingFilterByFilterID(filterID, set) end
 ---@param set any
 function MinimapUtil.SetTrackingFilterByFilterIndex(filterIndex, set) end
 
+---@param frame any
+---@param id any
+---@param distanceScalar any
+---@param isCircular any
+---@param anglePadding any
+function MinimapUtil.UpdateInsetForFrame(frame, id, distanceScalar, isCircular, anglePadding) end
+
+---@class NameUtil
+NameUtil = {}
+
+---@param unit UnitToken
+---@param showSurname any
+---@return any
+function NameUtil.FormatUnitNameForDisplay(unit, showSurname) end
+
+---@param firstName any
+---@param surname any
+---@return any
+function NameUtil.GetFullNameWithoutRealm(firstName, surname) end
+
+---@param unit UnitToken
+---@return any
+function NameUtil.GetUnitFirstName(unit) end
+
+---@param unit UnitToken
+---@return any
+function NameUtil.GetUnmodifiedUnitFullName(unit) end
+
+---@param playerName any
+---@param serverName any
+---@return boolean
+function NameUtil.IsPlayerMe(playerName, serverName) end
+
+---@param playerFullName any
+---@return any ...
+function NameUtil.SplitPlayerNameIntoParts(playerFullName) end
+
 ---@class PVPUtil
 PVPUtil = {}
 
@@ -1190,6 +1266,7 @@ PlayerSpellsUtil.FrameTabs = {}
 ---@field Class integer
 ---@field General integer
 ---@field Pet integer
+---@field Transmog integer
 PlayerSpellsUtil.SpellBookCategories = {}
 
 ---@class ProfessionsUtil
@@ -1388,12 +1465,15 @@ function QuestUtil.GetWorldQuestAtlasInfo(questID, tagInfo, inProgress) end
 ---@return boolean
 function QuestUtil.IsQuestActiveButNotComplete(questID) end
 
+---@return any
+function QuestUtil.IsQuestTagIconHidden() end
+
 ---@param questID any
 ---@return any
 function QuestUtil.IsQuestTrackableTask(questID) end
 
 ---@param questID any
----@return boolean
+---@return any ...
 function QuestUtil.IsShowingQuestDetails(questID) end
 
 ---@param questID any
@@ -1432,6 +1512,21 @@ function QuestUtil.TrackWorldQuest(questID, watchType) end
 
 ---@param questID any
 function QuestUtil.UntrackWorldQuest(questID) end
+
+---@class QuestUtilsOverrides
+QuestUtilsOverrides = {}
+
+---@param _questID any
+---@return nil
+function QuestUtilsOverrides.GetQuestTagText(_questID) end
+
+---@param questID any
+---@return ColorMixin?
+function QuestUtilsOverrides.GetQuestTitleDifficultyColor(questID) end
+
+---@param info any
+---@return string?
+function QuestUtilsOverrides.GetQuestTitlePrefix(info) end
 
 ---@class RAFUtil
 RAFUtil = {}
@@ -1992,7 +2087,7 @@ function QuestUtils_GetQuestTimeColor(secondsRemaining) end
 ---@param questID any
 ---@param iconWidth any
 ---@param iconHeight any
----@return string?
+---@return any
 function QuestUtils_GetQuestTypeIconMarkupString(questID, iconWidth, iconHeight) end
 
 ---@param questID any
@@ -2032,6 +2127,11 @@ function QuestUtils_IsQuestWorldQuest(questID) end
 ---@param questID any
 ---@return any
 function QuestUtils_ShouldDisplayExpirationWarning(questID) end
+
+---@param questID any
+---@param title any
+---@return any
+function SetQuestTitleLevelAndDifficultyColor(questID, title) end
 
 ---@param frame any
 ---@param animTable any

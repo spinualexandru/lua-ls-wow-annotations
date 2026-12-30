@@ -371,6 +371,7 @@ function C_LFGList.ValidateRequiredPvpRatingForActivity(activityID, rating) end
 ---@field name string
 ---@field comment string
 ---@field voiceChat string
+---@field voiceMode Enum.LFGEntryVoiceMode
 ---@field censored boolean
 ---@field duration time_t
 ---@field autoAccept boolean
@@ -395,6 +396,7 @@ function C_LFGList.ValidateRequiredPvpRatingForActivity(activityID, rating) end
 ---@field requiredDungeonScore? number Default: `0`.
 ---@field requiredItemLevel? number Default: `0`.
 ---@field requiredPvpRating? number Default: `0`.
+---@field voiceMode? Enum.LFGEntryVoiceMode Default: `"None"`.
 
 ---@class LfgSearchResultData
 ---@field searchResultID number
@@ -403,6 +405,7 @@ function C_LFGList.ValidateRequiredPvpRatingForActivity(activityID, rating) end
 ---@field name string
 ---@field comment string
 ---@field voiceChat string
+---@field voiceMode Enum.LFGEntryVoiceMode
 ---@field censored boolean
 ---@field requiredItemLevel number
 ---@field requiredHonorLevel number

@@ -4,22 +4,24 @@
 
 C_PaperDollInfo = {}
 
+---@return boolean ammoNeeded
+function C_PaperDollInfo.AmmoNeeded() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PaperDollInfo.CanAutoEquipCursorItem)
 ---@return boolean canAutoEquip
 function C_PaperDollInfo.CanAutoEquipCursorItem() end
 
----[Documentation](https://warcraft.wiki.gg/wiki/API:C_PaperDollInfo.CanCursorCanGoInSlot)
----@param slotIndex luaIndex
----@return boolean canOccupySlot
-function C_PaperDollInfo.CanCursorCanGoInSlot(slotIndex) end
-
----Cancels active temporary enchantments on inventory slot items.
+---Cancels active temporary enchantments on inventory slot items. Imbue enchants take priority over temporary enchants.
 ---
 ---* **Restricted** — subject to addon restrictions in some contexts.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PaperDollInfo.CancelTemporaryEnchantment)
 ---@param slot LuaInventorySlot
 function C_PaperDollInfo.CancelTemporaryEnchantment(slot) end
+
+---@param slotIndex luaIndex
+---@return boolean canOccupySlot
+function C_PaperDollInfo.CursorCanGoInSlot(slotIndex) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PaperDollInfo.GetArmorEffectiveness)
 ---@param armor number
@@ -88,7 +90,7 @@ function C_PaperDollInfo.GetMinItemLevel() end
 ---@return number? staggerAgainstTarget
 function C_PaperDollInfo.GetStaggerPercentage(unit) end
 
----Queries information about active temporary enchants on inventory slot items.
+---Queries information about active temporary enchants on inventory slot items. Imbue enchants take priority over temporary enchants.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PaperDollInfo.GetTemporaryEnchantmentInfo)
 ---@param slot LuaInventorySlot An appropriate INVSLOT_ constant.

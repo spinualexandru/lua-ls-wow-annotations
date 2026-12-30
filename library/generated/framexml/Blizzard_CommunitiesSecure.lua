@@ -1,9 +1,9 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Named frames
 
----@class CommunitiesAddDialog: Frame
+---@class CommunitiesAddDialog: Frame, GamepadSecureBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field BG DialogBorderDarkTemplate
 ---@field CloseButton UIPanelCloseButtonNoScripts
 ---@field CreateBattleNetGroupButton Button
@@ -18,6 +18,7 @@
 ---@field InviteLinkLabel FontString
 ---@field JoinButton UIPanelButtonNoTooltipTemplate
 ---@field Separator Texture
+---@field layoutType string
 CommunitiesAddDialog = {}
 
 ---@class CommunitiesAddDialog.CreateWoWCommunityButton: Button
@@ -28,7 +29,7 @@ CommunitiesAddDialog = {}
 ---@field Mid Texture
 ---@field Right Texture
 
----@class CommunitiesCreateDialog: Frame
+---@class CommunitiesCreateDialog: Frame, GamepadSecureBaseDialogTemplate, FocusFramesInterfaceTemplate
 ---@field BG DialogBorderDarkTemplate
 ---@field CancelButton UIPanelButtonNoTooltipTemplate
 ---@field ChangeAvatarButton UIPanelButtonNoTooltipTemplate
@@ -43,6 +44,7 @@ CommunitiesAddDialog = {}
 ---@field NameLabel FontString
 ---@field ShortNameBox CommunitiesCreateDialog.ShortNameBox
 ---@field ShortNameLabel FontString
+---@field layoutType string
 CommunitiesCreateDialog = {}
 
 ---@class CommunitiesCreateDialog.DescriptionFrame: ScrollFrame, InputScrollFrameTemplate

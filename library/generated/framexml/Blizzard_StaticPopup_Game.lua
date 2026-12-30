@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -96,6 +96,10 @@ function GameDialogMixin:GetEditBoxText() end
 
 ---@param self any
 ---@return any
+function GameDialogMixin:GetExtraButton() end
+
+---@param self any
+---@return any
 function GameDialogMixin:GetExtraFrame() end
 
 ---@param self any
@@ -133,6 +137,9 @@ function GameDialogMixin:OnCloseButtonClicked(button) end
 function GameDialogMixin:OnEvent(...) end
 
 ---@param self any
+function GameDialogMixin:OnGainGamepadFocus() end
+
+---@param self any
 function GameDialogMixin:OnHide() end
 
 ---@param self any
@@ -149,6 +156,9 @@ function GameDialogMixin:OnHyperlinkLeave(...) end
 
 ---@param self any
 function GameDialogMixin:OnLoad() end
+
+---@param self any
+function GameDialogMixin:OnLoseGamepadFocus() end
 
 ---@param self any
 function GameDialogMixin:OnShow() end
@@ -189,6 +199,10 @@ function GameDialogMixin:SetupButtons(dialogInfo, data) end
 ---@param self any
 ---@param dialogInfo any
 function GameDialogMixin:SetupCloseButton(dialogInfo) end
+
+---@param self any
+---@param dialogInfo any
+function GameDialogMixin:SetupConfirmation(dialogInfo) end
 
 ---@param self any
 ---@param dialogInfo any
@@ -300,6 +314,13 @@ function ConfirmTalentWipeDialog_Show(cost, talentType) end
 ---@param self any
 function GameDialog_MoneyFrameOnLoad(self) end
 
+---@param itemLocation any
+---@return any
+function GetBindWarning(itemLocation) end
+
+---@return any ...
+function GetDuelerInfoOverride() end
+
 ---@param optionID any
 ---@param text any
 ---@param cost any
@@ -348,7 +369,7 @@ GameDialogCloseButtonStatePressed = "RedButton-exit-pressed"
 
 -- XML templates
 
----@class StaticPopupBaseTemplate: Frame, GameDialogBaseMixin
+---@class StaticPopupBaseTemplate: Frame, GameDialogBaseMixin, DefaultDialogPanelTemplate
 ---@field BG StaticPopupBaseTemplate.BG
 ---@field CloseButton StaticPopupBaseTemplate.CloseButton
 
@@ -370,11 +391,13 @@ GameDialogCloseButtonStatePressed = "RedButton-exit-pressed"
 ---@class StaticPopupTemplate: Frame, GameDialogMixin, StaticPopupBaseTemplate, ResizeLayoutFrame
 ---@field AlertIcon StaticPopupTemplate.AlertIcon
 ---@field ButtonContainer StaticPopupTemplate.ButtonContainer
+---@field ConfirmText StaticPopupTemplate.ConfirmText
 ---@field CoverFrame StaticPopupTemplate.CoverFrame
 ---@field DarkOverlay StaticPopupTemplate.DarkOverlay
 ---@field Dropdown WowStyle1DropdownTemplate
 ---@field EditBox StaticPopupTemplate.EditBox
 ---@field ExtraButton StaticPopupButtonTemplate
+---@field GamepadSequence GamepadInputSequenceTemplate
 ---@field ItemFrame StaticPopupTemplate.ItemFrame
 ---@field MoneyFrame SmallMoneyFrameTemplate
 ---@field MoneyInputFrame MoneyInputFrameTemplate
@@ -397,6 +420,9 @@ GameDialogCloseButtonStatePressed = "RedButton-exit-pressed"
 ---@field Button2 StaticPopupButtonTemplate
 ---@field Button3 StaticPopupButtonTemplate
 ---@field Button4 StaticPopupButtonTemplate
+
+---@class StaticPopupTemplate.ConfirmText: FontString, UserScaledFontStringTemplate
+---@field useScaleWeight boolean
 
 ---@class StaticPopupTemplate.CoverFrame: Frame, GameDialogCoverFrameMixin
 ---@field ignoreInLayout boolean

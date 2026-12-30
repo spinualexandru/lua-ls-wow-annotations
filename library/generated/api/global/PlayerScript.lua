@@ -40,6 +40,9 @@ function CanInspect(targetGUID) end
 ---@return boolean? canLoot
 function CanLootUnit(targetUnit) end
 
+---@return boolean canPortGraveyard
+function CanPortGraveyard() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:CancelAreaSpiritHeal)
 function CancelAreaSpiritHeal() end
 
@@ -102,6 +105,10 @@ function GetAllowRecentAlliesSeeLocation() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetAreaSpiritHealerTime)
 ---@return number result
 function GetAreaSpiritHealerTime() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetArmorPenetration() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
@@ -181,6 +188,12 @@ function GetCorruptionResistance() end
 ---@return number result
 function GetCritChance() end
 
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@param stat luaIndex
+---@param value number
+---@return number critChance
+function GetCritChanceFromStat(stat, value) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetCritChanceProvidesParryEffect)
 ---@return boolean result
 function GetCritChanceProvidesParryEffect() end
@@ -196,6 +209,9 @@ function GetDodgeChance() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetDodgeChanceFromAttribute)
 ---@return number result
 function GetDodgeChanceFromAttribute() end
+
+---@return number? result
+function GetEvictionTimeRemaining() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
@@ -213,11 +229,35 @@ function GetExpertise() end
 ---@return number rangedExpertisePercent
 function GetExpertisePercent() end
 
+---If no playerWeaponSkill value is provided, uses the skill value for the player's main hand weapon/shapeshift form.
+---
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@param playerWeaponSkill? number
+---@param targetDefenseSkill number
+---@return number result
+function GetGlancingBlowChance(playerWeaponSkill, targetDefenseSkill) end
+
+---If no playerWeaponSkill value is provided, uses the skill value for the player's main hand weapon/shapeshift form.
+---
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@param playerWeaponSkill? number
+---@param targetDefenseSkill number
+---@return number result
+function GetGlancingBlowPenalty(playerWeaponSkill, targetDefenseSkill) end
+
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetHaste)
 ---@return number result
 function GetHaste() end
+
+---@return number healthRegen
+---@return number combatHealthRegen
+function GetHealthRegen() end
+
+---@return number healthRegen
+---@return number combatHealthRegen
+function GetHealthRegenFromSpirit() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
@@ -246,6 +286,10 @@ function GetLootSpecialization() end
 ---@return number castingManaRegen
 function GetManaRegen() end
 
+---@return number powerRegen
+---@return number combatPowerRegen
+function GetManaRegenFromSpirit() end
+
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetMastery)
@@ -270,6 +314,10 @@ function GetMaxPlayerLevel() end
 function GetMeleeHaste() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetMeleeHitChanceTakenModifier() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetModResilienceDamageReduction)
 ---@return number result
@@ -282,6 +330,10 @@ function GetMoney() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetNormalizedRealmName)
 ---@return string result
 function GetNormalizedRealmName() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetOffhandHitModifier() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
@@ -335,6 +387,19 @@ function GetParryChance() end
 function GetParryChanceFromAttribute() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number meleeCrit
+---@return number spellCrit
+function GetPetCritChance() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetPetDodgeChance() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetPetHitChanceModifier() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetPetMeleeHaste)
 ---@return number result
@@ -345,6 +410,10 @@ function GetPetMeleeHaste() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetPetSpellBonusDamage)
 ---@return number result
 function GetPetSpellBonusDamage() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetPetSpellHitChanceModifier() end
 
 ---* Wiki restriction tags: `noinstance`
 ---
@@ -394,6 +463,12 @@ function GetPvpPowerDamage() end
 function GetPvpPowerHealing() end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@param stat luaIndex
+---@param value number
+---@return number result
+function GetRangedAttackPowerForStat(stat, value) end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetRangedCritChance)
 ---@return number result
@@ -403,7 +478,12 @@ function GetRangedCritChance() end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetRangedHaste)
 ---@return number result
+---@return number quiverHaste
 function GetRangedHaste() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@return number result
+function GetRangedHitModifier() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetReleaseTimeRemaining)
 ---@return number result
@@ -471,6 +551,12 @@ function GetSpellBonusHealing() end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetSpellCritChance)
 ---@return number result
 function GetSpellCritChance() end
+
+---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
+---@param stat luaIndex
+---@param value number
+---@return number spellCritChance
+function GetSpellCritChanceFromStat(stat, value) end
 
 ---* **Secret values** — returns secret values when access to unit stats would generally produce secret values (`SecretWhenUnitStatsRestricted`).
 ---
@@ -697,6 +783,9 @@ function PortGraveyard() end
 ---@param max number
 function RandomRoll(min, max) end
 
+---@return boolean allowed
+function ReagentsFromBankAllowed() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:RepopMe)
 function RepopMe() end
 
@@ -749,6 +838,12 @@ function SetLootSpecialization(specializationID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:SetTaxiBenchmarkMode)
 ---@param enable? boolean Default: `false`.
 function SetTaxiBenchmarkMode(enable) end
+
+---@return boolean result
+function ShouldDisplayRaidRolesInSocialFrame() end
+
+---@return boolean result
+function ShouldDisplayStoryModeTooltipInSocialFrame() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ShouldShowIslandsWeeklyPOI)
 ---@return boolean result
@@ -808,6 +903,9 @@ function ToggleSelfHighlight() end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ToggleSheath)
 function ToggleSheath() end
+
+---* **Restricted** — subject to addon restrictions in some contexts.
+function ToggleSit() end
 
 ---@class PlayerAttackPowerInfo
 ---@field mainHandAttackPower number

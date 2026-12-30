@@ -197,6 +197,9 @@ function ModelSceneActor:IsLoaded() end
 ---@return boolean preferringCollisionBounds
 function ModelSceneActor:IsPreferringModelCollisionBounds() end
 
+---@return boolean isShowing
+function ModelSceneActor:IsShowingFloatingProjectedTextures() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:ScriptRegion_IsShown)
 ---@return boolean isShown
 function ModelSceneActor:IsShown() end
@@ -319,6 +322,10 @@ function ModelSceneActor:SetModelByPath(asset, useMips) end
 ---@return boolean success
 function ModelSceneActor:SetModelByUnit(unit, sheatheWeapons, autoDress, hideWeapons, usePlayerNativeForm, holdBowString, customRaceID) end
 
+---@param unit UnitToken
+---@return boolean success
+function ModelSceneActor:SetModelByUnitCreatureDisplayID(unit) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:DressUpModel_SetObeyHideInTransmogFlag)
 ---@param obey boolean
 function ModelSceneActor:SetObeyHideInTransmogFlag(obey) end
@@ -375,6 +382,9 @@ function ModelSceneActor:SetSheathed(sheathed, hidden) end
 ---@param inventorySlots number
 ---@param category Enum.TransmogOutfitSlotOptionSheatheCategory
 function ModelSceneActor:SetSheathedCategory(inventorySlots, category) end
+
+---@param show boolean
+function ModelSceneActor:SetShowFloatingProjectedTextures(show) end
 
 ---* Wiki restriction tags: `secureframe`
 ---

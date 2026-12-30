@@ -8,6 +8,9 @@ C_ToyBoxInfo = {}
 ---@param itemID number
 function C_ToyBoxInfo.ClearFanfare(itemID) end
 
+---@return boolean hasToy
+function C_ToyBoxInfo.HasAnyToy() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ToyBoxInfo.IsToySourceValid)
 ---@param source luaIndex
 ---@return boolean isToySourceValid

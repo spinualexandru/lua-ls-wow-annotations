@@ -4,6 +4,9 @@
 
 C_SpellBook = {}
 
+---@param spellID number
+function C_SpellBook.AbortSpellIntro(spellID) end
+
 ---* **Protected** — can only be called from secure code; calls from addons are blocked.
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpellBook.CastSpellBookItem)
@@ -44,6 +47,9 @@ function C_SpellBook.FindSpellBookSlotForSpell(spellIdentifier, includeHidden, i
 ---@param spellID number
 ---@return number? overrideSpellID
 function C_SpellBook.FindSpellOverrideByID(spellID) end
+
+---@return SpellBookSkillLineInfo? skillLineInfo
+function C_SpellBook.GetClassSkillLineInfo() end
 
 ---Returns general, class, and active spec spells that are learned at the specified level
 ---
@@ -276,6 +282,18 @@ function C_SpellBook.IsSpellBookItemHelpful(spellBookItemSlotIndex, spellBookIte
 ---@return boolean? inRange # May be nil if the range check was invalid, ie due to unknown/invalid spell, missing/invalid target, etc
 function C_SpellBook.IsSpellBookItemInRange(spellBookItemSlotIndex, spellBookItemSpellBank, targetUnit) end
 
+---Returns true if the SpellBookItem is represented in a Flyout.
+---@param spellBookItemSlotIndex luaIndex
+---@param spellBookItemSpellBank Enum.SpellBookSpellBank
+---@return boolean isFlyoutMember
+function C_SpellBook.IsSpellBookItemLooseFlyoutMember(spellBookItemSlotIndex, spellBookItemSpellBank) end
+
+---Returns true if the SpellBookItem is a lower rank of a known higher rank spell.  Returns false if there is only a single rank or it is the highest rank known.
+---@param spellBookItemSlotIndex luaIndex
+---@param spellBookItemSpellBank Enum.SpellBookSpellBank
+---@return boolean isLowRank
+function C_SpellBook.IsSpellBookItemLowRank(spellBookItemSlotIndex, spellBookItemSpellBank) end
+
 ---Returns true if the SpellBookItem belongs to a non-active class specialization
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpellBook.IsSpellBookItemOffSpec)
@@ -331,6 +349,10 @@ function C_SpellBook.IsSpellKnownOrInSpellBook(spellID, spellBank, includeOverri
 ---@param spellBookItemSlotIndex luaIndex
 ---@param spellBookItemSpellBank Enum.SpellBookSpellBank
 function C_SpellBook.PickupSpellBookItem(spellBookItemSlotIndex, spellBookItemSpellBank) end
+
+---@param spellID number
+---@param slotIndex luaIndex
+function C_SpellBook.SetBarSlotFromIntro(spellID, slotIndex) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_SpellBook.SetSpellBookItemAutoCastEnabled)
 ---@param spellBookItemSlotIndex luaIndex

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -80,7 +80,7 @@ function SocialUIBattleNetControlsContainerMixin:RefreshPersonalBattleTagDisplay
 SocialUIBattleNetMenuButtonMixin = {}
 
 ---@param self any
----@return any
+---@return boolean
 function SocialUIBattleNetMenuButtonMixin:HasAnyAvailableMenuOptions() end
 
 ---@param self any
@@ -100,10 +100,6 @@ function SocialUIBattleNetMenuButtonMixin:OnShow() end
 
 ---@param self any
 function SocialUIBattleNetMenuButtonMixin:Refresh() end
-
----@param self any
----@return any
-function SocialUIBattleNetMenuButtonMixin:ShouldShowBroadcastMenuOption() end
 
 ---@param self any
 ---@return boolean
@@ -129,6 +125,42 @@ function SocialUIBattleNetUnavailableNoticeFrameMixin:OnShow() end
 
 ---@param self any
 function SocialUIBattleNetUnavailableNoticeFrameMixin:Refresh() end
+
+---@class SocialUIBattleTagHiddenButtonMixin: ButtonStateBehaviorMixin
+SocialUIBattleTagHiddenButtonMixin = {}
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:AddTooltip() end
+
+---@param self any
+---@return nil
+function SocialUIBattleTagHiddenButtonMixin:GetHiddenIconAtlas() end
+
+---@param self any
+---@return nil
+function SocialUIBattleTagHiddenButtonMixin:GetShownIconAtlas() end
+
+---@param self any
+---@return boolean
+function SocialUIBattleTagHiddenButtonMixin:IsBattleTagMasked() end
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:OnClick() end
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:OnEnter() end
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:OnLeave() end
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:OnLoad() end
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:Refresh() end
+
+---@param self any
+function SocialUIBattleTagHiddenButtonMixin:Toggle() end
 
 ---@class SocialUICopyBattleTagToClipboardButtonMixin: ButtonStateBehaviorMixin
 SocialUICopyBattleTagToClipboardButtonMixin = {}
@@ -160,13 +192,22 @@ function SocialUICopyBattleTagToClipboardButtonMixin:OnLoad() end
 ---@field availableTabData any
 ---@field deferredOpenTabType any
 ---@field deferredSideWindowType any
+---@field footer any
+---@field gamepadFocusTab any
 ---@field glowingTabTypes any
+---@field hasGamepadFocus any
 ---@field lastSelectedTabType any
+---@field pendingSmartNavFocusScrollBox any
 ---@field selectedTab any
 ---@field sideWindowFrames any
+---@field sideWindowToLinkedTabType any
 ---@field socialTabPool any
 ---@field tabDefinitions any
 SocialUIFrameMixin = {}
+
+---@param self any
+---@param frame any
+function SocialUIFrameMixin:AdjustFilterBarForContentFrame(frame) end
 
 ---@param self any
 function SocialUIFrameMixin:CleanUp() end
@@ -208,6 +249,15 @@ function SocialUIFrameMixin:EnumerateTabs() end
 function SocialUIFrameMixin:FilterAvailableTabData(sourceTabData) end
 
 ---@param self any
+---@param scrollBox any
+---@param includeHeader any
+---@return any ...
+function SocialUIFrameMixin:FindFirstSocialScrollBoxButton(scrollBox, includeHeader) end
+
+---@param self any
+function SocialUIFrameMixin:FocusGamepad() end
+
+---@param self any
 ---@return table
 function SocialUIFrameMixin:GenerateAvailableTabData() end
 
@@ -216,12 +266,12 @@ function SocialUIFrameMixin:GenerateAvailableTabData() end
 function SocialUIFrameMixin:GetActiveSideWindowType() end
 
 ---@param self any
----@return any
-function SocialUIFrameMixin:GetBestDefaultTabType() end
+---@return any ...
+function SocialUIFrameMixin:GetActiveSideWindowWidth() end
 
 ---@param self any
 ---@return any
-function SocialUIFrameMixin:GetBestUIPanelWidth() end
+function SocialUIFrameMixin:GetBestDefaultTabType() end
 
 ---@param self any
 ---@param tabType any
@@ -231,6 +281,10 @@ function SocialUIFrameMixin:GetDataForAvailableTab(tabType) end
 ---@param self any
 ---@return any
 function SocialUIFrameMixin:GetFirstEnabledTabType() end
+
+---@param self any
+---@return number
+function SocialUIFrameMixin:GetPanelExtraWidth() end
 
 ---@param self any
 ---@return any
@@ -249,6 +303,10 @@ function SocialUIFrameMixin:GetSideWindowFrame(sideWindowType) end
 ---@param tabType any
 ---@return any
 function SocialUIFrameMixin:GetTabByType(tabType) end
+
+---@param self any
+---@return number
+function SocialUIFrameMixin:GetTabColumnWidth() end
 
 ---@param self any
 ---@param tabType any
@@ -275,6 +333,12 @@ function SocialUIFrameMixin:InitializeCallbackEventSystem() end
 function SocialUIFrameMixin:InitializeFrameVisuals() end
 
 ---@param self any
+function SocialUIFrameMixin:InitializeGamepad() end
+
+---@param self any
+function SocialUIFrameMixin:InitializeSideWindowAnchoring() end
+
+---@param self any
 function SocialUIFrameMixin:InitializeSideWindows() end
 
 ---@param self any
@@ -282,6 +346,11 @@ function SocialUIFrameMixin:InitializeTabDefinitions() end
 
 ---@param self any
 function SocialUIFrameMixin:InitializeTabSystem() end
+
+---@param self any
+---@param sideWindowType any
+---@return boolean
+function SocialUIFrameMixin:IsSideWindowAllowedByLinkedTab(sideWindowType) end
 
 ---@param self any
 ---@param tabType any
@@ -295,6 +364,10 @@ function SocialUIFrameMixin:OnEvent(event, ...) end
 
 ---@param self any
 function SocialUIFrameMixin:OnFeatureAvailabilityChanged() end
+
+---@param self any
+---@param scrollBox any
+function SocialUIFrameMixin:OnGamepadScrollBoxDataRangeChanged(scrollBox) end
 
 ---@param self any
 function SocialUIFrameMixin:OnHide() end
@@ -340,6 +413,13 @@ function SocialUIFrameMixin:RefreshAvailableTabData() end
 function SocialUIFrameMixin:RefreshContentFrame() end
 
 ---@param self any
+function SocialUIFrameMixin:RefreshSmartNavJumps() end
+
+---@param self any
+---@param frame any
+function SocialUIFrameMixin:RefreshSmartNavJumpsForContentFrame(frame) end
+
+---@param self any
 function SocialUIFrameMixin:RefreshTabStates() end
 
 ---@param self any
@@ -350,6 +430,9 @@ function SocialUIFrameMixin:RefreshTitle() end
 
 ---@param self any
 function SocialUIFrameMixin:RefreshVisuals() end
+
+---@param self any
+function SocialUIFrameMixin:RegisterForTransitions() end
 
 ---@param self any
 function SocialUIFrameMixin:Reset() end
@@ -384,6 +467,31 @@ function SocialUIFrameMixin:SetDeferredSideWindow(sideWindowType) end
 function SocialUIFrameMixin:SetTabTypeGlowing(tabType) end
 
 ---@param self any
+---@param selectPrompt any
+function SocialUIFrameMixin:SetUpActionButtonPrompts(selectPrompt) end
+
+---@param self any
+---@return PromptedBindingMixin
+---@return PromptedBindingMixin
+function SocialUIFrameMixin:SetUpFilterPrompts() end
+
+---@param self any
+function SocialUIFrameMixin:SetUpFooter() end
+
+---@param self any
+function SocialUIFrameMixin:SetUpGamepad() end
+
+---@param self any
+function SocialUIFrameMixin:SetUpScrollBoxCallbacks() end
+
+---@param self any
+function SocialUIFrameMixin:SetUpSearch() end
+
+---@param self any
+---@param frame any
+function SocialUIFrameMixin:SetUpSearchForContentFrame(frame) end
+
+---@param self any
 ---@param sideWindowTypeToShow any
 function SocialUIFrameMixin:ShowSideWindow(sideWindowTypeToShow) end
 
@@ -392,10 +500,25 @@ function SocialUIFrameMixin:ShowSideWindow(sideWindowTypeToShow) end
 function SocialUIFrameMixin:SortTabData(sourceTabData) end
 
 ---@param self any
-function SocialUIFrameMixin:TryRefreshUIPanelWidth() end
+function SocialUIFrameMixin:TryHideActiveSideWindowForUnavailableTab() end
+
+---@param self any
+function SocialUIFrameMixin:TryInitializeUIPanelRegistration() end
+
+---@param self any
+function SocialUIFrameMixin:TryRefreshUIPanelPositions() end
 
 ---@param self any
 function SocialUIFrameMixin:TryShowTabHelpTips() end
+
+---@param self any
+function SocialUIFrameMixin:UnfocusGamepad() end
+
+---@param self any
+function SocialUIFrameMixin:UpdateGamepadScrollTarget() end
+
+---@param self any
+function SocialUIFrameMixin:UpdateSmartNavFocus() end
 
 ---@class SocialUIIgnoreListEntryMixin
 ---@field elementData any
@@ -438,6 +561,7 @@ function SocialUIIgnoreListHeaderMixin:Initialize(elementData) end
 function SocialUIIgnoreListHeaderMixin:RefreshText() end
 
 ---@class SocialUIIgnoreListMixin: SocialUIScrollableElementExtentPreviewerMixin
+---@field footer any
 ---@field onCloseCallback any
 ---@field selectionBehavior any
 SocialUIIgnoreListMixin = {}
@@ -446,7 +570,13 @@ SocialUIIgnoreListMixin = {}
 function SocialUIIgnoreListMixin:BlockPlayer() end
 
 ---@param self any
+function SocialUIIgnoreListMixin:FocusGamepad() end
+
+---@param self any
 function SocialUIIgnoreListMixin:FullRefresh() end
+
+---@param self any
+function SocialUIIgnoreListMixin:InitGamepad() end
 
 ---@param self any
 function SocialUIIgnoreListMixin:InitializeBlockButton() end
@@ -498,10 +628,19 @@ function SocialUIIgnoreListMixin:RefreshButtons() end
 function SocialUIIgnoreListMixin:RefreshDataProvider() end
 
 ---@param self any
+function SocialUIIgnoreListMixin:RegisterForTransitions() end
+
+---@param self any
 function SocialUIIgnoreListMixin:SelectFirstEntryIfNoneSelected() end
 
 ---@param self any
+function SocialUIIgnoreListMixin:SetupGamepad() end
+
+---@param self any
 function SocialUIIgnoreListMixin:UnblockSelected() end
+
+---@param self any
+function SocialUIIgnoreListMixin:UnfocusGamepad() end
 
 ---@class SocialUIOnlineStatusDropdownMixin
 ---@field presenceTypeSelf any
@@ -538,6 +677,10 @@ function SocialUIPersonalBattleTagDisplayMixin:OnEnter() end
 function SocialUIPersonalBattleTagDisplayMixin:OnLeave() end
 
 ---@param self any
+---@return boolean
+function SocialUIPersonalBattleTagDisplayMixin:ShouldShowHideBattleTagButton() end
+
+---@param self any
 function SocialUIPersonalBattleTagDisplayMixin:ShowBattleNetUnavailableNotice() end
 
 ---@param self any
@@ -553,21 +696,31 @@ function SocialUIPersonalBattleTagDisplayMixin:ShowTooltipIfTruncated() end
 ---@field activeAtlas any
 ---@field activeHelpTipSystem any
 ---@field disabledReason any
----@field iconBaseYOffset any
 ---@field inactiveAtlas any
 ---@field tabData any
 ---@field tooltipText any
 SocialUITabMixin = {}
 
 ---@param self any
+---@return integer
+---@return number
+function SocialUITabMixin:GetFinalIconAnchorOffsets() end
+
+---@param self any
 ---@param tabData any
 function SocialUITabMixin:Initialize(tabData) end
+
+---@param self any
+function SocialUITabMixin:InitializeCounterAnchoring() end
 
 ---@param self any
 function SocialUITabMixin:OnEnter() end
 
 ---@param self any
 function SocialUITabMixin:OnLeave() end
+
+---@param self any
+function SocialUITabMixin:OnLoad() end
 
 ---@param self any
 ---@param button any
@@ -674,6 +827,11 @@ function SocialUITabMixin:ShowTooltip() end
 ---@field baseHeight number
 ---@field baseWidth number
 
+---@class SocialUIBattleTagHiddenButtonTemplate: Button, SocialUIBattleTagHiddenButtonMixin
+---@field HiddenIcon Texture
+---@field HighlightTexture Texture
+---@field ShownIcon Texture
+
 ---@class SocialUICopyBattleTagToClipboardButtonTemplate: Button, SocialUICopyBattleTagToClipboardButtonMixin
 ---@field HighlightTexture Texture
 ---@field Icon Texture
@@ -682,13 +840,14 @@ function SocialUITabMixin:ShowTooltip() end
 ---@field Name TruncatedTooltipFontStringTemplate
 ---@field baseHeight number
 
----@class SocialUIIgnoreListFrameTemplate: Frame, SocialUIIgnoreListMixin, SocialUISystemMixin, ButtonFrameTemplate, UserScaledFrameTemplate
+---@class SocialUIIgnoreListFrameTemplate: Frame, SocialUIIgnoreListMixin, SocialUISystemMixin, ButtonFrameTemplate, UserScaledFrameTemplate, FocusFramesInterfaceTemplate
 ---@field BlockButton SocialUIIgnoreListFrameTemplate.BlockButton
 ---@field ScrollBar MinimalScrollBar
 ---@field ScrollBox WowScrollBoxList
 ---@field UnblockButton SocialUIIgnoreListFrameTemplate.UnblockButton
 ---@field baseHeight number
 ---@field baseWidth number
+---@field layoutType string
 ---@field scaleWeight number
 ---@field useScaleWeight boolean
 ---@field useScaleWeightForHeight boolean
@@ -710,6 +869,7 @@ function SocialUITabMixin:ShowTooltip() end
 
 ---@class SocialUIPersonalBattleTagDisplayTemplate: Frame, SocialUIPersonalBattleTagDisplayMixin
 ---@field BattleNetUnavailableNoticeButton SocialUIBattleNetUnavailableNoticeButtonTemplate
+---@field BattleTagHiddenButton SocialUIBattleTagHiddenButtonTemplate
 ---@field CopyBattleTagToClipboardButton SocialUICopyBattleTagToClipboardButtonTemplate
 ---@field DisplayText SocialUIPersonalBattleTagDisplayTemplate.DisplayText
 
@@ -726,10 +886,13 @@ function SocialUITabMixin:ShowTooltip() end
 ---@field BattleNetUnavailableNoticeFrame SocialUIBattleNetUnavailableNoticeFrameTemplate
 ---@field BottomFade Texture
 ---@field IgnoreListFrame SocialUIIgnoreListFrameTemplate
+---@field TabIndicators SocialUIFrame.TabIndicators
 ---@field TopFade Texture
----@field baseUIPanelWidth number
 ---@field portraitIcon string
 SocialUIFrame = {}
+
+---@class SocialUIFrame.TabIndicators: Frame, GamepadTabIndicatorsTemplate
+---@field isVertical boolean
 
 ---@type Texture
 SocialUIFrameBg = nil

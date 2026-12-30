@@ -3,7 +3,7 @@
 -- This file is generated. Do not edit it by hand.
 
 ---@class DiscordChatInfo
----@field userID DiscordID
+---@field userID DiscordMemberOpaqueID
 ---@field globalName string
 ---@field type Enum.DiscordDisplayNameType Default: `"Default"`.
 ---@field lastOnlineGUID WOWGUID

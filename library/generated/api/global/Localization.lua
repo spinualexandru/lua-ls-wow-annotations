@@ -43,8 +43,9 @@ function CreateAbbreviateConfig(data) end
 ---@param name string
 ---@param gender? Enum.UnitSex
 ---@param declensionSet luaIndex
+---@param namePartType? Enum.NamePartType
 ---@return string ...
-function DeclineName(name, gender, declensionSet) end
+function DeclineName(name, gender, declensionSet, namePartType) end
 
 ---@param locale? WowLocale
 ---@return NumberAbbreviationBreakpoint[] breakpoints
@@ -53,8 +54,9 @@ function GetDefaultAbbreviationBreakpoints(locale) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:GetNumDeclensionSets)
 ---@param name string
 ---@param gender? Enum.UnitSex
+---@param namePartType? Enum.NamePartType
 ---@return number numDeclensionSets
-function GetNumDeclensionSets(name, gender) end
+function GetNumDeclensionSets(name, gender, namePartType) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:IsEuropeanNumbers)
 ---@return boolean enabled

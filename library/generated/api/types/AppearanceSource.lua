@@ -21,3 +21,4 @@
 ---@field useErrorType? Enum.TransmogUseErrorType
 ---@field meetsTransmogPlayerCondition? boolean
 ---@field isHideVisual? boolean
+---@field isValidForEquippedItem? boolean

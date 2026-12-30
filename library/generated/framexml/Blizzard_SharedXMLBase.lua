@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -1012,6 +1012,70 @@ function FlagsUtil.MakeFlags(...) end
 ---@field CombineShouldSet boolean
 FlagsUtilConstants = {}
 
+---@class FocusFramesInterfaceMixin
+---@field isFocused any
+---@field lockedFocus any
+FocusFramesInterfaceMixin = {}
+
+---@param self any
+function FocusFramesInterfaceMixin:EndFocus() end
+
+---@param self any
+---@return any
+function FocusFramesInterfaceMixin:GetFocusFrameGlow() end
+
+---@param self any
+---@return any
+function FocusFramesInterfaceMixin:GetFocusFrameRoot() end
+
+---@param self any
+function FocusFramesInterfaceMixin:HideFocusJumpHint() end
+
+---@param self any
+function FocusFramesInterfaceMixin:HideLeftJumpHint() end
+
+---@param self any
+function FocusFramesInterfaceMixin:HideRightJumpHint() end
+
+---@param self any
+---@param locked any
+function FocusFramesInterfaceMixin:LockInFocus(locked) end
+
+---@param self any
+function FocusFramesInterfaceMixin:RefreshFocus() end
+
+---@param self any
+function FocusFramesInterfaceMixin:ShowFocusJumpHint() end
+
+---@param self any
+function FocusFramesInterfaceMixin:ShowLeftJumpHint() end
+
+---@param self any
+function FocusFramesInterfaceMixin:ShowRightJumpHint() end
+
+---@param self any
+function FocusFramesInterfaceMixin:StartFocus() end
+
+---@class FrameGlowMixin
+---@field HeaderGlowTexture any
+---@field glowTextures any
+FrameGlowMixin = {}
+
+---@param self any
+---@return any
+function FrameGlowMixin:GetContainerFrame() end
+
+---@param self any
+---@return any
+function FrameGlowMixin:GetFrameLayoutType() end
+
+---@param self any
+---@return any
+function FrameGlowMixin:GetHeaderFrame() end
+
+---@param self any
+function FrameGlowMixin:OnLoad() end
+
 ---@class FrameUtil
 FrameUtil = {}
 
@@ -1029,6 +1093,10 @@ function FrameUtil.DialogStyleGlobalMouseDown(frame, buttonName, ...) end
 ---@param frame any
 ---@return any
 function FrameUtil.GetRootParent(frame) end
+
+---@param frame any
+---@return integer
+function FrameUtil.GetScreenQuadrant(frame) end
 
 ---@param frame any
 ---@param config any
@@ -1098,6 +1166,13 @@ function FrameUtil.UpdateScaleForFitSpecific(frame, specificWidth, specificHeigh
 ---@param frame any
 function FrameUtil.UpdateTopLevelParent(frame) end
 
+---@class FrameUtilQuadrantEnum
+---@field BottomLeft integer
+---@field BottomRight integer
+---@field TopLeft integer
+---@field TopRight integer
+FrameUtilQuadrantEnum = {}
+
 ---@class FrameWatcher
 ---@field pool any
 ---@field watchedFrames any
@@ -1130,6 +1205,7 @@ function FunctionUtil.SafeInvokeMethod(table, methodName, ...) end
 
 ---@class GridLayoutMixin
 ---@field Direction table
+---@field centeredWidth any
 ---@field customOffsetFunction any
 ---@field direction any
 ---@field horizontalSpacing any
@@ -1153,6 +1229,10 @@ function GridLayoutMixin:GetCustomOffset(row, col) end
 ---@param horizontalSpacing any
 ---@param verticalSpacing any
 function GridLayoutMixin:Init(direction, stride, paddingX, paddingY, horizontalSpacing, verticalSpacing) end
+
+---@param self any
+---@param width any
+function GridLayoutMixin:SetCenteredInWidth(width) end
 
 ---@param self any
 ---@param func any
@@ -1203,6 +1283,11 @@ MathUtil = {}
 ModelSceneUtil = {}
 
 ---@param modelScene any
+---@return any
+function ModelSceneUtil.SetPlayerActor(modelScene) end
+
+---@param modelScene any
+---@return any
 function ModelSceneUtil.SetUpCharacterSheetScene(modelScene) end
 
 ---@class ProxyConvertableMixin
@@ -2375,9 +2460,8 @@ function SetCVar(name, value) end
 ---@param name any
 ---@param index any
 ---@param value any
----@param scriptCVar any
 ---@return any ...
-function SetCVarBitfield(name, index, value, scriptCVar) end
+function SetCVarBitfield(name, index, value) end
 
 ---@param name any
 ---@param tbl any
@@ -2737,6 +2821,9 @@ EDIT_MODE_GRID_CENTER_LINE_COLOR = nil
 EDIT_MODE_GRID_LINE_COLOR = nil
 
 ---@type ColorMixin
+EMPTY_BAG_SLOT_EFFECT_COLOR = nil
+
+---@type ColorMixin
 ENCOUNTER_JOURNAL_SCROLL_BAR_BACKGROUND_COLOR = nil
 
 ---@type ColorMixin
@@ -2810,6 +2897,15 @@ FRIENDS_WOW_NAME_COLOR_CODE = nil
 
 ---@type ColorMixin
 GAINING_THREAT_COLOR = nil
+
+---@type ColorMixin
+GAMEPAD_SMARTNAV_CURSOR_COLOR = nil
+
+---@type ColorMixin
+GAMEPAD_SMARTNAV_TARGETING_CURSOR_COLOR = nil
+
+---@type ColorMixin
+GAMEPAD_TAB_INDICATOR_BUTTON_INPUT_ICON_DISABLED_COLOR = nil
 
 ---@type ColorMixin
 GRAY_FONT_COLOR = nil
@@ -3046,6 +3142,9 @@ STONE_MATERIAL_TITLETEXT_COLOR = nil
 TOOLTIP_DEFAULT_BACKGROUND_COLOR = nil
 
 ---@type ColorMixin
+TOOLTIP_DEFAULT_COLOR = nil
+
+---@type ColorMixin
 TRADESKILL_EXPERIENCE_COLOR = nil
 
 ---@type ColorMixin
@@ -3084,6 +3183,33 @@ YELLOW_FONT_COLOR_CODE = nil
 ---@field InnerBorder Texture
 ---@field SwatchBg Texture
 
+---@class DialogFrameGlowTemplate: Frame
+---@field GlowTexture Texture
+
 ---@class DisableUntrustedLayoutScriptsTemplate: Frame
 
 ---@class DisableUntrustedScriptsTemplate: Frame
+
+---@class FocusFramesInterfaceBaseTemplate: Frame
+---@field FocusJumpHint FrameFocusJumpHintTemplate
+---@field FrameGlow FrameGlowTemplate
+---@field LeftJumpHint FrameLeftJumpHintTemplate
+---@field RightJumpHint FrameRightJumpHintTemplate
+
+---@class FocusFramesInterfaceTemplate: Frame, FocusFramesInterfaceMixin, FocusFramesInterfaceBaseTemplate
+
+---@class FrameFocusJumpHintTemplate: Frame, InputIconTextureFrameTemplate
+---@field ignoreInLayout boolean
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class FrameGlowTemplate: Frame, FrameGlowMixin
+---@field GlowTexture Texture
+
+---@class FrameLeftJumpHintTemplate: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class FrameRightJumpHintTemplate: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean

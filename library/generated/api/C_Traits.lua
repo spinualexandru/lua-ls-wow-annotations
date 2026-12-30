@@ -101,6 +101,15 @@ function C_Traits.GetDefinitionInfo(definitionID) end
 ---@return TraitEntryInfo? entryInfo
 function C_Traits.GetEntryInfo(configID, entryID) end
 
+---@param configID number
+---@param groupIDs number[]
+---@return GroupCurrencyInfo[] groupCurrencyInfos
+function C_Traits.GetGroupCurrencyInfo(configID, groupIDs) end
+
+---@param treeID number
+---@return TraitGroupDisplayInfo[] displayInfos
+function C_Traits.GetGroupDisplayInfoByTreeID(treeID) end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Traits.GetIncreasedTraitData)
 ---@param nodeID number
 ---@param entryID number
@@ -110,6 +119,11 @@ function C_Traits.GetIncreasedTraitData(nodeID, entryID) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Traits.GetLoadoutSerializationVersion)
 ---@return number serializationVersion
 function C_Traits.GetLoadoutSerializationVersion() end
+
+---@param traitCurrencyID number
+---@param limitBySourcedMax boolean
+---@return number maxAvailable
+function C_Traits.GetMaxAvailableTraitCurrency(traitCurrencyID, limitBySourcedMax) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Traits.GetNodeCost)
 ---@param configID number
@@ -147,6 +161,11 @@ function C_Traits.GetSubTreeInfo(configID, subTreeID) end
 ---@param treeID number
 ---@return number? systemID
 function C_Traits.GetSystemIDByTreeID(treeID) end
+
+---@param traitCurrencyID number
+---@param achievementID number
+---@return number amount
+function C_Traits.GetTraitCurrencyForAchievement(traitCurrencyID, achievementID) end
 
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_Traits.GetTraitCurrencyInfo)
 ---@param traitCurrencyID number
@@ -286,6 +305,10 @@ function C_Traits.TryPurchaseToNode(configID, nodeID) end
 ---@return boolean success
 function C_Traits.TryRefundToNode(configID, nodeID, entryID) end
 
+---@class GroupCurrencyInfo
+---@field traitNodeGroupID number
+---@field currencyInfos TreeCurrencyInfo[]
+
 ---@class IncreasedTraitData
 ---@field itemNameIncreasing string
 ---@field itemQualityIncreasing Enum.ItemQuality
@@ -344,6 +367,14 @@ function C_Traits.TryRefundToNode(configID, nodeID, entryID) end
 ---@class TraitGateInfo
 ---@field topLeftNodeID number
 ---@field conditionID number
+
+---@class TraitGroupDisplayInfo
+---@field groupID number
+---@field treeID number
+---@field skillLineID number
+---@field orderIndex number
+---@field displayName string
+---@field icon number
 
 ---@class TraitNodeInfo
 ---@field ID number
@@ -410,6 +441,7 @@ function C_Traits.TryRefundToNode(configID, nodeID, entryID) end
 ---@field ID number
 ---@field gates TraitGateInfo[]
 ---@field hideSingleRankNumbers boolean
+---@field cannotRefund boolean
 ---@field rootNodeID? number
 ---@field uiTextureKit textureKit
 ---@field titleText? string
@@ -419,3 +451,4 @@ function C_Traits.TryRefundToNode(configID, nodeID, entryID) end
 ---@field quantity number
 ---@field maxQuantity? number
 ---@field spent number
+---@field spentInTree? number

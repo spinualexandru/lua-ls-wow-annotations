@@ -40,3 +40,5 @@ function C_PlayerInteractionManager.IsValidNPCInteraction(type) end
 ---
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PlayerInteractionManager.ReopenInteraction)
 function C_PlayerInteractionManager.ReopenInteraction() end
+
+function C_PlayerInteractionManager.ShardTransferConfirm() end

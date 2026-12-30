@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -257,12 +257,6 @@ SocialUIUtil = {}
 ---@param tooltip any
 function SocialUIUtil.AddSeparatorToTooltip(tooltip) end
 
----@return table
-function SocialUIUtil.GetBattleNetFriendTagInterestsUIOrder() end
-
----@return table
-function SocialUIUtil.GetBattleNetFriendTagRoleUIOrder() end
-
 ---@param blockType any
 ---@param blockIndex any
 ---@return any
@@ -286,6 +280,12 @@ function SocialUIUtil.GetPresenceTypeForBattleNetAccountInfo(accountInfo) end
 
 ---@return integer
 function SocialUIUtil.GetPresenceTypeSelf() end
+
+---@return table
+function SocialUIUtil.GetSupportedBattleNetFriendTagInterestsForCurrentGameType() end
+
+---@return table
+function SocialUIUtil.GetSupportedBattleNetFriendTagRolesForCurrentGameType() end
 
 ---@param button any
 function SocialUIUtil.InitializeUserScaledDropdownButton(button) end
@@ -343,8 +343,18 @@ function ToggleSocialUI() end
 ---@field maxWidth number
 
 ---@class SocialUIFilterBarTemplate: Frame
+---@field DropdownIcon SocialUIFilterBarTemplate.DropdownIcon
 ---@field SearchBar SocialUISearchBoxTemplate
+---@field SearchBoxIcon SocialUIFilterBarTemplate.SearchBoxIcon
 ---@field SearchFilterDropdown SocialUISearchFilterDropdownTemplate
+
+---@class SocialUIFilterBarTemplate.DropdownIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
+
+---@class SocialUIFilterBarTemplate.SearchBoxIcon: Frame, InputIconTextureFrameTemplate
+---@field mappedButtonKey string
+---@field useDropShadow boolean
 
 ---@class SocialUIScrollableHeaderTemplate: Button, SocialUIScrollableHeaderMixin, ListHeaderVisualTemplate, ListHeaderCodeTemplate, UserScaledFrameTemplate
 ---@field ButtonText FontString

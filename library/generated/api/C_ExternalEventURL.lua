@@ -4,6 +4,9 @@
 
 C_ExternalEventURL = {}
 
+---@return boolean canShow
+function C_ExternalEventURL.CanShow() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_ExternalEventURL.HasURL)
 ---@return boolean hasURL
 function C_ExternalEventURL.HasURL() end

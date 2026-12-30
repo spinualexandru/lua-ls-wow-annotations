@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -18,6 +18,12 @@ function EditModeAccountSettingsMixin:EditModeFrameReset() end
 function EditModeAccountSettingsMixin:EditModeFrameSetup() end
 
 ---@param self any
+function EditModeAccountSettingsMixin:EditModeFrameSetupForCamelotFlavor() end
+
+---@param self any
+function EditModeAccountSettingsMixin:EditModeFrameSetupForStandardFlavor() end
+
+---@param self any
 ---@return table
 function EditModeAccountSettingsMixin:GetCooldownViewerFrames() end
 
@@ -28,6 +34,10 @@ function EditModeAccountSettingsMixin:GetDamageMeterFrames() end
 ---@param self any
 ---@return table
 function EditModeAccountSettingsMixin:GetEncounterEventsFrames() end
+
+---@param self any
+---@return table
+function EditModeAccountSettingsMixin:GetSwingTimerFrames() end
 
 ---@param self any
 function EditModeAccountSettingsMixin:LayoutSettings() end
@@ -45,6 +55,12 @@ function EditModeAccountSettingsMixin:OnEvent(event, ...) end
 
 ---@param self any
 function EditModeAccountSettingsMixin:OnLoad() end
+
+---@param self any
+function EditModeAccountSettingsMixin:PrepareSettingCheckButtonVisibilityForCamelotFlavor() end
+
+---@param self any
+function EditModeAccountSettingsMixin:PrepareSettingCheckButtonVisibilityForStandardFlavor() end
 
 ---@param self any
 function EditModeAccountSettingsMixin:PrepareSettingsCheckButtonVisibility() end
@@ -93,6 +109,9 @@ function EditModeAccountSettingsMixin:RefreshExternalDefensives() end
 function EditModeAccountSettingsMixin:RefreshExtraAbilities() end
 
 ---@param self any
+function EditModeAccountSettingsMixin:RefreshGroupFinder() end
+
+---@param self any
 function EditModeAccountSettingsMixin:RefreshHudTooltip() end
 
 ---@param self any
@@ -118,6 +137,9 @@ function EditModeAccountSettingsMixin:RefreshRaidWarning() end
 
 ---@param self any
 function EditModeAccountSettingsMixin:RefreshStatusTrackingBar2() end
+
+---@param self any
+function EditModeAccountSettingsMixin:RefreshSwingTimer() end
 
 ---@param self any
 function EditModeAccountSettingsMixin:RefreshTalkingHeadFrame() end
@@ -280,6 +302,15 @@ function EditModeAccountSettingsMixin:SetExtraAbilitiesShown(shown, isUserInput)
 
 ---@param self any
 ---@param ... any
+function EditModeAccountSettingsMixin:SetGroupFinderMouseOver(...) end
+
+---@param self any
+---@param shown any
+---@param isUserInput any
+function EditModeAccountSettingsMixin:SetGroupFinderShown(shown, isUserInput) end
+
+---@param self any
+---@param ... any
 function EditModeAccountSettingsMixin:SetHudTooltipMouseOver(...) end
 
 ---@param self any
@@ -381,6 +412,15 @@ function EditModeAccountSettingsMixin:SetStatusTrackingBar2Shown(shown, isUserIn
 
 ---@param self any
 ---@param ... any
+function EditModeAccountSettingsMixin:SetSwingTimerMouseOver(...) end
+
+---@param self any
+---@param shown any
+---@param isUserInput any
+function EditModeAccountSettingsMixin:SetSwingTimerShown(shown, isUserInput) end
+
+---@param self any
+---@param ... any
 function EditModeAccountSettingsMixin:SetTalkingHeadFrameMouseOver(...) end
 
 ---@param self any
@@ -451,6 +491,9 @@ function EditModeAccountSettingsMixin:SetupPetFrame() end
 
 ---@param self any
 function EditModeAccountSettingsMixin:SetupStatusTrackingBar2() end
+
+---@param self any
+function EditModeAccountSettingsMixin:SetupSwingTimer() end
 
 ---@param self any
 function EditModeAccountSettingsMixin:SetupTimerBars() end
@@ -811,6 +854,9 @@ EditModeBossUnitFrameSystemMixin = {}
 
 ---@param self any
 function EditModeBossUnitFrameSystemMixin:OnEditModeExit() end
+
+---@param self any
+function EditModeBossUnitFrameSystemMixin:ResetToDefaultPosition() end
 
 ---@param self any
 ---@return boolean
@@ -1186,6 +1232,36 @@ EditModeExtraAbilitiesSystemMixin = {}
 ---@param self any
 function EditModeExtraAbilitiesSystemMixin:OnEditModeExit() end
 
+---@class EditModeGamepadMainActionBarSystemMixin
+---@field editModeActive any
+EditModeGamepadMainActionBarSystemMixin = {}
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:OnEditModeEnter() end
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:OnEditModeExit() end
+
+---@param self any
+---@param setting any
+---@param entireSystemUpdate any
+function EditModeGamepadMainActionBarSystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:UpdateSystemSettingCompact() end
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:UpdateSystemSettingShouldExpand() end
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:UpdateSystemSettingShowButtonPrompts() end
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:UpdateSystemSettingShowEmptyBars() end
+
+---@param self any
+function EditModeGamepadMainActionBarSystemMixin:UpdateSystemSettingShowHighlight() end
+
 ---@class EditModeGridLineMixin
 EditModeGridLineMixin = {}
 
@@ -1233,6 +1309,23 @@ function EditModeGridSpacingSliderMixin:SetEnabled(enabled) end
 ---@param self any
 ---@param gridSpacing any
 function EditModeGridSpacingSliderMixin:SetupSlider(gridSpacing) end
+
+---@class EditModeGroupFinderSystemMixin
+EditModeGroupFinderSystemMixin = {}
+
+---@param self any
+function EditModeGroupFinderSystemMixin:ApplySystemAnchor() end
+
+---@param self any
+function EditModeGroupFinderSystemMixin:OnDragStop() end
+
+---@param self any
+---@param setting any
+---@param entireSystemUpdate any
+function EditModeGroupFinderSystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
+
+---@param self any
+function EditModeGroupFinderSystemMixin:UpdateSystemSettingSize() end
 
 ---@class EditModeImportLayoutDialogMixin
 ---@field importText any
@@ -1333,6 +1426,9 @@ function EditModeLootFrameSystemMixin:OnEditModeExit() end
 ---@class EditModeLossOfControlSystemMixin
 ---@field isInEditMode any
 EditModeLossOfControlSystemMixin = {}
+
+---@param self any
+function EditModeLossOfControlSystemMixin:ApplySystemAnchor() end
 
 ---@param self any
 function EditModeLossOfControlSystemMixin:OnEditModeExit() end
@@ -1454,6 +1550,21 @@ function EditModeMagnetismManager:UnregisterGrid() end
 
 function EditModeMagnetismManager:UpdateTopLevelParentPoints() end
 
+---@class EditModeMainActionBarEndCapSystemMixin
+---@field lastSystemIndex any
+EditModeMainActionBarEndCapSystemMixin = {}
+
+---@param self any
+function EditModeMainActionBarEndCapSystemMixin:AnchorSelectionFrame() end
+
+---@param self any
+---@param setting any
+---@param entireSystemUpdate any
+function EditModeMainActionBarEndCapSystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
+
+---@param self any
+function EditModeMainActionBarEndCapSystemMixin:UpdateSystemSettingVisibility() end
+
 ---@class EditModeManagerFrameMixin
 ---@field FramesBlockingEditMode any
 ---@field accountSettingMap any
@@ -1467,8 +1578,6 @@ function EditModeMagnetismManager:UpdateTopLevelParentPoints() end
 ---@field layoutApplyInProgress any
 ---@field layoutInfo any
 ---@field magnetismPreviewLinePool any
----@field modernSystemMap any
----@field modernSystems any
 ---@field numLayouts any
 ---@field onCloseCallback any
 ---@field overrideLayoutInfo any
@@ -1478,9 +1587,10 @@ function EditModeMagnetismManager:UpdateTopLevelParentPoints() end
 EditModeManagerFrameMixin = {}
 
 ---@param self any
+---@param systemsToReconcileWith any
 ---@param layoutInfo any
 ---@return boolean
-function EditModeManagerFrameMixin:AddNewSystemsAndSettings(layoutInfo) end
+function EditModeManagerFrameMixin:AddNewSystemsAndSettings(systemsToReconcileWith, layoutInfo) end
 
 ---@param self any
 ---@return any
@@ -1629,10 +1739,6 @@ function EditModeManagerFrameMixin:GetActiveLayoutSystemInfo(system, systemIndex
 ---@param layoutInfo any
 ---@return any
 function EditModeManagerFrameMixin:GetBestLayoutIndex(layoutInfo) end
-
----@param self any
----@return table
-function EditModeManagerFrameMixin:GetBottomActionBars() end
 
 ---@param self any
 ---@param frame any
@@ -1850,10 +1956,25 @@ function EditModeManagerFrameMixin:OnSystemSettingChange(systemFrame, changedSet
 function EditModeManagerFrameMixin:OnUpdate() end
 
 ---@param self any
+function EditModeManagerFrameMixin:OnUpdateBottomActionBarPositionsRequested() end
+
+---@param self any
 function EditModeManagerFrameMixin:PrepareSystemsForSave() end
 
 ---@param self any
-function EditModeManagerFrameMixin:ReconcileLayoutsWithModern() end
+function EditModeManagerFrameMixin:ReconcileLayouts() end
+
+---@param self any
+---@param layoutInfo any
+---@param systemMap any
+---@param systems any
+---@return boolean
+function EditModeManagerFrameMixin:ReconcileWith(layoutInfo, systemMap, systems) end
+
+---@param self any
+---@param layoutInfo any
+---@return boolean
+function EditModeManagerFrameMixin:ReconcileWithGamepad(layoutInfo) end
 
 ---@param self any
 ---@param layoutInfo any
@@ -1868,9 +1989,10 @@ function EditModeManagerFrameMixin:RefreshSnapPreviewLines() end
 function EditModeManagerFrameMixin:RegisterSystemFrame(systemFrame) end
 
 ---@param self any
+---@param systemMapToReconcileWith any
 ---@param layoutInfo any
 ---@return boolean
-function EditModeManagerFrameMixin:RemoveOldSystemsAndSettings(layoutInfo) end
+function EditModeManagerFrameMixin:RemoveOldSystemsAndSettings(systemMapToReconcileWith, layoutInfo) end
 
 ---@param self any
 ---@param layoutIndex any
@@ -2056,7 +2178,7 @@ function EditModeManagerFrameMixin:UpdateSystems() end
 function EditModeManagerFrameMixin:UpdateTopFramePositions() end
 
 ---@param self any
----@return any ...
+---@return any
 function EditModeManagerFrameMixin:UseRaidStylePartyFrames() end
 
 ---@param self any
@@ -2107,6 +2229,9 @@ function EditModeManagerTutorialMixin:ShowHelpTip() end
 EditModeMicroMenuSystemMixin = {}
 
 ---@param self any
+function EditModeMicroMenuSystemMixin:ApplySystemAnchor() end
+
+---@param self any
 function EditModeMicroMenuSystemMixin:OnAnyEditModeSystemAnchorChanged() end
 
 ---@param self any
@@ -2126,9 +2251,6 @@ function EditModeMicroMenuSystemMixin:UpdateSystem(systemInfo) end
 ---@param setting any
 ---@param entireSystemUpdate any
 function EditModeMicroMenuSystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
-
----@param self any
-function EditModeMicroMenuSystemMixin:UpdateSystemSettingEyeSize() end
 
 ---@param self any
 function EditModeMicroMenuSystemMixin:UpdateSystemSettingOrder() end
@@ -2219,6 +2341,9 @@ function EditModePersonalResourceDisplaySystemMixin:UpdateDisplayInfoOptions(dis
 function EditModePersonalResourceDisplaySystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
 
 ---@param self any
+function EditModePersonalResourceDisplaySystemMixin:UpdateSystemSettingAllowMouseoverThrough() end
+
+---@param self any
 function EditModePersonalResourceDisplaySystemMixin:UpdateSystemSettingBarWidth() end
 
 ---@param self any
@@ -2305,6 +2430,12 @@ function EditModePresetLayoutManager:GetDefaultSettingForSystem(system, systemIn
 ---@param systemIndex any
 ---@return table
 function EditModePresetLayoutManager:GetDefaultSystemAnchorInfo(system, systemIndex) end
+
+---@return table
+function EditModePresetLayoutManager:GetGamepadSystemMap() end
+
+---@return any
+function EditModePresetLayoutManager:GetGamepadSystems() end
 
 ---@return table
 function EditModePresetLayoutManager:GetModernSystemMap() end
@@ -2448,6 +2579,42 @@ function EditModeStatusTrackingBarSystemMixin:OnSystemPositionChange() end
 ---@param setting any
 ---@param entireSystemUpdate any
 function EditModeStatusTrackingBarSystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
+
+---@class EditModeSwingTimerSystemMixin
+---@field visibility any
+EditModeSwingTimerSystemMixin = {}
+
+---@param self any
+function EditModeSwingTimerSystemMixin:OnEditModeExit() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateFramePositions() end
+
+---@param self any
+---@param setting any
+---@param entireSystemUpdate any
+function EditModeSwingTimerSystemMixin:UpdateSystemSetting(setting, entireSystemUpdate) end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingHeight() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingOpacity() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingScale() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingShowBarTitle() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingShowTime() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingVisibility() end
+
+---@param self any
+function EditModeSwingTimerSystemMixin:UpdateSystemSettingWidth() end
 
 ---@class EditModeSystemMixin
 ---@field ClearAllPoints any
@@ -3152,6 +3319,10 @@ function EditModeUnitFrameSystemMixin:UpdateSystemSettingFrameSize() end
 function EditModeUnitFrameSystemMixin:UpdateSystemSettingFrameWidth() end
 
 ---@param self any
+---@param entireSystemUpdate any
+function EditModeUnitFrameSystemMixin:UpdateSystemSettingGrowDirection(entireSystemUpdate) end
+
+---@param self any
 function EditModeUnitFrameSystemMixin:UpdateSystemSettingOpacity() end
 
 ---@param self any
@@ -3171,6 +3342,9 @@ function EditModeUnitFrameSystemMixin:UpdateSystemSettingSortPlayersBy() end
 
 ---@param self any
 function EditModeUnitFrameSystemMixin:UpdateSystemSettingUseHorizontalGroups() end
+
+---@param self any
+function EditModeUnitFrameSystemMixin:UpdateSystemSettingUseHorizontalLayout() end
 
 ---@param self any
 function EditModeUnitFrameSystemMixin:UpdateSystemSettingUseLargerFrame() end
@@ -3245,6 +3419,9 @@ function EditModeUnsavedChangesDialogMixin:ShowDialog(selectedLayoutIndex) end
 ---@class EditModeUtil
 EditModeUtil = {}
 
+---@return any
+function EditModeUtil:CalculateCenterManagedSystemWidth() end
+
 ---@param ownerFrame any
 ---@param template any
 ---@return any
@@ -3252,6 +3429,15 @@ function EditModeUtil.CreateLinePool(ownerFrame, template) end
 
 ---@return number
 function EditModeUtil:GetBottomActionBarHeight() end
+
+---@return table
+function EditModeUtil.GetBottomActionBarHierarchy() end
+
+---@return table
+function EditModeUtil.GetBottomActionBars() end
+
+---@return table
+function EditModeUtil.GetCenterManagedSystems() end
 
 ---@return number
 function EditModeUtil:GetRightActionBarWidth() end
@@ -3267,6 +3453,10 @@ function EditModeUtil:GetSettingMapFromSettings(settings, displayInfoMap) end
 ---@param systemFrame any
 ---@return boolean
 function EditModeUtil:IsBottomAnchoredActionBar(systemFrame) end
+
+---@param systemFrame any
+---@return boolean
+function EditModeUtil:IsCenterManagedFrame(systemFrame) end
 
 ---@param systemFrame any
 ---@return boolean
@@ -3316,7 +3506,23 @@ function EditModeManagerFrame_EscapePressed() end
 
 ACTION_BARS_SKIP_AUTOMATIC_POSITIONING = false
 
+ACTION_BAR_2_ANCHOR_POINT = "BOTTOM"
+
+ACTION_BAR_2_OFFSET_X = 0
+
+ACTION_BAR_2_OFFSET_Y = 0
+
+ACTION_BAR_2_RELATIVE_POINT = "BOTTOM"
+
+ACTION_BAR_2_RELATIVE_TO = "UIParent"
+
 ACTION_BAR_3_ANCHOR_POINT = "BOTTOM"
+
+ACTION_BAR_3_BOTTOM_BAR_EXCLUDE_FROM_STACK_INCREMENT = false
+
+ACTION_BAR_3_OFFSET_X = 0
+
+ACTION_BAR_3_OFFSET_Y = 0
 
 ACTION_BAR_3_RELATIVE_POINT = "BOTTOM"
 
@@ -3332,8 +3538,6 @@ BAGS_ANCHOR_RELATIVE_POINT = "TOPRIGHT"
 
 BAGS_ANCHOR_RELATIVE_TO = "MicroButtonAndBagsBar"
 
-BOTTOM_ACTION_BARS_INITIAL_OFFSET_Y = 45
-
 BOTTOM_ACTION_BARS_SPACER_Y = 5
 
 CHAT_FRAME_ANCHOR_OFFSET_Y = 50
@@ -3341,10 +3545,33 @@ CHAT_FRAME_ANCHOR_OFFSET_Y = 50
 ---@type table<integer, any>
 EDIT_MODE_CLASSIC_SYSTEM_MAP = {}
 
+---@type table<integer, any>
+EDIT_MODE_GAMEPAD_SYSTEM_MAP = {}
+
 ---@type table<integer, table>
 EDIT_MODE_MODERN_SYSTEM_MAP = {}
 
-MAIN_ACTION_BAR_DEFAULT_OFFSET_Y = 45
+GROUP_FINDER_ANCHOR_POINT = "BOTTOMRIGHT"
+
+GROUP_FINDER_OFFSET_X = -15
+
+GROUP_FINDER_OFFSET_Y = 12
+
+GROUP_FINDER_RELATIVE_POINT = "BOTTOMLEFT"
+
+GROUP_FINDER_RELATIVE_TO = "MicroMenu"
+
+MAIN_ACTION_BAR_MANAGE_END_CAPS = true
+
+MAIN_ACTION_BAR_OFFSET_X = 0
+
+MAIN_ACTION_BAR_OFFSET_Y = 45
+
+MAIN_ACTION_BAR_POINT = "BOTTOM"
+
+MAIN_ACTION_BAR_RELATIVE_POINT = "BOTTOM"
+
+MAIN_ACTION_BAR_RELATIVE_TO = "UIParent"
 
 MICRO_MENU_ANCHOR_OFFSET_X = 0
 
@@ -3356,6 +3583,8 @@ MICRO_MENU_ANCHOR_RELATIVE_POINT = "BOTTOMRIGHT"
 
 MICRO_MENU_ANCHOR_RELATIVE_TO = "MicroButtonAndBagsBar"
 
+PRIMARY_AND_SECONDARY_STATUS_TRACKING_BAR_SPACER_Y = 5
+
 RIGHT_ACTION_BAR_DEFAULT_OFFSET_X = -5
 
 RIGHT_ACTION_BAR_DEFAULT_OFFSET_Y = -77
@@ -3364,9 +3593,27 @@ RIGHT_ACTION_BAR_DEFAULT_PADDING_X = 0
 
 RIGHT_CONTAINER_OFFSET_Y = -260
 
+STATUS_BAR_1_ANCHOR_OFFSET_X = 0
+
 STATUS_BAR_1_ANCHOR_OFFSET_Y = 0
 
+STATUS_BAR_1_ANCHOR_POINT = "BOTTOM"
+
+STATUS_BAR_1_ANCHOR_RELATIVE_POINT = "BOTTOM"
+
+STATUS_BAR_1_ANCHOR_RELATIVE_TO = "StatusTrackingBarManager"
+
+STATUS_BAR_2_ANCHOR_OFFSET_X = 0
+
 STATUS_BAR_2_ANCHOR_OFFSET_Y = 17
+
+STATUS_BAR_2_ANCHOR_POINT = "BOTTOM"
+
+STATUS_BAR_2_ANCHOR_RELATIVE_POINT = "BOTTOM"
+
+STATUS_BAR_2_ANCHOR_RELATIVE_TO = "StatusTrackingBarManager"
+
+STATUS_BAR_2_BOTTOM_BAR_EXCLUDE_FROM_STACK_INCREMENT = false
 
 -- XML templates
 
@@ -3401,7 +3648,6 @@ STATUS_BAR_2_ANCHOR_OFFSET_Y = 17
 ---@class EditModeBaseDialogTemplate: Frame, EditModeBaseDialogMixin
 
 ---@class EditModeBossUnitFrameSystemTemplate: Frame, EditModeBossUnitFrameSystemMixin, EditModeUnitFrameSystemTemplate
----@field alwaysUseTopRightAnchor boolean
 ---@field breakSnappedFramesOnSave boolean
 ---@field defaultHideSelection boolean
 ---@field systemIndex any
@@ -3458,8 +3704,21 @@ STATUS_BAR_2_ANCHOR_OFFSET_Y = 17
 ---@field system any
 ---@field systemNameString any
 
+---@class EditModeGamepadInfoHUDSystemTemplate: Frame, EditModeSystemMixin, EditModeSystemTemplate
+---@field system any
+---@field systemNameString any
+
+---@class EditModeGamepadMainActionBarSystemTemplate: Frame, EditModeGamepadMainActionBarSystemMixin, EditModeSystemTemplate
+---@field system any
+---@field systemNameString any
+
 ---@class EditModeGridLineTemplate: Line, EditModeGridLineMixin
 ---@field isGridLine boolean
+
+---@class EditModeGroupFinderSystemTemplate: Frame, EditModeGroupFinderSystemMixin, EditModeSystemTemplate
+---@field defaultHideSelection boolean
+---@field system any
+---@field systemNameString any
 
 ---@class EditModeHudTooltipSystemTemplate: Frame, EditModeSystemTemplate
 ---@field system any
@@ -3497,6 +3756,19 @@ STATUS_BAR_2_ANCHOR_OFFSET_Y = 17
 ---@field defaultHideSelection boolean
 ---@field system any
 ---@field systemNameString any
+
+---@class EditModeMainActionBarEndCapLeftSystemTemplate: Frame, EditModeMainActionBarEndCapSystemTemplate
+---@field addSystemIndexToName boolean
+---@field systemIndex any
+---@field systemNameString any
+
+---@class EditModeMainActionBarEndCapRightSystemTemplate: Frame, EditModeMainActionBarEndCapSystemTemplate
+---@field addSystemIndexToName boolean
+---@field systemIndex any
+---@field systemNameString any
+
+---@class EditModeMainActionBarEndCapSystemTemplate: Frame, EditModeMainActionBarEndCapSystemMixin, EditModeSystemTemplate
+---@field system any
 
 ---@class EditModeManagerFrameButtonTemplate: Button, UIPanelButtonTemplate, UIButtonTemplate
 
@@ -3572,6 +3844,10 @@ STATUS_BAR_2_ANCHOR_OFFSET_Y = 17
 ---@field systemNameString any
 
 ---@class EditModeStatusTrackingBarSystemTemplate: Frame, EditModeStatusTrackingBarSystemMixin, EditModeSystemTemplate
+---@field system any
+
+---@class EditModeSwingTimerSystemTemplate: Frame, EditModeSwingTimerSystemMixin, EditModeSystemTemplate
+---@field defaultHideSelection boolean
 ---@field system any
 
 ---@class EditModeSystemSelectionBaseTemplate: Frame, EditModeSystemSelectionBaseMixin, NineSliceCodeTemplate
@@ -3692,6 +3968,7 @@ EditModeManagerFrame = {}
 ---@field EncounterEvents EditModeManagerFrame.AccountSettings.SettingsContainer.EncounterEvents
 ---@field ExternalDefensives EditModeManagerFrame.AccountSettings.SettingsContainer.ExternalDefensives
 ---@field ExtraAbilities EditModeManagerFrame.AccountSettings.SettingsContainer.ExtraAbilities
+---@field GroupFinder EditModeManagerFrame.AccountSettings.SettingsContainer.GroupFinder
 ---@field HudTooltip EditModeManagerFrame.AccountSettings.SettingsContainer.HudTooltip
 ---@field LootFrame EditModeManagerFrame.AccountSettings.SettingsContainer.LootFrame
 ---@field LossOfControl EditModeManagerFrame.AccountSettings.SettingsContainer.LossOfControl
@@ -3705,6 +3982,7 @@ EditModeManagerFrame = {}
 ---@field ScrollChild EditModeManagerFrame.AccountSettings.SettingsContainer.ScrollChild
 ---@field StanceBar EditModeManagerFrame.AccountSettings.SettingsContainer.StanceBar
 ---@field StatusTrackingBar2 EditModeManagerFrame.AccountSettings.SettingsContainer.StatusTrackingBar2
+---@field SwingTimer EditModeManagerFrame.AccountSettings.SettingsContainer.SwingTimer
 ---@field TalkingHeadFrame EditModeManagerFrame.AccountSettings.SettingsContainer.TalkingHeadFrame
 ---@field TargetAndFocus EditModeManagerFrame.AccountSettings.SettingsContainer.TargetAndFocus
 ---@field TimerBars EditModeManagerFrame.AccountSettings.SettingsContainer.TimerBars
@@ -3797,6 +4075,11 @@ EditModeManagerFrame = {}
 ---@field shouldEnableCVarName string
 
 ---@class EditModeManagerFrame.AccountSettings.SettingsContainer.ExtraAbilities: Frame, EditModeManagerSettingCheckButtonTemplate
+---@field advancedLayoutIndex number
+---@field category integer
+---@field labelText any
+
+---@class EditModeManagerFrame.AccountSettings.SettingsContainer.GroupFinder: Frame, EditModeManagerSettingCheckButtonTemplate
 ---@field advancedLayoutIndex number
 ---@field category integer
 ---@field labelText any
@@ -3904,6 +4187,14 @@ EditModeManagerFrame = {}
 ---@field advancedLayoutIndex number
 ---@field category integer
 ---@field labelText any
+
+---@class EditModeManagerFrame.AccountSettings.SettingsContainer.SwingTimer: Frame, EditModeManagerSettingCheckButtonTemplate
+---@field advancedLayoutIndex number
+---@field allowAutoEnableCVar boolean
+---@field category integer
+---@field disabledTooltipText any
+---@field labelText any
+---@field shouldEnableCVarName string
 
 ---@class EditModeManagerFrame.AccountSettings.SettingsContainer.TalkingHeadFrame: Frame, EditModeManagerSettingCheckButtonTemplate
 ---@field advancedLayoutIndex number

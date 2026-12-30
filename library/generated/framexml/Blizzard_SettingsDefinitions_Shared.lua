@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -177,6 +177,7 @@ function SettingsAudioLocaleDropdownMixin:Init(initializer) end
 SettingsLanguageDropdownControlMixin = {}
 
 ---@class SettingsLanguageDropdownMixin
+---@field languageSelectionFunc any
 SettingsLanguageDropdownMixin = {}
 
 ---@param self any
@@ -209,6 +210,9 @@ function SubtitlesPreviewMixin:UpdatePreview(args) end
 ---@class VoicePushToTalkMixin: SettingsListElementMixin
 ---@field PushToTalkKeybindButton any
 VoicePushToTalkMixin = {}
+
+---@param self any
+function VoicePushToTalkMixin:EvaluateState() end
 
 ---@param self any
 ---@param data any
@@ -285,6 +289,10 @@ function DefineGameSettingsMacOpenUniversalAccessDialog(dialogTable) end
 
 function RegisterMacSettings() end
 
+---@param category any
+---@param layout any
+function RegisterStreamerMode(category, layout) end
+
 -- Global variables and constants
 
 SETTING_GROUP_DEBUG = "Debug"
@@ -314,8 +322,10 @@ SETTING_GROUP_DEBUG = "Debug"
 ---@field DepthEffects SettingsAdvancedDropdownTemplate
 ---@field EnvironmentDetail SettingsAdvancedSliderTemplate
 ---@field GroundClutter SettingsAdvancedSliderTemplate
+---@field LightMode SettingsAdvancedDropdownTemplate
 ---@field LiquidDetail SettingsAdvancedDropdownTemplate
 ---@field OutlineMode SettingsAdvancedDropdownTemplate
+---@field PBRLiquidDetail SettingsAdvancedDropdownTemplate
 ---@field ParticleDensity SettingsAdvancedDropdownTemplate
 ---@field ProjectedTextures SettingsAdvancedDropdownTemplate
 ---@field SSAO SettingsAdvancedDropdownTemplate

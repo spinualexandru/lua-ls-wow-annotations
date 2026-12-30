@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -54,9 +54,15 @@ function CharacterMicroButtonMixin:SetNormal() end
 function CharacterMicroButtonMixin:SetPushed() end
 
 ---@param self any
+---@return any
+---@return boolean
+function CharacterMicroButtonMixin:ShouldShowTokenFrame() end
+
+---@param self any
 function CharacterMicroButtonMixin:UpdateMicroButton() end
 
 ---@class CollectionMicroButtonMixin
+---@field disabledTooltip any
 ---@field lastNumMountsNeedingFanfare any
 ---@field lastNumPetsNeedingFanfare any
 ---@field tooltipText any
@@ -240,11 +246,31 @@ function HousingMicroButtonMixin:UpdateMicroButton() end
 function HousingMicroButtonMixin:UpdateTooltipText() end
 
 ---@class LFDMicroButtonMixin
----@field IsActive any
 ---@field disabledTooltip any
 ---@field factionGroup any
+---@field groupFinderDisabledTooltip any
 ---@field tooltipText any
 LFDMicroButtonMixin = {}
+
+---@param self any
+---@return any ...
+function LFDMicroButtonMixin:CanPlayerUseGroupFinder() end
+
+---@param self any
+---@return any
+function LFDMicroButtonMixin:GetGroupFinderDisabledTooltip() end
+
+---@param self any
+---@return PVEFrame
+function LFDMicroButtonMixin:GetToggledFrame() end
+
+---@param self any
+---@return any
+function LFDMicroButtonMixin:IsActive() end
+
+---@param self any
+---@return boolean
+function LFDMicroButtonMixin:IsVanillaStyleGroupFinder() end
 
 ---@param self any
 ---@param button any
@@ -262,11 +288,51 @@ function LFDMicroButtonMixin:OnLoad() end
 ---@param self any
 function LFDMicroButtonMixin:UpdateMicroButton() end
 
----@class MainMenuBarMicroButtonMixin
+---@class LegacyMicroButtonMixin
+---@field disabledTooltip any
+---@field tooltipText any
+LegacyMicroButtonMixin = {}
+
+---@param self any
+---@return boolean
+function LegacyMicroButtonMixin:IsLegacySystemUnlocked() end
+
+---@param self any
+---@param button any
+---@param down any
+function LegacyMicroButtonMixin:OnClick(button, down) end
+
+---@param self any
+---@param event any
+---@param ... any
+function LegacyMicroButtonMixin:OnEvent(event, ...) end
+
+---@param self any
+function LegacyMicroButtonMixin:OnLoad() end
+
+---@param self any
+function LegacyMicroButtonMixin:UpdateMicroButton() end
+
+---@param self any
+function LegacyMicroButtonMixin:UpdateNotificationIcon() end
+
+---@class MainMenuBarMicroButtonMixin: CallbackRegistryMixin
+---@field isLoaded any
 MainMenuBarMicroButtonMixin = {}
 
 ---@param self any
 function MainMenuBarMicroButtonMixin:EvaluateTooltipVisibility() end
+
+---@param self any
+---@return any ...
+function MainMenuBarMicroButtonMixin:HasNotification() end
+
+---@param self any
+---@return boolean
+function MainMenuBarMicroButtonMixin:IsPulsing() end
+
+---@param self any
+function MainMenuBarMicroButtonMixin:MainMenuBarMicroButton_OnLoad() end
 
 ---@param self any
 function MainMenuBarMicroButtonMixin:OnDisable() end
@@ -294,6 +360,10 @@ function MainMenuBarMicroButtonMixin:OnShow() end
 
 ---@param self any
 function MainMenuBarMicroButtonMixin:PostAddButtonCallback() end
+
+---@param self any
+---@param hasNotification any
+function MainMenuBarMicroButtonMixin:SetHasNotification(hasNotification) end
 
 ---@param self any
 function MainMenuBarMicroButtonMixin:SetNormal() end
@@ -339,10 +409,6 @@ function MainMenuMicroButtonMixin:UpdateNotificationIcon() end
 MicroMenuContainerMixin = {}
 
 ---@param self any
----@return integer
-function MicroMenuContainerMixin:GetPosition() end
-
----@param self any
 function MicroMenuContainerMixin:Layout() end
 
 ---@param self any
@@ -354,6 +420,7 @@ function MicroMenuContainerMixin:OnEvent(event, ...) end
 function MicroMenuContainerMixin:OnLoad() end
 
 ---@class MicroMenuMixin
+---@field addedButtons any
 ---@field isHorizontal any
 ---@field isStacked any
 ---@field layoutFramesGoingRight any
@@ -408,6 +475,10 @@ function MicroMenuMixin:OnLoad() end
 function MicroMenuMixin:OverrideMicroMenuPosition(parent, anchor, anchorTo, relAnchor, x, y, isStacked) end
 
 ---@param self any
+---@return boolean
+function MicroMenuMixin:RefreshButtons() end
+
+---@param self any
 function MicroMenuMixin:ResetMicroMenuPosition() end
 
 ---@param self any
@@ -419,10 +490,6 @@ function MicroMenuMixin:SetNormalScale(scale) end
 function MicroMenuMixin:SetOverrideScale(overrideScale) end
 
 ---@param self any
----@param scale any
-function MicroMenuMixin:SetQueueStatusScale(scale) end
-
----@param self any
 ---@param position any
 function MicroMenuMixin:UpdateFramerateFrameAnchor(position) end
 
@@ -431,18 +498,7 @@ function MicroMenuMixin:UpdateFramerateFrameAnchor(position) end
 function MicroMenuMixin:UpdateHelpTicketButtonAnchor(position) end
 
 ---@param self any
----@param position any
-function MicroMenuMixin:UpdateQueueStatusAnchors(position) end
-
----@param self any
 function MicroMenuMixin:UpdateScale() end
-
----@class MicroMenuPositionEnum
----@field BottomLeft integer
----@field BottomRight integer
----@field TopLeft integer
----@field TopRight integer
-MicroMenuPositionEnum = {}
 
 ---@class MicroMenuUtil
 MicroMenuUtil = {}
@@ -465,6 +521,7 @@ function MicroMenuUtil.GenerateButtonInfo(button, gameRule, callback) end
 
 ---@class PlayerSpellsMicroButtonMixin: DirtiableMixin
 ---@field jumpToSpellID any
+---@field minLevel any
 ---@field newbieText any
 ---@field oldSpecID any
 ---@field suggestedTab any
@@ -496,6 +553,10 @@ function PlayerSpellsMicroButtonMixin:GetAnyTalentAlert() end
 function PlayerSpellsMicroButtonMixin:GetHighestPriorityAlert() end
 
 ---@param self any
+---@return any
+function PlayerSpellsMicroButtonMixin:GetTalentUnlockLevel() end
+
+---@param self any
 ---@return any ...
 function PlayerSpellsMicroButtonMixin:HasPlayerCompletedTalentTutorial() end
 
@@ -517,6 +578,13 @@ function PlayerSpellsMicroButtonMixin:OnEvent(event, ...) end
 function PlayerSpellsMicroButtonMixin:OnLoad() end
 
 ---@param self any
+function PlayerSpellsMicroButtonMixin:SetTextureAndTooltip() end
+
+---@param self any
+---@return boolean
+function PlayerSpellsMicroButtonMixin:ShouldShowSpellBookAlert() end
+
+---@param self any
 ---@return any
 function PlayerSpellsMicroButtonMixin:ShouldShowTalentAlerts() end
 
@@ -532,6 +600,10 @@ ProfessionMicroButtonMixin = {}
 function ProfessionMicroButtonMixin:EvaluateAlertVisibility() end
 
 ---@param self any
+---@return ProfessionsBookFrame
+function ProfessionMicroButtonMixin:GetToggledFrame() end
+
+---@param self any
 ---@param button any
 ---@param down any
 function ProfessionMicroButtonMixin:OnClick(button, down) end
@@ -543,6 +615,9 @@ function ProfessionMicroButtonMixin:OnEvent(event, ...) end
 
 ---@param self any
 function ProfessionMicroButtonMixin:OnLoad() end
+
+---@param self any
+function ProfessionMicroButtonMixin:RegisterToggledFrameEvents() end
 
 ---@param self any
 function ProfessionMicroButtonMixin:UpdateMicroButton() end
@@ -569,6 +644,30 @@ function QuestLogMicroButtonMixin:UpdateMicroButton() end
 
 ---@param self any
 function QuestLogMicroButtonMixin:UpdateTooltipText() end
+
+---@class ScribeMicroButtonMixin
+---@field oldSpecID any
+---@field tooltipText any
+ScribeMicroButtonMixin = {}
+
+---@param self any
+---@param button any
+---@param down any
+function ScribeMicroButtonMixin:OnClick(button, down) end
+
+---@param self any
+---@param event any
+---@param ... any
+function ScribeMicroButtonMixin:OnEvent(event, ...) end
+
+---@param self any
+function ScribeMicroButtonMixin:OnLoad() end
+
+---@param self any
+function ScribeMicroButtonMixin:SetTextureAndTooltip() end
+
+---@param self any
+function ScribeMicroButtonMixin:UpdateMicroButton() end
 
 ---@class StoreMicroButtonMixin
 ---@field disabledTooltip any
@@ -600,6 +699,9 @@ function StoreMicroButtonMixin:UpdateMicroButton() end
 
 -- Global functions
 
+---@return boolean
+function CollectionsMicroButton_CanAlertBeShown() end
+
 ---@param tabIndex any
 function CollectionsMicroButton_SetAlert(tabIndex) end
 
@@ -617,6 +719,9 @@ function MainMenuMicroButton_AreAlertsEnabled() end
 ---@param microButton any
 ---@return any
 function MainMenuMicroButton_GetAlertPriority(microButton) end
+
+---@return table
+function MainMenuMicroButton_GetPlayerSpellsAlertButtons() end
 
 ---@param microButton any
 function MainMenuMicroButton_HideAlert(microButton) end
@@ -670,9 +775,17 @@ DISPLAYED_COMMUNITIES_INVITATIONS = {}
 ---@class MainMenuBarMicroButton: Button, MainMenuBarMicroButtonMixin, QuickKeybindButtonTemplate
 ---@field Background Texture
 ---@field FlashBorder Texture
+---@field NotificationOverlay MainMenuBarMicroButtonNotificationTemplate
 ---@field PushedBackground Texture
 
 ---@class MainMenuBarMicroButtonNotificationTemplate: Frame
+
+---@class MicroMenuTemplate: Frame, MicroMenuMixin, GridLayoutFrame
+---@field childXPadding number
+---@field childYPadding number
+---@field isHorizontal boolean
+---@field layoutFramesGoingRight boolean
+---@field layoutFramesGoingUp boolean
 
 -- Named frames
 
@@ -698,7 +811,6 @@ CollectionsMicroButton = {}
 
 ---@class EJMicroButton: Button, EJMicroButtonMixin, MainMenuBarMicroButton
 ---@field FlashContent Texture
----@field NotificationOverlay MainMenuBarMicroButtonNotificationTemplate
 ---@field commandName string
 EJMicroButton = {}
 
@@ -706,7 +818,6 @@ EJMicroButton = {}
 ---@field Emblem Texture
 ---@field FlashContent Texture
 ---@field HighlightEmblem Texture
----@field NotificationOverlay MainMenuBarMicroButtonNotificationTemplate
 ---@field commandName string
 GuildMicroButton = {}
 
@@ -717,7 +828,6 @@ HelpMicroButton = {}
 
 ---@class HousingMicroButton: Button, HousingMicroButtonMixin, MainMenuBarMicroButton
 ---@field FlashContent Texture
----@field NotificationOverlay MainMenuBarMicroButtonNotificationTemplate
 ---@field commandName string
 HousingMicroButton = {}
 
@@ -727,10 +837,14 @@ HousingMicroButton = {}
 ---@field newbieText any
 LFDMicroButton = {}
 
+---@class LegacyMicroButton: Button, LegacyMicroButtonMixin, MainMenuBarMicroButton
+---@field FlashContent Texture
+---@field commandName string
+LegacyMicroButton = {}
+
 ---@class MainMenuMicroButton: Button, MainMenuMicroButtonMixin, MainMenuBarMicroButton
 ---@field FlashContent Texture
 ---@field MainMenuBarPerformanceBar Texture
----@field NotificationOverlay MainMenuBarMicroButtonNotificationTemplate
 ---@field commandName string
 ---@field newbieText any
 MainMenuMicroButton = {}
@@ -738,13 +852,8 @@ MainMenuMicroButton = {}
 ---@type Frame
 MicroButtonAndBagsBar = nil
 
----@class MicroMenu: Frame, MicroMenuMixin, GridLayoutFrame
----@field childXPadding number
----@field childYPadding number
----@field isHorizontal boolean
----@field layoutFramesGoingRight boolean
----@field layoutFramesGoingUp boolean
-MicroMenu = {}
+---@type MicroMenuTemplate
+MicroMenu = nil
 
 ---@class MicroMenuContainer: Frame, MicroMenuContainerMixin, EditModeMicroMenuSystemTemplate
 MicroMenuContainer = {}
@@ -764,8 +873,24 @@ ProfessionMicroButton = {}
 ---@field commandName string
 QuestLogMicroButton = {}
 
+---@class ScribeMicroButton: Button, ScribeMicroButtonMixin, MainMenuBarMicroButton
+---@field FlashContent Texture
+---@field commandName string
+ScribeMicroButton = {}
+
+---@class SpellbookMicroButton: Button, PlayerSpellsMicroButtonMixin, MainMenuBarMicroButton
+---@field FlashContent Texture
+---@field commandName string
+---@field spellbookOnly boolean
+SpellbookMicroButton = {}
+
 ---@class StoreMicroButton: Button, StoreMicroButtonMixin, MainMenuBarMicroButton
 ---@field FlashContent Texture
----@field NotificationOverlay MainMenuBarMicroButtonNotificationTemplate
 ---@field buttonContext string
 StoreMicroButton = {}
+
+---@class TalentMicroButton: Button, PlayerSpellsMicroButtonMixin, MainMenuBarMicroButton
+---@field FlashContent Texture
+---@field commandName string
+---@field talentsOnly boolean
+TalentMicroButton = {}

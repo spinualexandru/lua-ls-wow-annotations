@@ -149,6 +149,9 @@ function C_PlayerInfo.IsTravelersLogAvailable() end
 ---@return boolean isAvailable
 function C_PlayerInfo.IsTutorialsTabAvailable() end
 
+---@return boolean display
+function C_PlayerInfo.ShouldDisplaySurname() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_PlayerInfo.GUIDIsPlayer)
 ---@param guid WOWGUID
 ---@return boolean isPlayer

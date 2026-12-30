@@ -17,3 +17,9 @@ function C_StorePublic.EventStoreUISetShown(newShown, contextKey) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_StorePublic.IsEnabled)
 ---@return boolean enabled
 function C_StorePublic.IsEnabled() end
+
+---@return boolean enabled
+function C_StorePublic.IsRewardsShopEnabled() end
+
+---@return boolean enabled
+function C_StorePublic.IsRewardsShopOverrideEnabled() end

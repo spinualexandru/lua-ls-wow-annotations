@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -92,6 +92,12 @@ function EvokerAlternatePowerBarMixin:UpdatePower() end
 ManaAlternatePowerMixin = {}
 
 ---@param self any
+---@param classFileName any
+---@param specialization any
+---@return boolean
+function ManaAlternatePowerMixin:AreRequirementsMet(classFileName, specialization) end
+
+---@param self any
 function ManaAlternatePowerMixin:EvaluateUnit() end
 
 ---@param self any
@@ -181,6 +187,10 @@ function PersonalResourceDisplayMixin:GetBarPadding() end
 function PersonalResourceDisplayMixin:GetBarWidth() end
 
 ---@param self any
+---@return any
+function PersonalResourceDisplayMixin:GetClassFrameInfo() end
+
+---@param self any
 ---@return ColorMixin
 function PersonalResourceDisplayMixin:GetDefaultHealthColor() end
 
@@ -209,6 +219,10 @@ function PersonalResourceDisplayMixin:HasAlternatePowerBar() end
 function PersonalResourceDisplayMixin:HasClassInfo() end
 
 ---@param self any
+---@param showPersonalResourceDisplay any
+function PersonalResourceDisplayMixin:OnEditModeRefreshPersonalResourceDisplay(showPersonalResourceDisplay) end
+
+---@param self any
 ---@param event any
 ---@param ... any
 function PersonalResourceDisplayMixin:OnEvent(event, ...) end
@@ -224,6 +238,10 @@ function PersonalResourceDisplayMixin:OnShow() end
 
 ---@param self any
 function PersonalResourceDisplayMixin:OnUpdate() end
+
+---@param self any
+---@param allowMouseoverThrough any
+function PersonalResourceDisplayMixin:SetAllowMouseoverThrough(allowMouseoverThrough) end
 
 ---@param self any
 ---@param padding any

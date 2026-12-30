@@ -10,6 +10,10 @@ C_DelvesUI = {}
 ---@return TieredEntranceTierInfo tierInfo
 function C_DelvesUI.GetActiveDelveTier() end
 
+---Returns the configured tracking quest progress for the active tiered entrance.
+---@return TieredEntranceProgressInfo[] progress
+function C_DelvesUI.GetActiveTieredEntranceProgress() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_DelvesUI.GetCompanionInfoForActivePlayer)
 ---@return number playerCompanionInfoID
 function C_DelvesUI.GetCompanionInfoForActivePlayer() end
@@ -162,6 +166,9 @@ function C_DelvesUI.HasActiveLFGLair() end
 ---@return boolean result
 function C_DelvesUI.HasActiveLair() end
 
+---@return boolean result
+function C_DelvesUI.HasActiveTale() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_DelvesUI.IsDelveEntranceTierEnabled)
 ---@param tier number
 ---@return boolean isEnabled
@@ -177,10 +184,16 @@ function C_DelvesUI.IsEligibleForActiveDelveRewards(unit) end
 ---@return boolean result
 function C_DelvesUI.IsInLair() end
 
+---Gets whether or not the party leader is currently in a tale instance/map.
+---@return boolean result
+function C_DelvesUI.IsPartyLeaderInTaleInstance() end
+
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_DelvesUI.IsTraitTreeForCompanion)
 ---@param traitTreeID number
 ---@return boolean isForCompanion
 function C_DelvesUI.IsTraitTreeForCompanion(traitTreeID) end
+
+function C_DelvesUI.RequestClearActiveTale() end
 
 ---Queries private party members to see what level they have unlocked for the Delve. Ineligible members are added to the tooltip of dropdown entries.
 ---
@@ -196,6 +209,11 @@ function C_DelvesUI.SaveSeenCuriosBySlotType(slotType, ownedCurioNodeIDs) end
 ---[Documentation](https://warcraft.wiki.gg/wiki/API:C_DelvesUI.SelectDelveEntranceTier)
 ---@param tier number
 function C_DelvesUI.SelectDelveEntranceTier(tier) end
+
+---@class TieredEntranceProgressInfo
+---@field questID number
+---@field description string
+---@field completed boolean
 
 ---@class TieredEntranceRewardInfo
 ---@field id number

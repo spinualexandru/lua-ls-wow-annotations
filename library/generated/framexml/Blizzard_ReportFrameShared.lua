@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -188,6 +188,8 @@ function ScreenshotModeFrameMixin:OnShow() end
 
 ---@class SharedReportFrameMixin
 ---@field MinorCategoryButtonPool any
+---@field binding any
+---@field cancelIcon any
 ---@field enteringScreenshotMode any
 ---@field hasScreenshot any
 ---@field isBnetReport any
@@ -196,6 +198,7 @@ function ScreenshotModeFrameMixin:OnShow() end
 ---@field playerName any
 ---@field reporPlayerLocation any
 ---@field reportHarmfulToMinorsCategory any
+---@field reportIcon any
 ---@field reportInfo any
 ---@field reportPlayerLocation any
 ---@field requiresScreenshot any
@@ -211,6 +214,12 @@ function SharedReportFrameMixin:AnchorMinorCategory(index, minorCategory) end
 ---@param self any
 ---@param minorCategory any
 function SharedReportFrameMixin:CanDisplayMinorCategory(minorCategory) end
+
+---@param self any
+function SharedReportFrameMixin:FocusGamepad() end
+
+---@param self any
+function SharedReportFrameMixin:InitGamepad() end
 
 ---@param self any
 ---@param reportInfo any
@@ -253,7 +262,13 @@ function SharedReportFrameMixin:OnHide() end
 function SharedReportFrameMixin:OnLoad() end
 
 ---@param self any
+function SharedReportFrameMixin:OnShow() end
+
+---@param self any
 function SharedReportFrameMixin:OnTakeScreenshotClicked() end
+
+---@param self any
+function SharedReportFrameMixin:RegisterForTransitions() end
 
 ---@param self any
 ---@param reportType any
@@ -279,7 +294,17 @@ function SharedReportFrameMixin:SetMinorCategoryFlag(flag, flagValue) end
 function SharedReportFrameMixin:SetupDropdownByReportType(reportType) end
 
 ---@param self any
+function SharedReportFrameMixin:SetupGamepad() end
+
+---@param self any
 function SharedReportFrameMixin:ShouldDisplayTooltip() end
+
+---@param self any
+function SharedReportFrameMixin:UnfocusGamepad() end
+
+---@param self any
+---@param showThankYouMessage any
+function SharedReportFrameMixin:UpdateGamepadButtons(showThankYouMessage) end
 
 ---@param self any
 function SharedReportFrameMixin:UpdateHarmfulToMinorsMinorCategoryEnabled() end
@@ -293,12 +318,13 @@ function SharedReportFrameMixin:UpdateThankYouMessage(showThankYouMessage) end
 ---@class ReportingFrameMinorCategoryButtonTemplate: CheckButton, ReportingFrameMinorCategoryButtonMixin
 ---@field Text FontString
 
----@class SharedReportFrameTemplate: Frame, ResizeLayoutFrame
+---@class SharedReportFrameTemplate: Frame, ResizeLayoutFrame, FocusFramesInterfaceTemplate
 ---@field Border Frame
 ---@field BottomInset Texture
 ---@field BottomInsetEdge Texture
 ---@field CloseButton SharedReportFrameTemplate.CloseButton
 ---@field Comment SharedReportFrameTemplate.Comment
+---@field GamepadCancelButton UIPanelButtonTemplate
 ---@field MinorReportDescription FontString
 ---@field ReportButton SharedReportFrameTemplate.ReportButton
 ---@field ReportString FontString
@@ -311,6 +337,7 @@ function SharedReportFrameMixin:UpdateThankYouMessage(showThankYouMessage) end
 ---@field Watermark Texture
 ---@field bottomPadding number
 ---@field fixedWidth number
+---@field layoutType string
 ---@field minimumHeight number
 
 ---@class SharedReportFrameTemplate.CloseButton: Button, UIPanelCloseButton

@@ -1,5 +1,5 @@
 ---@meta _
--- Generated from FrameXML (wow-ui-source live 12.1.5.70575). Do not edit.
+-- Generated from FrameXML (wow-ui-source live 12.1.7.71586). Do not edit.
 
 -- Mixins and namespaces
 
@@ -85,6 +85,12 @@ function ChatConfigFrameTabManagerMixin:UpdateTabDisplay() end
 ---@param self any
 ---@param selectedChatWindowIndex any
 function ChatConfigFrameTabManagerMixin:UpdateWidth(selectedChatWindowIndex) end
+
+---@class ChatConfigUtil
+ChatConfigUtil = {}
+
+---@return boolean
+function ChatConfigUtil.HasPetBattleChannels() end
 
 ---@class ChatConfigWideCheckboxManagerMixin
 ---@field movingIndex any
@@ -249,6 +255,7 @@ function VoiceChatDotsMixin:PlayAnimation() end
 function VoiceChatDotsMixin:StopAnimation() end
 
 ---@class VoiceChatHeadsetButtonMixin
+---@field awaitingVoiceChannelRequest any
 ---@field channelType any
 ---@field clubId any
 ---@field linkedVoiceChannel any
@@ -338,9 +345,16 @@ function VoiceChatHeadsetButtonMixin:OnVoiceChannelJoined(statusCode, voiceChann
 function VoiceChatHeadsetButtonMixin:OnVoiceChannelRemoved(voiceChannelID) end
 
 ---@param self any
+function VoiceChatHeadsetButtonMixin:OnVoiceChannelRequestCompleted() end
+
+---@param self any
 ---@param platformCode any
 ---@param statusCode any
 function VoiceChatHeadsetButtonMixin:OnVoiceChatError(platformCode, statusCode) end
+
+---@param self any
+---@param statusCode any
+function VoiceChatHeadsetButtonMixin:OnVoiceChatLogin(statusCode) end
 
 ---@param self any
 ---@param channelType any
@@ -581,6 +595,8 @@ function ChatConfigChannelSettings_OnShow() end
 ---@param secondChannelIndex any
 function ChatConfigChannelSettings_SwapChannelsByIndex(firstChannelIndex, secondChannelIndex) end
 
+function ChatConfigChannelSettings_UpdateAvailableChannels() end
+
 function ChatConfigChannelSettings_UpdateCheckboxes() end
 
 function ChatConfigChatSettings_OnShow() end
@@ -643,6 +659,12 @@ function ChatConfigTextToSpeechChannelSettings_OnShow() end
 function ChatConfigTextToSpeechChannelSettings_UpdateCheckboxes() end
 
 function ChatConfigTextToSpeechSettings_OnShow() end
+
+---@param frame any
+---@param boxTable any
+---@param boxTemplate any
+---@param title any
+function ChatConfig_CreateBoxes(frame, boxTable, boxTemplate, title) end
 
 ---@param frame any
 ---@param checkBoxTable any
@@ -718,6 +740,10 @@ function CombatConfig_SetCombatFiltersToDefault() end
 function CombatConfig_SetFilterName(name) end
 
 function CombatConfig_Settings_Update() end
+
+---@param self any
+---@param ... any
+function CreateAvailableChatChannelList(self, ...) end
 
 ---@param self any
 ---@param ... any
@@ -1074,6 +1100,9 @@ CHATCONFIG_SELECTED_FILTER_OLD_SETTINGS = nil
 ---@type table<integer, table>
 CHAT_CONFIG_ADDITIONAL_COLORS = {}
 
+---@type table<any, any>
+CHAT_CONFIG_AVAILABLE_CHANNEL_LIST = {}
+
 ---@type table<integer, string>
 CHAT_CONFIG_CATEGORIES = {}
 
@@ -1189,6 +1218,12 @@ VOICE_WINDOW_ID = nil
 ---@field Middle Texture
 ---@field Right Texture
 ---@field Text FontString
+
+---@class ChatConfigTextBoxTemplate: Frame, ChatConfigBoxTemplate
+---@field Text FontString
+
+---@class ChatConfigTextBoxTemplateWithButton: Frame, ChatConfigTextBoxTemplate
+---@field Button UIPanelButtonTemplate
 
 ---@class ChatConfigWideCheckboxWithSwatchTemplate: Frame, ChatConfigCheckboxWithSwatchTemplate
 
@@ -1360,6 +1395,12 @@ ChatConfigCategoryFrameButton7NormalText = nil
 
 ---@type Frame
 ChatConfigChannelSettings = nil
+
+---@type ChatConfigBoxWithHeaderTemplate
+ChatConfigChannelSettingsAvailable = nil
+
+---@type FontString
+ChatConfigChannelSettingsAvailableTitle = nil
 
 ---@class ChatConfigChannelSettingsLeft: Frame, ChatConfigWideCheckboxManagerMixin, WideChatConfigBoxWithHeaderAndClassColorsTemplate
 ChatConfigChannelSettingsLeft = {}
